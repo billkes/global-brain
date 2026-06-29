@@ -1,0 +1,208 @@
+---
+name: check-flutter-demo-mock
+description: >-
+  A 面研发 check 第 5 步（演示/截图专用）：检测并维护单个 Flutter 工具包的 demo_mock 演示数据包。
+  含 JSON vault、user_media 占位图、manifest、generate_media.py / import_demo.py（支持多模拟器 list/--udid）；
+  通过脚本灌入 iOS 模拟器 Documents，不进 Release、不改业务读写逻辑。
+  当用户提到「demo mock」「演示 mock」「演示数据」「上架截图占位」「demo_mock」
+  「import_demo」「ROUTE_DEMO_PLAN 截图」「demo_mock 多开」「多个模拟器」「import_demo 选模拟器」
+  「simctl udid」时使用。
+---
+
+# 05 Flutter 演示 Mock
+
+> 路径约定见主 `SKILL.md`「项目目录约定」。**一次只处理一个 `<项目>`。**
+
+与 #03 图片资源对齐的区别：
+
+| | #03 assets | 本步 demo_mock |
+|--|------------|----------------|
+| 用途 | App 内 UI 静态图（`Image.asset`） | 用户附件展示（相机/相册写入 Documents） |
+| 路径 | `assets/...` | `Documents/user_media/photos/...` |
+| 进包 | pubspec 声明 | **不**进 pubspec；录屏前脚本导入 |
+
+与 `ROUTE_DEMO_PLAN.md`：文案/字段对齐该文档「演示填写文案」；**不做表单预填**；上架截图跳过空表单页即可。
+
+## 硬性规范
+
+| 禁止 | 必须 |
+|------|------|
+| Release / Profile 自动灌 mock | 仅 `demo_mock/import_demo.py import` 手动导入 |
+| mock 图写 `assets/...` 路径 | JSON 用相对路径 `user_media/photos/mock_*.png` |
+| 改 Gateway 分叉「是否 demo」 | 与正常用户数据同一套 load/save |
+| 四张占位图 `cp` 同一张 | 每张不同 label / 色值（`manifest.placeholders`） |
+| 占位图水印写 `DEMO` | 脚本生成 **ERROR BUILD** 水印图 |
+| `get_app_container booted` 硬编码 | 解析 booted 列表后传 **UDID** |
+| 多开时静默选第一台 | 交互编号选择，或 `--udid` 显式指定 |
+
+## 检测
+
+### Step 1: 是否需要 demo_mock
+
+```bash
+rg 'user_media|ImagePicker|pickImage|documentPaths|PhotoPath|resolveMedia|resolveFeMedia|resolveFile' \
+  <项目>/lib --glob '*.dart' -l | head
+```
+
+无用户媒体附件能力 → **N/A**，跳过本步。
+
+### Step 2: 目录与 manifest
+
+```bash
+test -d <项目>/demo_mock && test -f <项目>/demo_mock/manifest.json
+test -f <项目>/demo_mock/generate_media.py
+test -f <项目>/demo_mock/import_demo.py
+```
+
+### Step 3: 自动校验（推荐）
+
+```bash
+python3 scripts/audit_demo_mock.py <项目>
+```
+
+脚本路径：本技能目录 `05-Flutter演示mock/scripts/audit_demo_mock.py`。退出码 `0`=完整，`1`=有问题。
+
+### Step 4: 对照 ROUTE_DEMO_PLAN（若有）
+
+```bash
+test -f <项目>/ROUTE_DEMO_PLAN.md && rg '素材搜索关键词|演示填写' <项目>/ROUTE_DEMO_PLAN.md
+```
+
+| 情况 | 判定 |
+|------|------|
+| 无 `demo_mock/` | ❌ 需脚手架 |
+| `copy` 源文件缺失 | ❌ |
+| `placeholders` PNG 未生成 | ❌ 跑 `generate_media.py` |
+| `generate_media.py` 仍写 `DEMO` 水印 | ❌ 须升级为 ERROR BUILD 版 |
+| JSON 引用的 `user_media/...` 不在 `copy` 清单 | ❌ |
+| `import_demo.py` 仍含 `get_app_container ... booted` | ❌ 须升级多模拟器版 |
+| 无 `--udid` / 无 `list` action / 无 booted 解析 | ❌ |
+| 有 ROUTE_DEMO_PLAN 但 mock 文案明显不一致 | ⚠️ 建议对齐 |
+
+### Step 5: 手工 grep import_demo（可选）
+
+```bash
+rg 'get_app_container.*booted' <项目>/demo_mock/import_demo.py
+rg 'list_booted_simulators|--udid|"list"' <项目>/demo_mock/import_demo.py
+```
+
+### 判定输出
+
+```
+| 类型 | 状态 |
+|------|------|
+| demo_mock 目录 | ✅/❌ |
+| 占位 PNG | ✅/❌ |
+| JSON ↔ 媒体路径 | ✅/❌ |
+| import_demo 多模拟器 | ✅/❌/N/A |
+```
+
+## 修复
+
+### 1. 脚手架（无 demo_mock 时）
+
+在 `<项目>/demo_mock/` 创建：
+
+```
+demo_mock/
+  manifest.json
+  README.md
+  generate_media.py    # 从本技能 scripts/generate_media.py 复制
+  import_demo.py     # 从本技能 scripts/import_demo.py 复制
+  json/                # vault 文件名对齐 *AppConstants* / *JsonStore*
+  media/user_media/photos/
+```
+
+`manifest.json` 最小字段：
+
+- `appName`、`bundleId`（读 `<ios>/Runner.xcodeproj/project.pbxproj` 的 `PRODUCT_BUNDLE_IDENTIFIER`）
+- `sharedPreferences`：至少 `welcomeAccepted: true`、`free_remaining_v1: 3`；Claiyy 加 `daily_focus_case_id_v1` + `daily_focus_date_v1: "{{TODAY}}"`
+- `copy`：每条 `{from, to}`，`to` 为 Documents 相对路径
+- `removeOnClear` / `clearPreferences`：对齐 ROUTE_DEMO_PLAN「重置状态」
+- `placeholders`：`{file, label, rgb}` 供 `generate_media.py` 生成 1024×1024 **ERROR BUILD** 水印 PNG
+
+JSON 字段名必须与现有 Entity `fromJson` 一致（读 `<项目>/lib` 对应 record 类）。
+
+`import_demo.py` 须支持多 booted 模拟器（旧版 `get_app_container booted` 会误写错误设备）：
+
+```bash
+cp <技能目录>/05-Flutter演示mock/scripts/generate_media.py <项目>/demo_mock/generate_media.py
+cp <技能目录>/05-Flutter演示mock/scripts/import_demo.py <项目>/demo_mock/import_demo.py
+```
+
+参考实现：[scripts/generate_media.py](scripts/generate_media.py)、[scripts/import_demo.py](scripts/import_demo.py)
+
+### 2. 生成占位图
+
+```bash
+cd <项目>/demo_mock && python3 generate_media.py
+```
+
+依赖 Pillow；每张 1024×1024，主水印 **ERROR BUILD** + 副标题 `label`，**不压缩**。
+
+### 3. 导入模拟器（本地截图）
+
+```bash
+# 目标 App 已安装并至少跑过一次
+cd <项目>/demo_mock
+python3 import_demo.py list              # 可选：查看 booted 模拟器
+python3 import_demo.py import            # 单开自动选；多开交互选编号
+python3 import_demo.py import --udid <UDID>
+```
+
+完全杀掉 App → 冷启动 → 截有数据的页面。  
+四包若共用同一 `bundleId`，模拟器**同时只装一个**。
+
+在 `demo_mock/README.md`「快速使用」中补充：
+
+```bash
+python3 import_demo.py list
+python3 import_demo.py import
+python3 import_demo.py import --udid <UDID>
+python3 import_demo.py clear --udid <UDID>
+```
+
+### 4. 清除（回正常空态）
+
+```bash
+cd <项目>/demo_mock && python3 import_demo.py clear
+# 多开时：python3 import_demo.py clear --udid <UDID>
+```
+
+或删 App 重装。
+
+### 5. 验证
+
+```bash
+python3 scripts/audit_demo_mock.py <项目>
+cd <项目>/demo_mock && python3 import_demo.py list
+```
+
+多开场景：boot 两个 Simulator → `import_demo.py import` → 应出现编号菜单。
+
+## 各包截图位（参考）
+
+| 包 | JSON | 占位图字段 | 截图页 |
+|----|------|------------|--------|
+| Claiyy | `claim_vault_v1.json` | `documentPaths` | Claim Detail Documents、Vault Mosaic |
+| Reioyy | `reptile_profiles.json` + `shed_cycles.json` | `habitatPhoto`, `shedPhoto` | Shed Gauge、Cycle Detail |
+| Skiioy | `tea_skills_vault.json` | `credentialFePhotoPath` | Skill Detail、Cert Scroll |
+| Vinioo | `outfit_chips_v1.json` + `outfit_checkins_v1.json` | `referencePhotoPath`, `mirrorPhotoPath` | Chip 参考图、Check-in / Mosaic |
+
+## 提交信息
+
+```
+chore(demo): 添加/更新 demo_mock 演示数据包
+
+- manifest + JSON vault 对齐 ROUTE_DEMO_PLAN
+- 生成 user_media ERROR BUILD 占位 PNG
+- import_demo 支持多模拟器 list/--udid
+- generate_media / import_demo 脚本
+```
+
+## 附加资源
+
+- 校验脚本：[scripts/audit_demo_mock.py](scripts/audit_demo_mock.py)
+- 参考 generate_media：[scripts/generate_media.py](scripts/generate_media.py)
+- 参考 import_demo：[scripts/import_demo.py](scripts/import_demo.py)
+- 批次参考实现：`cursor-ios-batch/output/.../{App}-Flutter/{App}/demo_mock/`

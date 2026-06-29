@@ -1,0 +1,170 @@
+---
+name: check-att-popup
+description: >-
+  B 面合包 check 第 10 步：确认 ATT (App Tracking Transparency) 权限弹窗在 Release 链路上会正常弹出。
+  需同时具备 requestTrackingAuthorization 调用、Info.plist NSUserTrackingUsageDescription、
+  Podfile PERMISSION_APP_TRACKING_TRANSPARENCY 宏。默认要求必须有 ATT 弹窗。
+  当用户提到「ATT 弹窗」「requestTrackingAuthorization」「IDFA 弹窗」时使用。
+---
+
+# 10 ATT 权限弹窗检测
+
+> 路径约定见主 `SKILL.md`。**默认：必须有 ATT 弹窗。**
+
+## 检测
+
+### Step 1: 搜索 ATT 弹窗调用
+
+```bash
+cd <合并>
+rg -n 'requestTrackingAuthorization|ATTrackingManager|AppTrackingTransparency' \
+   lib ios \
+   --glob '!_original_a_side/**' --glob '!Pods/**' --glob '!build/**' --glob '!Flutter/ephemeral/**'
+```
+
+| 调用 | 能否弹窗 |
+|------|---------|
+| `ATTrackingManager.requestTrackingAuthorization { ... }` | ✅ |
+| `Adjust.requestTrackingAuthorization { ... }` | ✅ |
+| Flutter `AppTrackingTransparency.requestTrackingAuthorization()` | ✅ |
+| 仅 `trackingAuthorizationStatus` 查询 | ❌ 不算 |
+
+### Step 2: 静态判定
+
+| 情况 | 判定 |
+|------|------|
+| Release 链路上有 `request*Authorization` 调用 | ✅ 必要条件 |
+| 调用仅存在于 `#if DEBUG` 块内 | ❌ Release 不会弹 |
+| 无任何 `request*Authorization` 调用 | ❌ |
+
+### Step 3: 复查 Info.plist 与 Podfile
+
+```bash
+rg 'NSUserTrackingUsageDescription' <合并>/ios/Runner/Info.plist
+rg 'PERMISSION_(TRACKING|APP_TRACKING_TRANSPARENCY)' <合并>/ios/Podfile
+```
+
+三项必须同时满足 → ✅：
+
+1. 有 `request*Authorization` 调用（Release 可达）
+2. `Info.plist` 有 `NSUserTrackingUsageDescription`，文案 App 名为当前 A 面名
+3. `Podfile` 有 `PERMISSION_TRACKING=1` 与 `PERMISSION_APP_TRACKING_TRANSPARENCY=1`
+
+### Step 4: 链路可达性（**有调用仍可能不弹，必查**）
+
+静态三项齐全 ≠ 真机能弹。在 `<B面代码>` 中沿 Release 启动链追到 `requestTrackingAuthorization`，确认**不会被 guard 静默跳过**。
+
+#### 常见反模式（❌）
+
+| 反模式 | 现象 |
+|--------|------|
+| ATT 与 Adjust App Token 绑死 | `guard concertMemo/aj_token 非空 else { return }` 写在 `requestTrackingAuthorization` **之前** → config 未下发 token 时整段跳过 |
+| `needsRegister == false` 挡 ATT | 仅 `needsRegister: true` 才调 ATT → WebView / pulseCurve 等登录路径永不弹 |
+| 策略成功后立刻切 root | 审核包 `isReviewPkg` 或进 B 面 Web 时 **同步** `window.rootViewController = Flutter` → ATT 弹窗被顶掉 |
+| 仅查询 status 不调 request | 代码「看起来有 ATT」实际从未 request |
+
+#### 正常逻辑（✅）
+
+```
+策略成功 (.themeDark 等)
+  → requestTrackingAuthorization（不依赖 aj_token）
+  → ATT 回调
+  → 有 aj_token 才 Adjust.appDidLaunch
+  → 再切 A 面 Flutter / 进 B 面 Web
+```
+
+#### 日志验收（真机 Release）
+
+策略成功后应出现类似日志（项目可自定前缀）：
+
+```
+[ATT] requestTrackingAuthorization tokenLen=...
+[ATT] completed status=...
+```
+
+| 日志 | 含义 |
+|------|------|
+| 有 `Strategy成功` 但**无** `[ATT] request` | 调用被 guard 跳过 → ❌ |
+| 有 `request` 无 `completed` | 可能被切 root 打断或系统未回调 → ⚠️ |
+| 有 `completed` 但用户未见弹窗 | 设备已选过 ATT / 系统关闭跟踪 / 模拟器 → 查设置，非代码 |
+
+**测试前提**：删 App 重装，或 设置 → 隐私与安全性 → 跟踪 重置该 App；优先真机 iOS 14+。
+
+---
+
+## 修复
+
+缺哪项补哪项；**配置齐全仍不弹**时按 Step 4 反模式修复。
+
+### 1. 缺调用 / Release 不可达
+
+在 Adjust 初始化**之前**恢复 `Adjust.requestTrackingAuthorization { ... }`（iOS 14+），或原生 `ATTrackingManager.requestTrackingAuthorization`。确保不在 `#if DEBUG` 内。
+
+### 2. 缺 Info.plist / Podfile 宏
+
+- 补 `NSUserTrackingUsageDescription`，文案含 A 面 App 名
+- 补 `PERMISSION_TRACKING=1` 与 `PERMISSION_APP_TRACKING_TRANSPARENCY=1`，然后 `cd ios && pod install`
+
+### 3. Flutter 插件路径
+
+若用 `app_tracking_transparency`，确保 `pubspec.yaml` 有依赖并在合适时机调用。
+
+### 4. **ATT 与 Adjust 解耦**（Idoloo 等 Redux 合包典型修复）
+
+归因类（如 `VenueDataRepository` / `KoAdjustService`）中：
+
+```swift
+// ❌ 错误：没 token 连 ATT 都不请求
+guard !themeCorner, !concertMemo.isEmpty else { return }
+Adjust.requestTrackingAuthorization { ... Adjust.appDidLaunch ... }
+
+// ✅ 正确：ATT 与 token 分离
+guard !attRequested else { return }
+attRequested = true
+let token = concertMemo ?? ""
+Adjust.requestTrackingAuthorization { status in
+    notifyAttFlowFinished()           // 通知 UI 可以切页
+    guard !token.isEmpty else { return }
+    Adjust.appDidLaunch(...)          // 仅有 token 才初始化 Adjust
+}
+```
+
+同时去掉 `needsRegister` 等对 ATT 的额外 gate（`needsRegister` 可保留给 OAuth 业务，但不应阻止 ATT）。
+
+### 5. **切 A 面 / 进 B 面 Web 须等 ATT 回调**
+
+登录页 VC（如 `OutfitItemModel` / `KoLoginViewController`）中，审核切 Flutter、进 B 面 Web **不要同步**改 `rootViewController`：
+
+```swift
+// 策略成功分支
+deferRootSwitchUntilAtt { self.switchToFlutter() }
+deferRootSwitchUntilAtt { self.presentWebShell() }
+
+// 归因类提供
+func whenAttFlowFinished(_ block: @escaping () -> Void) { ... }
+```
+
+ATT 回调里 `notifyAttFlowFinished()`，再执行已注册的切页 block。
+
+---
+
+## 提交信息
+
+```
+fix(ios): 解耦 ATT 与 Adjust Token，切页面前等待弹窗
+
+- 策略成功即 requestTrackingAuthorization，不再依赖 config aj_token
+- 移除 needsRegister 等对 ATT 的 gate
+- 审核切 A 面 / 进 B 面 Web 延迟到 ATT 回调后
+- Info.plist / Podfile 宏（若本次一并补齐）
+```
+
+简版（仅补配置时）：
+
+```
+fix(ios): 启用 ATT 权限弹窗
+
+- 恢复 Adjust/原生 requestTrackingAuthorization 调用
+- Info.plist 补 NSUserTrackingUsageDescription
+- Podfile 补 PERMISSION_TRACKING / PERMISSION_APP_TRACKING_TRANSPARENCY 宏
+```

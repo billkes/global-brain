@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Import or clear demo_mock bundle in an iOS Simulator app container.
+
+Supports multiple booted simulators via interactive pick or --udid.
+Deploy to <项目>/demo_mock/import_demo.py (ROOT = script directory).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import plistlib
+import shutil
+import subprocess
+import sys
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+MANIFEST = ROOT / "manifest.json"
+
+
+@dataclass(frozen=True)
+class BootedSimulator:
+    udid: str
+    name: str
+    runtime: str
+
+
+def load_manifest() -> dict:
+    if not MANIFEST.is_file():
+        sys.exit(f"缺少 {MANIFEST}")
+    return json.loads(MANIFEST.read_text(encoding="utf-8"))
+
+
+def resolve_value(value: object) -> object:
+    if value == "{{TODAY}}":
+        return date.today().isoformat()
+    return value
+
+
+def list_booted_simulators() -> list[BootedSimulator]:
+    proc = subprocess.run(
+        ["xcrun", "simctl", "list", "devices", "booted", "-j"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        sys.exit(f"无法列出模拟器: {proc.stderr.strip()}")
+
+    payload = json.loads(proc.stdout or "{}")
+    devices_by_runtime = payload.get("devices") or {}
+    booted: list[BootedSimulator] = []
+
+    for runtime, devices in devices_by_runtime.items():
+        runtime_label = runtime.rsplit(".SimRuntime.", 1)[-1].replace("-", " ")
+        for device in devices or []:
+            if device.get("state") != "Booted":
+                continue
+            udid = device.get("udid")
+            name = device.get("name")
+            if not udid or not name:
+                continue
+            booted.append(BootedSimulator(udid=udid, name=name, runtime=runtime_label))
+
+    booted.sort(key=lambda item: (item.name.lower(), item.udid))
+    return booted
+
+
+def print_booted_simulators(simulators: list[BootedSimulator]) -> None:
+    if not simulators:
+        print("当前没有 booted 模拟器。")
+        return
+    print("Booted 模拟器：")
+    for index, sim in enumerate(simulators, start=1):
+        print(f"  [{index}] {sim.name} ({sim.runtime})")
+        print(f"      udid: {sim.udid}")
+
+
+def pick_simulator(
+    *,
+    udid: str | None,
+    simulators: list[BootedSimulator],
+) -> BootedSimulator:
+    if not simulators:
+        sys.exit(
+            "没有 booted 模拟器。请先启动 Simulator 并 boot 目标设备，"
+            "且目标 App 已安装并至少运行过一次。"
+        )
+
+    if udid:
+        for sim in simulators:
+            if sim.udid == udid:
+                return sim
+        known = ", ".join(sim.udid for sim in simulators)
+        sys.exit(f"指定 udid 未 booted 或不存在: {udid}\n当前 booted: {known}")
+
+    if len(simulators) == 1:
+        sim = simulators[0]
+        print(f"使用唯一 booted 模拟器: {sim.name} ({sim.udid})")
+        return sim
+
+    print("检测到多个 booted 模拟器，请选择目标设备：")
+    for index, sim in enumerate(simulators, start=1):
+        print(f"  [{index}] {sim.name} ({sim.runtime})")
+        print(f"      udid: {sim.udid}")
+
+    while True:
+        try:
+            choice = input("输入编号 (1-{}): ".format(len(simulators))).strip()
+        except EOFError:
+            sys.exit(
+                "非交互环境且存在多个 booted 模拟器，请使用 --udid 指定目标设备。"
+            )
+        if not choice.isdigit():
+            print("请输入有效编号。")
+            continue
+        index = int(choice)
+        if 1 <= index <= len(simulators):
+            return simulators[index - 1]
+        print("编号超出范围，请重试。")
+
+
+def app_container(bundle_id: str, udid: str) -> Path:
+    proc = subprocess.run(
+        ["xcrun", "simctl", "get_app_container", udid, bundle_id, "data"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        sys.exit(
+            "无法获取模拟器 App 容器。请确认：\n"
+            "  1) 目标模拟器已 booted\n"
+            "  2) 目标 App 已安装并至少运行过一次\n"
+            f"  bundleId={bundle_id}\n"
+            f"  udid={udid}\n"
+            f"  {proc.stderr.strip()}"
+        )
+    return Path(proc.stdout.strip())
+
+
+def prefs_path(container: Path, bundle_id: str) -> Path:
+    return container / "Library" / "Preferences" / f"{bundle_id}.plist"
+
+
+def apply_preferences(prefs_file: Path, values: dict[str, object]) -> None:
+    prefs_file.parent.mkdir(parents=True, exist_ok=True)
+    data: dict[str, object]
+    if prefs_file.exists():
+        with prefs_file.open("rb") as fh:
+            loaded = plistlib.load(fh)
+        data = loaded if isinstance(loaded, dict) else {}
+    else:
+        data = {}
+    for key, raw in values.items():
+        data[key] = resolve_value(raw)
+    with prefs_file.open("wb") as fh:
+        plistlib.dump(data, fh)
+
+
+def clear_preferences(prefs_file: Path, keys: list[str]) -> None:
+    if not prefs_file.exists():
+        return
+    with prefs_file.open("rb") as fh:
+        loaded = plistlib.load(fh)
+    if not isinstance(loaded, dict):
+        return
+    for key in keys:
+        loaded.pop(key, None)
+    with prefs_file.open("wb") as fh:
+        plistlib.dump(loaded, fh)
+
+
+def cmd_import(manifest: dict, bundle_id: str, udid: str) -> None:
+    container = app_container(bundle_id, udid)
+    docs = container / "Documents"
+    docs.mkdir(parents=True, exist_ok=True)
+    print(f"容器: {container}")
+    for item in manifest.get("copy", []):
+        src = ROOT / item["from"]
+        dest = docs / item["to"]
+        if not src.is_file():
+            sys.exit(f"缺少源文件: {src}\n先运行: python3 demo_mock/generate_media.py")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+        print(f"  copy → Documents/{item['to']}")
+    prefs = manifest.get("sharedPreferences") or {}
+    if prefs:
+        pf = prefs_path(container, bundle_id)
+        apply_preferences(pf, prefs)
+        print(f"  prefs → {pf.name} ({len(prefs)} keys)")
+    print("导入完成。请完全杀掉 App 后冷启动。")
+
+
+def cmd_clear(manifest: dict, bundle_id: str, udid: str) -> None:
+    container = app_container(bundle_id, udid)
+    docs = container / "Documents"
+    print(f"容器: {container}")
+    for rel in manifest.get("removeOnClear", []):
+        target = docs / rel
+        if target.is_dir():
+            shutil.rmtree(target, ignore_errors=True)
+            print(f"  removed dir Documents/{rel}")
+        elif target.is_file():
+            target.unlink(missing_ok=True)
+            print(f"  removed file Documents/{rel}")
+    keys = manifest.get("clearPreferences") or []
+    if keys:
+        clear_preferences(prefs_path(container, bundle_id), keys)
+        print(f"  cleared prefs ({len(keys)} keys)")
+    print("清除完成。请完全杀掉 App 后冷启动。")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="demo_mock 导入 / 清除")
+    parser.add_argument(
+        "action",
+        choices=("import", "clear", "list"),
+        help="import=灌入演示数据; clear=恢复空态; list=列出 booted 模拟器",
+    )
+    parser.add_argument(
+        "--bundle-id",
+        help="覆盖 manifest.json 中的 bundleId",
+    )
+    parser.add_argument(
+        "--udid",
+        help="指定 booted 模拟器 UDID；多开时跳过交互选择",
+    )
+    args = parser.parse_args()
+
+    booted = list_booted_simulators()
+    if args.action == "list":
+        print_booted_simulators(booted)
+        return 0 if booted else 1
+
+    manifest = load_manifest()
+    bundle_id = args.bundle_id or manifest.get("bundleId")
+    if not bundle_id:
+        sys.exit("manifest 缺少 bundleId")
+
+    target = pick_simulator(udid=args.udid, simulators=booted)
+    print(f"目标模拟器: {target.name} ({target.udid})")
+
+    if args.action == "import":
+        cmd_import(manifest, bundle_id, target.udid)
+    else:
+        cmd_clear(manifest, bundle_id, target.udid)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

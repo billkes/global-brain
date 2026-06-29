@@ -1,0 +1,112 @@
+---
+name: restore-switch-env-markers
+description: >-
+  B 面合包 check 第 12 步：检测并修复 KoAst 代码重组后丢失的 [TEST]/[PROD] 环境切换标记块，确保 switch_env.sh 可正常切换测试/正式环境。
+  适用于万法归一合包后的 iOS Swift 项目（含字符串加密混淆后的代码，标记块分布在 <B面代码> 多个文件中，并非固定在 KoData.swift）。
+  当用户提到「环境切换标记」「switch_env」「TEST/PROD 标签丢失」「ko-ast-transform 后无法切环境」时使用。
+---
+
+# 12 环境切换标记检测与修复
+
+> 路径约定见主 `SKILL.md`。混淆后标记块**散落**在 `<B面代码>` 各文件中，不再集中在 `KoData.swift`。
+
+## 背景
+
+`switch_env.sh` 依赖每个配置项的 **4 行标记块**：
+
+```swift
+// [TEST] 描述
+// 测试环境代码（被注释）
+// [PROD] 描述
+正式环境代码（生效）
+```
+
+历史应有 **19 个** `[TEST]` 标记，覆盖 7 API + 4 URL + 6 链接/Token/包名 + AJ 1 + 防截屏 1。
+
+## 检测
+
+### Step 1: 找基线 commit
+
+找「Step 4: 包信息替换」commit 作为基准（基准的 [TEST] 数量是 19）：
+
+```bash
+cd <合并>
+git log --oneline | rg "Step 4|包信息替换"
+```
+
+### Step 2: 对比数量
+
+```bash
+git grep -c '\[TEST\]' <基准commit> -- '*.swift' | awk -F: '{s+=$2} END{print s}'   # 历史
+rg -c '\[TEST\]' ios/Runner --glob '*.swift' --glob '!_original_a_side/**' | awk -F: '{s+=$2} END{print s}'   # 当前
+```
+
+期望两者均为 **19**。若当前 < 19 → ❌。
+
+### Step 3: 找缺失项
+
+```bash
+comm -23 \
+  <(git grep '\[TEST\]' <基准commit> -- '*.swift' | sed 's/.*\[TEST\] //' | sort) \
+  <(rg '\[TEST\]' <合并>/ios/Runner --glob '*.swift' --glob '!_original_a_side/**' | sed 's/.*\[TEST\] //' | sort)
+```
+
+输出为差集（基准有、当前无），即需补回的描述。
+
+## 修复
+
+### Step 1: 定位当前 ko_bootstrap 实际位置
+
+混淆后 `boot_paths` / `boot_urls` / `boot_links` 可能被改名并分散：
+
+```bash
+rg -l 'boot_paths|boot_urls|boot_links|bootstrapLinks|path_getAppConfig' <合并>/ios/Runner --glob '*.swift'
+```
+
+### Step 2: 读历史原文对照
+
+```bash
+git -C <合并> show <基准commit>:<历史 KoData 路径>
+```
+
+按描述（`API: 获取应用配置` / `URL: ...` / `Privacy Policy` 等）逐项与当前文件中调用行对应。
+
+### Step 3: 补 4 行标记块
+
+对每个缺失项，**只补标记，不改 PROD 值**：
+
+```swift
+// [TEST] <描述>
+// <参考历史的 TEST 调用形式，整行被注释>
+// [PROD] <描述>
+<当前已经生效的 PROD 调用，保持不动>
+```
+
+**TEST 参考值**（仅占位、便于 `switch_env.sh` 工作）：
+
+| 类别 | TEST 值 |
+|------|---------|
+| API path | `/config/...` 等历史标准路径 |
+| URL | `test-*.bigegg.work` 系列 |
+| appId | `6744892295` |
+| ajToken | `hewhqhygv8qo` |
+| ajPurchaseToken | `feb9rb` |
+| pkg | `Bundle.main.bundleIdentifier ?? ""` |
+
+### Step 4: 验证
+
+```bash
+rg -c '\[TEST\]' <合并>/ios/Runner --glob '*.swift' --glob '!_original_a_side/**' | awk -F: '{s+=$2} END{print s}'
+```
+
+应为 **19**。可选跑一次 `switch_env.sh` 验证切换效果。
+
+## 提交信息
+
+```
+fix(ios): 恢复环境切换标记
+
+KoAst regroup 后 [TEST]/[PROD] 标记块丢失 <N> 个，按 <基准commit> 补回：
+- <文件>: <描述>
+- ...
+```

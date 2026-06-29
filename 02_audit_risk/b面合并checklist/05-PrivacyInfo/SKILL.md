@@ -1,0 +1,73 @@
+---
+name: check-privacy-info
+description: >-
+  B 面合包 check 第 5 步：核对 <合并>/ios/Runner/PrivacyInfo.xcprivacy，
+  截取 NSPrivacyTrackingDomains 中的 Host（主域，类似 blisslight.uno / blissbreeze.fun / blissmind.fit）
+  按固定格式输出给用户 check；与 Step 4 收集到的 4 个生产子域的主域应一致。
+  当用户提到「PrivacyInfo」「Privacy Tracking Domains」「xcprivacy」时使用。
+---
+
+# 05 iOS 隐私清单 (PrivacyInfo Tracking Domains)
+
+> 路径约定见主 `SKILL.md`。
+
+## 检测
+
+### Step 1: 确认文件存在
+
+```bash
+ls <合并>/ios/Runner/PrivacyInfo.xcprivacy
+```
+
+缺失 → ❌（从 `<原A面>/ios/Runner/PrivacyInfo.xcprivacy` 拷贝作为起点）。
+
+### Step 2: 提取 NSPrivacyTrackingDomains
+
+```bash
+rg -A 20 'NSPrivacyTrackingDomains' <合并>/ios/Runner/PrivacyInfo.xcprivacy
+```
+
+收集 `<array>` 内所有 `<string>...</string>` 域名。
+
+### Step 3: 截取主 Host
+
+**Tracking Domains 中通常只列 Host（主域），可能 1 个也可能多个**——不要假设 4 个。
+
+对每条 `<string>` 取最右两段（如 `xxx.blisslight.uno` → `blisslight.uno`），去重得到当前应使用的 Host 集合。
+
+### Step 4: 按固定格式输出给用户
+
+```
+正式域名：顺序 app/h5/im/log
+<app 子域>
+<h5 子域>
+<im 子域>
+<log 子域>
+```
+
+> 数据来源：把 Step 4「生产域名」收集到的 4 条完整子域直接复制过来；本步骤只是让用户**用 PrivacyInfo 的 Host 反向核对**——4 条子域的主域应与 PrivacyInfo Host 一致。
+
+### Step 5: 与 A 面对比差异性
+
+```bash
+diff <原A面>/ios/Runner/PrivacyInfo.xcprivacy <合并>/ios/Runner/PrivacyInfo.xcprivacy
+```
+
+- 合理变更：`NSPrivacyTrackingDomains` 改成 A 面的真实 Host
+- 不合理：`NSPrivacyAccessedAPITypes`、`NSPrivacyCollectedDataTypes` 丢失了 A 面的项 → 应补回
+
+## 修复
+
+- 文件缺失：`cp <原A面>/ios/Runner/PrivacyInfo.xcprivacy <合并>/ios/Runner/PrivacyInfo.xcprivacy`
+- Host 不匹配：编辑 `NSPrivacyTrackingDomains` 的 `<string>` 节点为用户确认后的 Host
+- 字段缺失：从 `<原A面>` 补齐
+- 确保 `<合并>/ios/Runner.xcodeproj/project.pbxproj` 把 `PrivacyInfo.xcprivacy` 加入 Runner target 的 Copy Bundle Resources
+
+## 提交信息
+
+```
+fix(ios): 校正 PrivacyInfo
+
+- NSPrivacyTrackingDomains 改为 <Host 列表>
+- 补回 A 面 <字段列表>
+```

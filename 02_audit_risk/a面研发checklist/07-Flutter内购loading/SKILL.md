@@ -1,0 +1,180 @@
+---
+name: check-flutter-iap-loading
+description: >-
+  A 面研发 check 第 7 步：检测并修复单个 Flutter 工程内购页 loading 不消失问题。
+  覆盖进页 query 商品、购买弹窗/遮罩、取消/失败/重复单后 loader 未关闭、
+  purchaseInProgress 与 onStateChanged 联动。
+  当用户提到「内购 loading」「内购无限转圈」「purchase loader」「Coin Store 卡住」
+  「内购页 loading」「IAP loading」时使用。
+---
+
+# 07 Flutter 内购 Loading
+
+> 路径约定见主 `SKILL.md`「项目目录约定」。**一次只处理一个 `<项目>`。**
+
+## 现象
+
+| 场景 | 表现 |
+|------|------|
+| 进内购页 | 顶部/整页 loading 一直转，商品列表不出现 |
+| 点 Buy 后取消 Apple 支付 | 「Processing purchase…」弹窗/遮罩不消失 |
+| 购买失败 / 重复单 | 同上，页面被 loader 挡住 |
+
+**根因（常见）**：
+
+1. **进页 query**：`_querying = true` 后无 `finally` 置 false，或 `queryProductDetails` 异常未收尾。
+2. **购买 loader**：`showLoader` 后仅在「加币成功」或「buyConsumable 抛错」时 `hideLoader`；`purchaseStream` 收到 cancel/error/duplicate 时 service 已 `_finishPurchaseCycle()`，但 **view 的 `onStateChanged` 未监听 `!purchaseInProgress` 去关 loader**。
+
+Reioyy 等少数包用 `while (deBuying)` 轮询 + `_deHidePurchaseLoader`，不走路径 2，属合规变体。
+
+## 硬性规范
+
+| 禁止 | 必须 |
+|------|------|
+| `onStateChanged: () => setState(() {})` 且内购页有购买 loader | `onStateChanged` 内在 `!purchaseInProgress` 时调用 `_hideLoader*` |
+| query 方法只 try 无 `finally` 清 `_querying` | `finally { _querying = false; onStateChanged(); }` |
+| 仅 `onCoinBalanceChanged` 关 loader | cancel/error/duplicate 也须关 loader |
+| 进内购页在 `main.dart` 注册 `purchaseStream.listen` | 懒加载：仅进入 Coin Store 页时 init + listen |
+
+## 检测
+
+### Step 1: 是否存在内购页
+
+```bash
+rg -l 'in_app_purchase|InAppPurchase|purchaseStream' <项目>/lib --glob '*.dart'
+rg -n 'Coin Store|buyConsumable|TokenStore|IapStore|PurchaseLayer' <项目>/lib --glob '*.dart'
+```
+
+无内购能力 → **N/A**，跳过本步。
+
+### Step 2: 进页 query 是否可收尾
+
+```bash
+rg -n '_querying|queryingFe|queryingao|queryingxb|_deQuerying' <项目>/lib --glob '*.dart'
+rg -n 'queryProductDetails|deQueryProducts|_queryFeProducts|_queryProductsaO|_queryProductsxb' <项目>/lib --glob '*.dart' -A 25
+```
+
+| 情况 | 判定 |
+|------|------|
+| query 方法无 `finally` 且 `_querying = false` | ❌ |
+| Store 不可用 early return 但未在 `finally` 清 querying | ❌ |
+| 有 `finally` 清 querying | ✅ |
+
+### Step 3: 购买 loader 是否在流程结束时关闭
+
+```bash
+rg -n '_hideLoader|_hideFeLoader|_deHidePurchaseLoader|showLoader|showFeLoader|_showLoader' <项目>/lib --glob '*.dart'
+rg -n 'onStateChanged|onStateFeChanged' <项目>/lib --glob '*store*' --glob '*purchase*' --glob '*iap*' --glob '*token*'
+```
+
+| 模式 | 正确写法 |
+|------|----------|
+| Vinioo / Claiyy | `onStateChanged*: () { setState(...); if (!purchaseInProgress*) _hideLoader*(); }` |
+| Skiioy | `if (!purchaseFeInProgress && loaderFeShown) { _hideFeLoader(); markFeLoaderHidden(); }` |
+| Reioyy | `while (deBuying) { await delay; }` 后 `_deHidePurchaseLoader()`；stream 里 cancel/error 须 `_deEndPurchaseFlow()` |
+
+| 情况 | 判定 |
+|------|------|
+| 有购买 loader，`onStateChanged` 仅 `setState` | ❌ |
+| 仅成功回调 `onCoinBalanceChanged` 关 loader | ❌ |
+| 符合上表任一合规模式 | ✅ |
+
+### Step 4: 监听注册时机（简要）
+
+```bash
+rg -n 'purchaseStream\.listen' <项目>/lib --glob '*.dart'
+```
+
+| 情况 | 判定 |
+|------|------|
+| `main.dart` 或 App 根 Widget init 里 listen | ❌（见 `b面合并checklist/11-内购监听`） |
+| 仅内购 store presenter/service `initStore` 里 listen | ✅ |
+
+### Step 5: 自动校验（推荐）
+
+```bash
+python3 scripts/audit_iap_loading.py <项目>
+```
+
+脚本路径：本技能目录 `07-Flutter内购loading/scripts/audit_iap_loading.py`。退出码：`0`=通过，`1`=有问题。
+
+### 判定输出
+
+```
+| 类型 | 数量 | 说明 |
+|------|------|------|
+| query 无 finally 收尾 | N | 文件:方法 |
+| 购买 loader 未联动 onStateChanged | M | 文件 |
+| main 过早 listen | K | 文件:行号 |
+```
+
+无问题 → ✅ N/A 或 ✅ 通过。
+
+## 修复
+
+1. **进页 query**（presenter/service）：
+
+   ```dart
+   Future<void> _queryProducts() async {
+     _querying = true;
+     onStateChanged();
+     try {
+       if (!await _iap.isAvailable()) return;
+       // queryProductDetails ...
+     } catch (e) {
+       debugPrint('[IAP] query failed: $e');
+     } finally {
+       _querying = false;
+       onStateChanged();
+     }
+   }
+   ```
+
+2. **购买 loader**（store view，Vinioo/Claiyy 模式）：
+
+   ```dart
+   onStateChanged: () {
+     if (!mounted) return;
+     setState(() {});
+     if (_service != null && !_service!.purchaseInProgress) {
+       _hideLoader();
+     }
+   },
+   ```
+
+   Skiioy 模式保留 `loaderFeShown` + `markFeLoaderHidden()`。
+
+3. **Reioyy 模式**：确认 `_deProcessOne` 对 cancel/error/canceled 均调用 `_deEndPurchaseFlowEi()`；`_deBuyEi` 在 `while (deBuying)` 结束后 `_deHidePurchaseLoaderEi()`。
+
+4. **验证**：
+
+   ```bash
+   python3 scripts/audit_iap_loading.py <项目>
+   flutter analyze <项目>/lib
+   ```
+
+5. **手工复现**（必做）：进 Coin Store → 等列表出现 → 点 Buy → Apple 弹窗 **取消** → loader 须立即消失；再试一次 **成功购买** → loader 消失且余额更新。
+
+## 提交信息
+
+```
+fix(iap): 修复内购页 loading 不消失
+
+- query 商品在 finally 中清除 querying 状态
+- 购买 cancel/error/重复单时通过 onStateChanged 关闭 loader
+```
+
+## 常见模式（参考）
+
+| 模式 | 处理 |
+|------|------|
+| `onStateChanged: () => setState(() {})` | 加 `!purchaseInProgress` → `_hideLoader()` |
+| Skiioy Overlay loader | `onStateFeChanged` 里判 `loaderFeShown` |
+| Reioyy AlertDialog loader | 保持 while + stream 结束 `_deEndPurchaseFlow` |
+| 整页 querying  spinner（Skiioy） | query 仍须 finally；与购买 loader 分开处理 |
+| `PurchaseStatus.pending` 长期不回调 | 四包共有低概率风险；可文档注明，非本步必改 |
+
+## 附加资源
+
+- 校验脚本：[scripts/audit_iap_loading.py](scripts/audit_iap_loading.py)
+- 内购监听时机：`b面合并checklist/11-内购监听/SKILL.md`

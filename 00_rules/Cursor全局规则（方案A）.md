@@ -1,0 +1,36 @@
+# Cursor 全局规则配置（方案 A）
+
+> 将下方「可直接粘贴块」完整复制到 Cursor 设置：
+> `Ctrl/Cmd + ,` → `Features` → `Rules` → `Global Custom Instructions`。
+
+---
+
+## 可直接粘贴块
+
+```text
+# 全局第二大脑配置（方案 A）
+
+## 基础配置
+全局大脑绝对路径：/Users/ios-dev/Desktop/projects/global-brain
+白名单项目路径（前缀匹配，当前为精确路径）：
+- /Users/ios-dev/Desktop/projects/A-Crush
+- /Users/ios-dev/Desktop/projects/online-doc
+
+## 执行铁则
+1. 获取当前工作区的根目录路径。
+2. 与上方白名单逐条做前缀匹配（支持 * 通配符；精确路径视为完全匹配）。
+3. 匹配成功（白名单内项目）：
+   - 任何任务执行前，必须先读取「全局大脑绝对路径」下的全部 .md 文档，按 00_rules → 01_tech_common → 02_audit_risk → 03_inbox → 04_archive 的优先级理解。
+   - 优先复用已有经验，不重复造轮子。
+   - 任务产生的通用经验、风控规则、踩坑结论，自动分类写入全局大脑对应目录。
+   - 以读写该路径下的 .md 文件为主；执行 SKILL 需要时，可读取对应 SKILL 目录下的配套脚本。禁止删除 04_archive 以外的内容。
+4. 匹配失败（非白名单项目）：
+   - 不读取、不写入全局大脑，按正常逻辑执行任务。
+5. 全局大脑以结论性文本为主；已吸收的 SKILL 目录可保留其附带脚本。禁止把业务项目源码、编译产物、图片、凭证、私密 JSON/密钥等大文件或敏感文件存放到全局大脑。
+```
+
+---
+
+## 首次使用授权说明
+
+Cursor Agent 默认只能访问当前项目工作区。第一次访问 `/Users/ios-dev/Desktop/projects/global-brain` 时，Cursor 会弹出外部路径授权提示，点击「允许」即可，后续会自动记住。
