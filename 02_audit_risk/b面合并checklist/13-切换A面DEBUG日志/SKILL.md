@@ -134,9 +134,13 @@ rg -c 'SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG' "$PBX"
 
 ---
 
-## 2. 修改 AppDelegate 代码
+## 2. 修改切 A 面代码
 
-1. 定位文件：`rg 'changeRootViewController' <项目>/ios --glob 'AppDelegate.swift'`
+1. **定位切 A 面方法**（按优先级）：
+   ```bash
+   rg 'changeRootViewController|切换A面|ko_switchToFlutterAFace' <项目>/ios/Runner --glob '*.swift'
+   ```
+   KoAst 混淆后常**不在** `AppDelegate`：原 `ko_switchToFlutterAFace` 可能落在登录 VC（如 Nibioy `QeniwQeClinicThumbView.qeUpdateFosterRow`）。找到已有 `print("id"` / `userid->` + `flutterViewController` 的方法即可。
 2. 方法内结构应为：
 
 ```swift
@@ -290,9 +294,8 @@ Swift Compiler Error: Value of type 'QiknkWeekqiRailBuilder' has no member 'meas
 ```bash
 cd <合并>
 flutter build ios --simulator --debug 2>&1 | rg 'error:' || echo "compile ok"
-rg 'print\("id"' ios/Runner/AppDelegate.swift
-rg '进入A面了id' ios/Runner/AppDelegate.swift
-rg -B 20 'SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG' ios/Runner.xcodeproj/project.pbxproj | rg 'Runner/.*/Core'
+rg 'print\("id"|userid->|进入A面了id' ios/Runner --glob '*.swift'
+rg -B 20 'SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG' ios/Runner.xcodeproj/project.pbxproj | rg 'PRODUCT_NAME = "\$\(TARGET_NAME\)"'
 ```
 
 ---

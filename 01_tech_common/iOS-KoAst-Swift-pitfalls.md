@@ -1,0 +1,87 @@
+# iOS KoAst / 合包 Swift 踩坑
+
+> KoAst 重组、字符串加密、B 面合包后 Swift 侧通用问题。与 `02_audit_risk/b面合并checklist/` 互补。
+
+---
+
+## 1. LazyMapSequence 写入 `[String: Any]` 后 `as! [String]` 崩溃
+
+### 现象
+
+```
+Could not cast value of type 'Swift.LazyMapSequence<...>' to 'Swift.Array<Swift.String>'
+```
+
+常出现在 ATT 回调后继续 B 面 Web 初始化、`applyRidgeMeqed` / `ko_applyWebEval` 等路径。
+
+### 根因
+
+原 B 面方法**返回类型为 `[String]`**，lazy 链在 return 时由编译器隐式物化：
+
+```swift
+func ko_webMessageHandlers() -> [String] {
+    return raw.components(separatedBy: ",")
+        .lazy.map { ... }.filter { ... }.map { $0 }
+}
+```
+
+KoAst regroup 后改为 **`[String: Any]` 字典存值**，lazy 链作为 `Any` 存入，**不会**自动变成 `[String]`；下游 `dict[key] as! [String]` 运行时失败。
+
+### 修复
+
+在写入字典前显式 `Array(...)`：
+
+```swift
+return [(188.twinMeqed): Array(raw
+    .components(separatedBy: ",")
+    .lazy.map { $0.trimmingCharacters(in: .whitespaces) }
+    .filter { !$0.isEmpty }
+    .map { $0 }
+), ...]
+```
+
+或去掉 `.lazy`（小数组无性能差异）。
+
+### 检测
+
+```bash
+rg '\.lazy' <B面代码> --glob '*.swift'
+# 对每个命中：追踪该表达式是否进入 [String: Any] / Any，再被 as! [String] 消费
+rg 'as! \[String\]' <B面代码> --glob '*.swift'
+```
+
+### 实案
+
+| 项目 | 文件 | Commit |
+|------|------|--------|
+| Slidoo | `MeqedTripUnlockMeqedFlowViewController.applyMeqed()` | `8094110` |
+
+---
+
+## 2. `[TEST]` 计数 20（期望 19）：嵌套分支重复标记
+
+### 现象
+
+`rg -c '\[TEST\]' ios/Runner --glob '*.swift' | awk …` 得 **20**，基准 Step 4 为 **19**。
+
+### 常见原因
+
+外层已有完整四行 `// [TEST] … // [PROD] …` 块，**switch / if 分支内又复制一份**同描述标记（如 `包名`、`防截屏`）。
+
+### 修复
+
+保留**一处**四行标记块 + PROD 生效代码；分支内只留业务调用，不再重复 `[TEST]`/`[PROD]` 注释。
+
+### 实案
+
+| 项目 | 位置 | 说明 |
+|------|------|------|
+| Slidoo | `MeqedWeatherTierMeqedCopyProvider.splitRidgeMeqed` case 1 | 外层 `包名` 块 + case 1 内重复 → 删内层 |
+| Nibioy | 防截屏双 init | 合并至单方法（见 `Nibioy-20260629-B面合包索引.md`） |
+
+---
+
+## 关联
+
+- B 面 checklist #12：`02_audit_risk/b面合并checklist/12-环境切换标记/SKILL.md`
+- Slidoo 合包索引：`03_inbox/Slidoo-20260629-B面合包索引.md`

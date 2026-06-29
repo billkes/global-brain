@@ -15,7 +15,7 @@ description: >-
 | `<根>` | `<.../a_side_packages>/<A面名>/` | 包目录顶层 |
 | `<合并>` | `<根>/<A面名>/` | **当前工作目录**：A+B 合并后代码 |
 | `<原A面>` | `<根>/_original_a_side/<A面名>/` | A 面**干净备份**，仅用于差异对比，**永不修改** |
-| `<B面代码>` | `<合并>/ios/Runner/<A面名>/Core/` | B 面合并进来的 OC/Swift 代码（混淆后多以 `Foaimoi*`/`Sekei*` 等前缀命名） |
+| `<B面代码>` | `<合并>/ios/Runner/<A面名>/Core/`（**或**无 `Core/` 时即 `<合并>/ios/Runner/<A面名>/` 下各 role 目录） | B 面合并进来的 OC/Swift 代码（混淆后多以 `Foaimoi*`/`Sekei*`/`QeniwQe*` 等前缀命名） |
 
 **示例**（Famioy）：
 - `<合并>` = `WanFaGuiYi/a_side_packages/Famioy/Famioy/`

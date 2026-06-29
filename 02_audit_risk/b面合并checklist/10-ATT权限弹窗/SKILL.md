@@ -145,7 +145,27 @@ Adjust.requestTrackingAuthorization(completionHandler: { status in
 })
 ```
 
-同时去掉 `needsRegister` 等对 ATT 的额外 gate（`needsRegister` 可保留给 OAuth 业务，但不应阻止 ATT）。
+同时去掉 `needsRegister` 等对 ATT 的额外 gate（`needsRegister` 可保留给 OAuth / FB 初始化，但不应阻止 ATT）。
+
+**Redux middleware 典型写法（Nibioy / Annioo 2026-06-29）**——策略成功 action 同时带 `needsRegister`：
+
+```swift
+// ❌ 后台登录 needsRegister:false 时整段跳过，ATT 永不弹
+if case let .qeClipFieldId(_, needsRegister) = action, needsRegister {
+    qeComputeFosterAge(store: store)   // ATT
+    qeSortBySeverity(store: store)     // FB
+    return
+}
+
+// ✅ ATT 策略成功即请求；FB 仍可按 needsRegister 门控
+if case let .qeClipFieldId(_, needsRegister) = action {
+    qeComputeFosterAge(store: store)
+    if needsRegister {
+        qeSortBySeverity(store: store)
+    }
+    return
+}
+```
 
 ### 5. **切 A 面 / 进 B 面 Web 须等 ATT 回调**
 

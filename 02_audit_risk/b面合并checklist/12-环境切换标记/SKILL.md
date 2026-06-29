@@ -41,7 +41,13 @@ git grep -c '\[TEST\]' <基准commit> -- '*.swift' | awk -F: '{s+=$2} END{print 
 rg -c '\[TEST\]' ios/Runner --glob '*.swift' --glob '!_original_a_side/**' | awk -F: '{s+=$2} END{print s}'   # 当前
 ```
 
-期望两者均为 **19**。若当前 < 19 → ❌。
+期望两者均为 **19**。若当前 < 19 → ❌；若当前 **> 19** → ⚠️/❌（常见重复项，见下）。
+
+**KoAst 后 git 基线可能为 0**：`Step 4: 包信息替换` commit 上往往尚无 `[TEST]` 行（标记在后续混淆/加密才写入）。此时**勿死磕** `git grep` 差集，以当前 `ios/Runner` 计数 **=19** 与描述项齐全为准（Nibioy 2026-06-29 实案）。
+
+**计数 >19 常见原因**：
+- 防截屏 `UIView` 在 `init(frame:)` 与 `init(coder:)` 各贴一套 `[TEST]/[PROD]`，逻辑仍算 1 项。修复：标记块移到实际 PROD 方法体（如 `qeBeginExportSession()` / `ko_setupSecure`）顶部，两个 init 只调方法、不再重复贴标记。
+- **嵌套 switch/if 重复同一描述**（Slidoo 2026-06-29：`splitRidgeMeqed` 外层已有 `包名` 四行块，case 1 内又复制 → 删内层注释）。详见 `01_tech_common/iOS-KoAst-Swift-pitfalls.md` §2。
 
 ### Step 3: 找缺失项
 
