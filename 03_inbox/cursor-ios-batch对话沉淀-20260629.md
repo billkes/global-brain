@@ -38,6 +38,7 @@
 
 ## 关联全局文档
 
+- **`01_tech_common/A-Crush项目总览.md`** — 业务主链路（必读）
 - `01_tech_common/cursor-ios-batch项目地图.md`
 - `01_tech_common/cursor-ios-batch内购档位维护.md`
 - `01_tech_common/cursor-ios-batch已产包修正流程.md`

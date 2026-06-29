@@ -81,6 +81,8 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 
 | 主题 | 本仓库文件 |
 |------|------------|
+| **A 面业务总览** | `01_tech_common/A-Crush项目总览.md` |
+| 目录与 Git | `01_tech_common/cursor-ios-batch项目地图.md` |
 | 内购 12+8 档位、已产包同步 | `01_tech_common/cursor-ios-batch内购档位维护.md` |
 | 重复名/IAP/改名 | `01_tech_common/cursor-ios-batch已产包修正流程.md` |
 | 能力总索引 | `03_inbox/项目功能对齐索引.md` |
