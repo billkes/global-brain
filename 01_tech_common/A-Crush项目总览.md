@@ -139,7 +139,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | Git | **人工** | 脚本默认不 push；见 `project-commands/Git仓库操作命令.md` |
 | 已产包修正 | Agent + 人工 | 重复名/IAP/改名不重跑全批 → `cursor-ios-batch已产包修正流程.md` |
 | IAP 调价 | A-Crush 真源 + 各 Flutter 仓 | `assets/iap-products.json`（12+8=20 档，**表格无标签则不写 tags**） |
-| 法律协议在线版 | online-doc | 与 `docs/法律协议规范.md` 配合 |
+| 法律协议在线版 | **online-doc** | 与 `docs/法律协议规范.md` 配合；详见 `01_tech_common/online-doc项目总览.md` |
 | B 面合包 | 外项目 | 全局 `02_audit_risk/b面合并checklist/` |
 | A 面复检 | checklist + `scripts/a_side/audit_*.py` | 全局已吸收 |
 
@@ -191,7 +191,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 |------|--------|
 | **global-brain** | 跨项目结论：本总览、IAP 维护、已产包修正、断点续跑、A/B 面 checklist |
 | **A-Crush 本地** | 源码、登记表 JSON、prompt 模板、output 产出、config 密钥 |
-| **online-doc** | 协议在线文档生成（白名单另一项目） |
+| **online-doc** | 协议在线文档生成（白名单另一项目）；主入口 `01_tech_common/online-doc项目总览.md` |
 
 **Agent 铁则**：白名单任务开始前读 global-brain 全部 `.md`；任务结束检查是否需回写 inbox/tech_common。**Cursor 会话摘要不会自动入库。**
 
