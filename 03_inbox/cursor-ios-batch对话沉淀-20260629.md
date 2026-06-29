@@ -1,0 +1,45 @@
+# cursor-ios-batch 对话沉淀（2026-06-29）
+
+> 来源：87-0629 批次相关对话（Annioo / Reselio→Quotoo / IAP 档位 / 第二大脑回写）  
+> 已提炼至 `01_tech_common/cursor-ios-batch*.md`；本文件作 inbox 索引，整理后可归档或删节。
+
+---
+
+## 批次快照 87-0629
+
+| 应用 | 主题库 | 首个商品Code | 产出状态（对话时） |
+|------|--------|--------------|-------------------|
+| Nibioy | A00716 | Pica00 | ✅ 完成 |
+| Annioo | A07649 | Year00（原 Bloom00） | ✅ 完成 |
+| Slidoo | A02287 | Slope00 | ✅ 完成 |
+| Quotoo | A02634 | Quote00（原 Reselio/Tier00） | ✅ 完成 |
+| Knitio / Passoo / Steepo / Pureio | — | — | ❌ Phase 1 未完成 |
+
+产出目录：`output/20260626-001-87-0629/`。
+
+---
+
+## 当次决策记录
+
+1. **Annioo**：IAP `Bloom00–16` → `Year00–19`（重复前缀）；Annioo-Flutter 推送。
+2. **Reselio→Quotoo**：task 先审名；副标题 `Swift & Tally`；IAP `Quote00–19`；目录与 Codeup 仓名同步。
+3. **IAP 全局**：`assets/iap-products.json` 改为 12 常规 + 8 促销；**表格无标签则不写 tags**。
+4. **四包同步推送**：Nibioy `ed57152`、Annioo `88df240`、Slidoo `34e44b9`、Quotoo `00b6d05`（去标签）；A-Crush `fca9435`。
+
+---
+
+## 待办（inbox）
+
+- [ ] 87-0629 未完成 4 包：断点续跑或单包 `--name` 重跑 Phase 1
+- [ ] `03_inbox/` 本文件整理后：合并进项目地图或删除重复段落
+- [ ] 评估是否将「内购档位维护」链到 `02_audit_risk/a面研发checklist/07-Flutter内购loading`
+
+---
+
+## 关联全局文档
+
+- `01_tech_common/cursor-ios-batch项目地图.md`
+- `01_tech_common/cursor-ios-batch内购档位维护.md`
+- `01_tech_common/cursor-ios-batch已产包修正流程.md`
+- `01_tech_common/cursor-ios-batch断点续跑.md`
+- `03_inbox/项目功能对齐索引.md`
