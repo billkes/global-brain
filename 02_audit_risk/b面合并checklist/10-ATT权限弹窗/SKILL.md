@@ -25,7 +25,8 @@ rg -n 'requestTrackingAuthorization|ATTrackingManager|AppTrackingTransparency' \
 | 调用 | 能否弹窗 |
 |------|---------|
 | `ATTrackingManager.requestTrackingAuthorization { ... }` | ✅ |
-| `Adjust.requestTrackingAuthorization { ... }` | ✅ |
+| `Adjust.requestTrackingAuthorization(completionHandler:)` | ✅（Adjust 4.x Swift 正确写法，见 §修复 1） |
+| `Adjust.requestTrackingAuthorization { ... }`（trailing closure） | ❌ Swift 编译失败 |
 | Flutter `AppTrackingTransparency.requestTrackingAuthorization()` | ✅ |
 | 仅 `trackingAuthorizationStatus` 查询 | ❌ 不算 |
 
@@ -61,6 +62,7 @@ rg 'PERMISSION_(TRACKING|APP_TRACKING_TRANSPARENCY)' <合并>/ios/Podfile
 | ATT 与 Adjust App Token 绑死 | `guard concertMemo/aj_token 非空 else { return }` 写在 `requestTrackingAuthorization` **之前** → config 未下发 token 时整段跳过 |
 | `needsRegister == false` 挡 ATT | 仅 `needsRegister: true` 才调 ATT → WebView / pulseCurve 等登录路径永不弹 |
 | 策略成功后立刻切 root | 审核包 `isReviewPkg` 或进 B 面 Web 时 **同步** `window.rootViewController = Flutter` → ATT 弹窗被顶掉 |
+| ATT 回调里后台线程切 root | `notifyAttFlowFinished` / `changeRootViewController` 在 `com.apple.root.default-qos` 执行 → `SIGABRT`，栈含 `UIWindow setRootViewController` + `UIKeyboardSceneDelegate` |
 | 仅查询 status 不调 request | 代码「看起来有 ATT」实际从未 request |
 
 #### 正常逻辑（✅）
@@ -86,6 +88,7 @@ rg 'PERMISSION_(TRACKING|APP_TRACKING_TRANSPARENCY)' <合并>/ios/Podfile
 |------|------|
 | 有 `Strategy成功` 但**无** `[ATT] request` | 调用被 guard 跳过 → ❌ |
 | 有 `request` 无 `completed` | 可能被切 root 打断或系统未回调 → ⚠️ |
+| 有 `completed` 后 App 闪退 / `Lost connection` | 查 `~/Library/Logs/DiagnosticReports/Runner-*.ips` 是否后台线程 `setRootViewController` → §修复 6 |
 | 有 `completed` 但用户未见弹窗 | 设备已选过 ATT / 系统关闭跟踪 / 模拟器 → 查设置，非代码 |
 
 **测试前提**：删 App 重装，或 设置 → 隐私与安全性 → 跟踪 重置该 App；优先真机 iOS 14+。
@@ -96,9 +99,22 @@ rg 'PERMISSION_(TRACKING|APP_TRACKING_TRANSPARENCY)' <合并>/ios/Podfile
 
 缺哪项补哪项；**配置齐全仍不弹**时按 Step 4 反模式修复。
 
-### 1. 缺调用 / Release 不可达
+### 1. 缺调用 / Release 不可达 / Adjust Swift API
 
-在 Adjust 初始化**之前**恢复 `Adjust.requestTrackingAuthorization { ... }`（iOS 14+），或原生 `ATTrackingManager.requestTrackingAuthorization`。确保不在 `#if DEBUG` 内。
+在 Adjust 初始化**之前**恢复 ATT 请求（iOS 14+），或原生 `ATTrackingManager.requestTrackingAuthorization`。确保不在 `#if DEBUG` 内。
+
+**Adjust 4.38.x（Annioo 实案）：** ObjC 为 `requestTrackingAuthorizationWithCompletionHandler:`，Swift **不能**用 trailing closure：
+
+```swift
+// ❌ Swift 编译错误：Instance member ... Extra trailing closure
+Adjust.requestTrackingAuthorization { status in ... }
+
+// ✅
+Adjust.requestTrackingAuthorization(completionHandler: { status in
+    print("[ATT] completed status=\(status)")
+    ...
+})
+```
 
 ### 2. 缺 Info.plist / Podfile 宏
 
@@ -118,15 +134,15 @@ rg 'PERMISSION_(TRACKING|APP_TRACKING_TRANSPARENCY)' <合并>/ios/Podfile
 guard !themeCorner, !concertMemo.isEmpty else { return }
 Adjust.requestTrackingAuthorization { ... Adjust.appDidLaunch ... }
 
-// ✅ 正确：ATT 与 token 分离
+// ✅ 正确：ATT 与 token 分离（回调内须主线程 notify，见 §6）
 guard !attRequested else { return }
 attRequested = true
 let token = concertMemo ?? ""
-Adjust.requestTrackingAuthorization { status in
-    notifyAttFlowFinished()           // 通知 UI 可以切页
+Adjust.requestTrackingAuthorization(completionHandler: { status in
+    notifyAttFlowFinished()           // 内部必须 DispatchQueue.main.async
     guard !token.isEmpty else { return }
     Adjust.appDidLaunch(...)          // 仅有 token 才初始化 Adjust
-}
+})
 ```
 
 同时去掉 `needsRegister` 等对 ATT 的额外 gate（`needsRegister` 可保留给 OAuth 业务，但不应阻止 ATT）。
@@ -146,6 +162,53 @@ func whenAttFlowFinished(_ block: @escaping () -> Void) { ... }
 
 ATT 回调里 `notifyAttFlowFinished()`，再执行已注册的切页 block。
 
+### 6. **ATT 回调必须主线程再切页**（Annioo 2026-06-29 实案）
+
+Adjust / `ATTrackingManager` 的 completion 常在 **`com.apple.root.default-qos` 后台 queue** 回调。若在此直接执行 `window.rootViewController = ...`，UIKit 断言 abort（`SIGABRT`），`flutter run` 表现为 `Lost connection` / `getVM: Service connection disposed`。
+
+**Crash 栈特征：**
+
+- `AppDelegate.changeRootViewController` → `-[UIWindow setRootViewController:]`
+- 上游 `notifyAttFlowFinished` / `lfWhenAttFlowFinished`
+- 常伴随 `UISheetPresentationController` / `UIKeyboardSceneDelegate`（登录页键盘未收）
+
+**修复模板：**
+
+```swift
+private static func lfNotifyAttFlowFinished() {
+    lfAttFlowFinished = true
+    let blocks = lfAttPendingBlocks
+    lfAttPendingBlocks.removeAll()
+    DispatchQueue.main.async {
+        blocks.forEach { $0() }
+    }
+}
+
+static func lfWhenAttFlowFinished(_ block: @escaping () -> Void) {
+    if lfAttFlowFinished {
+        DispatchQueue.main.async(execute: block)
+        return
+    }
+    lfAttPendingBlocks.append(block)
+}
+```
+
+`AppDelegate.changeRootViewController()` 内切 root 前 `window?.endEditing(true)`，且保证主线程：
+
+```swift
+func changeRootViewController() {
+    let switchRoot = { [weak self] in
+        guard let self = self, let flutterVC = self.rootViewController else { return }
+        self.window?.endEditing(true)
+        self.window?.rootViewController = flutterVC
+    }
+    if Thread.isMainThread { switchRoot() }
+    else { DispatchQueue.main.async(execute: switchRoot) }
+}
+```
+
+**验收：** 策略成功 → `[ATT] completed` → 切 A 面不 crash；DiagnosticReports 无新 `Runner-*.ips`。
+
 ---
 
 ## 提交信息
@@ -153,9 +216,9 @@ ATT 回调里 `notifyAttFlowFinished()`，再执行已注册的切页 block。
 ```
 fix(ios): 解耦 ATT 与 Adjust Token，切页面前等待弹窗
 
-- 策略成功即 requestTrackingAuthorization，不再依赖 config aj_token
+- 策略成功即 requestTrackingAuthorization(completionHandler:)，不再依赖 config aj_token
 - 移除 needsRegister 等对 ATT 的 gate
-- 审核切 A 面 / 进 B 面 Web 延迟到 ATT 回调后
+- notifyAttFlowFinished / changeRootViewController 主线程 + endEditing
 - Info.plist / Podfile 宏（若本次一并补齐）
 ```
 

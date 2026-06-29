@@ -141,14 +141,22 @@ rg -c 'SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG' "$PBX"
 
 ```swift
 func changeRootViewController() {
-    print("id" + (...原有 userId 读取...))   // 保留，勿删
-    #if DEBUG
-    print("进入A面了id=\((...混淆 key 读取 userId...))")
-    #endif
-    guard let flutterVC = rootViewController else { return }
-    window?.rootViewController = flutterVC
+    let switchRoot = { [weak self] in
+        guard let self = self else { return }
+        print("id" + (...原有 userId 读取...))   // 保留，勿删
+        #if DEBUG
+        print("进入A面了id=\((...混淆 key 读取 userId...))")
+        #endif
+        guard let flutterVC = self.rootViewController else { return }
+        self.window?.endEditing(true)             // 与 #10 ATT 切页同路径时避免键盘冲突
+        self.window?.rootViewController = flutterVC
+    }
+    if Thread.isMainThread { switchRoot() }
+    else { DispatchQueue.main.async(execute: switchRoot) }
 }
 ```
+
+> 若 #10 已做 `lfWhenAttFlowFinished` 延迟切页，本方法仍可能被 ATT 后台回调间接触发 — **必须主线程**（见 `10-ATT权限弹窗/SKILL.md` §6）。
 
 ---
 

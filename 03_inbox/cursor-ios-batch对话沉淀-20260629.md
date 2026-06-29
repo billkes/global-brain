@@ -45,6 +45,7 @@
 - `01_tech_common/cursor-ios-batch断点续跑.md`
 - `03_inbox/项目功能对齐索引.md`
 - **`03_inbox/Quotoo-20260626批次修复索引.md`** — 本批 Quotoo UI/黑屏/demo_mock 对话精华（2026-06-29 续）
+- **`03_inbox/Annioo-20260629-B面合包索引.md`** — Annioo B 面 13 步 check + ATT 主线程 crash 修复（2026-06-29）
 
 ---
 
@@ -56,3 +57,11 @@
 | `3049098` | Export History + Tier sheet 红屏修复 |
 
 详见 **`03_inbox/Quotoo-20260626批次修复索引.md`**。
+
+---
+
+## Annioo B 面合包（2026-06-29 晚）
+
+- 13 步 check：`10`/`13` 已修；`4–6` 域名待业务核对。
+- 关键沉淀：`10-ATT` §6 主线程切页；Adjust `completionHandler:` 写法。
+- 索引：**`03_inbox/Annioo-20260629-B面合包索引.md`**（Annioo 仓 `8c9c5c3` 已推 Codeup）。
