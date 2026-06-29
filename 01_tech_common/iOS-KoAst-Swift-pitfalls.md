@@ -77,6 +77,7 @@ rg 'as! \[String\]' <B面代码> --glob '*.swift'
 | 项目 | 位置 | 说明 |
 |------|------|------|
 | Slidoo | `MeqedWeatherTierMeqedCopyProvider.splitRidgeMeqed` case 1 | 外层 `包名` 块 + case 1 内重复 → 删内层 |
+| Quotoo | `FlExportMemoState.flDeselectQuickSealGlyphYk` frame==8 | 外层 `包名` 块 + `bundleId.isEmpty` 内层重复 → 删内层注释 |
 | Nibioy | 防截屏双 init | 合并至单方法（见 `Nibioy-20260629-B面合包索引.md`） |
 
 ---
@@ -85,3 +86,4 @@ rg 'as! \[String\]' <B面代码> --glob '*.swift'
 
 - B 面 checklist #12：`02_audit_risk/b面合并checklist/12-环境切换标记/SKILL.md`
 - Slidoo 合包索引：`03_inbox/Slidoo-20260629-B面合包索引.md`
+- Quotoo 合包索引：`03_inbox/Quotoo-20260629-B面合包索引.md`

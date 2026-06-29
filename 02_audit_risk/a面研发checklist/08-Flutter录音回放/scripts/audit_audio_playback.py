@@ -28,7 +28,8 @@ SET_SOURCE_DEVICE_ONLY = re.compile(
     re.IGNORECASE,
 )
 VOICE_SIZE_CHECK = re.compile(
-    r"lengthSync\s*\(\s*\)|MinVoice|_trMinVoice|minVoiceBytes",
+    r"lengthSync\s*\(\s*\)|\.length\(\)\s*[<>=!]|await\s+\w+\.length\(\)|"
+    r"MinVoice|_trMinVoice|minVoiceBytes",
     re.IGNORECASE,
 )
 VOICE_TOGGLE = re.compile(r"trToggleVoice|toggleVoice|stop\(\)", re.IGNORECASE)
@@ -130,7 +131,7 @@ def audit_record_antipatterns(lib: Path) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
+    if len(sys.argv) != 2:
         print(
             "Usage: audit_audio_playback.py <flutter_project_dir>",
             file=sys.stderr,

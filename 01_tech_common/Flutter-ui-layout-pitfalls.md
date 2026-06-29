@@ -117,7 +117,17 @@
 | **模式** | GlobalBackground + 标题说明 + 数量徽章 + 圆角卡片行 + 空态 `FlrykImageBox` + 底部 **ElevatedButton**（替代浅色 FAB） |
 | **适用** | Client Names / Legal / Data Overview / Tier Presets / Export History |
 
+## AnimatedContainer：circle + borderRadius 同时 lerp
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 录制/FAB morph 切换时崩溃：`'shape != BoxShape.circle \|\| borderRadius == null'` |
+| **根因** | 同一 `AnimatedContainer` 的 `BoxDecoration` 在帧间 lerp `shape: circle` 与 `borderRadius != null` |
+| **修复** | 去掉 `shape`，**仅用 `borderRadius`**（圆：`BorderRadius.circular(边长/2)`；方角：`AppRadius.sm`） |
+| **校验** | 批次：`cursor-ios-batch/docs/Flutter常见陷阱.md` §1、`data/evolution/error-catalog.json` → `flutter_ui` |
+| **允许** | 静态 `Container` 可用 `shape: BoxShape.circle`（无 `borderRadius`） |
+
 ## 关联
 
-- A 面 checklist 编排：`02_audit_risk/a面研发checklist/SKILL.md`
-- 批次索引：`03_inbox/Nibioy-20260626批次修复索引.md`、`03_inbox/Annioo-20260626批次修复索引.md`、**`03_inbox/Quotoo-20260626批次修复索引.md`**
+- Dialog TextField 退场：`02_audit_risk/a面研发checklist/06-Flutter对话框输入框/SKILL.md`
+- 批次错题本：`cursor-ios-batch/docs/Flutter常见陷阱.md`

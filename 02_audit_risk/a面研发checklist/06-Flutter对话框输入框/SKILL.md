@@ -12,7 +12,7 @@ description: >-
 
 > 路径约定见主 `SKILL.md`「项目目录约定」。**一次只处理一个 `<项目>`。**
 
-与 AnimatedContainer 圆角陷阱同属 `docs/Flutter常见陷阱.md` 运行时类问题；批次规则见 `cib-Flutter对话框输入框.mdc`。
+与 AnimatedContainer 圆角陷阱同属 `cursor-ios-batch/docs/Flutter常见陷阱.md` 运行时类问题；自动校验见本目录 `scripts/audit_dialog_textfield.py`。
 
 ## 现象
 
@@ -159,4 +159,4 @@ fix(ui): 修复带输入框弹窗关闭时 controller 红屏
 
 - 校验脚本：[scripts/audit_dialog_textfield.py](scripts/audit_dialog_textfield.py)
 - 批次文档：`cursor-ios-batch/docs/Flutter常见陷阱.md` §2
-- 批次规则：`cursor-ios-batch/.cursor/rules/cib-Flutter对话框输入框.mdc`
+- 批次文档：`cursor-ios-batch/docs/Flutter常见陷阱.md` §2

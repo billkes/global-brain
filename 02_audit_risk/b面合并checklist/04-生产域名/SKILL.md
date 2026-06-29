@@ -30,6 +30,20 @@ rg -oh 'https?://[a-z0-9.-]+\.[a-z]{2,}(/\S*)?' <B面代码> --glob '*.swift' | 
 
 或在 PROD 配置常量定义处（如 `bootstrapLinks` / `boot_urls` / `ko_bootstrap` 残留）找 4 个 URL。
 
+### Step 2b: 字符串加密后从 git 基线读取（**Step 2 无 https 命中时必做**）
+
+Step 8 字符串加密后，当前树里 `rg 'https?://'` 往往 **0 命中**，但 `[PROD]` 注释块仍在。
+
+```bash
+cd <合并>
+git log --oneline | rg "Step 4|包信息替换"   # 记 commit，如 bb8d5ab
+git grep -i 'peakrise\|bliss\|bigegg\.work\|\[PROD\].*Domain' <基准commit> -- '*.swift' | head -20
+git show <基准commit>:<合并相对路径>/ios/Runner/<A面名>/Core/KoData.swift | rg -i 'url_app|url_appWeb|imRaw|logRaw|\[PROD\]'
+```
+
+- 基准 commit 上 URL 多为明文（Quotoo 2026-06-29：`bb8d5ab` → `uplink-deck` / `renderskin` / `yell-gate` / `scrivan.peakrisejuice.xyz`）。
+- 输出 Step 4 固定格式后仍须**用户核对**是否与后台下发一致；git 基线 ≠ 业务最终标准。
+
 ### Step 3: 按用途归类
 
 | 类型 | 特征 |

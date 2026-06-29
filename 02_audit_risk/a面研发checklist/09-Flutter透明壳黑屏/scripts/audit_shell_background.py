@@ -7,19 +7,22 @@ import re
 import sys
 from pathlib import Path
 
-SHELL_FILE_HINT = re.compile(
-    r"IndexedStack|BottomNavigationBar|NavigationBar",
-    re.MULTILINE,
-)
 TRANSPARENT_SCAFFOLD = re.compile(
     r"Scaffold\s*\([\s\S]*?backgroundColor\s*:\s*Colors\.transparent",
     re.MULTILINE,
 )
 GLOBAL_BACKGROUND = re.compile(
-    r"\b(?:TrgiuGlobalBackground|GlobalBackground)\s*\(",
+    r"\b(?:TrgiuGlobalBackground|GlobalBackground|\w*GlobalBackground)\s*\(",
 )
 SURFACE_COLORED_BOX = re.compile(
     r"ColoredBox\s*\(\s*color\s*:\s*Theme\.of\(context\)\.colorScheme\.surface\s*\)",
+)
+COLORED_BOX_SURFACE = re.compile(
+    r"ColoredBox\s*\([^)]*color\s*:\s*[^,)]+surface",
+    re.MULTILINE,
+)
+SHELL_WRAPPER_CALL = re.compile(
+    r"\b(\w*(?:GlobalBackground|ShellBackground))\s*\(",
 )
 
 
@@ -29,15 +32,31 @@ def is_shell_file(text: str) -> bool:
     return "BottomNavigationBar" in text or "NavigationBar" in text
 
 
-def has_surface_underlay(text: str) -> bool:
+def _wrapper_class_has_surface(lib: Path, wrapper_name: str) -> bool:
+    class_pat = re.compile(rf"class\s+{re.escape(wrapper_name)}\b")
+    for dart in lib.rglob("*.dart"):
+        text = dart.read_text(errors="ignore")
+        if not class_pat.search(text):
+            continue
+        if COLORED_BOX_SURFACE.search(text):
+            return True
+    return False
+
+
+def has_surface_underlay(text: str, lib: Path) -> bool:
     if GLOBAL_BACKGROUND.search(text):
         return True
     if SURFACE_COLORED_BOX.search(text):
         return True
+    if COLORED_BOX_SURFACE.search(text):
+        return True
+    for match in SHELL_WRAPPER_CALL.finditer(text):
+        if _wrapper_class_has_surface(lib, match.group(1)):
+            return True
     return False
 
 
-def audit_file(project: Path, dart: Path) -> list[str]:
+def audit_file(project: Path, lib: Path, dart: Path) -> list[str]:
     rel = dart.relative_to(project)
     text = dart.read_text(errors="ignore")
     issues: list[str] = []
@@ -49,7 +68,7 @@ def audit_file(project: Path, dart: Path) -> list[str]:
         issues.append(f"SHELL: {rel} main shell should use transparent Scaffold on tabs stack")
         return issues
 
-    if not has_surface_underlay(text):
+    if not has_surface_underlay(text, lib):
         issues.append(
             f"SHELL: {rel} transparent shell missing GlobalBackground or "
             "ColoredBox(color: Theme.of(context).colorScheme.surface)"
@@ -59,7 +78,7 @@ def audit_file(project: Path, dart: Path) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
+    if len(sys.argv) != 2:
         print(
             "Usage: audit_shell_background.py <flutter_project_dir>",
             file=sys.stderr,
@@ -76,10 +95,10 @@ def main(argv: list[str]) -> int:
     shell_files = 0
 
     for dart in sorted(lib.rglob("*.dart")):
-        file_issues = audit_file(project, dart)
-        if is_shell_file(dart.read_text(errors="ignore")):
+        text = dart.read_text(errors="ignore")
+        if is_shell_file(text):
             shell_files += 1
-            all_issues.extend(file_issues)
+            all_issues.extend(audit_file(project, lib, dart))
 
     if shell_files == 0:
         print("OK: no IndexedStack+BottomNav shell found (N/A)")

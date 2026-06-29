@@ -47,7 +47,7 @@ rg -c '\[TEST\]' ios/Runner --glob '*.swift' --glob '!_original_a_side/**' | awk
 
 **计数 >19 常见原因**：
 - 防截屏 `UIView` 在 `init(frame:)` 与 `init(coder:)` 各贴一套 `[TEST]/[PROD]`，逻辑仍算 1 项。修复：标记块移到实际 PROD 方法体（如 `qeBeginExportSession()` / `ko_setupSecure`）顶部，两个 init 只调方法、不再重复贴标记。
-- **嵌套 switch/if 重复同一描述**（Slidoo 2026-06-29：`splitRidgeMeqed` 外层已有 `包名` 四行块，case 1 内又复制 → 删内层注释）。详见 `01_tech_common/iOS-KoAst-Swift-pitfalls.md` §2。
+- **嵌套 switch/if 重复同一描述**（Slidoo 2026-06-29：`splitRidgeMeqed` 外层已有 `包名` 四行块，case 1 内又复制 → 删内层注释；Quotoo 2026-06-29：`FlExportMemoState` frame==8 外层 `包名` 块 + `bundleId.isEmpty` 内层又贴一套 → 删内层 `[TEST]/[PROD]` 注释）。详见 `01_tech_common/iOS-KoAst-Swift-pitfalls.md` §2。
 
 ### Step 3: 找缺失项
 

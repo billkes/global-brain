@@ -77,7 +77,36 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 
 ---
 
-## 6. 全局大脑还应读什么
+## 7. 批次产出物（报告 + 详细日志）
+
+每次 `run_mixed_batch` 结束，在 `output/{批次}/` 自动生成**同名时间戳**两份文件：
+
+| 文件 | 内容 |
+|------|------|
+| `{YYYY-MM-DD_HH-MM}_batch-report.md` | 汇总表、**失败详情**（phase6/7 原因写入 `.build-state.json`）、各 App Phase 明细 |
+| `{YYYY-MM-DD_HH-MM}详细日志.md` | 完整终端镜像；**每行带 `[YYYY-MM-DD HH:MM:SS]`**；批次/App 起止绝对时间 |
+
+实现：`batch/batch_log.py`（tee + 行级时间戳）、`batch/report.py`、`batch/failure_notes.py`。
+
+---
+
+## 8. Phase 6 a面审计（语义等价，非字面 token）
+
+脚本目录：`cursor-ios-batch/scripts/a_side/`（与 global-brain `02_audit_risk/a面研发checklist/06|08|09/scripts/` 同步）。
+
+| 脚本 | 认什么（除字面量外） |
+|------|-------------------|
+| `audit_shell_background.py` | `*ShellBackground` / `*GlobalBackground` wrapper 内含 `ColoredBox(...surface)` |
+| `audit_audio_playback.py` | `await file.length()`、`.length() <` |
+| `audit_dialog_textfield.py` | 函数体语义等价 `*Pop*Dialog` / `*Defer*Controller*`（含一层 delegate unfocus） |
+
+**勿**在 `.cursor/rules/` 重复放 AnimatedContainer / Dialog 规则 → 见 `docs/Flutter常见陷阱.md` + a面 checklist SKILL。回答风格用全局 `~/.cursor/rules/回答.mdc`。
+
+87-0630 误杀案例：Passoo / Steepo / Pureio（Phase 5 过、Phase 6 regex 挂）。
+
+---
+
+## 9. 全局大脑还应读什么
 
 | 主题 | 本仓库文件 |
 |------|------------|
@@ -88,10 +117,11 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 | 能力总索引 | `03_inbox/项目功能对齐索引.md` |
 | A 面 checklist | `02_audit_risk/a面研发checklist/` |
 | 断点续跑 | `01_tech_common/cursor-ios-batch断点续跑.md` |
+| a面审计语义等价 | 本文 §8；inbox `cursor-ios-batch-a面审计语义等价-20260629.md` |
 
 ---
 
-## 7. Agent 回写铁则（本次对话暴露的缺口）
+## 10. Agent 回写铁则（本次对话暴露的缺口）
 
 白名单项目任务结束时，Agent **必须**检查是否有可复用结论未写入 global-brain；Cursor 会话摘要 **不会**自动写入第二大脑。
 
