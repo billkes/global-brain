@@ -155,6 +155,7 @@ fix(legal): 配置隐私协议与用户协议在线链接
 | 代码已在线 URL 但 `assets/legal` 仍残留 | 删目录 + pubspec + 孤儿常量 |
 | 欢迎页底部多余 Terms/Privacy 按钮 | 若与 Checkbox 富文本重复，按产品要求保留合规结构 |
 | 隐私与用户协议 OneDrive 短链相同 | 仅当用户明确提供相同链接时接受 |
+| 批次从本地 md 切在线（20260626 四包） | 删 `assets/legal/` + pubspec 声明；`*legal_urls*` 常量写 HTTPS；欢迎页/设置 **WebView `loadRequest`**；产品 `{应用全称}.md` 回填两条 URL（Nibioy / Annioo / Slidoo / Quotoo 已统一） |
 
 ## 附加资源
 

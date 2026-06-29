@@ -27,6 +27,33 @@ description: >-
 
 Reioyy 等少数包用 `while (deBuying)` 轮询 + `_deHidePurchaseLoader`，不走路径 2，属合规变体。
 
+### StoreKit 查询失败仍展示 catalog
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 模拟器 / 未配置 IAP 时 `queryProductDetails` 失败或返回空，内购页空白 |
+| **根因** | 产品要求（`工具包Flutter产品要求.md`）：须展示**本地 catalog**（价格/金币数），StoreKit 仅用于 overlay 真实价格 |
+| **修复** | query 失败或 `notFoundIDs` 非空时仍 `setState` 渲染本地 `IapProduct` 列表；query 须在 `finally` 清 `_querying` |
+| **适用** | 工具包批次（Nibioy / Annioo / Slidoo / Quotoo 等） |
+
+### 用户取消购买（storekit2_purchase_cancelled）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Apple 支付弹窗点取消后控制台 `Unhandled Exception: storekit2_purchase_cancelled` |
+| **根因** | StoreKit 2 取消以异常抛出，未 catch |
+| **修复** | `buyConsumable` / purchase 调用处 catch 该异常（及 `PlatformException`），静默结束流程并 `hideLoader`；**不算购买失败**，勿弹错误 Toast |
+| **适用** | 所有 StoreKit 2 + `in_app_purchase` 包 |
+
+### font_awesome_flutter 版本锁
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `flutter pub get` / analyze 报 `Color.withValues` 不存在 |
+| **根因** | `font_awesome_flutter` **10.9+** 依赖较新 Flutter SDK API |
+| **修复** | 旧 SDK 批次锁定 **`font_awesome_flutter: 10.4.0`**（或升级 Flutter SDK） |
+| **适用** | 内购页用 FontAwesome 图标的工具包 |
+
 ## 硬性规范
 
 | 禁止 | 必须 |
@@ -35,6 +62,7 @@ Reioyy 等少数包用 `while (deBuying)` 轮询 + `_deHidePurchaseLoader`，不
 | query 方法只 try 无 `finally` 清 `_querying` | `finally { _querying = false; onStateChanged(); }` |
 | 仅 `onCoinBalanceChanged` 关 loader | cancel/error/duplicate 也须关 loader |
 | 进内购页在 `main.dart` 注册 `purchaseStream.listen` | 懒加载：仅进入 Coin Store 页时 init + listen |
+| 购买中无全屏遮罩 | 点 Buy 后 **`ModalBarrier` + `CircularProgressIndicator`**（或等价 overlay），`purchaseInProgress` phase 控制显隐 |
 
 ## 检测
 

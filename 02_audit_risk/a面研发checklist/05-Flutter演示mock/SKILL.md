@@ -116,6 +116,7 @@ demo_mock/
 `manifest.json` 最小字段：
 
 - `appName`、`bundleId`（读 `<ios>/Runner.xcodeproj/project.pbxproj` 的 `PRODUCT_BUNDLE_IDENTIFIER`）
+- **`preferencesKeyPrefix`: `"flutter."`**（见下节「shared_preferences 前缀」；旧 manifest 无此字段时 import 脚本默认补 `flutter.`）
 - `sharedPreferences`：至少 `welcomeAccepted: true`、`free_remaining_v1: 3`；Claiyy 加 `daily_focus_case_id_v1` + `daily_focus_date_v1: "{{TODAY}}"`
 - `copy`：每条 `{from, to}`，`to` 为 Documents 相对路径
 - `removeOnClear` / `clearPreferences`：对齐 ROUTE_DEMO_PLAN「重置状态」
@@ -179,6 +180,26 @@ cd <项目>/demo_mock && python3 import_demo.py list
 ```
 
 多开场景：boot 两个 Simulator → `import_demo.py import` → 应出现编号菜单。
+
+## shared_preferences 前缀（iOS / 跨项目）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `import_demo.py import` 成功，Documents 媒体正常，但 App 仍空态（欢迎页未跳过、vault 无数据、免费次数未写入） |
+| **根因** | Flutter `shared_preferences` 在 **iOS** 写入 `Library/Preferences/<bundleId>.plist` 时，实际 key 为 **`flutter.<logicalKey>`**；旧版 `import_demo.py` 直接写无前缀 key（如 `welcomeAccepted`），App 读 `flutter.welcomeAccepted` → 读不到 |
+| **修复** | ① `manifest.json` 加 `"preferencesKeyPrefix": "flutter."`；② `import_demo.py` / `clear` 写 prefs 时对 logical key 加前缀，import 时顺带 `pop` 旧无前缀 key；③ `clearPreferences` 同时清除 prefixed + 无前缀 key |
+| **适用** | 所有用 `shared_preferences` 存 mock 状态的 Flutter 包（Nibioy 已修；Annioo / Slidoo / Quotoo 等旧脚本需同步） |
+
+**排查**（模拟器容器）：
+
+```bash
+# 替换 <UDID> <bundleId>
+plutil -p "$(xcrun simctl get_app_container <UDID> <bundleId> data)/Library/Preferences/<bundleId>.plist" | rg 'flutter\.|welcomeAccepted'
+```
+
+应看到 `flutter.welcomeAccepted` 等，而非裸 key。
+
+**参考实现**：本技能 `scripts/import_demo.py`（含 `prefs_key_prefix` / `storage_pref_key`）；批次 Nibioy `demo_mock/import_demo.py`。
 
 ## 各包截图位（参考）
 

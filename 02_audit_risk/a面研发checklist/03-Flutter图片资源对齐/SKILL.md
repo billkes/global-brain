@@ -164,7 +164,8 @@ fix(assets): 对齐 Flutter 图片资源与代码引用
 | Gloioo 式：部分 MISSING 已补，旧文件仍在 | PLACEHOLDER 独立于 MISSING，须删/覆盖旧图 |
 | Sooiva/Fasioo：路径全齐 | 仍须 MD5/用户反馈 → 全量 Agent 补图 |
 | install `skip (no source)` | gen 目录缺该 basename，需补生成；**不是**目标已合格 |
-| 布局 slot 路径 vs 代码新路径 | 删旧 slot 文件，保留代码路径 + 更新 manifest |
+| 布局 slot 路径 vs 代码新路径 | 删旧 slot 文件，保留**代码实际引用**路径 + 更新 manifest（以 `lib` 中 `Image.asset` / 常量为准，不以 `本包资源布局.json` slot 为准） |
+| **`${surfaceRoot}` 字符串拼接**（Slidoo 类） | 路径在 const 中拼接（如 `'$surfaceRoot/foo.png'`），`audit_assets.py` 静态 rg 抓不到 → 误报 **UNUSED**；Agent 须读 asset 常量类/helper，纳入引用集后再删 |
 | 常量已定义但 UI 用 Icon | 删 PNG + 删常量 |
 | helper 间接引用 | 读 helper 体，纳入引用集；勿当 UNUSED 删除 |
 | `image_prompts` 标 skipped 但代码仍引用 | `skipped: false` 并生成 |

@@ -86,6 +86,7 @@ fix(ui): 关闭 MaterialApp DEBUG 角标
 | 根 widget 为 `StatefulWidget`（Reioyy） | 同上，在 `build` 返回的 `MaterialApp` 内 |
 | 根 widget 为 `StatelessWidget`（Vinioo/Claiyy） | 同上 |
 | 仅 Reioyy 已配置、其余缺省 | 各包独立修复，不共用 helper |
+| 根 widget 为 **GetMaterialApp** | `audit_debug_banner.py` 可能只扫 `MaterialApp(` → **误报**；代码已设 `debugShowCheckedModeBanner: false` 即 ✅，不必强行改回 `MaterialApp` |
 
 ## 附加资源
 

@@ -51,6 +51,24 @@ description: >-
 
 ---
 
+## 批次共性修复模式（20260626 四包：Nibioy / Annioo / Slidoo / Quotoo）
+
+四包 A 面 check 高频项与统一修法（详情见各子技能）：
+
+| # | 子技能 | 共性现象 | 共性修复 |
+|---|--------|----------|----------|
+| 1 | DEBUG 角标 | 右上角 DEBUG 条 | 根 `MaterialApp` / `GetMaterialApp` 显式 `debugShowCheckedModeBanner: false`（GetX 包脚本可能误报，以代码为准） |
+| 2 | 权限运行时 | 相机/相册/麦克风 request 不弹窗 | Podfile `PERMISSION_CAMERA/MICROPHONE/PHOTOS=1` + `pod install`；相册选图接受 **`isLimited`** |
+| 3 | 图片资源 | 占位图 / MISSING / UNUSED 误报 | Agent GenerateImage 替换；路径以 **lib 实际引用** 为准；`${surfaceRoot}` 拼接路径勿当 UNUSED |
+| 4 | 协议链接 | 本地 md 协议 | HTTPS + `legal_urls` + WebView（四包已切在线） |
+| 5 | demo_mock | import 后 App 仍空态 | iOS prefs key 须 **`flutter.<key>`**（`preferencesKeyPrefix`） |
+| 7 | 内购 loading | 取消/失败 loader 卡住；query 空列表 | `onStateChanged` 关 loader；catch **`storekit2_purchase_cancelled`**；StoreKit 失败仍展示本地 catalog |
+| 8 | 录音回放 | 录完播不出 | `audioplayers` 替代 `video_player`；直写路径 + 停录 size 校验 |
+
+跨步 UI / 导出踩坑见 `01_tech_common/Flutter-ui-layout-pitfalls.md`、`Flutter-widget-rasterize-export.md`。
+
+---
+
 ## 执行流程（AI 必须严格遵循）
 
 ### 阶段 A：检测
