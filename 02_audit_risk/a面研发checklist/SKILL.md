@@ -65,7 +65,7 @@ description: >-
 | 7 | 内购 loading | 取消/失败 loader 卡住；query 空列表 | `onStateChanged` 关 loader；catch **`storekit2_purchase_cancelled`**；StoreKit 失败仍展示本地 catalog |
 | 8 | 录音回放 | 录完播不出 | `audioplayers` 替代 `video_player`；直写路径 + 停录 size 校验 |
 
-跨步 UI / 导出踩坑见 `01_tech_common/Flutter-ui-layout-pitfalls.md`、`Flutter-widget-rasterize-export.md`。
+跨步 UI / 导出踩坑见 `01_tech_common/Flutter-ui-layout-pitfalls.md`（含 Promo badge、Warm Pad、Theme pack）、`Flutter-widget-rasterize-export.md`；IAP Row 按钮见 `Flutter-iap-storekit-pitfalls.md`。
 
 ---
 

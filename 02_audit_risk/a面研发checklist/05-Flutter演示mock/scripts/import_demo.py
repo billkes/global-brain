@@ -146,7 +146,23 @@ def prefs_path(container: Path, bundle_id: str) -> Path:
     return container / "Library" / "Preferences" / f"{bundle_id}.plist"
 
 
-def apply_preferences(prefs_file: Path, values: dict[str, object]) -> None:
+def prefs_key_prefix(manifest: dict) -> str:
+    """Flutter shared_preferences on iOS stores keys as ``flutter.<key>``."""
+    return manifest.get("preferencesKeyPrefix", "flutter.")
+
+
+def storage_pref_key(logical_key: str, key_prefix: str) -> str:
+    if logical_key.startswith(key_prefix):
+        return logical_key
+    return f"{key_prefix}{logical_key}"
+
+
+def apply_preferences(
+    prefs_file: Path,
+    values: dict[str, object],
+    *,
+    key_prefix: str,
+) -> None:
     prefs_file.parent.mkdir(parents=True, exist_ok=True)
     data: dict[str, object]
     if prefs_file.exists():
@@ -155,21 +171,25 @@ def apply_preferences(prefs_file: Path, values: dict[str, object]) -> None:
         data = loaded if isinstance(loaded, dict) else {}
     else:
         data = {}
-    for key, raw in values.items():
-        data[key] = resolve_value(raw)
+    for logical_key, raw in values.items():
+        storage_key = storage_pref_key(logical_key, key_prefix)
+        data[storage_key] = resolve_value(raw)
+        if logical_key != storage_key:
+            data.pop(logical_key, None)
     with prefs_file.open("wb") as fh:
         plistlib.dump(data, fh)
 
 
-def clear_preferences(prefs_file: Path, keys: list[str]) -> None:
+def clear_preferences(prefs_file: Path, keys: list[str], *, key_prefix: str) -> None:
     if not prefs_file.exists():
         return
     with prefs_file.open("rb") as fh:
         loaded = plistlib.load(fh)
     if not isinstance(loaded, dict):
         return
-    for key in keys:
-        loaded.pop(key, None)
+    for logical_key in keys:
+        loaded.pop(logical_key, None)
+        loaded.pop(storage_pref_key(logical_key, key_prefix), None)
     with prefs_file.open("wb") as fh:
         plistlib.dump(loaded, fh)
 
@@ -189,9 +209,10 @@ def cmd_import(manifest: dict, bundle_id: str, udid: str) -> None:
         print(f"  copy → Documents/{item['to']}")
     prefs = manifest.get("sharedPreferences") or {}
     if prefs:
+        key_prefix = prefs_key_prefix(manifest)
         pf = prefs_path(container, bundle_id)
-        apply_preferences(pf, prefs)
-        print(f"  prefs → {pf.name} ({len(prefs)} keys)")
+        apply_preferences(pf, prefs, key_prefix=key_prefix)
+        print(f"  prefs → {pf.name} ({len(prefs)} keys, prefix={key_prefix!r})")
     print("导入完成。请完全杀掉 App 后冷启动。")
 
 
@@ -209,8 +230,9 @@ def cmd_clear(manifest: dict, bundle_id: str, udid: str) -> None:
             print(f"  removed file Documents/{rel}")
     keys = manifest.get("clearPreferences") or []
     if keys:
-        clear_preferences(prefs_path(container, bundle_id), keys)
-        print(f"  cleared prefs ({len(keys)} keys)")
+        key_prefix = prefs_key_prefix(manifest)
+        clear_preferences(prefs_path(container, bundle_id), keys, key_prefix=key_prefix)
+        print(f"  cleared prefs ({len(keys)} keys, prefix={key_prefix!r})")
     print("清除完成。请完全杀掉 App 后冷启动。")
 
 
