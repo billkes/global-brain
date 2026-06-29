@@ -21,7 +21,7 @@
 
 ## 当次决策记录
 
-1. **Annioo**：IAP `Bloom00–16` → `Year00–19`（重复前缀）；Annioo-Flutter 推送。
+1. **Annioo**：IAP `Bloom00–16` → `Year00–19`；UI/A 面 polish + demo_mock `flutter.` 前缀；Annioo-Flutter 推送 **`0f7fd6a`**（`d8c3310` assets / `834b2fa` demo_mock / `0f7fd6a` ui）。
 2. **Reselio→Quotoo**：task 先审名；副标题 `Swift & Tally`；IAP `Quote00–19`；目录与 Codeup 仓名同步。
 3. **IAP 全局**：`assets/iap-products.json` 改为 12 常规 + 8 促销；**表格无标签则不写 tags**。
 4. **四包同步推送**：Nibioy `ed57152`、Annioo `88df240`、Slidoo `34e44b9`、Quotoo `00b6d05`（去标签）；A-Crush `fca9435`。
@@ -44,3 +44,15 @@
 - `01_tech_common/cursor-ios-batch已产包修正流程.md`
 - `01_tech_common/cursor-ios-batch断点续跑.md`
 - `03_inbox/项目功能对齐索引.md`
+- **`03_inbox/Quotoo-20260626批次修复索引.md`** — 本批 Quotoo UI/黑屏/demo_mock 对话精华（2026-06-29 续）
+
+---
+
+## Quotoo 后续提交（2026-06-29 下午对话）
+
+| Commit | 说明 |
+|--------|------|
+| `2929d25` | Desk / IAP / Calm Mark polish |
+| `3049098` | Export History + Tier sheet 红屏修复 |
+
+详见 **`03_inbox/Quotoo-20260626批次修复索引.md`**。

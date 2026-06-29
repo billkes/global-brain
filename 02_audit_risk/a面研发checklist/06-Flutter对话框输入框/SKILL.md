@@ -152,7 +152,7 @@ fix(ui): 修复带输入框弹窗关闭时 controller 红屏
 |------|------|
 | 外层 `final ctrl = TextEditingController(); showDialog(...)` | 抽成 `_XxxDialog extends StatefulWidget` |
 | Submit 后 `ScaffoldMessenger.of(context)` 在 dialog 内 pop 前调用 | pop 返回 `bool`，外层 `.then` 再 showSnackBar |
-| 底部 sheet 带输入框（非 AlertDialog） | 若 `await showModalBottomSheet` 后 dispose 可接受；若在 sheet State 里直接 dispose + pop 仍可能崩，同样用 defer |
+| 底部 sheet 带输入框（非 AlertDialog） | 须 **StatefulWidget sheet** + `hkpemDeferDialogControllerDisposal(routeAnimation, ctrls)`；**禁止** `await showModalBottomSheet` 后外层 dispose；加 `SingleChildScrollView`（Quotoo Tier Editor） |
 | 纯文案 Confirm 弹窗（无 TextField） | 不在本步范围 |
 
 ## 附加资源

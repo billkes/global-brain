@@ -1,0 +1,123 @@
+# Flutter UI 布局踩坑（跨项目）
+
+> ListView / Welcome / async setState / 详情壳等高频问题。
+
+## ListView 内 Stack 无限高度
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `RenderFlex children have non-zero flex but incoming height constraints are unbounded`；featured banner 不显示或红屏 |
+| **根因** | ListView child 内 `Stack` + **`StackFit.expand`** + `minHeight` / `Expanded`，父级高度 unbounded |
+| **修复** | 给 banner 外层 **`SizedBox(height: 160)`**（或固定高度），Stack 内勿 expand 撑满 unbounded 父级 |
+| **适用** | Trace Archive / 首页 feed 类列表（Nibioy 等） |
+
+## Welcome 页合规 Continue
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 未勾选协议仍可 Continue；或背景图文字对比度不足 |
+| **根因** | Continue 未绑定 checkbox；全屏图无 scrim |
+| **修复** | Privacy / Terms **checkbox** 勾选后才启用 Continue；背景加 **scrim**（渐变/半透明）提升对比度 |
+| **适用** | 工具包 Welcome 页（四包共性） |
+
+## async 后 setState 须 mounted
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `setState() called after dispose()`；Foster form 提交/加载后偶发红屏 |
+| **根因** | `await` 返回时 widget 已 dispose |
+| **修复** | async 块内 **`if (!mounted) return;`** 再 `setState` / `Navigator` / `showDialog` |
+| **适用** | 所有含 async 表单的 StatefulWidget |
+
+## 详情页 detail_shell 共用
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 多个详情页 AppBar / 滚动 / 底部操作栏重复且不一致 |
+| **根因** | 每页 copy-paste 布局 |
+| **修复** | 抽 **`detail_shell`**（或本包命名等价物）统一 scaffold、hero、actions slot |
+| **适用** | 多实体详情页的工具包 / 图文包 |
+
+## Promo badge 被 Material 裁切
+
+| 项 | 说明 |
+|----|------|
+| **现象** | IAP 促销角标（`Transform.translate` 溢出）显示不全或被切掉 |
+| **根因** | 外层 `Material` 默认 `clipBehavior: Clip.hardEdge` 裁掉 translate 溢出 |
+| **修复** | 角标用 **`Stack(clipBehavior: Clip.none)`** 包裹 badge，勿依赖 Material 默认裁剪 |
+| **适用** | 内购页促销标签、角标类 UI（Annioo 批次） |
+
+## 热力图点日期勿 auto-load 首条 entry
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Warm Pad / 日历热力图点某天，同一天多条 entry 时误进第一条的编辑态 |
+| **根因** | 选日期后 `auto-load` 列表第一条并 `push` 编辑页 |
+| **修复** | 点日期仅刷新当日列表 / 摘要，**不自动打开**任一 entry 编辑；用户显式点条目再进详情 |
+| **适用** | 日记 / 热力图类「多条/天」场景（Annioo Warm Pad） |
+
+## Theme pack 换肤须 ColorScheme + 独立 export 边框图
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 切换主题后 UI 色调不对；导出卡片边框仍是旧主题 |
+| **根因** | 仅改 `BorderSide` / 局部色，未切完整 `ColorScheme`；export 预览仍引用单一占位边框 PNG |
+| **修复** | 每 theme 定义完整 **`ColorScheme`**（primary / surface / onSurface 等）；**每 theme 独立 export 边框 PNG**（见 #03 资源对齐） |
+| **适用** | 多主题皮肤包 + 导出预览（Annioo Theme Pack） |
+
+## Theme pack 换肤须 ColorScheme + 独立 export 边框图
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 切换主题后 UI 色调不对；导出卡片边框仍是旧主题 |
+| **根因** | 仅改 `BorderSide` / 局部色，未切完整 `ColorScheme`；export 预览仍引用单一占位边框 PNG |
+| **修复** | 每 theme 定义完整 **`ColorScheme`**（primary / surface / onSurface 等）；**每 theme 独立 export 边框 PNG**（见 #03 资源对齐） |
+| **适用** | 多主题皮肤包 + 导出预览（Annioo Theme Pack） |
+
+## push 子页透明 Scaffold 黑屏（非 Tab）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 从 Ledger / Desk `Navigator.push` 进详情或设置页，AppBar 正常但主体大块发黑、标签文字看不清 |
+| **根因** | 子页 `Scaffold(backgroundColor: Colors.transparent)`，**不在** Shell `GlobalBackground` 子树，透出 Get/路由默认黑底 |
+| **修复** | 每个 push 路由根 **`GlobalBackground(child: Scaffold(transparent))`**；勿只修截图 `BoxFit` |
+| **适用** | Quotoo `FlPulseDetailMeshYk`、Client/Legal/Data Overview 等（87-0629） |
+
+## 附件截图 pillarbox 黑边
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 详情页截图两侧/上下纯黑条 |
+| **根因** | `BoxFit.contain` + 透明/无底色容器 |
+| **修复** | 容器 `color: surfaceVariant` + **`AspectRatio` + `BoxFit.cover`**；预览 Dialog 加 `ColoredBox(surface)` |
+| **适用** | 用户媒体预览区 |
+
+## ChoiceChip 选中对比度不足
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Reseller tier 选中：浅蓝底 + 白字/勾选，几乎不可读 |
+| **根因** | `selectedColor: primaryContainer` 默认 label 色对比不够 |
+| **修复** | `selectedColor: primary` + `labelStyle` 显式 **`onPrimary`**；可 `showCheckmark: false` |
+| **适用** | Calm Mark tier / client / mood chips |
+
+## bottom sheet 内 TextField 红屏
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Tier 编辑 sheet 关闭或 hot reload 后 `TextEditingController was used after being disposed` |
+| **根因** | `await showModalBottomSheet` 后立即 dispose；或 hot reload 时 sheet 动画未结束 |
+| **修复** | sheet 独立 **StatefulWidget**；`hkpemDeferDialogControllerDisposal(routeAnimation, ctrls)`；`SingleChildScrollView` 防键盘 overflow |
+| **适用** | Quotoo `fl_tier_editor_mesh_yk.dart`（与 #06 dialog 同族） |
+
+## A 面二级页 polish 范式（批次内）
+
+| 项 | 说明 |
+|----|------|
+| **模式** | GlobalBackground + 标题说明 + 数量徽章 + 圆角卡片行 + 空态 `FlrykImageBox` + 底部 **ElevatedButton**（替代浅色 FAB） |
+| **适用** | Client Names / Legal / Data Overview / Tier Presets / Export History |
+
+## 关联
+
+- A 面 checklist 编排：`02_audit_risk/a面研发checklist/SKILL.md`
+- 批次索引：`03_inbox/Nibioy-20260626批次修复索引.md`、`03_inbox/Annioo-20260626批次修复索引.md`、**`03_inbox/Quotoo-20260626批次修复索引.md`**

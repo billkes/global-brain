@@ -161,6 +161,7 @@ fix(ui): 修复主壳 Tab 透明 Scaffold 黑屏
 | MaterialApp `themeMode: ThemeMode.system` | 修底色后 light/dark 均用 `colorScheme.surface`，勿硬编码 |
 | 用户说「底部应有背景图」 | 先修 surface 底色，0.07 grain 才会显现 |
 | push 的子页（表单/详情）不透明 Scaffold | 不在本步范围，它们用 theme.scaffoldBackgroundColor |
+| **`Navigator.push` 子页仍用透明 Scaffold** | ❌ 须包 **GlobalBackground**（Quotoo 详情/Desk 子页）；与 Tab 黑屏同族，见 `Flutter-ui-layout-pitfalls.md` §push 子页 |
 
 ## 附加资源
 
