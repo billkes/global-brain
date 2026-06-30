@@ -78,7 +78,17 @@ rg 'as! \[String\]' <B面代码> --glob '*.swift'
 |------|------|------|
 | Slidoo | `MeqedWeatherTierMeqedCopyProvider.splitRidgeMeqed` case 1 | 外层 `包名` 块 + case 1 内重复 → 删内层 |
 | Quotoo | `FlExportMemoState.flDeselectQuickSealGlyphYk` frame==8 | 外层 `包名` 块 + `bundleId.isEmpty` 内层重复 → 删内层注释 |
-| Nibioy | 防截屏双 init | 合并至单方法（见 `Nibioy-20260629-B面合包索引.md`） |
+| Nibioy | 防截屏双 init | **保留两处 init 标记**；759160b 合并至 `qeBeginExportSession()` 为误修，545570f 已还原（见 `Nibioy-20260629-B面合包索引.md`） |
+
+### 防截屏 ≠ 可合并的重复标记
+
+`KoSecureContainer` / `QeniwQeSuspectItemScanner` 两个 init 各一套 `[TEST]/[PROD]` 是**脚本约定**，不是嵌套重复：
+
+- **TEST**：`print("防截屏关闭")` 占位 + **注释** `ko_setupSecure()` / `qeBeginExportSession()` 调用
+- **PROD**：注释 `print` + **执行** setup 调用
+- setup 方法体内**不放**环境标记，只保留 `ko_shouldExclude()` 等版本特例
+
+grep `[TEST]` 得 20 行（19 项 + 防截屏多 1 行）时**勿强行合并为 19**。
 
 ---
 
