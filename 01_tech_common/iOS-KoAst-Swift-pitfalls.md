@@ -78,6 +78,7 @@ rg 'as! \[String\]' <B面代码> --glob '*.swift'
 |------|------|------|
 | Slidoo | `MeqedWeatherTierMeqedCopyProvider.splitRidgeMeqed` case 1 | 外层 `包名` 块 + case 1 内重复 → 删内层 |
 | Quotoo | `FlExportMemoState.flDeselectQuickSealGlyphYk` frame==8 | 外层 `包名` 块 + `bundleId.isEmpty` 内层重复 → 删内层注释 |
+| Pureio | `PwkuJournalwkuPromptEntity.readscroTagwku` entity 包名 | 同上：`bundleId.isEmpty` 内又贴 `[TEST]/[PROD]` → 删内层（`670390f`） |
 | Nibioy | 防截屏双 init | **保留两处 init 标记**；759160b 合并至 `qeBeginExportSession()` 为误修，545570f 已还原（见 `Nibioy-20260629-B面合包索引.md`） |
 
 ### 防截屏 ≠ 可合并的重复标记
@@ -97,3 +98,14 @@ grep `[TEST]` 得 20 行（19 项 + 防截屏多 1 行）时**勿强行合并为
 - B 面 checklist #12：`02_audit_risk/b面合并checklist/12-环境切换标记/SKILL.md`
 - Slidoo 合包索引：`03_inbox/Slidoo-20260629-B面合包索引.md`
 - Quotoo 合包索引：`03_inbox/Quotoo-20260629-B面合包索引.md`
+- Pureio 合包索引：`03_inbox/Pureio-20260630-B面合包索引.md`
+
+---
+
+## 3. AppDelegate 残留 `ko_v0` 字典键（#9 敏感字符）
+
+KoAst 后 B 面启动 VC 工厂返回混淆键（如 `("VD87CyJk" + 0x94)`），但 `AppDelegate` 仍写 `["ko_v0"]` → 敏感字扫描命中 + 运行时取错键。
+
+**修复：** `rg 'ko_v0' ios/Runner/AppDelegate.swift`，改为与 `pwkuLiftwkuCautionCell()` / 工厂返回 dict **同一套**键表达式。
+
+**实案：** Pureio `e6b6aab`；索引 `03_inbox/Pureio-20260630-B面合包索引.md` §踩坑 2。

@@ -48,6 +48,18 @@
 | Knitio-Flutter | `34de778` | feat(ui): 导出/录音弹窗、Shelf 溢出、Splash 随系统主题 |
 | Knitio-Flutter | `f0f6c18` | feat(demo_mock): 截图文案 + ERROR BUILD 占位 WIP 图 |
 | **Passoo-Flutter** | **`a1c5b5a`** | **fix(iap): StoreKit 无超时 + Obx；导出四布局/Compare 导出/demo_mock/Splash + 测试** |
+| Pureio-Flutter | `e369d1d` | chore(demo): demo_mock 脚手架（Phase 8 模板） |
+
+### Pureio A 面修复 + demo_mock（2026-06-30，已 push → `32467ab`）
+
+| Commit | 说明 |
+|--------|------|
+| `79bdb0b` | feat(ui): Tab Shell 自定义底栏、Fine Desk、cheat sheet 预览 + `cheat_wku_basic.png` |
+| `183612b` | feat(ui): Ref Vault / Profile / Coin Store |
+| `82d5ca2` | chore(demo): vault mock（folders/pairs/journal + 3×标签图 + canonical import_demo） |
+| `32467ab` | test: cheat 图标 / abuse form / pairing CTA 滚动可见 |
+
+远端：`Pureio-Flutter.git` `master` 已与本地同步（`e369d1d..32467ab`）。
 
 ### Steepo A 面修复 + demo_mock（2026-06-30，已 push → `810bcfb`）
 
@@ -294,6 +306,45 @@ flutter run
 
 ---
 
+## Pureio A 面修复（2026-06-30，已 push → `32467ab`）
+
+| 类别 | 要点 |
+|------|------|
+| Tab Shell | 自定义 `_PwkuTabwkuNavBar`（圆角选中态 + outline/rounded 双图标）；`PwkuSectionwkuHeader` 透明底 |
+| Fine Desk | 配对 desk / streak / journal attach / cheat 入口改 `Icons.article_outlined` |
+| Ref Vault | 文件夹 / concern 浏览 / journal timeline / detail 全量 UI 美化 |
+| Profile + Coin Store | 余额 hero、免费次数、IAP 双专区列表 |
+| Cheat 预览 | `PwkuCheatwkuPreviewLayer` + 基础模板 PNG 更新 |
+| 测试 | `main_tool_flow_test` ensureVisible + 新 cheat 图标；abuse form 字符计数 |
+
+**主要文件**
+
+| 模块 | 路径 |
+|------|------|
+| Tab Shell | `pwku_shell_wku_view.dart` |
+| Fine Desk | `pwku_fine_wku_views.dart` |
+| Ref Vault | `pwku_vault_wku_views.dart` |
+| Profile / Store | `pwku_profile_wku_views.dart` / `pwku_coin_wku_store_view.dart` |
+| Cheat | `pwku_cheat_wku_views.dart` |
+| IAP catalog | `pwku_iap_wku_catalog.dart`（Pair00–19，Dart const，与 `iap-products.json` 一致） |
+
+### Pureio demo_mock（2026-06-30，已 push → `82d5ca2`）
+
+| 项 | 说明 |
+|----|------|
+| vault | **`folders_index_v1` / `pairs_index_v1` / `journal_index_v1`** ← `json/*.json`（2 文件夹、3 配对、3 日志） |
+| prefs | `welcomeAccepted`、`free_remaining_v1: 2`、`coin_balance: 25`、`streak_count_v1: 5`；**`preferencesKeyPrefix: "flutter."`** |
+| 金额惯例 | 与 Steepo/Passoo 批次标准一致：`coin_balance: 25`；`free_remaining_v1: 2`（免费档 3 次中已用 1 次，Profile 可展示剩余） |
+| 媒体 | `mock_label_serum.png` / `mock_label_brow.png` / `mock_label_lip.png`（ERROR BUILD 水印）→ journal `photoRelativePath` |
+| 脚本 | canonical `import_demo.py`（`{{FILE:}}`、`{{DAYS_AGO:N}}`、多模拟器 `--udid`） |
+| 标准命令 | `generate_media.py` → **`import_demo.py clear --udid <UDID>`** → **`import_demo.py import --udid <UDID>`** → **杀 App 冷启动** |
+| 验证 | `plutil -p …/test.duckegg.ios.plist \| rg flutter.(coin_balance\|free_remaining\|pairs_index)` |
+| audit | `python3 demo_mock/audit_demo_mock.py .` → OK |
+| 已测 UDID | `78E6A252-8692-423B-BFCC-FA9237C779CE`（iPhone 16 Plus 1，与 Steepo 同机） |
+| 沉淀 | `05-Flutter演示mock/SKILL.md` Pureio 行 |
+
+---
+
 ## Knitio B 面合包（2026-06-30，已 push → `55fb094`）
 
 | 项 | 说明 |
@@ -305,11 +356,23 @@ flutter run
 
 ---
 
+## Pureio B 面合包（2026-06-30，本地 → `aba1f68`）
+
+| 项 | 说明 |
+|----|------|
+| 路径 | `WanFaGuiYi/a_side_packages/Pureio/Pureio/` |
+| 分支 | `【LanLin_Web_Eva_Swift_A_Stage_1.1】/feature/ios_1.1.0_rename` |
+| 13 步 check | #9/#10/#12/#13 已修；#4–6 待业务核对 `powerrise.beer` / `pureiowls.onelink.me` |
+| 完整索引 | **`03_inbox/Pureio-20260630-B面合包索引.md`** |
+
+---
+
 ## 关联全局文档
 
 | 主题 | 位置 |
 |------|------|
 | Knitio B 面合包 | `03_inbox/Knitio-20260630-B面合包索引.md` |
+| Pureio B 面合包 | `03_inbox/Pureio-20260630-B面合包索引.md` |
 | 批次地图 / Phase / Git / 产A registry | `01_tech_common/cursor-ios-batch项目地图.md` §14 |
 | UI 布局踩坑 | `01_tech_common/Flutter-ui-layout-pitfalls.md` |
 | demo_mock checklist | `02_audit_risk/a面研发checklist/05-Flutter演示mock/SKILL.md` |
