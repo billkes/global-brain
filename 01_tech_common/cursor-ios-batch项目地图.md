@@ -7,7 +7,7 @@
 
 ## 1. 是什么
 
-Python + Cursor Agent 驱动的 **Flutter 马甲包批量生产**流水线：按 `tasks/{批次}/` 台账逐包跑 **Phase 1–9**，产出落在 `output/{日期}-{序号}-{批次}/`。
+Python + Cursor Agent 驱动的 **Flutter 马甲包批量生产**流水线：按 `tasks/{批次}/` 台账逐包跑 **Phase 1–10**，产出落在 `output/{日期}-{序号}-{批次}/`。
 
 唯一 CLI 入口：
 
@@ -29,7 +29,7 @@ python3 -m batch --task tasks/87-0629
 | `assets/` | 全局静态资源真源（含 `iap-products.json`、PrivacyInfo 模板） |
 | `batch/` | Python 流水线（orchestrator、pipeline、iap_catalog、dimension_ledger 等） |
 | `docs/` | 规范文档（跑批时会复制子集到 workspace） |
-| `prompts/flutter/` | Phase 1–9 Agent 提示词 |
+| `prompts/flutter/` | Phase 1–10 Agent 提示词 |
 | `project-commands/` | Cursor 命令说明（队列、命名、商品 Code、Git 手册） |
 | `data/` | 登记表、approved-names、approved-product-codes、contentpack-registry.json |
 | `config/config.yaml` | 运行时配置（如 agent_isolation） |
@@ -62,10 +62,11 @@ CSV 四维/协议/隐私/商品 Code 为空时跑批会报错，需先补齐。
 | 5 | AI 自审（Agent） |
 | 6 | 工程体检：`flutter pub get` + `flutter analyze` + a面 audit |
 | 7 | 测试员：`flutter test` + `tester-report.md`（结构化 gate） |
-| 8 | 录屏路线稿 `ROUTE_DEMO_PLAN.md` |
-| 9 | **成品配图**（Agent 读 `image_prompts.md`，最后一步，慢） |
+| 8 | **demo_mock 脚手架**（Script，tool_flutter 必需） |
+| 9 | 录屏路线稿 `ROUTE_DEMO_PLAN.md` |
+| 10 | **成品配图**（Agent 读 `image_prompts.md`，最后一步，慢） |
 
-断点：`.build-state.json`；**Phase 6 done 后 orchestrator 整包跳过**（已知：Phase 7/8/9 未完成也会被跳过，需 `--force` 或改 skip 条件）。流水线 **✅** 需 **Phase 9 done**；仅测通为 ⚠️。详见 `cursor-ios-batch断点续跑.md`。
+断点：`.build-state.json`（`phase1` … `phase10`）；**Phase 6 done 后 orchestrator 整包跳过**（已知：Phase 7+ 未完成也会被跳过，需 `--force`）。流水线 **✅** 需 **Phase 10 done**（tool 包且 Phase 4 过则 **Phase 8 亦需 done**）。旧 9 阶段断点文件续跑前建议 `--force` 重置（原 phase8/9 编号已变）。
 
 ---
 
@@ -76,6 +77,7 @@ CSV 四维/协议/隐私/商品 Code 为空时跑批会报错，需先补齐。
 - CSV「仓库地址」→ Codeup `linlin/{AppName}-Flutter.git`。
 - 手册：`project-commands/Git仓库操作命令.md`。
 - **远端不存在**时 `git push` 报「未知的仓库路径」→ 需在 Codeup 先建空仓库或改路径后再推。
+- **87-0630 四包**（Knitio / Passoo / Steepo / Pureio）：2026-06-30 已首次 push + 协议链接；索引见 `03_inbox/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md`。
 
 A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常：A-Crush 提交 `assets/` + `batch/`，各 Flutter 仓各推一次。
 
@@ -127,28 +129,25 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 
 ---
 
-## 10. 配图占位 → Phase 9 Agent 成品图
+## 10. 配图占位 → Phase 10 Agent 成品图
 
-工具包 **Phase 3** 写占位 PNG + `image_prompts.{md,json}`；**Phase 4–8 保持占位**，不在中间阶段换图。
+工具包 **Phase 3** 写占位 PNG + `image_prompts.{md,json}`；**Phase 4–9 保持占位**，不在中间阶段换图。
 
 | 阶段 | 配图行为 |
 |------|----------|
 | Phase 3 | 脚本写 PLACEHOLDER + manifest |
-| Phase 4–8 | 不拉图、不程序化替换 |
-| **Phase 9** | **Agent** 读 `image_prompts.md`，按 slot 生成 PNG 写回 manifest 路径 |
+| Phase 4–9 | 不拉图、不程序化替换 |
+| **Phase 10** | **Agent** 读 `image_prompts.md`，按 slot 生成 PNG 写回 manifest 路径 |
 
 | 组件 | 作用 |
 |------|------|
-| `prompts/flutter/phase9_asset_generator.txt` | Agent 配图 prompt |
-| `pipeline._phase9_asset_generator` | 批次最后一步（需 Phase 7 通过） |
+| `prompts/flutter/phase9_asset_generator.txt` | Phase 10 Agent 配图 prompt |
+| `pipeline._phase10_asset_generator` | 批次最后一步（需 Phase 7 通过） |
 | `batch/phase9_asset_gate.py` | gate：live 路径存在且 ≥5120B |
 | `python3 -m batch generate-assets <flutter_dir>` | **Cursor 多任务单包** — 只跑 Agent 配图 |
 | `python3 scripts/generate_image_prompts.py` | 同上（薄封装） |
-| `count_resource_stats` | 优先按 `image_prompts.json` 统计占位/成品 |
 
-**手动兜底（非流水线默认）：** `sync-assets`（程序化 render）、`fetch-assets`（Unsplash/Pexels，已移出 pipeline）。
-
-87-0630 四包 **不再** 自动处理 assets；新批次走 Phase 9 / `generate-assets`。
+**Phase 8 demo_mock**（tool_flutter）：`pipeline._phase8_demo_mock` 写入 `demo_mock/` 脚手架；模板 json 仍须按 Entity 手改后 `import_demo.py`（a面 checklist §05）。
 
 ---
 
@@ -164,11 +163,26 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 | A 面 checklist | `02_audit_risk/a面研发checklist/` |
 | 断点续跑 | `01_tech_common/cursor-ios-batch断点续跑.md` |
 | Phase 7 gate | 本文 §9 |
-| Phase 9 配图 | 本文 §10；a面 checklist `03-Flutter图片资源对齐` |
+| Phase 10 配图 | 本文 §10 |
+| 国内镜像 pub get 崩溃 | `01_tech_common/Flutter-pub-mirror-advisories-pitfall.md` |
 
 ---
 
-## 12. Agent 回写铁则
+## 12. 本地跑包踩坑（pub 镜像）
+
+`PUB_HOSTED_URL=https://pub.flutter-io.cn` 时，`flutter clean` 后 `pub get` 可能因 **advisories 缓存** 崩溃（`HostedSource._getAdvisories`）。  
+已验证修复：
+
+```bash
+rm -rf ~/.pub-cache/hosted/pub.flutter-io.cn/.cache/*-advisories.json
+flutter pub get
+```
+
+详见 `Flutter-pub-mirror-advisories-pitfall.md`（首案 Knitio，2026-06-30）。
+
+---
+
+## 13. Agent 回写铁则
 
 白名单项目任务结束时，Agent **必须**检查是否有可复用结论未写入 global-brain；Cursor 会话摘要 **不会**自动写入第二大脑。
 

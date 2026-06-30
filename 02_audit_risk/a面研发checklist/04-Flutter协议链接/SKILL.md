@@ -156,6 +156,7 @@ fix(legal): 配置隐私协议与用户协议在线链接
 | 欢迎页底部多余 Terms/Privacy 按钮 | 若与 Checkbox 富文本重复，按产品要求保留合规结构 |
 | 隐私与用户协议 OneDrive 短链相同 | 仅当用户明确提供相同链接时接受 |
 | 批次从本地 md 切在线（20260626 四包） | 删 `assets/legal/` + pubspec 声明；`*legal_urls*` 常量写 HTTPS；欢迎页/设置 **WebView `loadRequest`**；产品 `{应用全称}.md` 回填两条 URL（Nibioy / Annioo / Slidoo / Quotoo 已统一） |
+| 87-0630 四包协议回填（20260630） | Knitio→Google Docs；Passoo→docs.qq；Steepo→OneDrive 短链；Pureio→kdocs；常量路径见 `03_inbox/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md`；Steepo 常量在 `rised_asset_paths.dart` 非独立 `*legal_urls*` 文件 |
 
 ## 附加资源
 

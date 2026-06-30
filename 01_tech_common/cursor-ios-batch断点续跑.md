@@ -7,23 +7,26 @@
 
 ## 机制
 
-- 断点状态：各包 workspace 下 `.build-state.json`（**9 个 Phase**：`phase1` … `phase9`）。
+- 断点状态：各包 workspace 下 `.build-state.json`（**10 个 Phase**：`phase1` … `phase10`）。
 - 续跑目录：`output/{日期}-{序号}-{批次名}/`，菜单列出同批次已有目录。
-- **Phase 6 已完成**：orchestrator **整包跳过**（即使 Phase 7/8/9 未完成 — 已知限制）。
+- **Phase 6 已完成**：orchestrator **整包跳过**（即使 Phase 7+ 未完成 — 已知限制）。
 - Phase 未完成或 `failed`：pipeline 从对应 Phase 重试。
 - 强制重头：`cfg.force_rerun=True`，重置 `.build-state.json`。
+- **编号迁移**：2026-06 前旧断点若仅有 9 个 Phase，且 `phase8`=录屏、`phase9`=配图，续跑前请 **`--force` 重置**（现 phase8=demo_mock，phase9=录屏，phase10=配图）。
 
 ## 完成判定
 
 | 图标 | 含义 |
 |------|------|
-| ✅ | Phase 9 成品配图 done（且自审无 warn） |
-| ⚠️ | Phase 7 测通但 Phase 9 未完成 / 自审 warn / 仅体检通过 |
+| ✅ | Phase 10 成品配图 done（tool 包且 Phase 4 过则 Phase 8 demo_mock 亦 done；自审无 warn） |
+| ⚠️ | Phase 7 测通但 Phase 8/9/10 未完成 / 自审 warn / 仅体检通过 |
 | 🟡 / ❌ | 更早阶段未完成 |
 
-工具包 **Phase 4–8 不换图**；占位仅在 Phase 3 写入，**Phase 9 Agent** 或单独 `generate-assets` 生成成品 PNG。
+工具包 **Phase 4–9 不换图**；占位仅在 Phase 3 写入，**Phase 10 Agent** 或单独 `generate-assets` 生成成品 PNG。
 
-## 单独跑 Phase 9（Cursor 多任务）
+**Phase 8 demo_mock**（tool_flutter）：自动写入 `demo_mock/`；状态字段 `phase8`。
+
+## 单独跑 Phase 10 配图（Cursor 多任务）
 
 每包开一个 Agent，工作目录为 Flutter 项目根：
 

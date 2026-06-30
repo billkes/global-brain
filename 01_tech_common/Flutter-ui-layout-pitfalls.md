@@ -127,6 +127,23 @@
 | **校验** | 批次：`cursor-ios-batch/docs/Flutter常见陷阱.md` §1、`data/evolution/error-catalog.json` → `flutter_ui` |
 | **允许** | 静态 `Container` 可用 `shape: BoxShape.circle`（无 `borderRadius`） |
 
+## Tab Shell FAB 不在 bottomNavigationBar 上方（跨层级定位）
+
+> **高频、易误判、曾反复踩坑**（Knitio Stitch Loop 2026-06-30；同类 PageView + 自定义 segment bar 架构至少出现 3 次）。
+
+| 项 | 说明 |
+|----|------|
+| **现象** | FAB 悬在屏幕中下部，与底部导航栏之间有大段空白（约一张卡片高）；`Positioned(bottom: 16)` 已写仍无效；背景纹理铺满全屏，误以为「容器已经到底」 |
+| **误判** | ① 以为列表 `padding-bottom: 100` 是主因；② 以为 `MediaQuery.removePadding` / 去掉 SafeArea 即可；③ 在 **PageView 子页 Scaffold** 里用 `Stack + Positioned` 或自定义 `FloatingActionButtonLocation` 微调 inset |
+| **根因（层级）** | FAB 与底部导航 **不在同一 Scaffold 布局系统**：<br>`Column → Expanded → Stack → Positioned(FAB)` 与 `Column → SafeArea(segmentBar)` 是兄弟节点。Flutter **不会**自动把前者 FAB 贴到后者导航上方。<br>外层 `Stack` 背景（grain/纹理）**全屏铺底**，透明 Tab 页透出背景，造成「内容区已到底」的假象；实际 FAB 的参考系可能是 **PageView 子页/内容高度**，而非 segment bar 顶边。 |
+| **伴随现象** | 列表条目少时，文档流在 FAB 附近「结束」，下方仍是可滚动/可透视的空白——这是 **短内容 + 满高 viewport** 的正常留白，与 FAB–导航间距问题是两回事。 |
+| **错误修法（无效或反复）** | Tab 内 `Scaffold.floatingActionButton`；`Expanded` 内 `Stack` + `Positioned(bottom: N)`；仅改 `FloatingActionButtonLocation.getOffset`；只减列表 bottom padding |
+| **正确修法** | **Shell 层单一 `Scaffold`**，三件套同屏：<br>`body: PageView(...)`<br>`bottomNavigationBar: segmentBar`（或 `NavigationBar`）<br>`floatingActionButton: 条件 FAB`<br>`floatingActionButtonLocation: FloatingActionButtonLocation.endFloat`（默认）<br>Flutter `_ScaffoldLayout` 会把 FAB **自动抬到 bottomNavigationBar 之上**（标准 margin ~16）。 |
+| **结构示意** | ✅ `Scaffold(body, bottomNavigationBar, floatingActionButton)`<br>❌ `Column(Expanded(Stack(PageView, Positioned FAB)), segmentBar)` |
+| **排查清单** | 1. FAB 与 nav 是否同一个 `Scaffold`？<br>2. FAB 是否仍在 `PageView` 某一子页内？<br>3. 是否有多层 `Scaffold` 嵌套导致 body 高度被压缩？<br>4. 空白是 **FAB↔nav** 还是 **最后一条列表↔FAB**？（后者短列表正常，加 `SliverFillRemaining` 仅影响滚动观感）<br>5. 改 Shell 结构后须 **Hot Restart**，非 Hot Reload |
+| **适用** | Story / PageView + 自定义底部 segment bar + Tab 级 FAB（Knitio `YsMainShellLk`、同类工具包 Tab 架构） |
+| **案例** | `Knitio-Flutter` `ys_main_shell_lk.dart`：`Observer → Scaffold(body: PageView, bottomNavigationBar: _YsStorySegmentBarLk, floatingActionButton: YsStitchAddPatternFabLk)` |
+
 ## 关联
 
 - Dialog TextField 退场：`02_audit_risk/a面研发checklist/06-Flutter对话框输入框/SKILL.md`

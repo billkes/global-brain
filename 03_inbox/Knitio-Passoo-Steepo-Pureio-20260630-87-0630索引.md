@@ -1,0 +1,112 @@
+# Knitio / Passoo / Steepo / Pureio 批次索引（87-0630）
+
+> 产出目录：`A-Crush/cursor-ios-batch/output/20260629-001-87-0630/`  
+> 任务台账：`tasks/87-0630/`  
+> 远端：Codeup `linlin/{AppName}-Flutter.git`（HTTPS）
+
+---
+
+## 批次快照
+
+| 应用 | 全称 | 状态管理 | 架构 | 首个商品Code | 编程风格 |
+|------|------|----------|------|--------------|----------|
+| Knitio | Knitio - Soft & Loop | MobX | MVC | Yarn00 | 英国人 |
+| Passoo | Passoo - Ready & Visa | GETX | VIPER | Visa00 | 英国人 |
+| Steepo | Steepo - Calm & Pour | Bloc | VIPER | Steep00 | 英国人 |
+| Pureio | Pureio - Fine & Pair | MobX | VIPER | Pair00 | 中国人 |
+
+---
+
+## Git 提交记录
+
+### 首次导入（2026-06-30）
+
+| 仓库 | Commit | 说明 |
+|------|--------|------|
+| Knitio-Flutter | `afba78d` | Initial commit: batch Flutter app |
+| Passoo-Flutter | `66ef030` | 同上 |
+| Steepo-Flutter | `2c96c57` | 同上 |
+| Pureio-Flutter | `c22fc89` | 同上 |
+
+操作要点：仓库根 `output/.../{App}-Flutter/`；根目录 `.gitignore` 来自 `assets/忽略文件模版.md` + 忽略 `build/`（Phase 7 日志）；`master` 分支 HTTPS 推送。
+
+### 协议链接（2026-06-30）
+
+| 仓库 | Commit | 说明 |
+|------|--------|------|
+| Knitio-Flutter | `859b9c2` | fix(legal): 配置隐私协议与用户协议在线链接 |
+| Passoo-Flutter | `67d25b0` | 同上 |
+| Steepo-Flutter | `11879c8` | 同上 |
+| Pureio-Flutter | `028cf36` | 同上 |
+
+---
+
+## 协议链接（隐私 → 用户协议）
+
+| 应用 | 隐私协议 | 用户协议 | 托管 |
+|------|----------|----------|------|
+| Knitio | `https://docs.google.com/document/d/13pH0wkEI7g_Ess3bXJo9EWDdArSFeKvYk4ATO5EzfP0/view` | `https://docs.google.com/document/d/1HMBZh1TVIgvN0jOebmmCpaMFj4aZshRkh6IIGTbWZEc/view` | Google Docs |
+| Passoo | `https://docs.qq.com/doc/DQ1N1eFB6YnNMcWdO` | `https://docs.qq.com/doc/DQ2R1TGpqcGtHU1px` | 腾讯文档 |
+| Steepo | `https://1drv.ms/w/c/7d8ba11f366a0477/IQC0J8y3NQqESpB_LAQgVKtbAbsRK_u6SnVasdJAZ6sy_HM` | `https://1drv.ms/w/c/7d8ba11f366a0477/IQDl6GC8bZplQpbKuuJn0zb0AW6APW2IEHy0NO5JHQzV0PU` | OneDrive 短链 |
+| Pureio | `https://www.kdocs.cn/l/crBW81ILTFZu` | `https://www.kdocs.cn/l/cb4JRNGG5O50` | 金山文档 |
+
+### 代码常量路径（欢迎页 + Profile 共用）
+
+| 应用 | 文件 | 字段 |
+|------|------|------|
+| Knitio | `lib/ysklk_knitio/ysklk_skin/ys_legal_urls_lk.dart` | `ysPrivacyUrlLk` / `ysTermsUrlLk` |
+| Passoo | `lib/wnpau_passoo/wnpau_skin/wnpau_wn_legal_urls.dart` | `privacywnUrl` / `termswnUrl` |
+| Steepo | `lib/rised_steepo/rised_helper/rised_asset_paths.dart` | `RisedLegalUrls.risedPrivacyUrl` / `risedTermsUrl` |
+| Pureio | `lib/pwku_pureio/pwku_spark_gate/pwku_mod_entities/pwku_app_wku_config.dart` | `privacywkuUrl` / `termswkuUrl` |
+
+产品文档 `{应用全称}.md` 同级两行 `Privacy Agreement` / `User Agreement` 已回填；`产品文档规范.md` 仍为模板占位，勿改。
+
+---
+
+## 流水线状态（对话时）
+
+| 项 | 说明 |
+|----|------|
+| Phase 6 | 四包 ✅（a_side audit 语义等价已修，见项目地图 §8） |
+| Phase 7 | 四包 `flutter test` 全绿；gate 误杀已修（项目地图 §9） |
+| Phase 9 | 配图 Agent 步；本索引未记录 Phase 9 完成态 |
+| Git | 脚本不自动 init/push；见 `project-commands/Git仓库操作命令.md` |
+
+---
+
+## 本地跑包（Knitio，2026-06-30）
+
+| 项 | 说明 |
+|----|------|
+| 环境 | Flutter 3.24.5 / Dart 3.5.4；`PUB_HOSTED_URL=https://pub.flutter-io.cn` |
+| 现象 | `flutter clean` 后 `flutter run` → `pub get` 崩于 `HostedSource._getAdvisories` |
+| 修复 | 清镜像 advisories 缓存 → `flutter pub get` → `flutter run` ✅ |
+| 沉淀 | `01_tech_common/Flutter-pub-mirror-advisories-pitfall.md` |
+
+```bash
+rm -rf ~/.pub-cache/hosted/pub.flutter-io.cn/.cache/*-advisories.json
+flutter pub get
+flutter run
+```
+
+---
+
+## Knitio UI 修正（2026-06-30，未 push）
+
+| 项 | 说明 |
+|----|------|
+| Tab Shell FAB 位置 | Stitch Loop「+」FAB 悬在中部、距 segment bar 一大段空白 |
+| 根因 | FAB 与 bottom nav **跨层级**（`Column/Expanded/Stack/Positioned` vs segment 兄弟节点），非同一 `Scaffold` |
+| 修复 | `YsMainShellLk` 改为 `Scaffold(body: PageView, bottomNavigationBar, floatingActionButton)` |
+| 沉淀 | **`01_tech_common/Flutter-ui-layout-pitfalls.md` →「Tab Shell FAB 不在 bottomNavigationBar 上方」** |
+
+---
+
+## 关联全局文档
+
+| 主题 | 位置 |
+|------|------|
+| 批次地图 / Phase / Git | `01_tech_common/cursor-ios-batch项目地图.md` |
+| 协议链接 checklist | `02_audit_risk/a面研发checklist/04-Flutter协议链接/SKILL.md` |
+| Git 手册 | `cursor-ios-batch/project-commands/Git仓库操作命令.md` |
+| 对话沉淀 | `03_inbox/cursor-ios-batch对话沉淀-20260629.md` |

@@ -13,7 +13,7 @@
 | Annioo | A07649 | Year00（原 Bloom00） | ✅ 完成 |
 | Slidoo | A02287 | Slope00 | ✅ 完成 |
 | Quotoo | A02634 | Quote00（原 Reselio/Tier00） | ✅ 完成 |
-| Knitio / Passoo / Steepo / Pureio | — | — | ❌ Phase 1 未完成 |
+| Knitio / Passoo / Steepo / Pureio | 87-0630 | Yarn00 / Visa00 / Steep00 / Pair00 | ✅ 见 `Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md` |
 
 产出目录：`output/20260626-001-87-0629/`。
 
@@ -30,7 +30,8 @@
 
 ## 待办（inbox）
 
-- [ ] 87-0629 未完成 4 包：断点续跑或单包 `--name` 重跑 Phase 1
+- [x] 87-0630 四包（Knitio / Passoo / Steepo / Pureio）：Git 首次提交 + 协议链接（2026-06-30）
+- [x] Knitio 本地 `flutter run`：国内镜像 advisories 缓存 → `Flutter-pub-mirror-advisories-pitfall.md`（2026-06-30）
 - [ ] `03_inbox/` 本文件整理后：合并进项目地图或删除重复段落
 - 评估是否将「内购档位维护」链到 `02_audit_risk/a面研发checklist/07-Flutter内购loading`
 - [x] Phase 6 批次日志 + 行级时间戳（2026-06-29，项目地图 §7）
@@ -38,16 +39,21 @@
 
 ---
 
-## 87-0630 批次（2026-06-29 晚）
+## 87-0630 批次（2026-06-29 晚 → 2026-06-30 收尾）
 
-产出：`output/20260629-001-87-0630/`。
+产出：`output/20260629-001-87-0630/`。  
+**完整索引**：`03_inbox/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md`
 
-| 应用 | 结果 | 说明 |
-|------|------|------|
-| Knitio | Phase 6 ✅ / Phase 7 ❌ | flutter test 未过 |
-| Passoo / Steepo / Pureio | Phase 6 ❌（已修 audit） | regex 误杀，实现正确 |
+| 应用 | 流水线 | Git / 协议 |
+|------|--------|------------|
+| Knitio | Phase 6/7 ✅（audit + phase7 gate 已修） | 首次 `afba78d`；协议 `859b9c2` |
+| Passoo | 同上 | 首次 `66ef030`；协议 `67d25b0` |
+| Steepo | 同上 | 首次 `2c96c57`；协议 `11879c8` |
+| Pureio | 同上 | 首次 `c22fc89`；协议 `028cf36` |
 
-已修复 `scripts/a_side/` 三脚本并同步 global-brain 06/08/09。
+已修复 `scripts/a_side/` 三脚本并同步 global-brain 06/08/09；四仓 Codeup 首次 push + 协议链接已推 master。
+
+**Knitio 本地跑包（2026-06-30）**：`PUB_HOSTED_URL=pub.flutter-io.cn` + `flutter clean` 后 `pub get` 崩于 advisories 缓存；清 `~/.pub-cache/hosted/pub.flutter-io.cn/.cache/*-advisories.json` 后恢复正常。见 `01_tech_common/Flutter-pub-mirror-advisories-pitfall.md`。
 
 ---
 
@@ -64,6 +70,7 @@
 - **`03_inbox/Nibioy-20260629-B面合包索引.md`** — Nibioy B 面 13 步 check + #9/#10/#12/#13 修复（2026-06-29）
 - **`03_inbox/Slidoo-20260629-B面合包索引.md`** — Slidoo B 面 13 步 check + #10/#12/#13 + LazyMapSequence 崩溃（2026-06-29）
 - **`03_inbox/Quotoo-20260629-B面合包索引.md`** — Quotoo B 面 13 步 check + 域名核对 + #9/#10/#12/#13 修复（2026-06-29）
+- **`03_inbox/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md`** — 87-0630 四包 Git + 协议链接（2026-06-30）
 
 ---
 
@@ -108,7 +115,3 @@
 - 13 步 check：`4–6` 已核对 `peakrisejuice.xyz` / `quotoojwx.onelink.me`；`9`/`10`/`12`/`13` 已修。
 - 关键沉淀：加密域名用 `bb8d5ab` KoData git 基线；`flCloseSlowPresetTierYk` 无条件 ATT；`FlExportMemoState` frame==8 内层重复 `包名`。
 - 索引：**`03_inbox/Quotoo-20260629-B面合包索引.md`**（Quotoo 仓 `9151cb7`…`c97405d`）。
-
----
-
-## 关联全局文档
