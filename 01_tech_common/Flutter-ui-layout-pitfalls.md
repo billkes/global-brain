@@ -153,6 +153,24 @@
 | **修复** | 改紧凑布局：chip + **pattern 标题**（最多 2 行）+ 日期；减小 finished  tile padding；勿用大号 display 字 |
 | **案例** | Knitio `ys_shelf_home_lk.dart` `_ysBentoTileLk`（commit `34de778`） |
 
+## Boot Splash 品牌块居中
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Splash chips + 品牌标题/副标题视觉偏左或偏上，非屏幕正中 |
+| **根因** | 使用 `Column` / `Stack` + `Positioned` 但未对品牌区 `Center`；文案缺 `textAlign` |
+| **修复** | chips + 品牌块外包 **`Center`**；标题/副标题 **`textAlign: TextAlign.center`** |
+| **案例** | Passoo `wnpau_wn_splash_layer.dart`（2026-06-30） |
+
+## Bottom sheet 列表对比度不足（Compare 选案等）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Modal bottom sheet 副标题、占位行、进度条、主按钮在浅色底上几乎看不清 |
+| **根因** | 统一用 `outline` 低 alpha 或未给 placeholder 底色 |
+| **修复** | 副标题略提亮；列表 tile 加 **subtitle**；进度条 track/value 对比加强；渐变按钮用 **primary/onPrimary** 而非浅 tint |
+| **案例** | Passoo `wnpau_wn_rack_sheets.dart` Compare cases picker |
+
 ## Boot Splash 勿写死深色（与 ThemeMode.system 统一）
 
 | 项 | 说明 |

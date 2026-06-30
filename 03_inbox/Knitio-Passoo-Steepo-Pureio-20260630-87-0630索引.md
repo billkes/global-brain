@@ -47,6 +47,7 @@
 | Knitio-Flutter | `5fac6d4` | chore(demo): demo_mock 脚手架 |
 | Knitio-Flutter | `34de778` | feat(ui): 导出/录音弹窗、Shelf 溢出、Splash 随系统主题 |
 | Knitio-Flutter | `f0f6c18` | feat(demo_mock): 截图文案 + ERROR BUILD 占位 WIP 图 |
+| **Passoo-Flutter** | **`a1c5b5a`** | **fix(iap): StoreKit 无超时 + Obx；导出四布局/Compare 导出/demo_mock/Splash + 测试** |
 
 | A-Crush | Commit | 说明 |
 |---------|--------|------|
@@ -126,6 +127,21 @@ flutter run
 
 ---
 
+## Passoo A 面修复（2026-06-30，已 push → `a1c5b5a`）
+
+> **完整索引**：`03_inbox/Passoo-20260630-A面修复索引.md`
+
+| 类别 | 要点 |
+|------|------|
+| Export Studio | 四 layout **结构差异化**；Embassy 仅顶 decor band，防 overflow |
+| Compare | 选案 sheet 对比度；Share → **Export to Photos**（RepaintBoundary + Gal） |
+| Splash | 品牌区 `Center` + `textAlign` |
+| demo_mock | `flutter.` prefs 前缀 + canonical `import_demo.py`（见下节） |
+| IAP | 删 `.timeout()`；Coin Store **`Obx`** 绑 `purchaseInProgress`；沙盒可暂用 `311400` 测 SKU |
+| 测试 | 全量 **42/42**；export 4×3 尺寸 |
+
+---
+
 ## Passoo demo_mock（2026-06-30）
 
 | 项 | 说明 |
@@ -166,6 +182,7 @@ flutter run
 | 批次地图 / Phase / Git / 产A registry | `01_tech_common/cursor-ios-batch项目地图.md` §14 |
 | UI 布局踩坑 | `01_tech_common/Flutter-ui-layout-pitfalls.md` |
 | demo_mock checklist | `02_audit_risk/a面研发checklist/05-Flutter演示mock/SKILL.md` |
+| Passoo A 面全量修复 | `03_inbox/Passoo-20260630-A面修复索引.md` |
 | 协议链接 checklist | `02_audit_risk/a面研发checklist/04-Flutter协议链接/SKILL.md` |
 | B 面 13 步 checklist | `02_audit_risk/b面合并checklist/SKILL.md` |
 | Git 手册 | `cursor-ios-batch/project-commands/Git仓库操作命令.md` |

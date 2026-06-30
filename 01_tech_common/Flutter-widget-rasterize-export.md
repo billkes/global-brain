@@ -28,7 +28,26 @@
 | 文字区用 opaque 灰块 `Container` 衬底 | 遮住模板空白区背景；改用透明或半透明 scrim |
 | 预览与导出各写一套 `_buildPreview` / `_buildExport` |  inevitable drift；合并为一个 builder |
 
+## 多布局导出卡片须结构差异化
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Export Studio 四种 layout 仅换边框/装饰，预览几乎一样；审核/演示认为无差异化 |
+| **根因** | 同一 Column 结构 + 换色/贴图 |
+| **修复** | 每 layout **独立 widget 结构**（如 checklist 竖条 / timeline 横条 / 双列 / stamp grid）；decor 勿 **全卡 bleed**（Embassy 类仅顶 band） |
+| **验收** | widget test 覆盖 **每 layout × 多手机宽**，断言无 overflow |
+| **案例** | Passoo `wnpau_wn_desk_export_layer.dart` + `summary_card_export_studio_test.dart` |
+
+## Compare 摘要离屏导出（RepaintBoundary + Gal）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Compare 页「Share」需导出对比图为相册，clipboard 不符合产品 |
+| **修复** | 摘要卡包 **`RepaintBoundary`** → `toImage(pixelRatio: 3)` → **`Gal.putImageBytes`**；按钮文案改为 Export to Photos |
+| **适用** | Side-by-side 对比、统计摘要类导出（Passoo Compare View） |
+
 ## 关联
 
 - A 面 checklist #03 占位图替换：`02_audit_risk/a面研发checklist/03-Flutter图片资源对齐/SKILL.md`
 - 批次索引：`03_inbox/Nibioy-20260626批次修复索引.md`
+- Passoo 全量修复：`03_inbox/Passoo-20260630-A面修复索引.md`

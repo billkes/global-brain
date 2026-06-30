@@ -29,6 +29,26 @@
 | **修复** | `Stack` + **`ModalBarrier`** + `CircularProgressIndicator`；`purchaseInProgress` false 或 catch 取消后移除 |
 | **适用** | 所有内购页 |
 
+## GetX：purchaseInProgress 必须用 Obx
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 用户取消 Apple 支付或 duplicate 后，Buy 按钮仍 disabled；刷新仍可点 |
+| **根因** | GetX `RxBool` 在 `build()` 里直读 `.value`，**未包 `Obx`**，状态变 UI 不 rebuild |
+| **修复** | 商品列表 / 刷新按钮用 **`Obx(() => … _iap.purchaseInProgress.value …)`**；支付中 `onPressed: null` |
+| **适用** | GETX 批次内购页（Passoo `WnpauWnCoinStoreLayer`，2026-06-30） |
+
+## 禁止 App 侧 StoreKit 超时（Future.timeout / Timer）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 真机支付慢或 Ask to Buy 时，2s 后 loader 消失、按钮恢复，但 Store 交易仍在进行 → 重复下单 / 到账丢失风险 |
+| **根因** | Agent 为满足「loading 不能卡死」给 `queryProductDetails` / `buyConsumable` 加 **`.timeout()`** |
+| **修复** | **删除**全部 `Timer`、`Future.timeout`、Watchdog；query 用 `try/catch/finally`；支付 loading **只等 `purchaseStream` 终态** |
+| **自检** | 内购 Dart 文件搜索：`.timeout(`、`Timer(`、`took too long` — 出现即违规 |
+| **规范** | 各包 `ios-iap-page-schemes.md`；A 面 #07 SKILL |
+| **案例** | Passoo `WnpauWnPurchaseHelperPresenter.buyProductwn` 曾 `.timeout(2s)`，已移除（`a1c5b5a`） |
+
 ## storekit2_purchase_cancelled
 
 | 项 | 说明 |
