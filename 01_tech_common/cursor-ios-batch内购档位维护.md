@@ -74,3 +74,21 @@ Phase 3 静态校验：`lib/**/*.dart` 须包含 catalog 全部 productId。
 ## 6. App Store Connect
 
 每包在 ASC 需配置 **20 个消耗型** productId，与 `iap-catalog.generated.md` 完全一致；增档后需新建 **xx17–xx19**（相对旧 17 档包）。
+
+---
+
+## 7. 沙盒 / 联调：Dart 硬编码 catalog（已产包例外）
+
+跑批默认：**JSON 真源 → 拷贝 assets → Phase 3 校验 Dart 含全部 productId**。
+
+若开发者明确要求「**方便改 ID 测商品**、**App 不读 JSON**」：
+
+| 项 | 做法 |
+|----|------|
+| **真源（运行时）** | `lib/**/**/*iap*catalog*.dart` 或 `*preset_gate*.dart` 内 **const 列表**，每档 `productId` 字面量 |
+| **Presenter** | 同步 `_loadLocalCatalog()`，禁止 `rootBundle` + `jsonDecode` |
+| **pubspec** | 移除 `assets/iap-products.json`（若 App 不再读） |
+| **仍保留** | 根 `iap-products.json`、`iap-catalog.generated.md` — batch 文档 / ASC 对照 / 已产包价表同步 |
+| **上架前** | Dart 20 档 ID **必须**与 ASC、`iap-catalog.generated.md` 一致；测试用临时 ID（如 `311400`）须改回 |
+| **沉淀** | `01_tech_common/Flutter-iap-storekit-pitfalls.md` §沙盒测 SKU |
+| **案例** | Steepo `rised_iap_catalog.dart`（87-0630）；Passoo `wnpau_wn_country_preset_gate.dart` |

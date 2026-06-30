@@ -56,6 +56,15 @@
 | **修复** | 点日期仅刷新当日列表 / 摘要，**不自动打开**任一 entry 编辑；用户显式点条目再进详情 |
 | **适用** | 日记 / 热力图类「多条/天」场景（Annioo Warm Pad） |
 
+## Steepo 空态：插图 + 文案 + CTA
+
+| 项 | 说明 |
+|----|------|
+| **模式** | `RisedEmptyShelfTile` = 插图 + title + subtitle + **主按钮** + 可选 secondary/tertiary 链接 |
+| **资源** | 未解锁 → `empty_rrp_state_mark_bf.png`；premium → `rised_void_shelf_premium_mwq.png`（勿回退 `Icons.inventory_2`） |
+| **溢出** | 内容包 `SingleChildScrollView` + `ClampingScrollPhysics`（对齐工具包 §13） |
+| **案例** | Steepo Pour Desk / Steep Atlas 空态（2026-06-30） |
+
 ## Theme pack 换肤须 ColorScheme + 独立 export 边框图
 
 | 项 | 说明 |
@@ -160,7 +169,16 @@
 | **现象** | Splash chips + 品牌标题/副标题视觉偏左或偏上，非屏幕正中 |
 | **根因** | 使用 `Column` / `Stack` + `Positioned` 但未对品牌区 `Center`；文案缺 `textAlign` |
 | **修复** | chips + 品牌块外包 **`Center`**；标题/副标题 **`textAlign: TextAlign.center`** |
-| **案例** | Passoo `wnpau_wn_splash_layer.dart`（2026-06-30） |
+| **案例** | Passoo `wnpau_wn_splash_layer.dart`（2026-06-30）；Steepo `rised_splash_layer.dart`（2026-06-30） |
+
+## Boot Splash hero 方图硬边 + 上下留白
+
+| 项 | 说明 |
+|----|------|
+| **现象** | hero 等比 `contain` 浮在背景中央，上下大片死区；chip 贴左上角；标题叠在图上难读 |
+| **根因** | hero 未进卡片容器；chip 用 `Align(topLeft)`；品牌文案与 hero 未垂直分区 |
+| **修复** | hero 进 **圆角卡片 + 阴影 + 底渐变 scrim**；chip/字标/副标题 **居中 Column**；背景加 **grain + 暖色光晕**；字标可用 `ShaderMask` 渐变 |
+| **案例** | Steepo `rised_splash_layer.dart`（2026-06-30） |
 
 ## Bottom sheet 列表对比度不足（Compare 选案等）
 
@@ -179,6 +197,67 @@
 | **根因** | `YsBootFlowLk` 背景/字标写死 `#0A0E1A` / `Colors.white` 渐变，未读 `Theme.of(context)` |
 | **修复** | 背景用 `colorScheme.surface → primaryContainer` 渐变；字标 `onSurface → primary`；副标题 `outline` |
 | **案例** | Knitio `ys_neon_theme_lk.dart` `ysSplashGradientLk` / `ysWordmarkGradientLk` + `ys_boot_flow_lk.dart` |
+
+## Tab 页 hero 图溢出到屏幕角（Positioned 负偏移）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 每个 Tab 页左上角/右上角出现独立小方图，像异常浮层，遮挡状态栏 |
+| **根因** | ① hero 用 `Stack` + `Positioned(left/right: -20)` 且占位 PNG 带 opaque 底；② 小图贴角无裁剪 |
+| **修复** | 抽 **`RisedTabHeroBand`**：紧凑单行（装饰 **52×40 固定槽** + 标题 Row）；**`RisedIsoHeroGraphic`** 程序化等距装饰（勿用错误占位 PNG）；**`SafeArea(top)`** 非沉浸状态栏；`ClipRect` + `FittedBox` 防文案叠图 |
+| **案例** | Steepo `rised_tab_hero_band.dart` / `rised_iso_hero_graphic.dart`（2026-06-30） |
+
+## Steepo 导出摘要卡视觉不足
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Export Preview 卡片像表单堆叠，水印贴照片角、层次弱 |
+| **修复** | 抽 **`RisedExportSummaryCard`**：茶类渐变顶栏 + 居中金 **`X/10`** + flavor 引用块 + 1:1 叶照 + 右下 **35° STEEPO 印章**；预览页 Barlow 标题 + 渐变 Save |
+| **WYSIWYG** | **`RepaintBoundary` 只包 card widget**（勿包 FittedBox 缩放层）；`toImage(pixelRatio: 3)` → `Gal.putImage` |
+| **叶照** | `initState` 预 resolve 路径；**加载完成前禁用 Save**，避免导出缺图 |
+| **案例** | Steepo `rised_export_preview_layer.dart`（2026-06-30） |
+
+## Steepo 趋势图柱在固定高度 Column 溢出
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Steep Atlas / Compare recap：`RenderFlex overflowed by ~2–21px on the bottom` |
+| **根因** | 柱顶分数 `Text` + `SizedBox` + `Container(height: score×18)` 总和 **超过** 外层 `SizedBox(height: 112)` |
+| **修复** | 柱高 **`clamp(18~90)`** 且系数约 **`score×17`**；或略增容器高；**勿**在柱 Column 再叠 trophy 图标占高 |
+| **验收** | `risedPumpAtAllPhoneSizes` + `takeException() isNull` |
+| **案例** | `rised_steep_atlas_layer.dart`、`rised_session_detail_layer.dart` Compare recap（2026-06-30） |
+
+## Compare 双列窄宽 metric Row 溢出
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 两列 `Expanded` 对比卡宽约 115px 时，`Temp · 100°C` 一行 **横向溢出 50px+** |
+| **修复** | metric 改 **Column**：上行 icon+label，下行 value；茶名 **`maxLines:1`**；VS 圆 **`32×32`** |
+| **案例** | Steepo `RisedScoreCompareLayer` / `_RisedCompareMetricRow`（2026-06-30） |
+
+## 表单保存后 pop 须 await Bloc 异步 upsert
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Save 后立刻 `Navigator.pop`，回到列表 **仍空态**；widget test 找不到 Recent brews |
+| **根因** | `Bloc.add(UpsertEvent)` 异步写 prefs + reload，pop 早于 `emit` |
+| **修复** | `add` 后 **`await bloc.stream.firstWhere`**（匹配 `sessionId` + `updatedAt`）再 snack + pop |
+| **导航** | Pack Detail **Apply** 用 `pushReplacement` → Save pop 回到 **Preset Packs**，非 Detail |
+| **导出** | 保存 pop 后从 Pour Desk **Recent brews** 再进 Edit → Export |
+| **案例** | Steepo `rised_brew_sheet_layer.dart` `_risedSave`（2026-06-30） |
+
+## Steepo A 面 Tab 内页美化模式（批次 87-0630）
+
+| 页 | 要点 |
+|----|------|
+| Gem Store | 余额渐变卡、Regular 网格、Limited Promo 内嵌 DEAL 角标 + `FittedBox` 防溢出 |
+| Brew Sheet | 分区黄线标题、茶类色芯片、渐变 Save |
+| Preset Packs | 分组吸顶、真实头图行卡 |
+| Filter Sheet | 茶类色芯片网格 + 渐变 Apply |
+| Quiet Shelf | 余额卡；**勿** hero 右上角装饰图；`SafeArea(top)` |
+| Premium Unlock | Hero 预览卡 + 特性列表；**临时代码** `kDebugMode` + `risedDebugUnlockPremium()` |
+| Pour Desk / Atlas | 渐变 CTA、头图 preset 条、Atlas 统计卡 + 圆角柱图、会话行卡 |
+| Session Detail / Compare / Export / Voice | 分区卡片、VS 对比、WYSIWYG 导出卡、录音 sheet 光晕麦 |
 
 ## 关联
 

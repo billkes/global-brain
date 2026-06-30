@@ -49,6 +49,24 @@
 | Knitio-Flutter | `f0f6c18` | feat(demo_mock): 截图文案 + ERROR BUILD 占位 WIP 图 |
 | **Passoo-Flutter** | **`a1c5b5a`** | **fix(iap): StoreKit 无超时 + Obx；导出四布局/Compare 导出/demo_mock/Splash + 测试** |
 
+### Steepo A 面修复 + demo_mock（2026-06-30，已 push → `810bcfb`）
+
+| Commit | 说明 |
+|--------|------|
+| `2cf5b64` | fix(legal): WKWebView 3.17.0 + 延迟 load |
+| `123ea07` | feat(ui): Splash / Welcome 美化 |
+| `ef6e0ca` | feat(ui): 空态插图 + 文案 + CTA |
+| `5e3fc73` | fix(ui): Tab Hero 紧凑头 + 等距装饰 |
+| `d046c58` | feat(ui): Brew / Pack / Store / Premium 流程 |
+| `c3dbcaf` | feat(ui): 导出摘要卡印章 layout |
+| `643725f` | feat(ui): Session Detail hero + 分组 |
+| `de4f41b` | feat(ui): Voice note sheet |
+| `7e5297b` | fix(flow): Save 后 await bloc 再 pop |
+| `65859c1` | fix(ui): Atlas 统计块 / 趋势条 |
+| **`810bcfb`** | **chore(demo): brew_sessions_v1 + 3×叶图 + canonical import_demo** |
+
+远端：`https://codeup.aliyun.com/.../Steepo-Flutter.git` `master` 已与本地同步（`5093b4c..810bcfb`）。
+
 | A-Crush | Commit | 说明 |
 |---------|--------|------|
 | A-Crush | `46e49aa` | feat(batch): demo_mock import/scaffold（flutter 前缀、日期占位） |
@@ -90,20 +108,133 @@
 
 ---
 
-## 本地跑包（Knitio，2026-06-30）
+## 本地跑包
+
+### Knitio（2026-06-30）— pub get 阶段 advisories 崩
 
 | 项 | 说明 |
 |----|------|
 | 环境 | Flutter 3.24.5 / Dart 3.5.4；`PUB_HOSTED_URL=https://pub.flutter-io.cn` |
 | 现象 | `flutter clean` 后 `flutter run` → `pub get` 崩于 `HostedSource._getAdvisories` |
 | 修复 | 清镜像 advisories 缓存 → `flutter pub get` → `flutter run` ✅ |
-| 沉淀 | `01_tech_common/Flutter-pub-mirror-advisories-pitfall.md` |
+| 沉淀 | `01_tech_common/Flutter-pub-mirror-advisories-pitfall.md` §A |
 
 ```bash
 rm -rf ~/.pub-cache/hosted/pub.flutter-io.cn/.cache/*-advisories.json
 flutter pub get
 flutter run
 ```
+
+### Steepo（2026-06-30）— Xcode 编译期 pub-cache 缺包
+
+| 项 | 说明 |
+|----|------|
+| 路径 | `Steepo-Flutter/Steepo/`（含 `pubspec.yaml` 的工程根） |
+| 现象 | `pod install` 成功；Xcode build 报 `equatable-2.0.8/lib/equatable.dart` No such file |
+| 根因 | `pubspec.lock` 已锁 2.0.8，本地 `~/.pub-cache` 未下载该包 |
+| 修复 | 工程根 `flutter pub get` → `flutter build ios --simulator --no-codesign` ✅ |
+| 沉淀 | `01_tech_common/Flutter-pub-mirror-advisories-pitfall.md` §B |
+
+```bash
+cd Steepo
+flutter pub get
+flutter run
+```
+
+### Steepo Splash 美化（2026-06-30）
+
+| 项 | 说明 |
+|----|------|
+| 文件 | `lib/rised_steepo/rised_prism_flow/rised_splash_layer.dart` |
+| 问题 | hero 方图硬边、chip 左上角、上下留白、标题叠图；**浅色系统仍显示深蓝 Splash** |
+| 修复 | 居中 Column + 圆角 hero 卡片 + grain/光晕 + 渐变字标；**浅色用 surface→primaryContainer 渐变 + onSurface 字标** |
+| 沉淀 | `01_tech_common/Flutter-ui-layout-pitfalls.md` §Boot Splash hero |
+
+### Steepo 协议 WebView 闪退（2026-06-30）
+
+| 项 | 说明 |
+|----|------|
+| 现象 | Welcome 点 Terms/Privacy → `didReceiveAuthenticationChallenge` pigeon Fatal error，Lost connection |
+| 根因 | ① `webview_flutter_wkwebview` 3.18+ 认证挑战 pigeon 回归；② `loadRequest` 在 WebView 入树前触发 |
+| 修复 | `dependency_overrides: webview_flutter_wkwebview: 3.17.0`；`await setOnHttpAuthRequest`；**勿调 setOnSSlAuthError（3.17 未实现）**；`addPostFrameCallback` 再 load |
+| 文件 | `rised_legal_web_layer.dart` |
+| 沉淀 | `cursor-ios-batch/docs/Flutter常见陷阱.md` §6 |
+
+### Steepo Welcome 内容补充（2026-06-30）
+
+| 项 | 说明 |
+|----|------|
+| 文件 | `rised_welcome_layer.dart` |
+| 约束 | 视觉蓝图禁止 iso hero；合规 Checkbox + Continue 底部固定 |
+| 补充 | grain 背景 + intro 卡片 + 3 功能行（预设包 / 冲泡记录 / 对比导出） |
+
+### Steepo 空态（2026-06-30）
+
+| 项 | 说明 |
+|----|------|
+| 范围 | Pour Desk / Steep Atlas 无数据态 |
+| 改动 | `RisedEmptyShelfTile` 插图 + 文案 + CTA |
+| 沉淀 | `01_tech_common/Flutter-ui-layout-pitfalls.md` |
+
+### Steepo Tab Hero + 全页 UI 美化 + 导出/保存流（2026-06-30）
+
+| 项 | 说明 |
+|----|------|
+| Tab Hero | 程序化等距装饰 + 紧凑 header + SafeArea（去沉浸状态栏、去角浮图） |
+| 内页美化 | Gem Store / Brew Sheet / Preset Packs / Filter / Quiet Shelf / Premium / Pour Desk / Atlas / Session Detail / Compare / Export Preview / Voice sheet |
+| 导出卡 | **`RisedExportSummaryCard`** + RepaintBoundary WYSIWYG + 叶照预加载（见 `Flutter-widget-rasterize-export.md`） |
+| 保存流 | Brew Sheet Save → **await SessionBloc upsert** → snack → **pop**；Apply 来自 pack 时 pop 回 Preset Packs |
+| Premium 调试 | **`kDebugMode`** 按钮 + `RisedWalletBloc.risedDebugUnlockPremium()`（上架前删） |
+| 溢出修复 | Atlas 柱图 clamp、Gem Promo `FittedBox`、Compare metric 改 Column、Quiet Shelf 余额 Row 勿乱加 suffix |
+| 测试 | `export_preview_test` / `score_compare_detail_test` / `voice_note_panel_test` / `main_tool_flow_test`（Save pop 后 Recent brews → Edit → Export） |
+| 沉淀 | `01_tech_common/Flutter-ui-layout-pitfalls.md` §趋势图柱 / Compare 窄宽 / 表单 pop / Tab 美化表 |
+
+**主要文件**
+
+| 模块 | 路径 |
+|------|------|
+| 导出 | `rised_export_preview_layer.dart` |
+| 保存 pop | `rised_brew_sheet_layer.dart` |
+| Compare | `rised_session_detail_layer.dart` → `RisedScoreCompareLayer` |
+| Voice | `rised_voice_note_layer.dart` |
+| Pour / Atlas | `rised_pour_desk_layer.dart` / `rised_steep_atlas_layer.dart` |
+
+### Steepo demo_mock（2026-06-30，已 push → `810bcfb`）
+
+| 项 | 说明 |
+|----|------|
+| vault | **`brew_sessions_v1`** ← `json/brew_sessions.json`（7 sessions，Oolong/White 带叶图） |
+| prefs | `welcomeAccepted`、`free_remaining_v1: 2`、`coin_balance: 25`；**`preferencesKeyPrefix: "flutter."`** |
+| 媒体 | `mock_leaf_oolong.png` / `mock_leaf_white.png` / `mock_leaf_green.png`（ERROR BUILD 水印） |
+| 脚本 | canonical `import_demo.py`（`{{FILE:}}`、`{{DAYS_AGO:N}}`、多模拟器 `--udid`） |
+| 标准命令 | `generate_media.py` → **`import_demo.py clear --udid <UDID>`** → **`import_demo.py import --udid <UDID>`** → **杀 App 冷启动** |
+| 验证 | `plutil -p …/test.duckegg.ios.plist \| rg flutter.brew_sessions_v1` |
+| audit | `python3 demo_mock/audit_demo_mock.py .` → OK |
+| 已测 UDID | `78E6A252-8692-423B-BFCC-FA9237C779CE`（iPhone 16 Plus 1） |
+| 沉淀 | `05-Flutter演示mock/SKILL.md` Steepo 行 |
+
+### Steepo 内购商品配置（2026-06-30，Dart 硬编码）
+
+| 项 | 说明 |
+|----|------|
+| **诉求** | 沙盒联调时**随手改 productId**，不要 JSON 读取、不要 `Steep`+index 自动生成 |
+| **演进** | `risedProductIdFor(index)` → JSON 每行 `productId` → **最终 Dart const catalog** |
+| **真源（运行时）** | `lib/rised_steepo/rised_helper/rised_iap_catalog.dart` — 20 档 `RisedIapProductEntity`，`risedProductId` 字面量 |
+| **加载** | `rised_gem_store_presenter.dart` → `_risedLoadLocalCatalog()` 同步 `List.from(RisedIapCatalog.*)`；StoreKit query 用 catalog 内全部 ID |
+| **不再使用** | `assets/iap-products.json`（已从 `pubspec.yaml` 移除）；`RisedAssetPaths.risedIapJson` 已删 |
+| **仍保留（非 runtime）** | 根 `iap-products.json`、`iap-catalog.generated.md` — batch / ASC 对照 |
+| **改 ID 测商品** | 改 catalog 对应 `risedProductId` → ASC / StoreKit 同 ID → 热重启 |
+| **内购页 UI** | Gem Store 双专区（Regular + Limited Promo）；Bloc + VIPER Presenter；本地 catalog 兜底价 + StoreKit overlay |
+| **关联踩坑** | query 失败仍展示列表、禁 `.timeout()`、cancel 静默 — 见 `Flutter-iap-storekit-pitfalls.md` |
+| **测试** | `test/a_side/iap_loader_test.dart`、`test/pages/gem_store_test.dart` |
+
+**主要文件**
+
+| 模块 | 路径 |
+|------|------|
+| Catalog | `rised_iap_catalog.dart` |
+| Presenter | `rised_gem_store_presenter.dart` |
+| UI | `rised_gem_store_layer.dart` |
 
 ---
 
@@ -183,6 +314,8 @@ flutter run
 | UI 布局踩坑 | `01_tech_common/Flutter-ui-layout-pitfalls.md` |
 | demo_mock checklist | `02_audit_risk/a面研发checklist/05-Flutter演示mock/SKILL.md` |
 | Passoo A 面全量修复 | `03_inbox/Passoo-20260630-A面修复索引.md` |
+| IAP 踩坑（loading / cancel / 硬编码 catalog） | `01_tech_common/Flutter-iap-storekit-pitfalls.md` |
+| IAP 档位维护 / §7 沙盒硬编码 | `01_tech_common/cursor-ios-batch内购档位维护.md` |
 | 协议链接 checklist | `02_audit_risk/a面研发checklist/04-Flutter协议链接/SKILL.md` |
 | B 面 13 步 checklist | `02_audit_risk/b面合并checklist/SKILL.md` |
 | Git 手册 | `cursor-ios-batch/project-commands/Git仓库操作命令.md` |

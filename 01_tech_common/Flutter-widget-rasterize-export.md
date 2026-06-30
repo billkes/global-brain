@@ -46,6 +46,17 @@
 | **修复** | 摘要卡包 **`RepaintBoundary`** → `toImage(pixelRatio: 3)` → **`Gal.putImageBytes`**；按钮文案改为 Export to Photos |
 | **适用** | Side-by-side 对比、统计摘要类导出（Passoo Compare View） |
 
+## Steepo 导出摘要卡（单卡 WYSIWYG）
+
+| 项 | 说明 |
+|----|------|
+| **结构** | **`RisedExportSummaryCard`** 固定 **340px** 宽；`RepaintBoundary` **仅包 card**（预览说明文案在 boundary 外） |
+| **内容** | 茶类渐变头（日期 + 参数 + chip）→ 居中 **`score/10`** → flavor 块 → 120 叶照 + 右下 35° 水印 |
+| **保存** | `toImage(pixelRatio:3)` → 临时 PNG → **`Gal.putImage`**；progress 2px 在 AppBar bottom |
+| **叶照** | 有 `leafPhotoPath` 时 **`initState` resolve**；Save 在 `_risedPhotoLoading` 时 disabled |
+| **勿** | 预览/导出两套 widget；Save 时 FutureBuilder 尚未出图 |
+| **案例** | `rised_export_preview_layer.dart`（2026-06-30） |
+
 ## 关联
 
 - A 面 checklist #03 占位图替换：`02_audit_risk/a面研发checklist/03-Flutter图片资源对齐/SKILL.md`

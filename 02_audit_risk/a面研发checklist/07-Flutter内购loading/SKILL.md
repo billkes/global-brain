@@ -54,6 +54,14 @@ Reioyy 等少数包用 `while (deBuying)` 轮询 + `_deHidePurchaseLoader`，不
 | **修复** | 旧 SDK 批次锁定 **`font_awesome_flutter: 10.4.0`**（或升级 Flutter SDK） |
 | **适用** | 内购页用 FontAwesome 图标的工具包 |
 
+### 沙盒改 SKU：优先 Dart 硬编码 catalog
+
+| 项 | 说明 |
+|----|------|
+| **诉求** | 联调时改 productId 测 ASC / StoreKit，不想 runtime 读 `assets/iap-products.json` |
+| **做法** | 独立 `*iap*catalog*.dart` const 列表；Presenter 同步加载；**上架前** ID 与 `iap-catalog.generated.md` 一致 |
+| **详见** | `01_tech_common/Flutter-iap-storekit-pitfalls.md` §沙盒测 SKU；Steepo `rised_iap_catalog.dart` |
+
 ## 硬性规范
 
 | 禁止 | 必须 |

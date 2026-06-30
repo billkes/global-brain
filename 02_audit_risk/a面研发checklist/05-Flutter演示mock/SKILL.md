@@ -214,6 +214,21 @@ plutil -p "$(xcrun simctl get_app_container <UDID> <bundleId> data)/Library/Pref
 | Skiioy | `tea_skills_vault.json` | `credentialFePhotoPath` | Skill Detail、Cert Scroll |
 | Vinioo | `outfit_chips_v1.json` + `outfit_checkins_v1.json` | `referencePhotoPath`, `mirrorPhotoPath` | Chip 参考图、Check-in / Mosaic |
 | **Knitio** | **`patterns_v1`（prefs JSON 串）** | **`wipPhotos`** → `user_media/photos/mock_*.png` | Stitch Loop、Check-in、Pattern Detail WIP、Export Studio |
+| **Steepo** | **`brew_sessions_v1`（prefs JSON 串）** | **`leafPhotoRelativePath`** → `user_media/photos/mock_leaf_*.png` | Pour Desk 最近条、Steep Atlas 趋势/列表、Export Preview |
+
+**Steepo 标准流程**（87-0630）：
+
+```bash
+cd Steepo/demo_mock
+python3 generate_media.py
+python3 import_demo.py clear --udid <UDID>   # 截前可先清
+python3 import_demo.py import --udid <UDID>  # 须 flutter. 前缀 manifest
+# 完全杀 App 冷启动
+```
+
+- manifest：`preferencesKeyPrefix: "flutter."`；`brew_sessions_v1: "{{FILE:json/brew_sessions.json}}"`（7 条、含 Oolong 叶图）
+- 已 push：`Steepo-Flutter` **`810bcfb`**（`chore(demo): add Steepo brew sessions mock bundle for screenshots`）
+- 勿用错误 hero 占位 PNG 当 Tab 装饰；Tab 用 `RisedIsoHeroGraphic`
 
 **Knitio WIP 标准流程**（勿偏题拷 `assets/`）：
 

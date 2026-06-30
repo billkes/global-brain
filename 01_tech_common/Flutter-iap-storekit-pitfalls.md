@@ -67,6 +67,20 @@
 | **修复** | 依赖侧锁定 **`font_awesome_flutter: 10.4.0`**；**业务代码**用 **`withOpacity(alpha)`** 替代 `withValues(alpha: …)` |
 | **适用** | 内购页 FontAwesome 图标 + 全项目 Color 透明度写法（Annioo 等旧 SDK 批次） |
 
+## 沙盒测 SKU：Dart 硬编码 catalog（勿 runtime 读 JSON / 勿 index 拼 ID）
+
+| 项 | 说明 |
+|----|------|
+| **需求** | 开发/沙盒阶段要**随手改 productId** 对齐 App Store Connect 或 StoreKit Configuration，不想改 JSON、不想 `Steep`+index 自动生成 |
+| **反模式 1** | `risedProductIdFor(index)` / `base + pad(index)` — 改 ID 须动代码逻辑，易与 ASC 单档不一致 |
+| **反模式 2** | `rootBundle.loadString('assets/iap-products.json')` — 改 ID 要动 assets + 有时须 full restart；与「单文件改字符串」诉求不符 |
+| **推荐** | 独立 **`lib/**/rised_iap_catalog.dart`**（或各包 `*IapCatalog*` / `*country_preset_gate*`）：`static const List<…> risedRegularProducts / risedPromoProducts`，每档 **`risedProductId` 字面量** + coins + 兜底价 label |
+| **Presenter** | init 时 **`List.from(catalog)`** 赋给 presenter 列表；**`_risedAllConfiguredProductIds()`** 仍从列表收集 ID 去 `queryProductDetails`；购买 fulfillment 仍按 ID 查 coins |
+| **pubspec** | **不要**再注册 `assets/iap-products.json`（App 不读则不必打进包） |
+| **文档/批次** | 根目录 `iap-products.json` + `iap-catalog.generated.md` 仍可保留给 batch / ASC 验收对照；**上架前**须把 Dart catalog 的 20 档 ID 与 ASC **逐字一致** |
+| **案例** | **Steepo**（87-0630）：`lib/rised_steepo/rised_helper/rised_iap_catalog.dart` + `rised_gem_store_presenter.dart` 同步加载；Passoo 同类：`wnpau_wn_country_preset_gate.dart` 硬编码，测试期首档可暂 `311400` |
+| **改 ID 流程** | 1) 改 catalog 里对应 `risedProductId` → 2) ASC / `.storekit` 建同 ID → 3) **热重启** → 4) 点 Buy 验证 query 非空 |
+
 ## 关联
 
 - A 面 #07：`02_audit_risk/a面研发checklist/07-Flutter内购loading/SKILL.md`
