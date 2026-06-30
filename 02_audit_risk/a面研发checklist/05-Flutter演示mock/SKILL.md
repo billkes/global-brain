@@ -118,7 +118,8 @@ demo_mock/
 - `appName`、`bundleId`（读 `<ios>/Runner.xcodeproj/project.pbxproj` 的 `PRODUCT_BUNDLE_IDENTIFIER`）
 - **`preferencesKeyPrefix`: `"flutter."`**（见下节「shared_preferences 前缀」；旧 manifest 无此字段时 import 脚本默认补 `flutter.`）
 - `sharedPreferences`：至少 `welcomeAccepted: true`、`free_remaining_v1: 3`；Claiyy 加 `daily_focus_case_id_v1` + `daily_focus_date_v1: "{{TODAY}}"`
-- `copy`：每条 `{from, to}`，`to` 为 Documents 相对路径
+- **`sharedPreferences` 值占位符**：`"{{TODAY}}"` / `"{{YESTERDAY}}"` / `"{{DAYS_AGO:N}}"` / `"{{FILE:json/xxx.json}}"`（由 canonical `import_demo.py` 在 import 时替换；`FILE` 内也可含日期占位符）
+- `copy`：每条 `{from, to}`，`from` 通常为 `media/user_media/photos/mock_*.png`（**勿**从 `assets/` 拷真图进 Documents）；`to` 为 Documents 相对路径
 - `removeOnClear` / `clearPreferences`：对齐 ROUTE_DEMO_PLAN「重置状态」
 - `placeholders`：`{file, label, rgb}` 供 `generate_media.py` 生成 1024×1024 **ERROR BUILD** 水印 PNG
 
@@ -200,9 +201,9 @@ plutil -p "$(xcrun simctl get_app_container <UDID> <bundleId> data)/Library/Pref
 
 应看到 **`flutter.welcomeAccepted`**、**`flutter.couple_atlas_v1`** 等带前缀 key，而非裸 `welcomeAccepted` / `couple_atlas_v1`。
 
-**Annioo 案例**（20260626 批次）：manifest 已设 `"preferencesKeyPrefix": "flutter."`，`import_demo.py` import/clear 同步加前缀；plist 验证通过后冷启动即可跳过欢迎页并加载 couple atlas demo 数据。
+**Knitio 案例**（87-0630，2026-06-30）：pattern 列表存 **`patterns_v1`**（SharedPreferences JSON 串，非 Documents vault）；WIP 图走 **`placeholders` → `generate_media.py` → `copy` → `wipPhotos`**；上架截图文案见 `{App}/demo_mock/ROUTE_DEMO_PLAN.md`。Commits：`f0f6c18`（Knitio-Flutter）、`46e49aa`（A-Crush import/scaffold）。
 
-**参考实现**：本技能 `scripts/import_demo.py`（含 `prefs_key_prefix` / `storage_pref_key`）；批次 Nibioy / Annioo `demo_mock/import_demo.py`。
+**参考实现**：本技能 `scripts/import_demo.py`（含 `prefs_key_prefix` / `storage_pref_key` / `{{FILE}}` / `{{DAYS_AGO:N}}`）；批次 Nibioy / Annioy / **Knitio** `demo_mock/import_demo.py`。
 
 ## 各包截图位（参考）
 
@@ -212,6 +213,15 @@ plutil -p "$(xcrun simctl get_app_container <UDID> <bundleId> data)/Library/Pref
 | Reioyy | `reptile_profiles.json` + `shed_cycles.json` | `habitatPhoto`, `shedPhoto` | Shed Gauge、Cycle Detail |
 | Skiioy | `tea_skills_vault.json` | `credentialFePhotoPath` | Skill Detail、Cert Scroll |
 | Vinioo | `outfit_chips_v1.json` + `outfit_checkins_v1.json` | `referencePhotoPath`, `mirrorPhotoPath` | Chip 参考图、Check-in / Mosaic |
+| **Knitio** | **`patterns_v1`（prefs JSON 串）** | **`wipPhotos`** → `user_media/photos/mock_*.png` | Stitch Loop、Check-in、Pattern Detail WIP、Export Studio |
+
+**Knitio WIP 标准流程**（勿偏题拷 `assets/`）：
+
+```bash
+cd <App>/demo_mock
+python3 generate_media.py          # placeholders → media/user_media/photos/
+python3 import_demo.py import      # copy + prefs；杀 App 冷启动
+```
 
 ## 提交信息
 

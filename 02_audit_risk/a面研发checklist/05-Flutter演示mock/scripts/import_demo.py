@@ -10,11 +10,12 @@ from __future__ import annotations
 import argparse
 import json
 import plistlib
+import re
 import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -34,9 +35,30 @@ def load_manifest() -> dict:
     return json.loads(MANIFEST.read_text(encoding="utf-8"))
 
 
+def _substitute_date_tokens(text: str) -> str:
+    today = date.today()
+    yesterday = today - timedelta(days=1)
+    text = (
+        text.replace("{{TODAY}}", today.isoformat())
+        .replace("{{YESTERDAY}}", yesterday.isoformat())
+    )
+
+    def replace_days_ago(match: re.Match[str]) -> str:
+        days = int(match.group(1))
+        return (today - timedelta(days=days)).isoformat()
+
+    return re.sub(r"\{\{DAYS_AGO:(\d+)\}\}", replace_days_ago, text)
+
+
 def resolve_value(value: object) -> object:
     if value == "{{TODAY}}":
         return date.today().isoformat()
+    if isinstance(value, str) and value.startswith("{{FILE:") and value.endswith("}}"):
+        rel = value[7:-2].strip()
+        path = ROOT / rel
+        if not path.is_file():
+            sys.exit(f"缺少 manifest 引用文件: {path}")
+        return _substitute_date_tokens(path.read_text(encoding="utf-8")).strip()
     return value
 
 

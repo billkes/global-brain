@@ -31,7 +31,7 @@ python3 -m batch --task tasks/87-0629
 | `docs/` | 规范文档（跑批时会复制子集到 workspace） |
 | `prompts/flutter/` | Phase 1–10 Agent 提示词 |
 | `project-commands/` | Cursor 命令说明（队列、命名、商品 Code、Git 手册） |
-| `data/` | 登记表、approved-names、approved-product-codes、contentpack-registry.json |
+| `data/` | 产A总库 CSV（名称+商品Code）、contentpack-registry.json 等 |
 | `config/config.yaml` | 运行时配置（如 agent_isolation） |
 | `scripts/` | alloc 组合、A 面 audit、demo_mock 等（**不迁入全局大脑**） |
 
@@ -44,10 +44,12 @@ python3 -m batch --task tasks/87-0629
 | 步骤 | 命令/动作 | 产出 |
 |------|-----------|------|
 | 1 | `ios-01-prepare-queue` | 审核队列、写 `data.txt` |
-| 2 | `ios-02-prepare-product-codes` | 填 CSV「首个商品Code」 |
+| 2 | `ios-02-prepare-product-codes` | 填 CSV「首个商品Code」（查重读产A总库 CSV） |
 | 3 | `ios-03-prepare-dimensions` | `python3 -m batch.dimension_ledger draw --csv tasks/{批次}/data.csv` |
 
 CSV 四维/协议/隐私/商品 Code 为空时跑批会报错，需先补齐。
+
+**产 A 总库**（名称 + 首个商品Code）：在线表格导出 → `data/iOS 上包任务&进度表_产A任务_自定义看.csv`；取代 `approved-names.txt` / `approved-product-codes.txt`。跑批加载批次 CSV 时会对照总库并打印警告（`batch/prod_a_registry.py`）。
 
 ---
 
@@ -147,7 +149,18 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 | `python3 -m batch generate-assets <flutter_dir>` | **Cursor 多任务单包** — 只跑 Agent 配图 |
 | `python3 scripts/generate_image_prompts.py` | 同上（薄封装） |
 
-**Phase 8 demo_mock**（tool_flutter）：`pipeline._phase8_demo_mock` 写入 `demo_mock/` 脚手架；模板 json 仍须按 Entity 手改后 `import_demo.py`（a面 checklist §05）。
+**Phase 8 demo_mock**（tool_flutter）：`pipeline._phase8_demo_mock` 写入 `demo_mock/` 脚手架；模板 json 仍须按 Entity 手改。Canonical `scripts/demo_mock/import_demo.py` 支持 **`preferencesKeyPrefix`**、`{{FILE}}`、`{{DAYS_AGO:N}}`；Phase 8 scaffold 默认带 `flutter.` 前缀（A-Crush `46e49aa`）。
+
+---
+
+## 14. 产A总库校验（2026-07）
+
+| 项 | 说明 |
+|----|------|
+| **模块** | `batch/prod_a_registry.py` + `batch/tests/test_prod_a_registry.py` |
+| **数据** | `cursor-ios-batch/data/iOS 上架任务&进度表_产A任务_自定义看.csv`（及主题库 CSV）；说明见 `data/产A总库说明.md` |
+| **接入** | `BatchConfig.prod_a_registry_csv`；`load_tasks_from_csv_and_queue(..., prod_a_registry_path=...)` 在 CLI 选批次后校验 theme code |
+| **新批次** | `tasks/87-0701/`、`87-0702/`、`87-0703/`（2026-06-30 入库，commit `8da18ff`） |
 
 ---
 

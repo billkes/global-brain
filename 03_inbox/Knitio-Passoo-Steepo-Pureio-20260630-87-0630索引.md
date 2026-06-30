@@ -39,6 +39,21 @@
 | Steepo-Flutter | `11879c8` | 同上 |
 | Pureio-Flutter | `028cf36` | 同上 |
 
+### UI 与 demo_mock（2026-06-30，已 push）
+
+| 仓库 | Commit | 说明 |
+|------|--------|------|
+| Knitio-Flutter | `bd511d0` | feat(ui): Shell 与子页视觉；Tab FAB 改 Shell Scaffold |
+| Knitio-Flutter | `5fac6d4` | chore(demo): demo_mock 脚手架 |
+| Knitio-Flutter | `34de778` | feat(ui): 导出/录音弹窗、Shelf 溢出、Splash 随系统主题 |
+| Knitio-Flutter | `f0f6c18` | feat(demo_mock): 截图文案 + ERROR BUILD 占位 WIP 图 |
+
+| A-Crush | Commit | 说明 |
+|---------|--------|------|
+| A-Crush | `46e49aa` | feat(batch): demo_mock import/scaffold（flutter 前缀、日期占位） |
+| A-Crush | `8da18ff` | feat(batch): 产A registry + 87-0701~0703 批次 |
+| A-Crush | `45764ea` | chore(batch): 维度台账与提示词 |
+
 ---
 
 ## 协议链接（隐私 → 用户协议）
@@ -91,14 +106,35 @@ flutter run
 
 ---
 
-## Knitio UI 修正（2026-06-30，未 push）
+## Knitio UI 修正（2026-06-30，已 push → `34de778` / `bd511d0`）
 
 | 项 | 说明 |
 |----|------|
-| Tab Shell FAB 位置 | Stitch Loop「+」FAB 悬在中部、距 segment bar 一大段空白 |
-| 根因 | FAB 与 bottom nav **跨层级**（`Column/Expanded/Stack/Positioned` vs segment 兄弟节点），非同一 `Scaffold` |
-| 修复 | `YsMainShellLk` 改为 `Scaffold(body: PageView, bottomNavigationBar, floatingActionButton)` |
-| 沉淀 | **`01_tech_common/Flutter-ui-layout-pitfalls.md` →「Tab Shell FAB 不在 bottomNavigationBar 上方」** |
+| Tab Shell FAB | 见下节；`bd511d0` |
+| 导出/录音弹窗 | `ysBusyDialogLk`、录音 sheet 用 `ysSheetShellLk` |
+| Shelf finished 溢出 | 100px bento 格内去掉 `displayLarge`，改标题+日期 |
+| Splash 深色固定 | 改 `ysSplashGradientLk` 随 `ThemeMode.system` |
+| 沉淀 | **`01_tech_common/Flutter-ui-layout-pitfalls.md`**（FAB / Shelf / Splash 三节） |
+
+### Tab Shell FAB（`bd511d0`）
+
+| 项 | 说明 |
+|----|------|
+| 现象 | Stitch Loop「+」FAB 悬在中部、距 segment bar 一大段空白 |
+| 根因 | FAB 与 bottom nav **跨层级**，非同一 `Scaffold` |
+| 修复 | `YsMainShellLk` → `Scaffold(body: PageView, bottomNavigationBar, floatingActionButton)` |
+
+---
+
+## Knitio demo_mock（2026-06-30，已 push → `f0f6c18`）
+
+| 项 | 说明 |
+|----|------|
+| prefs 无效果 | 缺 `flutter.` 前缀、缺 `patterns_v1` → 见 §05 SKILL |
+| WIP 无图 | 须 **`placeholders` → `generate_media.py` → `copy`**；**勿**从 `assets/` 拷真图 |
+| 截图文案 | 5 patterns + `ROUTE_DEMO_PLAN.md`；日期占位 `{{TODAY}}` / `{{DAYS_AGO:N}}` |
+| 标准命令 | `generate_media.py` → `import_demo.py import` → 杀 App 冷启动 |
+| 沉淀 | **`02_audit_risk/.../05-Flutter演示mock/SKILL.md`**（Knitio 行 + WIP 流程） |
 
 ---
 
@@ -106,7 +142,9 @@ flutter run
 
 | 主题 | 位置 |
 |------|------|
-| 批次地图 / Phase / Git | `01_tech_common/cursor-ios-batch项目地图.md` |
+| 批次地图 / Phase / Git / 产A registry | `01_tech_common/cursor-ios-batch项目地图.md` §14 |
+| UI 布局踩坑 | `01_tech_common/Flutter-ui-layout-pitfalls.md` |
+| demo_mock checklist | `02_audit_risk/a面研发checklist/05-Flutter演示mock/SKILL.md` |
 | 协议链接 checklist | `02_audit_risk/a面研发checklist/04-Flutter协议链接/SKILL.md` |
 | Git 手册 | `cursor-ios-batch/project-commands/Git仓库操作命令.md` |
 | 对话沉淀 | `03_inbox/cursor-ios-batch对话沉淀-20260629.md` |

@@ -144,6 +144,24 @@
 | **适用** | Story / PageView + 自定义底部 segment bar + Tab 级 FAB（Knitio `YsMainShellLk`、同类工具包 Tab 架构） |
 | **案例** | `Knitio-Flutter` `ys_main_shell_lk.dart`：`Observer → Scaffold(body: PageView, bottomNavigationBar: _YsStorySegmentBarLk, floatingActionButton: YsStitchAddPatternFabLk)` |
 
+## Shelf Bento 已完成卡片 Column 溢出（固定高度 + displayLarge）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Pattern Shelf「Finished」小格 `RenderFlex overflowed by ~17px`；约束约 `h=70`（100px 行高 − padding） |
+| **根因** | `SizedBox(height: 100)` 内 Column 堆 chip + `displayLarge` 难度字母 + 日期，超出固定高度 |
+| **修复** | 改紧凑布局：chip + **pattern 标题**（最多 2 行）+ 日期；减小 finished  tile padding；勿用大号 display 字 |
+| **案例** | Knitio `ys_shelf_home_lk.dart` `_ysBentoTileLk`（commit `34de778`） |
+
+## Boot Splash 勿写死深色（与 ThemeMode.system 统一）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 系统浅色模式下 Splash 仍深蓝底（用户误以为 App 默认深色） |
+| **根因** | `YsBootFlowLk` 背景/字标写死 `#0A0E1A` / `Colors.white` 渐变，未读 `Theme.of(context)` |
+| **修复** | 背景用 `colorScheme.surface → primaryContainer` 渐变；字标 `onSurface → primary`；副标题 `outline` |
+| **案例** | Knitio `ys_neon_theme_lk.dart` `ysSplashGradientLk` / `ysWordmarkGradientLk` + `ys_boot_flow_lk.dart` |
+
 ## 关联
 
 - Dialog TextField 退场：`02_audit_risk/a面研发checklist/06-Flutter对话框输入框/SKILL.md`
