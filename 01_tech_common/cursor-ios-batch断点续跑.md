@@ -7,11 +7,31 @@
 
 ## 机制
 
-- 断点状态：各包 workspace 下 `.build-state.json`。
+- 断点状态：各包 workspace 下 `.build-state.json`（**9 个 Phase**：`phase1` … `phase9`）。
 - 续跑目录：`output/{日期}-{序号}-{批次名}/`，菜单列出同批次已有目录。
-- Phase 6 已完成：orchestrator 整包跳过。
+- **Phase 6 已完成**：orchestrator **整包跳过**（即使 Phase 7/8/9 未完成 — 已知限制）。
 - Phase 未完成或 `failed`：pipeline 从对应 Phase 重试。
 - 强制重头：`cfg.force_rerun=True`，重置 `.build-state.json`。
+
+## 完成判定
+
+| 图标 | 含义 |
+|------|------|
+| ✅ | Phase 9 成品配图 done（且自审无 warn） |
+| ⚠️ | Phase 7 测通但 Phase 9 未完成 / 自审 warn / 仅体检通过 |
+| 🟡 / ❌ | 更早阶段未完成 |
+
+工具包 **Phase 4–8 不换图**；占位仅在 Phase 3 写入，**Phase 9 Agent** 或单独 `generate-assets` 生成成品 PNG。
+
+## 单独跑 Phase 9（Cursor 多任务）
+
+每包开一个 Agent，工作目录为 Flutter 项目根：
+
+```bash
+python3 -m batch generate-assets output/{批次}/{App}-Flutter/{App}
+# 或
+python3 scripts/generate_image_prompts.py output/{批次}/Knitio-Flutter/Knitio ...
+```
 
 ## 自动化
 

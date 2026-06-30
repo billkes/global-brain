@@ -7,7 +7,7 @@
 
 ## 1. 是什么
 
-Python + Cursor Agent 驱动的 **Flutter 马甲包批量生产**流水线：按 `tasks/{批次}/` 台账逐包跑 Phase 1–7，产出落在 `output/{日期}-{序号}-{批次}/`。
+Python + Cursor Agent 驱动的 **Flutter 马甲包批量生产**流水线：按 `tasks/{批次}/` 台账逐包跑 **Phase 1–9**，产出落在 `output/{日期}-{序号}-{批次}/`。
 
 唯一 CLI 入口：
 
@@ -29,7 +29,7 @@ python3 -m batch --task tasks/87-0629
 | `assets/` | 全局静态资源真源（含 `iap-products.json`、PrivacyInfo 模板） |
 | `batch/` | Python 流水线（orchestrator、pipeline、iap_catalog、dimension_ledger 等） |
 | `docs/` | 规范文档（跑批时会复制子集到 workspace） |
-| `prompts/flutter/` | Phase 1–7 Agent 提示词 |
+| `prompts/flutter/` | Phase 1–9 Agent 提示词 |
 | `project-commands/` | Cursor 命令说明（队列、命名、商品 Code、Git 手册） |
 | `data/` | 登记表、approved-names、approved-product-codes、contentpack-registry.json |
 | `config/config.yaml` | 运行时配置（如 agent_isolation） |
@@ -56,12 +56,16 @@ CSV 四维/协议/隐私/商品 Code 为空时跑批会报错，需先补齐。
 | Phase | 内容 |
 |-------|------|
 | 1 | PM 功能蓝图、`本包登记信息.json`、登记 contentpack-registry |
-| 2 | `flutter create`、目录与资源 |
-| 3 | 业务代码（含 IAP catalog 实现） |
-| 4–6 | 资源、编译、工程体检 |
-| 7 | 自审 |
+| 2 | Designer 视觉蓝图、`本包视觉锁.json` |
+| 3 | 脚手架 + 占位 PNG + `image_prompts.{md,json}`（tool_flutter） |
+| 4 | 程序员实现（Agent） |
+| 5 | AI 自审（Agent） |
+| 6 | 工程体检：`flutter pub get` + `flutter analyze` + a面 audit |
+| 7 | 测试员：`flutter test` + `tester-report.md`（结构化 gate） |
+| 8 | 录屏路线稿 `ROUTE_DEMO_PLAN.md` |
+| 9 | **成品配图**（Agent 读 `image_prompts.md`，最后一步，慢） |
 
-断点：`.build-state.json`；Phase 6 done 后整包可跳过。详见项目 `docs/02-流程与记忆.md` 与全局 `cursor-ios-batch断点续跑.md`。
+断点：`.build-state.json`；**Phase 6 done 后 orchestrator 整包跳过**（已知：Phase 7/8/9 未完成也会被跳过，需 `--force` 或改 skip 条件）。流水线 **✅** 需 **Phase 9 done**；仅测通为 ⚠️。详见 `cursor-ios-batch断点续跑.md`。
 
 ---
 
@@ -106,7 +110,49 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 
 ---
 
-## 9. 全局大脑还应读什么
+## 9. Phase 7 测试关（结构化 gate，非 FAIL 子串）
+
+**勿**用 `"FAIL" in report_text.upper()` 判 `test/tester-report.md` — 会误杀 `0 failed`、`cancel/fail`、嵌入的 test log 行名等。
+
+实现：`batch/phase7_report_gate.py` → `phase7_test_gate_passes(flutter_ok, report_text)`；`pipeline._phase7_tester` 在 `flutter test` 通过后调用。
+
+| 真失败信号 | 忽略 |
+|-----------|------|
+| 表格 Status 列 `\| FAIL \|` / `\| 失败 \|` | `\| PASS \|` 行 Notes 里的 fail/failure 措辞 |
+| `N failed` / `N failures`（N>0，非历史行） | `0 failed`；`10 failures … resolved` |
+| `Remaining failures:` 非 None | `**Remaining failures:** None.` |
+| `## Failures` 节正文非 None | `## Failures\n\nNone.` |
+
+87-0630：四包 `flutter test` 全绿仍 Phase 7 failed → 修 gate 后断点续跑 Phase 7/8。
+
+---
+
+## 10. 配图占位 → Phase 9 Agent 成品图
+
+工具包 **Phase 3** 写占位 PNG + `image_prompts.{md,json}`；**Phase 4–8 保持占位**，不在中间阶段换图。
+
+| 阶段 | 配图行为 |
+|------|----------|
+| Phase 3 | 脚本写 PLACEHOLDER + manifest |
+| Phase 4–8 | 不拉图、不程序化替换 |
+| **Phase 9** | **Agent** 读 `image_prompts.md`，按 slot 生成 PNG 写回 manifest 路径 |
+
+| 组件 | 作用 |
+|------|------|
+| `prompts/flutter/phase9_asset_generator.txt` | Agent 配图 prompt |
+| `pipeline._phase9_asset_generator` | 批次最后一步（需 Phase 7 通过） |
+| `batch/phase9_asset_gate.py` | gate：live 路径存在且 ≥5120B |
+| `python3 -m batch generate-assets <flutter_dir>` | **Cursor 多任务单包** — 只跑 Agent 配图 |
+| `python3 scripts/generate_image_prompts.py` | 同上（薄封装） |
+| `count_resource_stats` | 优先按 `image_prompts.json` 统计占位/成品 |
+
+**手动兜底（非流水线默认）：** `sync-assets`（程序化 render）、`fetch-assets`（Unsplash/Pexels，已移出 pipeline）。
+
+87-0630 四包 **不再** 自动处理 assets；新批次走 Phase 9 / `generate-assets`。
+
+---
+
+## 11. 全局大脑还应读什么
 
 | 主题 | 本仓库文件 |
 |------|------------|
@@ -117,11 +163,12 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 | 能力总索引 | `03_inbox/项目功能对齐索引.md` |
 | A 面 checklist | `02_audit_risk/a面研发checklist/` |
 | 断点续跑 | `01_tech_common/cursor-ios-batch断点续跑.md` |
-| a面审计语义等价 | 本文 §8；inbox `cursor-ios-batch-a面审计语义等价-20260629.md` |
+| Phase 7 gate | 本文 §9 |
+| Phase 9 配图 | 本文 §10；a面 checklist `03-Flutter图片资源对齐` |
 
 ---
 
-## 10. Agent 回写铁则（本次对话暴露的缺口）
+## 12. Agent 回写铁则
 
 白名单项目任务结束时，Agent **必须**检查是否有可复用结论未写入 global-brain；Cursor 会话摘要 **不会**自动写入第二大脑。
 
