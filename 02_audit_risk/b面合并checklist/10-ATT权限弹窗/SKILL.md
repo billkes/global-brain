@@ -147,7 +147,7 @@ Adjust.requestTrackingAuthorization(completionHandler: { status in
 
 同时去掉 `needsRegister` 等对 ATT 的额外 gate（`needsRegister` 可保留给 OAuth / FB 初始化，但不应阻止 ATT）。
 
-**Redux middleware 典型写法（Nibioy / Annioo 2026-06-29）**——策略成功 action 同时带 `needsRegister`：
+**Redux middleware 典型写法（Nibioy / Annioo 2026-06-29；Knitio 2026-06-30 同模式）**——策略成功 action 同时带 `needsRegister`：
 
 ```swift
 // ❌ 后台登录 needsRegister:false 时整段跳过，ATT 永不弹
@@ -228,6 +228,29 @@ func changeRootViewController() {
 ```
 
 **验收：** 策略成功 → `[ATT] completed` → 切 A 面不 crash；DiagnosticReports 无新 `Runner-*.ips`。
+
+---
+
+## 常见编译报错
+
+### 报错 E：`Value of type 'UInt' has no member 'rawValue'`（Knitio 2026-06-30）
+
+Adjust ObjC 声明：`requestTrackingAuthorizationWithCompletionHandler:(void (^)(NSUInteger status))`  
+Swift 桥接后 `completionHandler` 参数类型为 **`UInt`**（已是 authorization status 的 raw 值），**不是** `ATTrackingManager.AuthorizationStatus`。
+
+```swift
+// ❌ 编译失败
+Adjust.requestTrackingAuthorization(completionHandler: { status in
+    print("[ATT] completed status=\(status.rawValue)")
+})
+
+// ✅
+Adjust.requestTrackingAuthorization(completionHandler: { status in
+    print("[ATT] completed status=\(status)")
+})
+```
+
+**实案**：Knitio `YsArchiveQueryPredicate.ysBindFiberMarkSafelyLk` → commit `55fb094`。
 
 ---
 

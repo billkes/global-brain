@@ -126,7 +126,16 @@ flutter run
 
 ---
 
-## Knitio demo_mock（2026-06-30，已 push → `f0f6c18`）
+## Passoo demo_mock（2026-06-30）
+
+| 项 | 说明 |
+|---|---|
+| 根因 | iOS `shared_preferences` 实际 key 为 **`flutter.<logicalKey>`**；无前缀 import 会「成功但 App 空态」 |
+| 修复 | `manifest.json` 加 `"preferencesKeyPrefix": "flutter."`；`import_demo.py` 用全局大脑 canonical 版 |
+| visa cases | `sharedPreferences.visa_cases_v1`: `"{{FILE:json/visa_cases.json}}"` |
+| 验证 | `plutil -p .../test.duckegg.ios.plist` 应见 `flutter.visa_cases_v1` |
+| 技能 | `02_audit_risk/a面研发checklist/05-Flutter演示mock/SKILL.md` §shared_preferences 前缀 |
+
 
 | 项 | 说明 |
 |----|------|
@@ -138,13 +147,26 @@ flutter run
 
 ---
 
+## Knitio B 面合包（2026-06-30，已 push → `55fb094`）
+
+| 项 | 说明 |
+|----|------|
+| 路径 | `WanFaGuiYi/a_side_packages/Knitio/Knitio/` |
+| 分支 | `【LanLin_Web_Swift_P_Stage_16.3】/feature/ios_1.1.0_rename` |
+| 13 步 check | #4–6 域名/OneLink 已核对；#9/#10/#11/#13 已修 |
+| 完整索引 | **`03_inbox/Knitio-20260630-B面合包索引.md`** |
+
+---
+
 ## 关联全局文档
 
 | 主题 | 位置 |
 |------|------|
+| Knitio B 面合包 | `03_inbox/Knitio-20260630-B面合包索引.md` |
 | 批次地图 / Phase / Git / 产A registry | `01_tech_common/cursor-ios-batch项目地图.md` §14 |
 | UI 布局踩坑 | `01_tech_common/Flutter-ui-layout-pitfalls.md` |
 | demo_mock checklist | `02_audit_risk/a面研发checklist/05-Flutter演示mock/SKILL.md` |
 | 协议链接 checklist | `02_audit_risk/a面研发checklist/04-Flutter协议链接/SKILL.md` |
+| B 面 13 步 checklist | `02_audit_risk/b面合并checklist/SKILL.md` |
 | Git 手册 | `cursor-ios-batch/project-commands/Git仓库操作命令.md` |
 | 对话沉淀 | `03_inbox/cursor-ios-batch对话沉淀-20260629.md` |

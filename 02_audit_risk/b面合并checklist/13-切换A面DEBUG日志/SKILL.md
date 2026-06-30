@@ -221,7 +221,12 @@ TrimCadenceDetailView.categoryHx.pillFillHx.formatLifespanValue("userId")
 
 // Budgio
 XcbuuBandShelfViewController.xcbuuMarginHorz.xcbuuCalculateRemainingSlots("userId")
+
+// Knitio（切 A 面在 YsWipSnapshotEntity.ysSwitchToFlutterFaceLk，非 AppDelegate）
+// uid 与原有 print 同行：ysTitleLenLk?[("ifz67PvA7Q==" ^ 0x5)] as? String
 ```
+
+**Knitio 实案（2026-06-30）**：混淆后切 A 面在 `YsWipSnapshotEntity.ysPeekSegmentBarIfReadyLk` → `ysSwitchToFlutterFaceLk`；须配合 #10 的 `ysWhenAttFlowFinishedLk` 延迟切 root。Commit `38341dd`。
 
 **铁律：** `print` 里的表达式必须从**当前项目** `rg '用户 ID'` 或现有 `AppDelegate` / boot 读 userId 行**原样复制**，禁止跨项目套用 getter 名或中间属性名。
 
