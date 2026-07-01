@@ -435,6 +435,176 @@
 | **修复** | 改 **`Padding` + `Row`**：`Expanded/Flexible` 包文案，`TextOverflow.ellipsis`；按钮 `mainAxisSize: min` |
 | **案例** | Braoio `bepy_coin_epy_store.dart` promo 行（2026-07-01） |
 
+## Braoio Coin Store 主题化重构（87-0701 · moss+cream 厨房账本）
+
+| 项 | 说明 |
+|----|------|
+| **需求** | 内购页勿通用商城 ListTile/纯网格；贴合 **Simmer & Gather**「储藏室 / 市集票券」叙事 |
+| **视觉锁** | moss+cream · **full-bleed section band**（同 Daily Prompt）· `IconEpyContainer` · Roboto Slab 分区标题 |
+| **余额卡** | 与 Profile 对齐 **Kitchen Wallet**：渐变 + `soup_kitchen` 水印 + 免费导出 pill + **`AnimatedSwitcher`** + 刷新（支付中 disabled） |
+| **Regular** | 全幅 **`primaryContainer` band** + 副标题「Pantry staples…」；**Pantry Jar** 2 列卡：档位名（Pinch pack / Simmer starter / Weeknight stock…）+ 主题 icon（egg / ramen / soup_kitchen…）+ 圆角 **Simmer price pill**；1089 档 **Top pick** 角标 |
+| **Limited Promo** | 全幅 **warning tint band**；横向 **Market Ticket**（左撕边条 + 角标 **Simmer Deal / Chef's Pick** + 原价删除线）；与 Regular **布局形态不同**（合规：两专区勿同型竖列表） |
+| **壳** | **`ShellEpyBackground`** + **`SingleChildScrollView`** + **`GridView.count(shrinkWrap)`**（eager 构建，见 widget test 条） |
+| **易错** | `Row` 内 `CustomPaint(size: double.infinity)` → 票券高度异常；网格 coin 数用 **`FittedBox(scaleDown)`**；角标 **`Stack(clipBehavior: Clip.none)`** |
+| **勿** | 只抄 Petloo/Treloo 冰蓝网格不改文案/icon；`CustomScrollView` + lazy sliver 却不改 test scroll |
+| **案例** | Braoio `bepy_coin_epy_store.dart`（2026-07-01 对话批次） |
+
+## Braoio Drawer 侧栏精修（87-0701 · top tabs + drawer）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 视觉蓝图要求 drawer 含 wordmark + 余额 + 次级路由，但实现为 **原生 `DrawerHeader` + 裸 `ListTile`**，与 Profile / Welcome 脱节 |
+| **模式** | **Drawer 视觉跟 Profile 页对齐**，而非独立一套 Material 清单 |
+| **Drawer 壳** | `Drawer(shape: RoundedRectangleBorder` 仅 **topRight/bottomRight 24**`)` · `elevation: 8` · 内容 `SingleChildScrollView` + 底栏版本号 |
+| **Header** | 自定义 `Container` 渐变 band（非 `DrawerHeader`）；**`Stack(clipBehavior: Clip.hardEdge)`** + `CornerEpyBlob`；52×52 品牌 icon + 字标 + **Beginner Kitchen** chip |
+| **余额** | 紧凑 **Kitchen Wallet** 渐变卡（同 Profile `_WalletEpyHeroCard`）；MobX 余额须 **`Observer`** 包在 drawer 内 |
+| **菜单** | 分区标题 **Quick Actions / Legal & Support**；圆角 icon 槽 + 副标题 + chevron；`DecoratedBox` 卡片组 + `indent` divider |
+| **导航** | 统一 helper：`Navigator.pop` → `pushNamed`，避免每项重复两行 |
+| **勿** | 侧栏仍用 ListTile 无副标题；Header Stack 不设 clip 导致 blob overflow；余额直接读 store 不用 Observer |
+| **适用** | 视觉锁为 **top tabs + drawer** 的工具包（Braoio 等）；Profile 已有一套 wallet/menu 时优先 **镜像缩版** 而非另起炉灶 |
+| **案例** | Braoio `bepy_tab_epy_shell.dart` `_DrawerEpyPanel`（2026-07-01 对话批次） |
+
+## Braoio Step Shot 附件页精修（87-0701 · Gallery/Camera 选择流）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `/tutorial/:id/step-shot` 仅居中两个 **96×96** 小方块，大片留白、层次弱，与 Report / Coin Store 精修脱节 |
+| **模式** | 跟 **Report concern** 同一套 push 子页 polish：**`ShellEpyBackground` + `Stack(clipBehavior: Clip.hardEdge)` + `CornerEpyBlob`** |
+| **说明卡** | 渐变 `primaryContainer→surfaceVariant` band + 52×52 **`Icons.add_a_photo_outlined`** 白底 icon 卡 + 标题 + 正文；正文可插 **`sessionEpyNode.findTutorialByIdepy` 教程名** |
+| **选择入口** | Gallery / Camera 改 **并排 Expanded 卡片**（高 **148**）：56×56 `primaryContainer` icon 槽 + **titleSmall** + **labelSmall 副标题** + outline 边框 + 轻 shadow；**勿**再裸 96×96 方块居中 |
+| **图标** | 视觉蓝图与 widget test 仍认 **`Icons.photo_library` / `Icons.photo_camera`**（filled）；美化勿改 outlined 除非同步改 test |
+| **预览态** | `ConstrainedBox(maxHeight: screen×0.5)` + **`surfaceContainerHighest`** 圆角 12 + `BoxFit.contain`；底栏固定：**`GradientEpyButton` Attach** + **Choose another photo** 次操作 |
+| **隐私** | 底部 **`Icons.lock_outline` + labelSmall**「Photos stay on your device — never uploaded.» |
+| **勿** | 预览裸 `Image.file` 无底色（见 §附件截图 pillarbox）；picker 态用 `Expanded+Row` 居中两个小 tile |
+| **验证** | `flutter test test/pages/step_screenshot_attach_flow_test.dart` pass |
+| **案例** | Braoio `bepy_step_epy_shot.dart` → `_PickerEpyPanel` / `_PickerTileEpy`（2026-07-01 对话批次） |
+
+**复用原则**：Simmer Atlas 工具链二级页（Prep Note / Step Shot）优先 **Shell 背景 + 说明卡 + 底部固定 CTA**；**Voice Note** 为录音专用页，用 **居中录音台** 范式（见下节），底栏 Save/Discard 仍固定。
+
+## Braoio Voice Prep Note 录音页精修（87-0701 · 居中录音台）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Voice Prep Note 控件堆左上角、大片留白；方麦 + 圆环错位；播放条假进度 |
+| **布局** | **`Expanded` + `mainAxisAlignment: center`** 居中录音区；底栏 **Save 渐变 + Discard**；空闲态底部 hint 文案 |
+| **状态 chip** | `_VoiceStatusChipEpy`：录音中 danger 浅底 + 红点；录完 **Review your note** |
+| **计时** | `displayLarge` + **`FontFeature.tabularFigures()`** + 宽 letterSpacing |
+| **波形** | `_VoiceWaveformStripEpy`：18 竖条；录音中 `AnimationController` + `sin` 动画；空闲/录完静态占位 |
+| **录音钮** | `_VoiceRecordButtonEpy`：**圆形 80×80** danger；录音中 **stop + 双层脉冲环**（弃方麦叠圆环） |
+| **播放** | `_VoicePlaybackCardEpy`：play/pause 槽 + **`LinearProgressIndicator`** + 当前/总时长；**`onPositionChanged` / `onDurationChanged`** 真进度 |
+| **Discard** | **`_playerepy.stop()`** 再重置路径/状态；重录前同样 stop player |
+| **勿** | 硬套 Step Shot 的 Gallery/Camera 双卡；播放进度用固定 0.5 假值 |
+| **验证** | `flutter test test/pages/voice_prep_note_recorder_test.dart` pass |
+| **案例** | Braoio `bepy_voice_epy_note.dart`（2026-07-01 对话批次） |
+
+## Braoio Gather Filter 筛选页精修（87-0701 · push 子页）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Filter Saved Recipes 仅裸 `FilterChip` + `Spacer`，大片空白，与 Report / Drawer 视觉脱节 |
+| **壳** | **`ShellEpyBackground` + `CornerEpyBlob`**（`Stack(clipBehavior: Clip.hardEdge)`）；AppBar **close** 返回 |
+| **说明卡** | `primaryContainer` band + tune icon + **Narrow your ledger** + 动态 `_summaryepy`（无筛选 / Matching X · Y） |
+| **分区** | `_FilterEpySection`：Cuisine / Difficulty 各带 icon 标题 + **`Wrap`** 自定义 **`_FilterEpyChip`**（选中 primary 底 + onPrimary 字） |
+| **底栏** | Report 风固定栏：圆角顶 + shadow；**Apply** `GradientEpyButton` + **Clear** `OutlinedButton`；hint 文案随 `_hasActiveFiltersepy` 切换 |
+| **逻辑** | Clear → `clearFiltersepy` + pop；Apply → `setFiltersepy` + pop；chip 再点取消选中 |
+| **勿** | Column 内 `Spacer()` 撑空白；继续用 Material `FilterChip` 默认样式 |
+| **验证** | `flutter test test/pages/cuisine_difficulty_filter_panel_test.dart` pass |
+| **案例** | Braoio `bepy_gather_epy_home.dart` `GatherFilterEpySheet`（2026-07-01 对话批次） |
+
+## Braoio Saved Recipe Detail 用户内容优先（87-0701 · Gather 详情）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 用户以为在教程详情加了笔记/图/音「不见了」；或 Gather 详情步骤图占满屏、用户内容被挤下面 |
+| **展示位置** | **Tutorial Diagram Detail**（Atlas 点进）：只读 bundled 步骤图 + AppBar 四个 **录入** 按钮；**不渲染** prepNote / screenshots / voiceNotes |
+| **查看位置** | **Gather Ledger → 点该食谱 → Saved Recipe Detail**（`bepy_gather_epy_detail.dart`） |
+| **布局顺序** | ① Hero（缩略图 + 保存日期 + meta chip）② Prep Note ③ Step Screenshots **全宽中大图** ④ Voice Notes 播放卡 ⑤ Step Diagrams **末尾横向小缩略**（~108×132，省空间） |
+| **壳** | `ShellEpyBackground` + `_GatherSectionHeaderEpy` / `_GatherSectionCardEpy` + 删除语音用 `showMossConfirmepyDialog` |
+| **勿** | 在教程详情页期待看到用户 UGC；步骤图用全宽 contain 堆在笔记前面 |
+| **验证** | `flutter test test/pages/saved_recipe_detail_test.dart` pass |
+| **案例** | Braoio `bepy_gather_epy_detail.dart`（2026-07-01 对话批次） |
+
+## MobX Observer + TabController 切换无效（87-0701 · Braoio）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `TabBar` + 自定义 body（非 `TabBarView`）：点击 Tab **指示器动、内容不动** |
+| **根因** | ① `TabController.index` 变化 **不会**自动 `setState` ② 外层 `Observer` 若 **未读取** `@observable tabIndex`，listener 里 `setTabIndex` **不会触发 rebuild** ③ 仅 listener 同步 store、build 仍绑 `_tabController.index` 时，rebuild 时机仍不可靠 |
+| **修复** | ① **`build` 内显式读 `session*Node.tabIndex*`**（title / `IndexedStack` / `AnimatedSwitcher` key）② `TabBar.onTap: (i) { store.setTabIndex(i); controller.animateTo(i); }` — **设 `onTap` 后须手动 `animateTo`** ③ 可选 `initialIndex: store.tabIndex` |
+| **勿** | 以为 `TabController.addListener` + 写 MobX 就够；Observer 内不读 observable |
+| **测试** | `test/pages/main_tab_shell_test.dart`：点 Tab 文本 `.last` → 断言各 Tab 独有 copy（如 Tutorial Packs / Nothing gathered yet / Coin Store） |
+| **案例** | Braoio `bepy_tab_epy_shell.dart`（2026-07-01 对话批次） |
+
+## Braoio moss+cream 一级 Tab 页美化范式（87-0701）
+
+> 视觉锁：moss+cream · Roboto Slab 标题 · `ShellEpyBackground` · `CornerEpyBlob` · `GradientEpyButton`
+
+| 模式 | 实现要点 |
+|------|----------|
+| **Shell** | Tab 子页 Scaffold **`backgroundColor: transparent`**，背景由 Tab Shell 外层 `ShellEpyBackground` 一次铺好；一级页内可不再叠 grain |
+| **Hero 卡** | 渐变 `primary→secondary` + 圆角 20–22 + 轻 shadow + 装饰 icon 水印（soup_kitchen / wallet） |
+| **分组菜单** | `_SectionTitle` + `DecoratedBox` 圆角 18 卡片组；每行 42×42 `primaryContainer` icon 槽 + title + 13px 副标题 + chevron；组内 `Divider(indent: 68)` |
+| **Kitchen Wallet** | Profile / Drawer / Coin Store **同一叙事**：余额大字 + `coins` 单位 + 免费导出 pill；MobX 余额区须 **`Observer`** |
+| **列表卡** | Tutorial 等：`Padding` + `DecoratedBox(border+shadow)` + `ClipRRect` 包原 `ListTile` 行，项间 10px 间距 |
+| **筛选 chip** | 弃裸 `FilterChip`；自定义胶囊 **icon + label** + outline，`SingleChildScrollView` 横滑防截断 |
+| **禁用主按钮** | `GradientEpyButton`：`enabledepy=false` 时文字/图标 **`onSurface@45%`**，底 **`onSurface@12%`** — 勿 `onPrimary` 白字 |
+| **小屏** | 钱包行用 `Text.rich` / `Flexible`；导出 pill 内文案 `ellipsis` |
+
+| 页 | 文件 |
+|----|------|
+| Welcome | `bepy_welcome_epy_layer.dart` |
+| Simmer Atlas | `bepy_atlas_epy_home.dart` |
+| Profile | `bepy_profile_epy_layer.dart` |
+| Gather Filter | `bepy_gather_epy_home.dart` `GatherFilterEpySheet` |
+| 共享按钮 | `bepy_shared_epy_widgets.dart` `GradientEpyButton` |
+
+| **案例** | Braoio 2026-07-01 对话批次（协议回填 + Tab 修复 + 三 Tab 美化 + Gather Filter + Drawer） |
+
+## Braoio FAB.extended 前景色对比度不足（87-0701 · Gather Ledger）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Tab2 **Compose Week Card** 扩展 FAB：深绿底 + 深绿字/图标，几乎不可读；视觉过重 |
+| **根因** | `FloatingActionButton.extended` 仅设 `backgroundColor: primary`，M3 默认 **foreground 非 `onPrimary`** |
+| **修复** | 抽 **`GradientFabEpyButton`**：`primary→secondary` 渐变 + **`onPrimary`** 字/图标；左侧 36 圆 **半透明白** icon 槽；双层 shadow；`floatingActionButtonLocation: endFloat` |
+| **勿** | 只改 `foregroundColor` 仍显扁平；与 `GradientEpyButton` 风格分裂 |
+| **文件** | `bepy_shared_epy_widgets.dart` · `bepy_gather_epy_home.dart` |
+| **案例** | Braoio Gather Ledger FAB（2026-07-01 对话批次） |
+
+## Braoio Meal Prep 选菜 / Premium Layout 二级页 polish（87-0701）
+
+> 与 Gather Filter / Report 共用 **Shell + 说明卡 + 卡片列表 + 固定底栏** 范式；预览骨架用 **`MealLayoutPreviewEpy(compactepy: true)`**（见 `Flutter-widget-rasterize-export.md`）。
+
+| 页 | 文件 | 要点 |
+|----|------|------|
+| **Compose Week Card** | `bepy_meal_epy_compose.dart` `MealComposeEpyLayer` | `ShellEpyBackground` + `CornerEpyBlob`；**Pick your week** 说明卡；`N of 7 selected` pill；弃 **`CheckboxListTile` 双指示器**（circle + checkbox）→ 缩略图行 + 单圆勾选 + 选中卡 primary 边框；底栏 **`_LayoutPreviewEpyStrip`**（layout 预览 + Premium layouts 链）+ **Continue** 渐变带箭头 |
+| **Premium Layouts** | 同文件 `PremiumLayoutsEpyLayer` | 说明卡（Classic 免费 / Premium 25 coins）；**`_PremiumLayoutEpyTile`** 网格：`BepyImageBox` 铺满预览区；未选 premium **锁角标** / 选中 **check**；**Free** pill vs **warning 色 coins**；底栏选中名 hint + **Use Layout** 渐变 |
+| **共享** | `GradientEpyButton` · `GradientFabEpyButton` | 禁用态见 §Braoio moss+cream 一级 Tab 页美化范式 |
+
+| 易错 | 说明 |
+|------|------|
+| 列表双选框 | `CheckboxListTile` + `secondary` 圆 icon 冗余 clutter |
+| 布局预览缩略 | `ThumbnailEpyFrame` 固定 72×72 不适 grid → picker/preview 用 **`MealLayoutPreviewEpy`** 或 **`BepyImageBox` + `BoxFit.cover`** |
+| 底栏 | 勿裸 `Padding` + 按钮贴底；用 **圆角顶 `DecoratedBox` + SafeArea**（同 Filter） |
+
+| **验证** | `weekly_meal_prep_card_composer_test.dart` · `premium_layout_picker_test.dart` pass |
+| **案例** | Braoio `/meal-prep/compose` · `/meal-prep/layouts`（2026-07-01 对话批次） |
+
+## Braoio Moss 风格确认弹窗（87-0701 · 替换 AlertDialog TextButton）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Premium 解锁 / 金币不足：**原生 `AlertDialog` + 右下 TextButton**，层次弱、主 CTA 不明显 |
+| **模式** | **`_MossEpyDialogShell`**：`Dialog` 24px 圆角 · `barrierColor: black@45%` · 顶 **60 圆 icon 槽**（`primaryContainer`）· 居中 title/body · **全宽 `GradientEpyButton` 主操作** + **`OutlinedButton` 次操作** |
+| **API** | `showMossConfirmepyDialog`（bool?）· `showMossCoinShortageepyDialog(onGoToStoreepy:)` · `showMossAlertepyDialog`；`showPermissionepyDialog` 已改走 alert 壳 |
+| **金币不足** | icon **`monetization_on_rounded`** + **`VisualEpyTheme.warningepy`**；主按钮 **Go to Store** + `storefront_rounded`；pop 后再 `pushNamed(store)` |
+| **Premium 确认** | icon **`lock_open_rounded`**；Confirm / Cancel |
+| **导出页** | `bepy_meal_epy_preview.dart` `_gateBasicExportepy` / `_gatePremiumExportepy` 同步替换 |
+| **勿** | 无 TextField 的 coin gate 仍用 Material `AlertDialog`；主/次按钮同为 TextButton |
+| **与 #06 关系** | 本模式 **无 TextField**，不适用 `hkpemPopDialog`；有输入框弹窗仍走 checklist #06 |
+| **文件** | `bepy_shared_epy_widgets.dart` · `bepy_meal_epy_compose.dart` · `bepy_meal_epy_preview.dart` |
+| **案例** | Braoio Not enough coins / Premium layout 对话框（2026-07-01 对话批次） |
+
 ## 装饰 blob Stack 溢出屏幕
 
 | 项 | 说明 |
@@ -442,7 +612,7 @@
 | **现象** | Welcome / Atlas 页测试或真机边缘出现 **黄色 overflow 条**；`CornerEpyBlob` 画在 Stack 外 |
 | **根因** | `Stack` 默认 **`clipBehavior: Clip.hardEdge` 未设** 或子组件 translate 超出 |
 | **修复** | 含装饰 blob 的 **`Stack(clipBehavior: Clip.hardEdge)`** |
-| **案例** | Braoio welcome / atlas / search（2026-07-01） |
+| **案例** | Braoio welcome / atlas / search / **drawer header**（2026-07-01） |
 
 ## BottomSheet 底栏双按钮 overflow
 

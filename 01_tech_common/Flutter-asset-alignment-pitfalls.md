@@ -1,7 +1,7 @@
 # Flutter 图片资源对齐踩坑
 
 > 通用流程见 `02_audit_risk/a面研发checklist/03-Flutter图片资源对齐/SKILL.md`  
-> 案例：Treloo（87-0701）`03_inbox/Treloo-20260630-A面修复索引.md` §7 · Petloo（87-0701）`03_inbox/Petloo-20260701-A面索引.md` §Assets
+> 案例：Treloo（87-0701）`03_inbox/Treloo-20260630-A面修复索引.md` §7 · Petloo（87-0701）`03_inbox/Petloo-20260701-A面索引.md` §Assets · **Braoio（87-0701）** `03_inbox/Braoio-20260701-A面索引.md` §Assets
 
 ---
 
@@ -81,9 +81,54 @@ Treloo 曾误报 6 个 pack/chip 为 UNUSED，实际均被 seed 引用。
 
 ---
 
+## Braoio 87-0701 对照
+
+| 指标 | 对齐前 | 对齐后 |
+|------|--------|--------|
+| 磁盘 PNG | 26 | **22**（= manifest live = 完整引用集） |
+| 条纹 PLACEHOLDER | **4**（3 tab_scene + **运行时 root_grain**） | **0** |
+| Phase10 程序化图 | 18 张（渐变+框线，非烹饪主题） | **22 张 Agent GenerateImage** |
+| manifest live | 4（Phase3 slot） | **22**（`AppEpyConstants` + `bepy_tutorial_epy_manifest.json`） |
+| layout slot 未引用 | 3 tab_scene + `grain_epy_shell_film` | 已删 |
+| `audit_placeholders.py` | exit 0（仅 4 条 manifest） | exit 0（22 条） |
+| 完整引用集（lib+常量+JSON） | 22 ref / 26 disk | **22 / 22** |
+| `audit_assets.py` | exit 1（JSON seed 误报） | exit 1（预期，seed 仍不扫） |
+
+**Braoio 特有风险（Petloo 变体 + Phase10 双层占位）**：
+
+1. **manifest 只验 slot，运行时另有 18 张**：Phase10 `render_image_prompts_local.py` 程序化写入 boot/blob/cards/glyphs（≥5120B、MD5 各异），但 **仍是通用渐变占位风**；manifest 4 条 slot 仍是条纹 PLACEHOLDER。
+2. **grain 路径别名**：视觉锁写 `grain_epy_shell_film`，代码 `AppEpyConstants.grainepyShellPath` → `root_epy_grain_layer_ch`；后者在 `ShellEpyBackground` **全局 6%  opacity 可见**，条纹 PLACEHOLDER 会漏到 UI。
+3. **教程图 JSON 间接引用**：`assets/data/bepy_tutorial_epy_manifest.json` 内 `thumbPath` / `steps[]` → `ThumbnailEpyFrame` / `BepyImageBox`；`audit_assets.py` 不扫 JSON → 15 glyph 误报 UNUSED。
+
+**保留 22 张**（7 surface + 15 glyph）：
+
+- surface：`root_epy_grain_layer_ch` · `boot_epy_veil_tone` · `blob_epy_corner_moss` · `card_epy_*`×4  
+- glyph：`thumb_epy_*`×6 · `step_epy_*`×9  
+
+Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（skipped）。
+
+**操作**：删 4 UNUSED → 从 `本包视觉锁.json` `assetBrief` 生成 22 条 manifest → Agent GenerateImage ×22 → `install_generated.py --force` → 清 `assetSlots` tab slot。
+
+索引 `03_inbox/Braoio-20260701-A面索引.md` §Assets。
+
+---
+
+## Phase10 程序化 render ≠ Agent 真图（Braoio 类）
+
+| 信号 | 说明 |
+|------|------|
+| phase9 / gate True | 只验 `image_prompts.json` live 路径存在且 ≥5120B |
+| 磁盘 MD5 全不同 | Phase10 程序化 render 每张独立 hash，**仍可能是渐变/框线占位风** |
+| manifest live 仅 slot | 运行时路径在 `AppEpyConstants` + tutorial JSON，**不在 manifest** |
+| 目视 | 读 `root_grain` / thumb / step — 无烹饪图解即须 GenerateImage |
+
+**Agent 必做**：以 lib 常量 + JSON seed + `本包视觉锁.assetBrief` 建完整引用集；manifest 重写覆盖全部 live 路径；勿因 phase9 True 或 MD5 无重复而跳过补图。
+
+---
+
 ## 清理 checklist（单包）
 
-- [ ] `find assets -name '*.png'` 与 lib + seed JSON 引用集对照
+- [ ] `find assets -name '*.png'` 与 lib + seed JSON 引用集对照（含 `*Asset*`、`thumbPath`、`steps[]` 等 tutorial manifest 字段）
 - [ ] 删 layout slot / 孤儿占位；清 `assetSlots`、孤儿 Dart 常量
 - [ ] `image_prompts.md` 头部改为 Agent GenerateImage 已落地（勿留 uniform PLACEHOLDER 文案）
 - [ ] `audit_placeholders.py` exit 0；`phase9_asset_gate` True

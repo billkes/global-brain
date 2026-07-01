@@ -88,8 +88,65 @@
 | **顺序** | 先写相册成功，再扣费；扣费前 **`vnWasFreeAr = freeRemaining > 0`** 快照定 label（Free tier / 90 coins） |
 | **案例** | Treloo `vn_look_detail_ar.dart`、`vn_silk_folio_ar.dart`、`vn_export_preview_ar.dart`（2026-07-01） |
 
+## 导出模板 PNG 分工：装饰归图 / 线框归代码
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 4 种付费 layout 各有背景 PNG，PNG 里**已烘焙**线框、"Weekly Meal Prep" 标题、蔬果装饰；用户加入的 recipe 内容按百分比坐标叠上去，几乎不可能与烘焙线框对齐；轻微换机型/尺寸就漂移；不同 layout 都会犯同样错误 |
+| **根因** | 把"卡片结构"塞进背景图 → 动态内容与静态坐标**双源**，永远追不齐；每换一个 layout 就得手调一版坐标 |
+| **修复** | **背景图只保留装饰**（角落 sprig / 边缘 olive branch / 纸纹），所有**结构一律 Flutter 画**：<br>① `Container(color: schemeepy.surface)` 底色<br>② `grain_epy_shell_film` @ 6% overlay（复用现有 asset）<br>③ 4 角 `Transform.rotate/scale` 复用 **单个 corner blob**（镜像+旋转 4 次）<br>④ Header 胶囊 / 线框 slot / 内容全部 `Column/Stack/CustomPaint` 绘制 |
+| **勿** | 为每 layout 生成一张烘焙线框 PNG；坐标数组硬编码百分比去追 PNG 里的方框 |
+| **验收** | widget test 在多手机宽下无 `RenderFlex overflowed`；不同 layout 的骨架**代码路径**独立（`_ClassicGridEpyBody` / `_MagazineStripEpyBody` / `_PantryMosaicEpyBody` / `_SundayTimelineEpyBody`），非同 Column 换背景 |
+| **案例** | Braoio Meal Prep Export Preview（2026-07-01 对话批次）：`bepy_meal_epy_preview.dart` `MealLayoutPreviewEpy` |
+
+## 预览 & 选择器共用同一 widget
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 布局选择器（compose 页 layout strip / premium picker 网格）用**烘焙 PNG 缩略图**；实际 Export Preview 用**代码画的动态卡**；用户在选择器看到的与最终导出**不一样** |
+| **根因** | picker thumbnail = `ThumbnailEpyFrame(assetPathepy)` 直接贴模板 PNG；preview 却走另一套动态 widget |
+| **修复** | 抽 public `MealLayoutPreviewEpy(layoutepy, entriepyList, compactepy, showHeaderepy)`：<br>• Preview 页 `compactepy: false` + 实际 entries<br>• Compose 页 layout strip `compactepy: true` + 空 entries<br>• Premium picker tile `compactepy: true` + 空 entries<br>picker 传 `entriepyList: const []` 时槽位显示 `+` empty mark，形态与真实结果一致 |
+| **勿** | picker 与 preview 各写一套；`ThumbnailEpyFrame(assetPath)` 与代码骨架并存 |
+| **案例** | Braoio `_LayoutPreviewEpyStrip` + `_PremiumLayoutEpyTile` 全部换成 `MealLayoutPreviewEpy(compactepy: true)`（2026-07-01） |
+
+## GenerateImage 无法出竖版：竖版卡片强制全代码绘制
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 让 GenerateImage 出 3:4 竖版背景，**多次**尝试都返回 1536×1024 3:2 横版；`BoxFit.cover` 到 3:4 会**裁掉 50% 宽度**，把两侧角落装饰全裁没 |
+| **根因** | 工具默认横版渲染，无 dimension 参数；prompt "Portrait 3:4"、"tall vertical" 均不生效 |
+| **修复选择** | 卡片是**竖版 3:4** 时：<br>① **首选** — 装饰全部代码画（Icon + 复用 corner blob PNG + `CustomPaint`），不依赖 GenerateImage<br>② 次选 — `BoxFit.contain` 让横图居中 letterbox（letterbox 与卡片同 cream 底色可无缝），代价是装饰变成中央横带而非四角<br>③ 反模式 — `BoxFit.cover` 强裁装饰、然后叠 Flutter 装饰去补，永远两套坐标 |
+| **勿** | 花多轮 prompt 挣扎横→竖；把横图硬 cover 到竖版容器 |
+| **适用** | 所有导出卡竖版；广告位 poster 竖版 |
+| **案例** | Braoio meal prep card 4 layout 全部弃用 GenerateImage 竖版尝试，改 Flutter 全动态（2026-07-01） |
+
+## 槽位精算：SizedBox + FittedBox 铁律（不截断 + 无 overflow）
+
+> 用户明确要求"文案不能限制行数与省略号溢出隐藏，图片限制框高等等"——即**全文案渲染 + 图片不无限撑高**。
+
+| 步骤 | 实现 |
+|------|------|
+| ① 拿到 slot 实际空间 | `LayoutBuilder` → `availW = c.maxWidth - pad*2`，`availH = c.maxHeight - pad*2` |
+| ② 图片先切固定比例 | `showThumb = thumbPath.isNotEmpty && availH > 44 && availW > 32`；`thumbH = availH * 0.52`（tiny 格 0.42）；用 **`SizedBox(height: thumbH)`** 硬顶，**勿 `Expanded`**（Expanded 会吃掉全部剩余，长标题被挤没） |
+| ③ 文字区留 `textH = availH - thumbH - gap` | 外层 **`SizedBox(height: textH)`** 强制不超边界 |
+| ④ 文字外套 FittedBox(scaleDown) | ```FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: ConstrainedBox(constraints: BoxConstraints(maxWidth: availW), child: Column([Text(softWrap: true), Badge])))``` |
+| ⑤ Text 属性 | **`softWrap: true`**，**无** `maxLines`，**无** `overflow: ellipsis`；`FittedBox` 会在内容自然高度 > `textH` 时**等比缩小**，全文案照样看得见 |
+| ⑥ 徽章（duration min）与标题同 Column | 一起被 FittedBox 缩放，不会单独溢出 |
+
+**为什么 FittedBox 就能兜底**：`ConstrainedBox(maxWidth)` 让 Text 按 slot 宽自然换行 → Column 计算 intrinsic 高 → FittedBox 若 intrinsic > 容器，按比例 shrink；反之居中展示。
+
+**反模式**：
+- `Expanded(child: Image)` + `Flexible(child: FittedBox(child: Text(maxLines: 2, ellipsis)))`：Expanded 吃满高度、图片撑破 slot、文字被截且仍会 RenderFlex overflow
+- `Container(height: 固定)` 内堆 `Column + Padding + Text(maxLines: 3)`：只要文字实际 > maxLines，就 ellipsis 丢字；小屏偶发 overflow
+- `Column + SingleChildScrollView`：滑动交互不合导出卡场景
+
+**适用**：Bento / grid / strip / mosaic / timeline 所有需要"格子内容自动缩放"的场景；导出卡尤其（因为 `toImage(pixelRatio: 3)` 会放大所有像素，截断的字导出后依旧截断）。
+
+**案例**：Braoio `_FilledSlotEpy` / `_RecipeStripEpy`（`bepy_meal_epy_preview.dart`，2026-07-01）
+
 ## 关联
 
 - A 面 checklist #03 占位图替换：`02_audit_risk/a面研发checklist/03-Flutter图片资源对齐/SKILL.md`
 - 批次索引：`03_inbox/Nibioy-20260626批次修复索引.md`
 - Passoo 全量修复：`03_inbox/Passoo-20260630-A面修复索引.md`
+- UI 布局踩坑：`Flutter-ui-layout-pitfalls.md` §Braoio moss+cream 一级 Tab 页美化范式

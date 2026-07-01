@@ -104,6 +104,7 @@
 | Promo | 与 Regular **分区**；角标 + 划线原价；横向滚动 |
 | 合规 | 底部 consumable / Apple 处理 caption |
 | **禁止** | App 侧 `Timer` / `.timeout()` 结束支付 loading（见上文） |
+| **主题化** | 勿三包同型：按视觉锁改分区叙事/图标（例 Braoio 厨房 Pantry Jar + Market Ticket，见 `Flutter-ui-layout-pitfalls.md` §Braoio Coin Store） |
 
 ## 关联
 
