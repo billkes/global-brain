@@ -65,6 +65,16 @@
 | **溢出** | 内容包 `SingleChildScrollView` + `ClampingScrollPhysics`（对齐工具包 §13） |
 | **案例** | Steepo Pour Desk / Steep Atlas 空态（2026-06-30） |
 
+## 空态「全屏居中」勿用固定 top padding
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 空态 icon + 文案水平居中但**偏上**，下方留白远大于上方（Silk Folio / 搜索空态等） |
+| **根因** | `Padding(padding: EdgeInsets.only(top: 120))` + `Column` 仅把内容从顶部往下推，**不是**视口垂直居中 |
+| **修复** | `Center` + `Column(mainAxisSize: MainAxisSize.min)`；副标题加 `textAlign: TextAlign.center` |
+| **文档冲突** | 功能文档写「large top padding」时，若产品/UI 验收要求**正中**，以居中为准 |
+| **案例** | Treloo `vn_silk_folio_ar.dart` `_VnFolioEmptyAr`（2026-07-01） |
+
 ## Theme pack 换肤须 ColorScheme + 独立 export 边框图
 
 | 项 | 说明 |
@@ -101,14 +111,68 @@
 | **修复** | 容器 `color: surfaceVariant` + **`AspectRatio` + `BoxFit.cover`**；预览 Dialog 加 `ColoredBox(surface)` |
 | **适用** | 用户媒体预览区 |
 
-## ChoiceChip 选中对比度不足
+## ChoiceChip / FilterChip 选中对比度不足
 
 | 项 | 说明 |
 |----|------|
-| **现象** | Reseller tier 选中：浅蓝底 + 白字/勾选，几乎不可读 |
-| **根因** | `selectedColor: primaryContainer` 默认 label 色对比不够 |
-| **修复** | `selectedColor: primary` + `labelStyle` 显式 **`onPrimary`**；可 `showCheckmark: false` |
-| **适用** | Calm Mark tier / client / mood chips |
+| **现象** | Reseller tier 选中：浅蓝底 + 白字/勾选，几乎不可读；或 M3 **FilterChip** 选中为灰褐底 + 深字（对比度不足） |
+| **根因（ChoiceChip）** | `selectedColor: primaryContainer` 默认 label 色对比不够 |
+| **根因（M3 FilterChip）** | Material 3 选中态默认用 **`secondaryContainer` / `onSecondaryContainer`**；ColorScheme 未显式定义时 Flutter 自动生成灰褐配对，与视觉锁 `primaryContainer` 不符 |
+| **修复（ChoiceChip）** | `selectedColor: primary` + `labelStyle` 显式 **`onPrimary`**；可 `showCheckmark: false` |
+| **修复（M3 FilterChip / 主题级）** | ColorScheme 显式设 **`secondaryContainer: primaryContainer`**、**`onSecondaryContainer: onSurface`**；`chipTheme` 设 `selectedColor`、`checkmarkColor: primary`、未选中 `backgroundColor: surfaceVariant` + `side: outline` |
+| **适用** | Calm Mark tier / client / mood chips；Treloo Tone Atlas Body Type / Skin Tone / Silk Folio Occasion·Season |
+| **案例** | Treloo `vn_visual_theme_ar.dart`（2026-07-01） |
+
+## TweenSequence 勿叠加 easeOutBack
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `TweenSequence.transform` 断言失败：`'t >= 0.0 && t <= 1.0': is not true`；常在 Widget Inspector / 错误上报栈里反复出现 |
+| **根因** | `TweenSequence` 要求输入 `t ∈ [0,1]`；外层 **`CurvedAnimation(curve: Curves.easeOutBack)`** 会 overshoot **> 1.0** |
+| **修复** | 弹跳序列已由 `TweenSequence` 分段表达（如 1→0.96→1.02→1）时，**直接 `.animate(_controller)`**，勿再套 `easeOutBack`；若需曲线仅用 `easeOut` 等不 overshoot 的 curve |
+| **适用** | 主 CTA bounce 按钮（视觉锁「280ms easeOutBack scale pulse」= 序列本身，非 CurvedAnimation） |
+| **案例** | Treloo `VnBounceButtonAr` `vn_shared_widgets_ar.dart`（2026-07-01） |
+
+## ScrollController.animateTo 须 hasClients
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `ScrollController not attached to any scroll views`（`_positions.isNotEmpty` 断言） |
+| **根因** | 空态 / 条件分支下 body 未挂载带同一 controller 的 scroll view，但 AppBar 按钮仍 `animateTo` |
+| **修复** | 调用前 **`if (controller.hasClients)`**；或空态改用 reset filter 等非滚动动作 |
+| **案例** | Treloo Silk Folio 筛选按钮 + 空 folio（`vn_silk_folio_ar.dart`，2026-07-01） |
+
+## 内联展开面板滚动：ensureVisible 带动画，勿 jumpTo
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 点网格卡片展开下方 editor 时页面**瞬间跳底**，体验突兀 |
+| **根因** | `ScrollController.jumpTo(maxScrollExtent)` + `Scrollable.ensureVisible(..., duration: Duration.zero)` |
+| **修复** | 去掉 `jumpTo`；`ensureVisible` 用 **`duration: ~450ms`** + **`Curves.easeOutCubic`**；editor 插入后 **双 `addPostFrameCallback`** 等布局完成再滚 |
+| **适用** | CustomScrollView / Sliver 网格 + 底部 SliverToBoxAdapter 内联表单 |
+| **案例** | Treloo Tone Atlas `_vnSelectChipAr`（`vn_tone_atlas_ar.dart`，2026-07-01） |
+
+## 内联 editor 重复主 CTA（FAB + 顶部 + 底部）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 展开内联表单后同屏出现 **2～3 个**相同文案主按钮（如「Save to Silk Folio」） |
+| **根因** | 迭代叠加：editor 内标题下 CTA + footer CTA；Shell 层 **`floatingActionButton`** 再绑同一回调；或为 FAB 预留 `SliverPadding(bottom: 96)` |
+| **修复** | 对照 **视觉蓝图 / 功能文档** 只保留 **一处** footer 主 CTA；删 FAB 与 editor 顶部重复；缩减底部 padding |
+| **测试** | `find.text('Save …')` 应 **`findsOneWidget`**；长表单须 **`ensureVisible`** 再 tap（footer 在屏外） |
+| **适用** | 网格 + Sliver 内联 editor 工具包（Treloo Tone Atlas 等） |
+| **案例** | Treloo `vn_tone_atlas_ar.dart`（2026-07-01） |
+
+## hero doodle / 装饰贴纸 → GlobalBackground 半透明水印
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 各页角落 `Positioned` 贴 doodle（64px、opacity 10–12%），用户反馈几乎不可见；或同一资源多处重复 |
+| **根因** | 视觉锁 `heroVisualMotif` 按 **corner accent** 实现，未上升到 Shell 背景层；Tab 页 `Scaffold(transparent)` 仅透出 grain，不含 doodle |
+| **修复** | 在 **`VntarGlobalBackground`（或本包等价物）** 统一 Stack：<br>① `ColoredBox(surface)`（防透明壳黑屏）<br>② grain `BoxFit.cover` @ 4–6%<br>③ 居中 doodle `LayoutBuilder` + `shortestSide * 0.65–0.75` @ **15–18%**（light）/ **12–14%**（dark）<br>Tab / Welcome / 主要 push 页根包一层 + **`Scaffold(backgroundColor: transparent)`**；**删除**各页 `Positioned` 角落 doodle |
+| **勿** | 各 Tab 子页再叠一层 background；Splash 全屏 scrim 页可省略局部 doodle（父级已铺） |
+| **适用** | 视觉锁含 `heroVisualMotif — Hand-drawn doodle accents` 的工具包（Treloo 衣架线稿等） |
+| **案例** | Treloo `vntar_global_background.dart` + `vn_tab_shell_ar.dart`（2026-07-01） |
 
 ## bottom sheet 内 TextField 红屏
 
@@ -258,6 +322,20 @@
 | Premium Unlock | Hero 预览卡 + 特性列表；**临时代码** `kDebugMode` + `risedDebugUnlockPremium()` |
 | Pour Desk / Atlas | 渐变 CTA、头图 preset 条、Atlas 统计卡 + 圆角柱图、会话行卡 |
 | Session Detail / Compare / Export / Voice | 分区卡片、VS 对比、WYSIWYG 导出卡、录音 sheet 光晕麦 |
+
+## Treloo / Provider 批次 Coin Store 美化（87-0701）
+
+| 项 | 说明 |
+|----|------|
+| **余额卡** | `primary`→`primaryContainer` 渐变 + 阴影；`Your Balance` caption；**`AnimatedSwitcher`** 数字；刷新 IconButton |
+| **分区标题** | 左侧 4×18 `primary` 竖条 + `titleMedium`（Standard Packs / Limited Offers） |
+| **Regular 网格** | 2 列 squircle 卡 + `outline` 40% 边框；左上金币 icon 槽 + 加粗 coins；底部 **渐变价格按钮**（`Ink` + `FittedBox` 防溢出） |
+| **Limited Promo** | 横向 **`SingleChildScrollView` + `Row`**（勿嵌套第二个 `ListView`，见下条）；卡宽固定；**`Stack(clipBehavior: Clip.none)`** + 角标 `Deal`（`tertiary`） |
+| **促销卡高度** | 横向 `Row` 子项须 **`SizedBox(width: W, height: H)`** 包住 Stack；**禁止**在无高度约束的 Row 里用 `height: double.infinity` → 子树不布局 / widget test 找不到 `Deal` |
+| **购买锁定** | `purchaseInProgress` 时：返回、刷新、全部 Buy **disabled**；overlay 仍用 `VnPurchaseOverlayAr` / `ModalBarrier` |
+| **查询失败** | 内嵌 error banner + Retry（`try/catch/finally` 清 querying，见 #07） |
+| **Widget test** | 美化后内容变高：用 **`scrollUntilVisible(find.text('Limited Offers'), …)`** 替代固定 `drag(..., -500)` |
+| **案例** | Treloo `vn_coin_store_ar.dart`（2026-07-01）；商品 Thrift00–19 |
 
 ## 关联
 
