@@ -244,6 +244,7 @@ python3 import_demo.py import --udid <UDID>
 | **Pureio** | **`folders_index_v1` + `pairs_index_v1` + `journal_index_v1`（prefs JSON 串）** | **`photoRelativePath`** → `user_media/photos/mock_label_*.png` | Fine Desk streak、Ref Vault 文件夹/配对/日志、Profile 余额 |
 | **Treloo** | **`saved_looks_v1`（prefs JSON 串）** | **`photoRelativePath` / `mirrorPhotoRelativePath`** → `user_media/photos/mock_treloo_*.png` | Silk Folio 瀑布流（4 条）、Compare、Saved Look Detail、Fit Summary Export |
 | **Petloo** | **`teqpe_pets_v1` + `teqpe_moments_v1` + `teqpe_collage_v1`（prefs JSON 串）** | **`photoRelativePath`** → `user_media/photos/mock_*_*.png` | Milestone Board tally / Recent、Lane 轮播、Collage 4 pin、Year Compare、Keeper Hub 余额 |
+| **Braoio** | **`gather_ledger_v1`（prefs JSON 串）** | **`screenshots`** → `user_media/photos/mock_step_*.png` | Gather Ledger 列表（4 条）、Saved Recipe Detail（prepNote + step screenshots）、Compose Week Card、Profile 余额 |
 
 **demo_mock 截图金额惯例**（87-0630 四包统一，非 IAP catalog）：
 
@@ -304,6 +305,24 @@ python3 import_demo.py import --udid <UDID>
 - 首条对齐 ROUTE_DEMO_PLAN「Full Circle Day Skirt / Tea Party」；含 reference + mirror 占位图
 - 截图金额：`coin_balance: 25`、`free_remaining_v1: 2`（已导出 1 次）
 - 字段对齐 `VnSavedLookAr.vnFromJsonAr`
+
+**Braoio 标准流程**（87-0701）：
+
+```bash
+cd Braoio/demo_mock
+python3 generate_media.py
+python3 import_demo.py clear --udid <UDID>
+python3 import_demo.py import --udid <UDID>
+# 完全杀 App 冷启动
+```
+
+- manifest：`preferencesKeyPrefix: "flutter."`；`gather_ledger_v1: "{{FILE:json/gather_ledger.json}}"`（**4 条**，规范 3–5）
+- 首条对齐 ROUTE_DEMO_PLAN「Simple Weeknight Pasta」：prep note + 2 张 step screenshot；其余 3 条供 Filter / Compose 多选
+- **一 tutorialId 一条**（与 `persistGatherEntryepy` upsert 语义一致；勿同教程 mock 两条）
+- 字段对齐 `GatherEpyEntry.fromJson`（`screenshots` / `prepNote` / `thumbPath` 用 asset 路径）
+- 截图金额：`coin_balance: 25`、`free_remaining_v1: 3`（ROUTE_DEMO_PLAN 展示「Free exports remaining: 3」）
+- 占位图 3 张（pasta boil/sauce · salad chop），各不同 label/rgb
+- 参考实现：`cursor-ios-batch/output/20260630-001-87-0701/Braoio-Flutter/Braoio/demo_mock/`
 
 ## 提交信息
 
