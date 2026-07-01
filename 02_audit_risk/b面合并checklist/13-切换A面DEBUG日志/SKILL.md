@@ -12,7 +12,8 @@ description: >-
 
 # 13 切换 A 面 DEBUG 日志补全
 
-> 路径约定见主 `SKILL.md`。本文 `<项目>` 占位等同主索引的 `<合并>`。
+> 路径约定见主 `SKILL.md`。本文 `<项目>` 占位等同主索引的 `<合并>`。  
+> **跑完 run 后定位**：Step 6 可能已设 `SWIFT_ACTIVE_COMPILATION_CONDITIONS`；**不保证**切 A 面日志存在——KoAst 后切 A 面常在 **B 面 VC**，不在 AppDelegate。
 
 ## 背景
 
@@ -136,11 +137,21 @@ rg -c 'SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG' "$PBX"
 
 ## 2. 修改切 A 面代码
 
-1. **定位切 A 面方法**（按优先级）：
+1. **定位切 A 面方法**（按优先级；**含 OC `.m`**）：
    ```bash
-   rg 'changeRootViewController|切换A面|ko_switchToFlutterAFace' <项目>/ios/Runner --glob '*.swift'
+   rg -n '进入A面了id|changeRootViewController|SwitchToFlutter|switchToFlutter' \
+      <项目>/ios/Runner --glob '*.{swift,m,h}'
+   rg -n 'rootViewController\s*=\s*.*[Ff]lutter|rootViewController' \
+      <项目>/ios/Runner --glob '*.{swift,m}' | head -30
    ```
-   KoAst 混淆后常**不在** `AppDelegate`：原 `ko_switchToFlutterAFace` 可能落在登录 VC（如 Nibioy `QeniwQeClinicThumbView.qeUpdateFosterRow`）。找到已有 `print("id"` / `userid->` + `flutterViewController` 的方法即可。
+   | 形态 | 说明 |
+   |------|------|
+   | `AppDelegate.m` 内 `#ifdef DEBUG` + `进入A面了id=` | ✅ Treloo 等 OC 合包 |
+   | B 面 VC 内 `*SwitchToFlutter*` + `#if DEBUG` | ✅ Knitio 实案（非 AppDelegate） |
+   | 仅有 `print("id"` 无 `进入A面了id` | ❌ 需补 DEBUG 三行 |
+   | 完全找不到切 Flutter 方法 | ❌ 沿 #10 策略成功分支人工追 `changeRoot` |
+
+   KoAst 混淆后常**不在** `AppDelegate`。找到已有 userId 打印 + 切 `FlutterViewController` / `rootViewController` 的方法即可。
 2. 方法内结构应为：
 
 ```swift

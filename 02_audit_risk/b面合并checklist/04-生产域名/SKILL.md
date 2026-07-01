@@ -8,24 +8,25 @@ description: >-
 
 # 04 生产域名 (app/h5/im/log)
 
-> 路径约定见主 `SKILL.md`。生产 API URL 写在 `<B面代码>` 中以 `// [PROD] API:` 标注的代码行。
+> 路径约定见主 `SKILL.md`。  
+> **跑完 run 后定位**：Step 4 包信息替换写入域名；Step 8 加密后 **rg `https://` 常 0 命中**。本步用 **Step 4 git 基线 + `[PROD]` 注释**，输出 4 子域供人工对 Excel/后台。
 
 ## 检测
 
-### Step 1: 扫描 [PROD] API 行
+### Step 1: 扫描 [PROD] API / Domain 行
 
 ```bash
-rg -B 1 -A 1 '\[PROD\] API:' <B面代码> --glob '*.swift'
+rg '\[PROD\]' <B面代码> --glob '*.{swift,m,h}'
 ```
 
-每个 `// [PROD] API:` 注释下一行通常是一个调用，调用参数里隐含一个完整 URL；混淆工程里实际 URL 可能在 `boot_urls` / `boot_paths` 等基础配置里。
+每个 `// [PROD] API:` / `// [PROD] App Domain` 等注释块标识一项配置；Step 8 后 URL 字面量常不可见，靠 Step 2b。
 
 ### Step 2: 找 4 个完整生产 URL
 
 兜底搜索（合并后通常带 4 个不同 host 子域）：
 
 ```bash
-rg -oh 'https?://[a-z0-9.-]+\.[a-z]{2,}(/\S*)?' <B面代码> --glob '*.swift' | sort -u
+rg -oh 'https?://[a-z0-9.-]+\.[a-z]{2,}(/\S*)?' <B面代码> --glob '*.{swift,m,h}' | sort -u
 ```
 
 或在 PROD 配置常量定义处（如 `bootstrapLinks` / `boot_urls` / `ko_bootstrap` 残留）找 4 个 URL。

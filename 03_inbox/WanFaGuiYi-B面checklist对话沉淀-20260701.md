@@ -1,0 +1,80 @@
+# WanFaGuiYi B 面 checklist 对话沉淀（2026-07-01）
+
+> 来源：Treloo 合包仓 B 面 13 步 check + run.sh 与 checklist 分工梳理 + checklist 强化  
+> 已上升：`01_tech_common/WanFaGuiYi-合包流水线与checklist分工.md`、`02_audit_risk/b面合并checklist/*`
+
+---
+
+## 1. 策略结论（一句话）
+
+**run.sh 负责把包做出来；checklist 在 Step 0–10 全部完成后，用 diff / 注释块 / 链路 / 人工域名，抓流水线盲点。**
+
+---
+
+## 2. Treloo 首次 B 面 check（2026-07-01）
+
+**路径：** `WanFaGuiYi/a_side_packages/Treloo/Treloo/`  
+**分支：** `【LanLin_Web_OC_R_Stage_18.4】/feature/ios_1.1.0_rename`  
+**`<B面代码>`：** `ios/Runner/Treloo/`（无 `Core/`，**OC `.m`** role 目录）
+
+| # | 初检 | 用户确认 / 修复 |
+|---|------|----------------|
+| 1 | ⚠️ Bonjour + 中文 LocalNetwork | ✅ 已修 `84fe188` |
+| 2–3,7–8,12 | ✅ | — |
+| 4–6 | ⏳ | 用户确认无问题 |
+| 9 | ✅ | — |
+| 10 | ⚠️ A 面先 changeRoot 再 ATT | ✅ 已修 `708b9b2` |
+| 11 | ✅ Coin Store 进页 listen | — |
+| 13 | ✅ AppDelegate.m `#ifdef DEBUG` | — |
+
+**生产域名（Step 4 基线 `a2f150f`）：**  
+`epoch` / `dock-canvas` / `notify-box` / `logrouter`.royalrise.beer  
+PrivacyInfo：`royalrise.beer` · OneLink：`treloocjf.onelink.me`
+
+完整索引：`03_inbox/Treloo-20260701-B面合包索引.md`
+
+---
+
+## 3. run.sh 检查步骤对照（精华表）
+
+| run 步骤 | 名称 | 与 checklist 关系 |
+|----------|------|-------------------|
+| 6 | 功能检查 | 自动修 ATS/版本/DWARF/IAP/ATT文案/OneLink写入/编译；**不** diff 原 A 面权限、**不**查 ATT 切 root |
+| 10 | 最终整体检查 | A/B/C 分级；**不**检业务域名对错、**不**检 #12 环境标记；可能 **注入** IAP marker |
+| 11（菜单） | 切换环境 | 与 checklist #12 **互补**（操作 vs 验证） |
+| — | B 面 13 步 | **仅** Step 0–10 完成后执行 |
+
+---
+
+## 4. 本次 checklist 强化（已写入第二大脑）
+
+| 改动 | 位置 |
+|------|------|
+| 前置假设 + 复核/增量表 + 阶段 0/ D | `b面合并checklist/SKILL.md` |
+| #1 Debug 残留、#5 A 面 API diff、#9 加密后模式 | 各子 SKILL |
+| #10 Step 5 切 root 顺序（Treloo 实案） | `10-ATT权限弹窗/SKILL.md` |
+| #11 与 Step 10 禁止重复注入 marker | `11-内购监听/SKILL.md` |
+| #12 19 项描述 + `.m/.h` | `12-环境切换标记/SKILL.md` |
+| #13 OC 切 A 面多路径 | `13-切换A面DEBUG日志/SKILL.md` |
+| B 面合包索引模版 | `B面合包索引模版.md` |
+
+---
+
+## 5. 跨项目可复用踩坑
+
+1. **Step 6 带入 Flutter Debug 残留**：`NSBonjourServices` + `_dartobservatory`、中文 `NSLocalNetworkUsageDescription` → checklist #1 删或改。
+2. **Step 5 替换 PrivacyInfo 丢 A 面条目**：`FileTimestamp`/`DiskSpace` 等 → checklist #5 从 `_original_a_side` 补回。
+3. **ATT 与切 root 顺序**：策略成功分支须 **ATT done 回调后** 再 `changeRootViewController` / 进 Web（A/B 两路径都要查）。
+4. **OC B 面**：`<B面代码>` 可能是 `.m` 非 Swift；#4/#12 rg 须含 `*.{swift,m,h}`。
+5. **Step 8 后勿全仓 rg 域名/敏感字** → git Step 4 基线 + 明文区。
+
+---
+
+## 关联
+
+| 主题 | 路径 |
+|------|------|
+| 流水线 vs checklist | `01_tech_common/WanFaGuiYi-合包流水线与checklist分工.md` |
+| Treloo B 面 | `03_inbox/Treloo-20260701-B面合包索引.md` |
+| Treloo A 面 | `03_inbox/Treloo-20260630-A面修复索引.md` |
+| 功能对齐索引 | `03_inbox/项目功能对齐索引.md` |

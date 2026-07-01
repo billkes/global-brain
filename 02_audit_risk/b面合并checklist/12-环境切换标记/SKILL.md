@@ -8,7 +8,8 @@ description: >-
 
 # 12 环境切换标记检测与修复
 
-> 路径约定见主 `SKILL.md`。混淆后标记块**散落**在 `<B面代码>` 各文件中，不再集中在 `KoData.swift`。
+> 路径约定见主 `SKILL.md`。混淆后标记块**散落**在 `<B面代码>` 各文件中。  
+> **跑完 run 后定位**：Step 7–9 可能打乱/加密，但 `[TEST]/[PROD]` **注释通常保留**（`run.sh` 菜单 [11] switch_env 依赖）。本步与 switch_env **互补**：那边切环境，这边验标记完整。
 
 ## 背景
 
@@ -21,7 +22,17 @@ description: >-
 正式环境代码（生效）
 ```
 
-历史应有 **19 个** `[TEST]` 标记，覆盖 7 API + 4 URL + 6 链接/Token/包名 + AJ 1 + 防截屏 1。
+历史应有 **19 个** `[TEST]` 标记（**19 项配置**），覆盖：
+
+| 类别 | `[TEST]` 描述关键词（应有 1 条） |
+|------|----------------------------------|
+| API ×7 | `获取应用配置` `获取策略配置` `安全认证授权` `创建充值订单` `IAP支付充值` `归因记录上报` + 重复应用配置（部分包在第二文件） |
+| URL ×4 | `H5 Domain` `App Domain` `IM Domain` `Log Domain` |
+| 链接/Token ×6 | `Privacy Policy` `Terms of Use` `包名` `AppID` `AJ App Token` `AJ Purchase Token` |
+| AJ 环境 ×1 | `AJ 归因环境` |
+| 防截屏 ×1 | `防截屏` |
+
+> 不同 B 面模板描述字面略有差异；以 **Step 4 基线 commit 的 `[TEST]` 描述集合** 为准，当前树应 **描述项齐全**，计数允许 **19 或 20**（防截屏双 init）。
 
 ## 检测
 
@@ -37,8 +48,9 @@ git log --oneline | rg "Step 4|包信息替换"
 ### Step 2: 对比数量
 
 ```bash
-git grep -c '\[TEST\]' <基准commit> -- '*.swift' | awk -F: '{s+=$2} END{print s}'   # 历史
-rg -c '\[TEST\]' ios/Runner --glob '*.swift' --glob '!_original_a_side/**' | awk -F: '{s+=$2} END{print s}'   # 当前
+git grep -c '\[TEST\]' <基准commit> -- '*.{swift,m,h}' | awk -F: '{s+=$2} END{print s}'   # 历史
+rg -c '\[TEST\]' ios/Runner --glob '*.{swift,m,h}' --glob '!_original_a_side/**' | awk -F: '{s+=$2} END{print s}'   # 当前
+rg '\[TEST\]' ios/Runner --glob '*.{swift,m,h}' --glob '!_original_a_side/**' | sed 's/.*\[TEST\] //' | sort -u   # 描述清单
 ```
 
 期望两者均为 **19**。若当前 < 19 → ❌；若当前 **> 19** → ⚠️/❌（常见重复项，见下）。

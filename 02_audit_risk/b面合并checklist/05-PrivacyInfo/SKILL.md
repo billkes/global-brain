@@ -9,7 +9,8 @@ description: >-
 
 # 05 iOS 隐私清单 (PrivacyInfo Tracking Domains)
 
-> 路径约定见主 `SKILL.md`。
+> 路径约定见主 `SKILL.md`。  
+> **跑完 run 后定位**：Step 5 **整文件替换** PrivacyInfo；Step 10 只验格式。本步查 **Tracking 主域 vs #4** + **原 A 面 API 声明是否丢失**。
 
 ## 检测
 
@@ -47,14 +48,30 @@ rg -A 20 'NSPrivacyTrackingDomains' <合并>/ios/Runner/PrivacyInfo.xcprivacy
 
 > 数据来源：把 Step 4「生产域名」收集到的 4 条完整子域直接复制过来；本步骤只是让用户**用 PrivacyInfo 的 Host 反向核对**——4 条子域的主域应与 PrivacyInfo Host 一致。
 
-### Step 5: 与 A 面对比差异性
+### Step 5: 与 A 面对比差异性（必做）
 
 ```bash
 diff <原A面>/ios/Runner/PrivacyInfo.xcprivacy <合并>/ios/Runner/PrivacyInfo.xcprivacy
 ```
 
-- 合理变更：`NSPrivacyTrackingDomains` 改成 A 面的真实 Host
-- 不合理：`NSPrivacyAccessedAPITypes`、`NSPrivacyCollectedDataTypes` 丢失了 A 面的项 → 应补回
+- 合理变更：`NSPrivacyTrackingDomains` 改成 B 面生产 Host（与 #4 主域一致）
+- ❌ **不合理**：Step 5 替换后丢失原 A 面 `NSPrivacyAccessedAPITypes` / `NSPrivacyCollectedDataTypes` 条目
+
+**常见 A 面需保留的 API 类型（有则勿删）：**
+
+| A 面 key | 典型 Reason |
+|----------|-------------|
+| `NSPrivacyAccessedAPICategoryFileTimestamp` | `C617.1` |
+| `NSPrivacyAccessedAPICategoryDiskSpace` | `E174.1` |
+| `NSPrivacyAccessedAPICategorySystemBootTime` | B 面 Adjust 等可能新增 `35F9.1` |
+
+判定：**合并 = A 面条目 ∪ B 面必需条目**；仅 Tracking Domains 换 Host，其余 A 面声明不应整段消失。
+
+**Treloo 实案（2026-07-01）**：B 面替换后只剩 `SystemBootTime`，丢失 A 面 `FileTimestamp`/`DiskSpace` → 应从 `<原A面>` 补回。
+
+### Step 6: 与 #4 主域一致性
+
+#4 四子域主域（如 `royalrise.beer`）应出现在 `NSPrivacyTrackingDomains` 的 Host 集合中（可以只有主域一条）。
 
 ## 修复
 

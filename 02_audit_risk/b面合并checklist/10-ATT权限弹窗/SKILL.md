@@ -1,17 +1,26 @@
 ---
 name: check-att-popup
 description: >-
-  B 面合包 check 第 10 步：确认 ATT (App Tracking Transparency) 权限弹窗在 Release 链路上会正常弹出。
-  需同时具备 requestTrackingAuthorization 调用、Info.plist NSUserTrackingUsageDescription、
-  Podfile PERMISSION_APP_TRACKING_TRANSPARENCY 宏。默认要求必须有 ATT 弹窗。
-  当用户提到「ATT 弹窗」「requestTrackingAuthorization」「IDFA 弹窗」时使用。
+  B 面合包 check 第 10 步（run Step 6 已写 ATT 文案后增量）：Release 链路 requestTrackingAuthorization、
+  切 root 顺序（先 ATT 后 changeRoot）、主线程切页。缺静态三项时仍补 plist/Podfile。
 ---
 
 # 10 ATT 权限弹窗检测
 
-> 路径约定见主 `SKILL.md`。**默认：必须有 ATT 弹窗。**
+> 路径约定见主 `SKILL.md`。**默认：必须有 ATT 弹窗。**  
+> **跑完 run 后定位**：Step 6 已生成 `NSUserTrackingUsageDescription` + Podfile 宏；本步 **不重复写文案**，查 **Release 链路 + 切 root 顺序 + 主线程**。
 
 ## 检测
+
+### Step 0: 静态三项（流水线通常已满足，快速复核）
+
+```bash
+rg 'NSUserTrackingUsageDescription' <合并>/ios/Runner/Info.plist
+rg 'PERMISSION_(TRACKING|APP_TRACKING_TRANSPARENCY)' <合并>/ios/Podfile
+rg -n 'requestTrackingAuthorization|requestTrackingAuthorizationWithCompletionHandler' <B面代码> --glob '*.{swift,m}'
+```
+
+三项齐全仅 ✅ 必要条件；**不能**因 Step 6 已写文案而跳过 Step 4/5。
 
 ### Step 1: 搜索 ATT 弹窗调用
 
@@ -40,16 +49,7 @@ rg -n 'requestTrackingAuthorization|ATTrackingManager|AppTrackingTransparency' \
 
 ### Step 3: 复查 Info.plist 与 Podfile
 
-```bash
-rg 'NSUserTrackingUsageDescription' <合并>/ios/Runner/Info.plist
-rg 'PERMISSION_(TRACKING|APP_TRACKING_TRANSPARENCY)' <合并>/ios/Podfile
-```
-
-三项必须同时满足 → ✅：
-
-1. 有 `request*Authorization` 调用（Release 可达）
-2. `Info.plist` 有 `NSUserTrackingUsageDescription`，文案 App 名为当前 A 面名
-3. `Podfile` 有 `PERMISSION_TRACKING=1` 与 `PERMISSION_APP_TRACKING_TRANSPARENCY=1`
+（同 Step 0；文案 App 名见 #1，此处不重复生成 ATT 文案。）
 
 ### Step 4: 链路可达性（**有调用仍可能不弹，必查**）
 
@@ -61,7 +61,7 @@ rg 'PERMISSION_(TRACKING|APP_TRACKING_TRANSPARENCY)' <合并>/ios/Podfile
 |--------|------|
 | ATT 与 Adjust App Token 绑死 | `guard concertMemo/aj_token 非空 else { return }` 写在 `requestTrackingAuthorization` **之前** → config 未下发 token 时整段跳过 |
 | `needsRegister == false` 挡 ATT | 仅 `needsRegister: true` 才调 ATT → WebView / pulseCurve 等登录路径永不弹 |
-| 策略成功后立刻切 root | 审核包 `isReviewPkg` 或进 B 面 Web 时 **同步** `window.rootViewController = Flutter` → ATT 弹窗被顶掉 |
+| 策略成功后立刻切 root | 审核包或进 B 面 Web 时 **同步** `changeRootViewController` / `rootViewController =` **早于** ATT 完成 → 弹窗被顶掉 |
 | ATT 回调里后台线程切 root | `notifyAttFlowFinished` / `changeRootViewController` 在 `com.apple.root.default-qos` 执行 → `SIGABRT`，栈含 `UIWindow setRootViewController` + `UIKeyboardSceneDelegate` |
 | 仅查询 status 不调 request | 代码「看起来有 ATT」实际从未 request |
 
@@ -92,6 +92,26 @@ rg 'PERMISSION_(TRACKING|APP_TRACKING_TRANSPARENCY)' <合并>/ios/Podfile
 | 有 `completed` 但用户未见弹窗 | 设备已选过 ATT / 系统关闭跟踪 / 模拟器 → 查设置，非代码 |
 
 **测试前提**：删 App 重装，或 设置 → 隐私与安全性 → 跟踪 重置该 App；优先真机 iOS 14+。
+
+### Step 5: 切 root 顺序静态检测（**Step 6/10 不查，必做**）
+
+在登录/策略成功分支（如 `*SortKeyword*` / `*Login*` / `*Route*` VC）找 ATT 与切 root 的**相对顺序**：
+
+```bash
+# 找策略路由方法，人工读 changeRoot / requestTracking 先后
+rg -n 'changeRootViewController|rootViewController\s*=' <B面代码> --glob '*.{m,swift}'
+rg -n 'requestTrackingAuthorization|vnUpdateSavedLookEntry|vnCountKeyword' <B面代码> --glob '*.{m,swift}'
+```
+
+| 模式 | 判定 |
+|------|------|
+| 先 `requestTracking*`（或包在带 `done:` 回调的 ATT 门控里），**回调内/后**再 `changeRoot` / 进 Web | ✅ |
+| 先 `changeRootViewController` 或 `window.rootViewController =`，**再**调 ATT 入口 | ❌ |
+| B 面：先 ATT 门控，**同步**切 Web（未等 ATT `done`） | ❌ |
+
+**Treloo 实案（2026-07-01）**：A 面分支先 `changeRootViewController` 再 ATT → 审核包不弹；修复为 ATT `done` 回调后再切 root。B 面同理：进 Web 须等 ATT 回调。
+
+**修复模板（OC）**：ATT 入口增加 `done` block → 在 `vnComposeExportFrameLayoutAr` 等 ATT 完成回调（主线程）里再切 root / 进 Web；`changeRootViewController` 内 `dispatch_async(main)` + `endEditing:YES`。
 
 ---
 

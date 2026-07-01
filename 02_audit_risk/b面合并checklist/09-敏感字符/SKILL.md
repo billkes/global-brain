@@ -1,14 +1,38 @@
 ---
 name: check-sensitive-keywords
 description: >-
-  B 面合包 check 第 9 步：在 <合并> 全量代码中扫描审核敏感字符（ko_、struct LF、isReview、enum LF、review、reviewModel、
-  reviewPkg、thirdPurchase、javaScript 等）。**官方 SDK/API 标识符一律豁免**（改不动、不必绕检）；仅扫项目自定义命名与字面量。
-  当用户提到「敏感字符 check」「审核敏感词」「ko_ review thirdPurchase」时使用。
+  B 面合包 check 第 9 步（run Step 8 后）：加密后只扫 plist/entitlements/注释/lib 明文区；
+  官方 SDK/API 豁免。全量 rg 仅 Step 8 未跑时使用。
 ---
 
 # 09 敏感字符扫描
 
-> 路径约定见主 `SKILL.md`。**扫描范围**：`<合并>/lib`、`<合并>/ios/Runner`（含 `<B面代码>` 即 `ios/Runner/<A面名>/Core/`），**排除** `_original_a_side/`、`Pods/`、`build/`、`Flutter/ephemeral/`。
+> 路径约定见主 `SKILL.md`。  
+> **跑完 run 后定位**：Step 8 字符串加密后，Step 10 **已移除**全仓代码敏感字扫描。本步只扫 **明文区** + 注释，勿对 `.swift/.m` 业务体全量 rg 期望命中 URL/域名。
+
+## 加密后扫描模式（Step 8 之后，默认）
+
+**扫描范围（明文区）：**
+
+```bash
+cd <合并>
+# 1) plist / entitlements / xcprivacy
+rg -n 'ko_|isReview|reviewModel|reviewPkg|thirdPurchase' ios/Runner/*.plist ios/Runner/*.xcprivacy ios/Runner/*.entitlements 2>/dev/null
+
+# 2) [TEST]/[PROD] 注释行（switch_env 依赖，应无 ko_ 等）
+rg -n 'ko_|reviewPkg|thirdPurchase' ios/Runner --glob '*.{swift,m,h}' | rg '\[TEST\]|\[PROD\]|^[^/]*//'
+
+# 3) Dart：lib/ 仍可能明文（A 面未加密部分）
+rg --case-sensitive -n 'ko_|reviewModel|reviewPkg|thirdPurchase' lib --glob '!**/_original_a_side/**'
+```
+
+**勿做：** Step 8 后对 `<B面代码>` 全量 rg `review` / `https://` 并判 ❌——绝大多数命中为加密或官方 API 子串。
+
+**可选 git 基线：** 对比 Step 4 commit 与 HEAD，看是否新增 `KoData`/`ko_` 类文件名（KoAst 后应已改名）。
+
+## 全量模式（仅当 Step 8 未跑 / 用户明确要求）
+
+**扫描范围**：`<合并>/lib`、`<合并>/ios/Runner`，**排除** `_original_a_side/`、`Pods/`、`build/`、`Flutter/ephemeral/`。
 
 ## 核心原则：官方 API 不算敏感
 
