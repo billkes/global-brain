@@ -80,6 +80,10 @@ CSV 四维/协议/隐私/商品 Code 为空时跑批会报错，需先补齐。
 - 手册：`project-commands/Git仓库操作命令.md`。
 - **远端不存在**时 `git push` 报「未知的仓库路径」→ 需在 Codeup 先建空仓库或改路径后再推。
 - **87-0630 四包**（Knitio / Passoo / Steepo / Pureio）：2026-06-30 已首次 push + 协议链接；**Steepo** A 面 UI + demo_mock（`810bcfb`）、**Passoo**（`a1c5b5a`）、**Knitio** UI/demo（`f0f6c18`）、**Pureio** A 面 UI + demo_mock（`32467ab`）已 push；**Knitio / Pureio** B 面 13 步 check 见 `03_inbox/Knitio-20260630-B面合包索引.md`、`03_inbox/Pureio-20260630-B面合包索引.md`；总索引 `03_inbox/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md`。
+- **87-0701 Treloo-Flutter**：2026-07-01 独立仓首次 push（12 commit，`master` → `linlin/Treloo-Flutter.git`，HEAD `5c25439`）；索引 `03_inbox/Treloo-20260630-A面修复索引.md`。
+- **87-0701 Petloo-Flutter**：2026-07-01 独立仓首次 push（16 commit，`master` → `linlin/Petloo-Flutter.git`，HEAD `5f5865b`）；后续 A 面：assets 对齐、OneDrive 协议链接、wkwebview 3.17 防闪退、**Year Compare Dropdown value/items 对齐**；索引 `03_inbox/Petloo-20260701-A面索引.md` · WebView 共性 `01_tech_common/Flutter-legal-webview-pitfalls.md` · Dropdown 共性 `01_tech_common/Flutter-ui-layout-pitfalls.md` §DropdownButton value。
+- **87-0701 Runioy-Flutter**：2026-07-01 独立仓首次 push（15 commit，`master` → `linlin/Runioy-Flutter.git`，HEAD `9ee7897`）；索引 `03_inbox/Runioy-20260701-A面索引.md`。
+- **87-0701 Braoio-Flutter**：2026-07-01 独立仓首次 push（13 commit，`master` → `linlin/Braoio-Flutter.git`，HEAD `b3bb27a`）；索引 `03_inbox/Braoio-20260701-A面索引.md`。
 
 A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常：A-Crush 提交 `assets/` + `batch/`，各 Flutter 仓各推一次。
 
@@ -179,6 +183,7 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 | 断点续跑 | `01_tech_common/cursor-ios-batch断点续跑.md` |
 | Phase 7 gate | 本文 §9 |
 | Phase 10 配图 | 本文 §10 |
+| Widget test 踩坑 | `01_tech_common/Flutter-widget-test-pitfalls.md` |
 | 国内镜像 pub get 崩溃 | `01_tech_common/Flutter-pub-mirror-advisories-pitfall.md` |
 
 ---

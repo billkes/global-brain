@@ -347,6 +347,16 @@
 | **勿** | 在 route builder 内读会被 push 同步清空的 mutable 状态 |
 | **案例** | Treloo `vn_silk_folio_ar.dart` `_vnOpenCompareAr` → `VnCompareLaneAr`（2026-07-01） |
 
+## pushNamed 未注册路由 → Insufficient Coins 跳转失败
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 点对话框「Go to Store」红屏：`Could not find a generator for route RouteSettings("/store", null)` |
+| **根因** | 批次 Agent 在 `VnRouteMapAr` 定义 path 常量，但 `MaterialApp` **未配** `routes`/`onGenerateRoute`；其它页已用 **`MaterialPageRoute` 直 push Widget** |
+| **修复** | 与 Thrift Desk 一致：`Navigator.push(MaterialPageRoute(builder: (_) => const VnCoinStoreAr()))`；**勿**单独 `pushNamed` 除非 App 根已注册 |
+| **反模式** | `vnOnGenerateRouteAr` default 返回 `SizedBox.shrink()` — 仍算「无有效路由」 |
+| **案例** | Treloo `vn_dialog_set_ar.dart` `vnShowInsufficientCoinsAr`（2026-07-01） |
+
 ## Treloo Compare Picks 双列美化（87-0701）
 
 | 项 | 说明 |
@@ -405,6 +415,43 @@
 | **权限** | 按选中源 **`Permission.camera`** 或 **`Permission.photos`**；camera pick 包 try/catch → `Camera unavailable` |
 | **SnackBar** | reference → `Photo attached`；mirror → `Mirror photo saved`（字段 `vnPhotoRelativePathAr` / `vnMirrorPhotoRelativePathAr`） |
 | **案例** | Treloo `vn_look_detail_ar.dart`（2026-07-01） |
+
+## Coin Store 促销行 ListTile overflow
+
+| 项 | 说明 |
+|----|------|
+| **现象** | IAP 页 promo 行 `RenderFlex overflowed`（trailing 文案 + 按钮挤在一行） |
+| **根因** | `ListTile.trailing` 内 **Row 无 Flexible**，窄屏 trailing max width 受限 |
+| **修复** | 改 **`Padding` + `Row`**：`Expanded/Flexible` 包文案，`TextOverflow.ellipsis`；按钮 `mainAxisSize: min` |
+| **案例** | Braoio `bepy_coin_epy_store.dart` promo 行（2026-07-01） |
+
+## 装饰 blob Stack 溢出屏幕
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Welcome / Atlas 页测试或真机边缘出现 **黄色 overflow 条**；`CornerEpyBlob` 画在 Stack 外 |
+| **根因** | `Stack` 默认 **`clipBehavior: Clip.hardEdge` 未设** 或子组件 translate 超出 |
+| **修复** | 含装饰 blob 的 **`Stack(clipBehavior: Clip.hardEdge)`** |
+| **案例** | Braoio welcome / atlas / search（2026-07-01） |
+
+## BottomSheet 底栏双按钮 overflow
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Daily Prompt 等 sheet 底部 Copy/Save **同一 Row** 在 375 宽溢出 |
+| **根因** | 两枚 `FilledButton` + 间距固定宽度超 parent |
+| **修复** | 底栏改 **`Column`**：主 CTA 全宽；次操作 `OutlinedButton` 全宽或 `Wrap` |
+| **案例** | Braoio `bepy_search_epy_layer.dart` Daily Prompt 区（2026-07-01） |
+
+## DropdownButton value 不在 items 中（红屏 assertion）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 红屏：`There should be exactly one item with [DropdownButton]'s value: 2025`；`dropdown.dart` assertion |
+| **根因** | **`initState` 与 `build` 年份列表不一致**：无数据时 state 设 `_yearB = now.year - 1`，但 `build` 空列表 fallback 只加了 `now.year`；或 store 更新后选中值已不在 `yearsPresent()` |
+| **修复** | ① 空数据 fallback 同时含 **`[now - 1, now]`**；② 渲染前 **`resolve`**：若 `!items.contains(value)` 则回退 `items.last` / 倒数第二项；③ **`value` 用解析后的局部变量**，勿直接绑可能过期的 state |
+| **Row 内溢出** | 另见产品要求：`DropdownButtonFormField` 在 `Row` 内须 **`isExpanded: true`** |
+| **案例** | Petloo `teqpe_year_compareqe.dart` Year Compare 双下拉（2026-07-01） |
 
 ## 关联
 

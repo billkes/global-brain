@@ -140,7 +140,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | 已产包修正 | Agent + 人工 | 重复名/IAP/改名不重跑全批 → `cursor-ios-batch已产包修正流程.md` |
 | IAP 调价 | A-Crush 真源 + 各 Flutter 仓 | `assets/iap-products.json`（12+8=20 档，**表格无标签则不写 tags**） |
 | 法律协议在线版 | **online-doc** | 与 `docs/法律协议规范.md` 配合；详见 `01_tech_common/online-doc项目总览.md` |
-| B 面合包 | 外项目 | 全局 `02_audit_risk/b面合并checklist/` |
+| B 面合包 | 外项目 | 全局 `02_audit_risk/b面合并checklist/` + `01_tech_common/WanFaGuiYi-合包流水线与checklist分工.md` |
 | A 面复检 | checklist + `scripts/a_side/audit_*.py` | 全局已吸收 |
 
 ---
@@ -189,7 +189,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 
 | 位置 | 放什么 |
 |------|--------|
-| **global-brain** | 跨项目结论：本总览、IAP 维护、已产包修正、断点续跑、A/B 面 checklist |
+| **global-brain** | 跨项目结论：本总览、IAP 维护、已产包修正、断点续跑、A/B 面 checklist、**Flutter-legal-webview-pitfalls** |
 | **A-Crush 本地** | 源码、登记表 JSON、prompt 模板、output 产出、config 密钥 |
 | **online-doc** | 协议在线文档生成（白名单另一项目）；主入口 `01_tech_common/online-doc项目总览.md` |
 
@@ -216,7 +216,9 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | 只跑一包 | `--name App` 或 `--row N` |
 | 改 IAP 价表 | 改 `assets/iap-products.json` → 已产包同步 → 分仓 push |
 | 重复名/商品Code | 先改 task → 审名 → 已产包修正流程 |
-| 首次 push | 各 `{App}-Flutter` 内 `git init` + push（Codeup 须先有仓库） |
+| 首次 push | 各 `{App}-Flutter` 内 `git init` + push（Codeup 须先有仓库）；87-0701 四包见 `03_inbox/*-20260701-A面索引.md` |
+| 协议链接回填 | `02_audit_risk/a面研发checklist/04-Flutter协议链接/SKILL.md` |
+| 协议 WebView 真机闪退 | `01_tech_common/Flutter-legal-webview-pitfalls.md`（锁 wkwebview 3.17） |
 | 4.3 分析 | `43-analysis/{MMDD}/` 按批次生成报告；结论索引到风控库 |
 
 ---
@@ -230,5 +232,6 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | `cursor-ios-batch断点续跑.md` | run.sh 续跑机制 |
 | `cursor-ios-batch内购档位维护.md` | 12+8 IAP、已产包同步 |
 | `cursor-ios-batch已产包修正流程.md` | 改名、IAP 前缀、两步法 |
+| `Flutter-legal-webview-pitfalls.md` | 协议 WebView iOS 闪退（wkwebview 3.17 + auth 回调） |
 | `03_inbox/项目功能对齐索引.md` | 能力登记表 |
 | `03_inbox/cursor-ios-batch对话沉淀-20260629.md` | 单次批次决策快照 |
