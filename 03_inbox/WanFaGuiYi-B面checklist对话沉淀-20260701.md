@@ -35,6 +35,31 @@ PrivacyInfo：`royalrise.beer` · OneLink：`treloocjf.onelink.me`
 
 ---
 
+## 6. Petloo 首次 B 面 check（2026-07-01）
+
+**路径：** `WanFaGuiYi/a_side_packages/Petloo/Petloo/`  
+**分支：** `【LanLin_Web_OC_R_Stage_18.4】/feature/ios_1.1.0_rename`  
+**`<B面代码>`：** `ios/Runner/Petloo/`（无 `Core/`，**OC `.m`** role 目录）  
+**流水线：** 仅到 Step 8；Step 9/10 待跑
+
+| # | 初检 | 用户确认 / 修复 |
+|---|------|----------------|
+| 1 | ❌ Bonjour + 中文 LocalNetwork | ✅ 已修 `d3cbdf1` |
+| 2–3,7–9,11–13 | ✅ | — |
+| 4–6 | ⏳ | 用户确认无问题 |
+| 5 | ❌ 丢 SystemBootTime/DiskSpace/PerformanceData | ✅ 已修 `f21c562` |
+| 10 | ❌ A 面先 changeRoot 再 ATT；B 面同步进 Web | ✅ 已修 `ecccbd8`（`ko_initTrackingWithDone:`） |
+
+**生产域名（Step 4 基线 `ba17222`）：**  
+`epoch` / `glow-view` / `cue-pipe` / `tracex`.sandrise.today  
+PrivacyInfo：`sandrise.today` · OneLink：`petloojyn.onelink.me`
+
+**修复 commit 链：** `d3cbdf1` → `f21c562` → `ecccbd8`
+
+完整索引：`03_inbox/Petloo-20260701-B面合包索引.md`
+
+---
+
 ## 3. run.sh 检查步骤对照（精华表）
 
 | run 步骤 | 名称 | 与 checklist 关系 |
@@ -76,5 +101,6 @@ PrivacyInfo：`royalrise.beer` · OneLink：`treloocjf.onelink.me`
 |------|------|
 | 流水线 vs checklist | `01_tech_common/WanFaGuiYi-合包流水线与checklist分工.md` |
 | Treloo B 面 | `03_inbox/Treloo-20260701-B面合包索引.md` |
+| Petloo B 面 | `03_inbox/Petloo-20260701-B面合包索引.md` |
 | Treloo A 面 | `03_inbox/Treloo-20260630-A面修复索引.md` |
 | 功能对齐索引 | `03_inbox/项目功能对齐索引.md` |

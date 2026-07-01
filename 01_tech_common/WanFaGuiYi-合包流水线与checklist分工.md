@@ -92,4 +92,5 @@ B 面 checklist 13 步（增量终检 + 一项一 commit + B面合包索引）
 - Step 6 实现：`WanFaGuiYi/core/steps/step6_check.py`
 - Step 10 实现：`WanFaGuiYi/core/steps/step10_final_check.py`
 - Treloo 实案：`03_inbox/Treloo-20260701-B面合包索引.md`
+- Petloo 实案：`03_inbox/Petloo-20260701-B面合包索引.md`
 - 对话沉淀：`03_inbox/WanFaGuiYi-B面checklist对话沉淀-20260701.md`

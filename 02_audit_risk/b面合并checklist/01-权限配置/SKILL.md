@@ -75,7 +75,8 @@ rg 'NSLocalNetworkUsageDescription' <合并>/ios/Runner/Info.plist -A 1
 | `NSLocalNetworkUsageDescription` 为中文占位（如「本地网络权限」）且无 Bonjour 业务 | ❌ 删除该 key，或改为与 A 面一致的英文 Treloo 风格文案 |
 | 无上述项 | ✅ |
 
-**Treloo 实案（2026-07-01）**：合包带入 Bonjour + 中文 LocalNetwork → 删两项即可。
+**Treloo 实案（2026-07-01）**：合包带入 Bonjour + 中文 LocalNetwork → 删两项即可。  
+**Petloo 实案（2026-07-01）**：同 Treloo 模式 → `d3cbdf1` 删 Bonjour/LocalNetwork + ATT 文案含 Petloo。
 
 ### Step 6: CFBundleDisplayName
 

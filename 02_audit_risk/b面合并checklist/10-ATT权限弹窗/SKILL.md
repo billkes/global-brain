@@ -109,7 +109,8 @@ rg -n 'requestTrackingAuthorization|vnUpdateSavedLookEntry|vnCountKeyword' <B面
 | 先 `changeRootViewController` 或 `window.rootViewController =`，**再**调 ATT 入口 | ❌ |
 | B 面：先 ATT 门控，**同步**切 Web（未等 ATT `done`） | ❌ |
 
-**Treloo 实案（2026-07-01）**：A 面分支先 `changeRootViewController` 再 ATT → 审核包不弹；修复为 ATT `done` 回调后再切 root。B 面同理：进 Web 须等 ATT 回调。
+**Treloo 实案（2026-07-01）**：A 面分支先 `changeRootViewController` 再 ATT → 审核包不弹；修复为 ATT `done` 回调后再切 root。B 面同理：进 Web 须等 ATT 回调。  
+**Petloo 实案（2026-07-01）**：`KoPortalCtrl` 路由表同反模式 → `ko_initTrackingWithDone:` + `AppDelegate.m` 主线程 `endEditing`（`ecccbd8`）。
 
 **修复模板（OC）**：ATT 入口增加 `done` block → 在 `vnComposeExportFrameLayoutAr` 等 ATT 完成回调（主线程）里再切 root / 进 Web；`changeRootViewController` 内 `dispatch_async(main)` + `endEditing:YES`。
 

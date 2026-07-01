@@ -67,7 +67,8 @@ diff <原A面>/ios/Runner/PrivacyInfo.xcprivacy <合并>/ios/Runner/PrivacyInfo.
 
 判定：**合并 = A 面条目 ∪ B 面必需条目**；仅 Tracking Domains 换 Host，其余 A 面声明不应整段消失。
 
-**Treloo 实案（2026-07-01）**：B 面替换后只剩 `SystemBootTime`，丢失 A 面 `FileTimestamp`/`DiskSpace` → 应从 `<原A面>` 补回。
+**Treloo 实案（2026-07-01）**：B 面替换后只剩 `SystemBootTime`，丢失 A 面 `FileTimestamp`/`DiskSpace` → 应从 `<原A面>` 补回。  
+**Petloo 实案（2026-07-01）**：只剩 `FileTimestamp`/`UserDefaults`，丢 `SystemBootTime`/`DiskSpace`/`PerformanceData` → `f21c562` 从 `<原A面>` 补回。
 
 ### Step 6: 与 #4 主域一致性
 

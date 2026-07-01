@@ -100,6 +100,7 @@ grep `[TEST]` 得 20 行（19 项 + 防截屏多 1 行）时**勿强行合并为
 - Quotoo 合包索引：`03_inbox/Quotoo-20260629-B面合包索引.md`
 - Pureio 合包索引：`03_inbox/Pureio-20260630-B面合包索引.md`
 - Treloo ATT 顺序：`03_inbox/Treloo-20260701-B面合包索引.md`
+- Petloo ATT 顺序：`03_inbox/Petloo-20260701-B面合包索引.md`
 - WanFaGuiYi 流水线分工：`01_tech_common/WanFaGuiYi-合包流水线与checklist分工.md`
 
 ---
@@ -141,3 +142,4 @@ ATT 门控带 `done` block → 在 ATT 完成回调（**主线程**）里再切 
 | 项目 | Commit |
 |------|--------|
 | Treloo | `708b9b2` |
+| Petloo | `ecccbd8`（`KoPortalCtrl` `ko_initTrackingWithDone:` + `AppDelegate.m` 主线程 endEditing） |
