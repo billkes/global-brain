@@ -61,7 +61,7 @@ description: >-
 | 2 | 权限运行时 | 相机/相册/麦克风 request 不弹窗 | Podfile `PERMISSION_CAMERA/MICROPHONE/PHOTOS=1` + `pod install`；相册选图接受 **`isLimited`** |
 | 3 | 图片资源 | 占位图 / MISSING / UNUSED 误报 | Agent GenerateImage 替换；路径以 **lib 实际引用** 为准；`${surfaceRoot}` 拼接路径勿当 UNUSED |
 | 4 | 协议链接 | 本地 md 协议 | HTTPS + `legal_urls` + WebView（四包已切在线）；**填 URL 后真机仍崩** → `01_tech_common/Flutter-legal-webview-pitfalls.md` |
-| 5 | demo_mock | import 后 App 仍空态 | iOS prefs key 须 **`flutter.<key>`**（`preferencesKeyPrefix`） |
+| 5 | demo_mock | import 后 App 仍空态 | ① prefs key **`flutter.<key>`**；② import 前 **`simctl terminate`**、写 plist 后 **`killall cfprefsd`**；③ **Simulator 图标冷启动**（禁 Hot Restart / import 后再 `flutter run`） |
 | 7 | 内购 loading | 取消/失败 loader 卡住；query 空列表 | `onStateChanged` 关 loader；catch **`storekit2_purchase_cancelled`**；StoreKit 失败仍展示本地 catalog |
 | 8 | 录音回放 | 录完播不出 | `audioplayers` 替代 `video_player`；直写路径 + 停录 size 校验 |
 

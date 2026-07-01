@@ -149,12 +149,20 @@ cd <项目>/demo_mock && python3 generate_media.py
 # 目标 App 已安装并至少跑过一次
 cd <项目>/demo_mock
 python3 import_demo.py list              # 可选：查看 booted 模拟器
-python3 import_demo.py import            # 单开自动选；多开交互选编号
+python3 import_demo.py import            # 脚本内自动 terminate + flush cfprefsd
 python3 import_demo.py import --udid <UDID>
 ```
 
-完全杀掉 App → 冷启动 → 截有数据的页面。  
+**冷启动**：从 **Simulator 主屏幕点 App 图标**（勿 IDE Hot Restart / 勿 import 后再 `flutter run`）。  
 四包若共用同一 `bundleId`，模拟器**同时只装一个**。
+
+**import 后仍空态排查**：
+
+| 步骤 | 命令 / 动作 |
+|------|-------------|
+| 1 | `plutil -p "$(xcrun simctl get_app_container <UDID> <bundleId> data)/Library/Preferences/<bundleId>.plist" \| rg flutter\.teqpe\|flutter\.coin` — import 后应见 vault 键 |
+| 2 | 若 import 后有键、冷启动后只剩 `welcomeAccepted` → App 前台 import 或 cfprefsd 缓存；用 canonical `import_demo.py`（含 terminate + cfprefsd） |
+| 3 | 冷启动后仍空 → 确认未 Hot Restart |
 
 在 `demo_mock/README.md`「快速使用」中补充：
 
@@ -163,6 +171,7 @@ python3 import_demo.py list
 python3 import_demo.py import
 python3 import_demo.py import --udid <UDID>
 python3 import_demo.py clear --udid <UDID>
+# 从 Simulator 图标冷启动
 ```
 
 ### 4. 清除（回正常空态）
@@ -192,6 +201,7 @@ cd <项目>/demo_mock && python3 import_demo.py list
 | **修复** | ① `manifest.json` 加 `"preferencesKeyPrefix": "flutter."`；② `import_demo.py` / `clear` 写 prefs 时对 logical key 加前缀，import 时顺带 `pop` 旧无前缀 key；③ `clearPreferences` 同时清除 prefixed + 无前缀 key |
 | **适用** | 所有用 `shared_preferences` 存 mock 状态的 Flutter 包（Nibioy / **Annioo 已修**；Slidoo / Quotoo 等旧脚本待同步） |
 | **验证后仍空态** | **Hot Restart 无效**——prefs 在原生层，须**完全杀 App 再冷启动**（非 Hot Restart / 非仅重跑 `flutter run`） |
+| **import 后仍空态（prefs 被冲掉）** | App 前台或 `flutter run` 附着时 import → **内存 prefs 回写覆盖** vault 键；`import_demo.py` 须在 import/clear 前 **`simctl terminate`**，写 plist 后 **`killall cfprefsd`**，再从 Simulator 图标冷启动 |
 
 **排查**（模拟器容器）：
 
@@ -204,7 +214,22 @@ plutil -p "$(xcrun simctl get_app_container <UDID> <bundleId> data)/Library/Pref
 
 **Knitio 案例**（87-0630，2026-06-30）：pattern 列表存 **`patterns_v1`**（SharedPreferences JSON 串，非 Documents vault）；WIP 图走 **`placeholders` → `generate_media.py` → `copy` → `wipPhotos`**；上架截图文案见 `{App}/demo_mock/ROUTE_DEMO_PLAN.md`。Commits：`f0f6c18`（Knitio-Flutter）、`46e49aa`（A-Crush import/scaffold）。
 
-**参考实现**：本技能 `scripts/import_demo.py`（含 `prefs_key_prefix` / `storage_pref_key` / `{{FILE}}` / `{{DAYS_AGO:N}}`）；批次 Nibioy / Annioy / **Knitio** `demo_mock/import_demo.py`。
+**参考实现**：本技能 `scripts/import_demo.py`（含 `terminate_app` / `flush_prefs_daemon` / `prefs_key_prefix` / `{{FILE}}` 紧凑 JSON / `{{DAYS_AGO:N}}`）；批次 Nibioy / Annioy / Knitio / **Petloo（87-0701）** `demo_mock/import_demo.py`。
+
+**Petloo 标准流程**（87-0701）：
+
+```bash
+cd Petloo/demo_mock
+python3 generate_media.py
+python3 import_demo.py clear --udid <UDID>
+python3 import_demo.py import --udid <UDID>
+# Simulator 图标冷启动（勿 flutter run）
+```
+
+- manifest：`preferencesKeyPrefix: "flutter."`；vault keys `teqpe_pets_v1` / `teqpe_moments_v1` / `teqpe_collage_v1` 均 `{{FILE:json/*.json}}`
+- **5 moments**（4 图 + 1 条 2025 用于 Compare）· 2 pets · collage 4 pin
+- 截图金额：`coin_balance: 25`、`free_remaining_v1: 2`
+- **无效果根因**：App 前台 / `flutter run` 附着时 import → plist 写入成功但冷启动后 `teqpe_*` 被冲掉；canonical 脚本已加 terminate + cfprefsd
 
 ## 各包截图位（参考）
 
@@ -218,6 +243,7 @@ plutil -p "$(xcrun simctl get_app_container <UDID> <bundleId> data)/Library/Pref
 | **Steepo** | **`brew_sessions_v1`（prefs JSON 串）** | **`leafPhotoRelativePath`** → `user_media/photos/mock_leaf_*.png` | Pour Desk 最近条、Steep Atlas 趋势/列表、Export Preview |
 | **Pureio** | **`folders_index_v1` + `pairs_index_v1` + `journal_index_v1`（prefs JSON 串）** | **`photoRelativePath`** → `user_media/photos/mock_label_*.png` | Fine Desk streak、Ref Vault 文件夹/配对/日志、Profile 余额 |
 | **Treloo** | **`saved_looks_v1`（prefs JSON 串）** | **`photoRelativePath` / `mirrorPhotoRelativePath`** → `user_media/photos/mock_treloo_*.png` | Silk Folio 瀑布流（4 条）、Compare、Saved Look Detail、Fit Summary Export |
+| **Petloo** | **`teqpe_pets_v1` + `teqpe_moments_v1` + `teqpe_collage_v1`（prefs JSON 串）** | **`photoRelativePath`** → `user_media/photos/mock_*_*.png` | Milestone Board tally / Recent、Lane 轮播、Collage 4 pin、Year Compare、Keeper Hub 余额 |
 
 **demo_mock 截图金额惯例**（87-0630 四包统一，非 IAP catalog）：
 

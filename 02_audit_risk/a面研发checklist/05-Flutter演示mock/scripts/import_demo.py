@@ -58,8 +58,31 @@ def resolve_value(value: object) -> object:
         path = ROOT / rel
         if not path.is_file():
             sys.exit(f"缺少 manifest 引用文件: {path}")
-        return _substitute_date_tokens(path.read_text(encoding="utf-8")).strip()
+        raw = _substitute_date_tokens(path.read_text(encoding="utf-8")).strip()
+        try:
+            return json.dumps(
+                json.loads(raw),
+                separators=(",", ":"),
+                ensure_ascii=False,
+            )
+        except json.JSONDecodeError:
+            return raw
     return value
+
+
+def terminate_app(bundle_id: str, udid: str) -> None:
+    """Kill the target app so prefs/media writes are not overwritten in memory."""
+    subprocess.run(
+        ["xcrun", "simctl", "terminate", udid, bundle_id],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def flush_prefs_daemon() -> None:
+    """Drop cfprefsd cache so the next cold start reads the on-disk plist."""
+    subprocess.run(["killall", "cfprefsd"], capture_output=True, check=False)
 
 
 def list_booted_simulators() -> list[BootedSimulator]:
@@ -217,6 +240,7 @@ def clear_preferences(prefs_file: Path, keys: list[str], *, key_prefix: str) -> 
 
 
 def cmd_import(manifest: dict, bundle_id: str, udid: str) -> None:
+    terminate_app(bundle_id, udid)
     container = app_container(bundle_id, udid)
     docs = container / "Documents"
     docs.mkdir(parents=True, exist_ok=True)
@@ -234,11 +258,15 @@ def cmd_import(manifest: dict, bundle_id: str, udid: str) -> None:
         key_prefix = prefs_key_prefix(manifest)
         pf = prefs_path(container, bundle_id)
         apply_preferences(pf, prefs, key_prefix=key_prefix)
+        flush_prefs_daemon()
         print(f"  prefs → {pf.name} ({len(prefs)} keys, prefix={key_prefix!r})")
-    print("导入完成。请完全杀掉 App 后冷启动。")
+    print(
+        "导入完成。请从 Simulator 图标冷启动（勿 Hot Restart / 勿再 flutter run）。"
+    )
 
 
 def cmd_clear(manifest: dict, bundle_id: str, udid: str) -> None:
+    terminate_app(bundle_id, udid)
     container = app_container(bundle_id, udid)
     docs = container / "Documents"
     print(f"容器: {container}")
@@ -254,8 +282,9 @@ def cmd_clear(manifest: dict, bundle_id: str, udid: str) -> None:
     if keys:
         key_prefix = prefs_key_prefix(manifest)
         clear_preferences(prefs_path(container, bundle_id), keys, key_prefix=key_prefix)
+        flush_prefs_daemon()
         print(f"  cleared prefs ({len(keys)} keys, prefix={key_prefix!r})")
-    print("清除完成。请完全杀掉 App 后冷启动。")
+    print("清除完成。请从 Simulator 图标冷启动。")
 
 
 def main() -> int:

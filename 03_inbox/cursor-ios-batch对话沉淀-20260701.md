@@ -30,6 +30,8 @@
 
 6. **Recap 槽位 + WalletGate 编译（同批次对话）**：Yearly Recap **最多 2 图**、0 图不占 mosaic 槽；`TeqpeWalletGateqe` 补 `foundation.dart` 修复 `ChangeNotifierProvider` iOS 编译 — 见索引 §Yearly Recap mosaic 槽位过多 · §WalletGate 缺 ChangeNotifier import。
 
+7. **demo_mock 无效果（同批次对话）**：import 成功但 App 空态 → App 前台 / `flutter run` 附着时内存 prefs 回写冲掉 `teqpe_*` vault；canonical `import_demo.py` 加 **`terminate_app` + `flush_prefs_daemon`** + JSON 紧凑化；须 **Simulator 图标冷启动** — 见 `05-Flutter演示mock/SKILL.md` §Petloo · `Petloo-20260701-A面索引.md` §demo_mock。
+
 ---
 
 ## 跨包共性（87-0701）
@@ -50,6 +52,7 @@
 | Petloo 全屏 frost Shell 背景 | `Flutter-ui-layout-pitfalls.md` §Petloo 全屏半透明 Shell 背景 |
 | Premium 空态插画覆盖清单 | `Flutter-ui-layout-pitfalls.md` §Premium 空态插画覆盖清单 |
 | 重构误删 Legal WebView import | `Flutter-ui-layout-pitfalls.md` §重构 import 误删 Legal WebView |
+| demo_mock import 无效果（cfprefsd / 前台回写） | `02_audit_risk/a面研发checklist/05-Flutter演示mock/SKILL.md` §shared_preferences · §Petloo 标准流程 |
 | Git 分功能 commit | Treloo 12 / Petloo 16+1 / Runioy 15 / Braoio 13 |
 
 ---
