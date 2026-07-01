@@ -151,6 +151,8 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 
 **Phase 8 demo_mock**（tool_flutter）：`pipeline._phase8_demo_mock` 写入 `demo_mock/` 脚手架；模板 json 仍须按 Entity 手改。Canonical `scripts/demo_mock/import_demo.py` 支持 **`preferencesKeyPrefix`**、`{{FILE}}`、`{{DAYS_AGO:N}}`；Phase 8 scaffold 默认带 `flutter.` 前缀（A-Crush `46e49aa`）。
 
+**layout slot vs manifest**：Phase 3 除 `image_prompts.json` 外，`本包资源布局.json` 的 `assetSlots` 也会落盘占位 PNG；实现若改 UI 不再引用，Agent 须删磁盘占位并清空 `assetSlots`（见 `01_tech_common/Flutter-asset-alignment-pitfalls.md`）。
+
 ---
 
 ## 14. 产A总库校验（2026-07）

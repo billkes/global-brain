@@ -337,6 +337,75 @@
 | **Widget test** | 美化后内容变高：用 **`scrollUntilVisible(find.text('Limited Offers'), …)`** 替代固定 `drag(..., -500)` |
 | **案例** | Treloo `vn_coin_store_ar.dart`（2026-07-01）；商品 Thrift00–19 |
 
+## Navigator.push 前 clear 状态 → 路由 builder RangeError
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 对比页 / 详情页红屏 `RangeError (length): Invalid value: Valid value range is empty: 0`；栈指向 `MaterialPageRoute.buildContent` 闭包内 `list[0]` |
+| **根因** | `Navigator.push` 后**立刻** `setState` + `selectedIds.clear()`；`MaterialPageRoute` **懒构建**，builder 执行时列表已空 |
+| **修复** | 跳转前 **`final id = list[i]` 存局部变量** → `setState/clear` → `push` 闭包只用局部变量；或 `push(...).then((_) => clear)` |
+| **勿** | 在 route builder 内读会被 push 同步清空的 mutable 状态 |
+| **案例** | Treloo `vn_silk_folio_ar.dart` `_vnOpenCompareAr` → `VnCompareLaneAr`（2026-07-01） |
+
+## Treloo Compare Picks 双列美化（87-0701）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 对比页裸 `Row` + 纯文本标签，主图高度不一、Fit Tags 逗号长串、无卡片层次 |
+| **修复** | 每列 **squircle 卡片**（`surfaceContainerHighest` + 阴影）；**固定 168px** 主图 `BoxFit.cover`；era pill + title；Fit Tags **chip Wrap**；Occasion/Season **双 meta tile**；Notes 左强调线；中间 **圆形 compare 图标 + 竖线** |
+| **固定尺寸卡** | 1080×1350 类导出卡内 meta 用 **2×2 grid** 勿 4 列单行（窄 cell overflow）；hero 用 **固定 height** 勿全宽 `AspectRatio 4:3` |
+| **案例** | `vn_compare_lane_ar.dart`、`vn_export_summary_card_ar.dart`（2026-07-01） |
+
+## GestureDetector 全页 dismiss 键盘 → 吞 Save/CTA 首击
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Tone Atlas 填 Notes 后点 **Save to Silk Folio** 无反应；需点两次或完全无效 |
+| **根因** | `vnKeyboardDismissShellAr` 用 **`GestureDetector(onTap: unfocus)`** 包住整页 Scaffold；TextField 聚焦时首击进 gesture arena 仅 dismiss 键盘 |
+| **修复** | Tab 内页 rely **`ScrollViewKeyboardDismissBehavior.onDrag`**，**勿**再包全页 GestureDetector；主 CTA 内 tap 前 **`FocusManager.instance.primaryFocus?.unfocus()`** |
+| **案例** | Treloo `vn_tone_atlas_ar.dart` 去掉 shell；`VnBounceButtonAr._vnHandleTapAr`（2026-07-01） |
+
+## 异步 Save 静默 guard（筛选可选 vs 保存必填）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 用户未选 Body Type / Skin Tone 仍可展开 chip editor，点 Save **无任何反馈** |
+| **根因** | `vnFilterChipsAr` 空筛选项仍返回全部 chip，但 `_vnSaveLookAr` 开头 `if (body.isEmpty \|\| skin.isEmpty) return` |
+| **修复** | 保存时 **回退** `vnChipAr.vnBodyTypesAr.first` / `vnSkinTonesAr.first`；仍无法解析则 **SnackBar** 提示；勿 silent return |
+| **案例** | Treloo `vn_tone_atlas_ar.dart` `_vnResolveBodyTypeForSaveAr`（2026-07-01） |
+
+## Treloo Silk Folio 瀑布流美化（87-0701）
+
+| 项 | 说明 |
+|----|------|
+| **筛选** | Occasion / Season **labelSmall 标题行** + `FilterChip`（对齐 Tone Atlas `_VnChipRowAr`）；filter 图标有筛选时 **primary 高亮**，点击 **重置为 All** |
+| **摘要** | `N looks saved` / `N of M looks` + **Filtered** pill |
+| **卡片** | `surfaceContainerHighest` + 轻 shadow；era + season 行；**titleSmall** 参考名；body/skin/occasion **tag pill**；圆形 chevron；compare 选中 **primary 描边** |
+| **单条** | Masonry 仅 1 条时左偏空荡 → **`Align` + `ConstrainedBox(maxWidth: 240)`** 居中 |
+| **空态** | 圆角容器 + 圆形 primaryContainer icon 底（保留文案 `Your folio is quiet`） |
+| **案例** | `vn_silk_folio_ar.dart`（2026-07-01） |
+
+## Treloo Look Detail 分区卡片（87-0701）
+
+| 项 | 说明 |
+|----|------|
+| **背景** | push 子页 **`VntarGlobalBackground` + `Scaffold(transparent)`**（与 Tab Shell 水印一致） |
+| **Hero** | 4:3 cover + 左下 era pill；有 user photo 优先 file，否则 reference thumbnail |
+| **分区** | `_VnDetailSectionCardAr`：Fit Profile / Occasion+Season meta tile / Notes / Voice / Media Actions / footer |
+| **预览** | Reference **始终**显示（默认 bundled thumb）；Mirror 无图时 **占位 icon + No photo yet**（勿 `SizedBox.shrink`） |
+| **Actions** | Attach 全宽 + Mirror/Record 并排；squircle OutlinedButton |
+| **案例** | `vn_look_detail_ar.dart`（2026-07-01） |
+
+## Detail 页 Reference / Mirror 双源选图
+
+| 项 | 说明 |
+|----|------|
+| **需求** | Reference 与 Mirror **均可**拍照或相册，勿按钮硬绑单一 `ImageSource` |
+| **模式** | `showModalBottomSheet<ImageSource>`：`Take Photo` / `Choose from Library` → 共用 `_vnAddPhotoAr(vnForMirrorAr:)` |
+| **权限** | 按选中源 **`Permission.camera`** 或 **`Permission.photos`**；camera pick 包 try/catch → `Camera unavailable` |
+| **SnackBar** | reference → `Photo attached`；mirror → `Mirror photo saved`（字段 `vnPhotoRelativePathAr` / `vnMirrorPhotoRelativePathAr`） |
+| **案例** | Treloo `vn_look_detail_ar.dart`（2026-07-01） |
+
 ## 关联
 
 - Dialog TextField 退场：`02_audit_risk/a面研发checklist/06-Flutter对话框输入框/SKILL.md`

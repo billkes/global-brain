@@ -36,7 +36,7 @@ A-Crush/
     ├── project-rules/        # 项目结构规则
     ├── cursor-home/          # 同步到 ~/.cursor 的全局命令/规则/skills 源
     ├── scripts/              # alloc 组合、A 面 audit、demo_mock 等
-    ├── 43-analysis/          # 4.3 批量分析报告（HTML/脚本，结论索引在风控库）
+    ├── 43-analysis/          # 4.3 分析（{MMDD}/ 按次隔离，含独立 node_modules）
     └── config/               # config.yaml / config.env（运行时开关）
 ```
 
@@ -217,7 +217,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | 改 IAP 价表 | 改 `assets/iap-products.json` → 已产包同步 → 分仓 push |
 | 重复名/商品Code | 先改 task → 审名 → 已产包修正流程 |
 | 首次 push | 各 `{App}-Flutter` 内 `git init` + push（Codeup 须先有仓库） |
-| 4.3 分析 | 项目 `43-analysis/` 生成报告；结论索引到风控库 |
+| 4.3 分析 | `43-analysis/{MMDD}/` 按批次生成报告；结论索引到风控库 |
 
 ---
 

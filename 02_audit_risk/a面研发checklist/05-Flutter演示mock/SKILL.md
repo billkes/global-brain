@@ -31,6 +31,7 @@ description: >-
 | mock 图写 `assets/...` 路径 | JSON 用相对路径 `user_media/photos/mock_*.png` |
 | 改 Gateway 分叉「是否 demo」 | 与正常用户数据同一套 load/save |
 | 四张占位图 `cp` 同一张 | 每张不同 label / 色值（`manifest.placeholders`） |
+| 列表页 mock 仅 1–2 条 | **有列表展示的 vault 须 3–5 条**（Silk Folio / 会话列表 / 日志流等） |
 | 占位图水印写 `DEMO` | 脚本生成 **ERROR BUILD** 水印图 |
 | `get_app_container booted` 硬编码 | 解析 booted 列表后传 **UDID** |
 | 多开时静默选第一台 | 交互编号选择，或 `--udid` 显式指定 |
@@ -215,6 +216,17 @@ plutil -p "$(xcrun simctl get_app_container <UDID> <bundleId> data)/Library/Pref
 | Vinioo | `outfit_chips_v1.json` + `outfit_checkins_v1.json` | `referencePhotoPath`, `mirrorPhotoPath` | Chip 参考图、Check-in / Mosaic |
 | **Knitio** | **`patterns_v1`（prefs JSON 串）** | **`wipPhotos`** → `user_media/photos/mock_*.png` | Stitch Loop、Check-in、Pattern Detail WIP、Export Studio |
 | **Steepo** | **`brew_sessions_v1`（prefs JSON 串）** | **`leafPhotoRelativePath`** → `user_media/photos/mock_leaf_*.png` | Pour Desk 最近条、Steep Atlas 趋势/列表、Export Preview |
+| **Pureio** | **`folders_index_v1` + `pairs_index_v1` + `journal_index_v1`（prefs JSON 串）** | **`photoRelativePath`** → `user_media/photos/mock_label_*.png` | Fine Desk streak、Ref Vault 文件夹/配对/日志、Profile 余额 |
+| **Treloo** | **`saved_looks_v1`（prefs JSON 串）** | **`photoRelativePath` / `mirrorPhotoRelativePath`** → `user_media/photos/mock_treloo_*.png` | Silk Folio 瀑布流（4 条）、Compare、Saved Look Detail、Fit Summary Export |
+
+**demo_mock 截图金额惯例**（87-0630 四包统一，非 IAP catalog）：
+
+| pref key | 值 | 用途 |
+|----------|-----|------|
+| `coin_balance` | **25** | Profile / Coin Store 展示非零余额 |
+| `free_remaining_v1` | **2** | 免费档总数 3 时展示「已用 1 次」 |
+| `streak_count_v1` | 3–5 | Fine Desk streak 链有数据 |
+| `streak_last_date_v1` | `{{TODAY}}` | 避免 streak 冷启动归零 |
 
 **Steepo 标准流程**（87-0630）：
 
@@ -237,6 +249,35 @@ cd <App>/demo_mock
 python3 generate_media.py          # placeholders → media/user_media/photos/
 python3 import_demo.py import      # copy + prefs；杀 App 冷启动
 ```
+
+**Pureio 标准流程**（87-0630）：
+
+```bash
+cd Pureio/demo_mock
+python3 generate_media.py
+python3 import_demo.py clear --udid <UDID>
+python3 import_demo.py import --udid <UDID>
+# 完全杀 App 冷启动
+```
+
+- manifest：`preferencesKeyPrefix: "flutter."`；三 vault key 均 `{{FILE:json/*.json}}`
+- 已 push：`Pureio-Flutter` **`82d5ca2`**（`chore(demo): add Pureio vault mock bundle for screenshots`）
+- 配对/日志字段对齐 `PwkuPairwkuRecord` / `PwkuJournalwkuRecord` `fromJsonwku`
+
+**Treloo 标准流程**（87-0701）：
+
+```bash
+cd Treloo/demo_mock
+python3 generate_media.py
+python3 import_demo.py clear --udid <UDID>
+python3 import_demo.py import --udid <UDID>
+# 完全杀 App 冷启动
+```
+
+- manifest：`preferencesKeyPrefix: "flutter."`；`saved_looks_v1: "{{FILE:json/saved_looks.json}}"`（**4 条**，规范 3–5）
+- 首条对齐 ROUTE_DEMO_PLAN「Full Circle Day Skirt / Tea Party」；含 reference + mirror 占位图
+- 截图金额：`coin_balance: 25`、`free_remaining_v1: 2`（已导出 1 次）
+- 字段对齐 `VnSavedLookAr.vnFromJsonAr`
 
 ## 提交信息
 

@@ -57,6 +57,26 @@
 | **勿** | 预览/导出两套 widget；Save 时 FutureBuilder 尚未出图 |
 | **案例** | `rised_export_preview_layer.dart`（2026-06-30） |
 
+## Treloo Vintage Fit Summary 导出卡（单卡 WYSIWYG）
+
+| 项 | 说明 |
+|----|------|
+| **结构** | **`VnExportSummaryCardAr`** 固定 **1080×1350**；预览外层 **`FittedBox`** + `RepaintBoundary` 仅包 card；预览区阴影在 boundary **外** |
+| **内容** | 模板 frame 底图 → era pill + 标题 → 固定高 hero（用户图 / 参考缩略图）→ 2×2 meta grid → fit tag chips → Notes 左线块 → Treloo + 保存日期 + doodle 水印 |
+| **字体** | 导出卡内用 **`TextStyle` + fontFamilyFallback**（勿直接 `GoogleFonts.*`），避免 widget test 无网拉字体失败 |
+| **保存** | `precacheImage` 模板/缩略图；`endOfFrame` + `toImage(pixelRatio: 3)` → **`Gal.putImageBytes`** |
+| **案例** | `vn_export_summary_card_ar.dart` + `vn_export_preview_ar.dart`（2026-07-01） |
+
+## 导出门禁：预览不扣费，Save 成功后再扣
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 进 Export Preview 即扣 free tier / 90 coins；用户预览后返回仍被扣；Save 失败也扣费 |
+| **根因** | Detail / Folio 在 **`Navigator.push` 前** 调 `vnConsumeExportGateAr()`；Save 仅 `vnMarkExportSpentAr` 记标签 |
+| **修复** | 进预览：只 **`vnCanExportWithoutDialogAr()`** 资格校验（不足弹 Insufficient Coins）；**Save to Photos**：再校验 → 金币路径弹 Confirm → **`Gal.putImageBytes` 成功后** 才 `vnConsumeExportGateAr` + mark spent |
+| **顺序** | 先写相册成功，再扣费；扣费前 **`vnWasFreeAr = freeRemaining > 0`** 快照定 label（Free tier / 90 coins） |
+| **案例** | Treloo `vn_look_detail_ar.dart`、`vn_silk_folio_ar.dart`、`vn_export_preview_ar.dart`（2026-07-01） |
+
 ## 关联
 
 - A 面 checklist #03 占位图替换：`02_audit_risk/a面研发checklist/03-Flutter图片资源对齐/SKILL.md`

@@ -142,6 +142,20 @@ def audit(project: Path) -> list[str]:
     if prefs.get("welcomeAccepted") is not True:
         issues.append("HINT: sharedPreferences.welcomeAccepted should be true for screenshot flow")
 
+    if json_dir.is_dir():
+        for json_path in sorted(json_dir.glob("*.json")):
+            try:
+                data = json.loads(json_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                issues.append(f"INVALID: {json_path.relative_to(root)} — {exc}")
+                continue
+            if isinstance(data, list):
+                count = len(data)
+                if count < 3 or count > 5:
+                    issues.append(
+                        f"LIST: {json_path.relative_to(root)} has {count} items (need 3-5 for screenshot lists)"
+                    )
+
     return issues
 
 

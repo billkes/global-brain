@@ -81,6 +81,26 @@
 | **案例** | **Steepo**（87-0630）：`lib/rised_steepo/rised_helper/rised_iap_catalog.dart` + `rised_gem_store_presenter.dart` 同步加载；Passoo 同类：`wnpau_wn_country_preset_gate.dart` 硬编码，测试期首档可暂 `311400` |
 | **改 ID 流程** | 1) 改 catalog 里对应 `risedProductId` → 2) ASC / `.storekit` 建同 ID → 3) **热重启** → 4) 点 Buy 验证 query 非空 |
 
+## Provider / ChangeNotifier 批次：购买态 UI 联动
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 支付中仍可点返回 / 刷新 / 其他档位 Buy |
+| **根因** | 仅 overlay 显隐绑 `purchaseInProgress`，列表按钮与 AppBar **未读同一 flag** |
+| **修复** | `Consumer`/`vnLockedAr = purchaseInProgress` → 返回 `onPressed: null`、刷新 disabled、各卡 `vnEnabledAr: !locked`；overlay 与按钮同帧 rebuild |
+| **与 GetX 对照** | Passoo 用 **`Obx`**；Provider 批次用 **`notifyListeners` + Consumer**，语义等价 |
+| **案例** | Treloo `vn_coin_store_ar.dart`（2026-07-01） |
+
+## Coin Store 美化验收（工具包 §8 对齐）
+
+| 块 | 最低要求 |
+|----|----------|
+| Balance | 渐变 + 大数字 + 刷新 |
+| Regular | 自定义卡（非裸 ListTile）；价格渐变按钮 |
+| Promo | 与 Regular **分区**；角标 + 划线原价；横向滚动 |
+| 合规 | 底部 consumable / Apple 处理 caption |
+| **禁止** | App 侧 `Timer` / `.timeout()` 结束支付 loading（见上文） |
+
 ## 关联
 
 - A 面 #07：`02_audit_risk/a面研发checklist/07-Flutter内购loading/SKILL.md`

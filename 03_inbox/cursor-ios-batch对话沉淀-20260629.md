@@ -31,6 +31,7 @@
 ## 待办（inbox）
 
 - [x] 87-0630 四包（Knitio / Passoo / Steepo / Pureio）：Git 首次提交 + 协议链接（2026-06-30）
+- [x] 87-0630 Pureio：A 面 UI polish + demo_mock vault（`79bdb0b`→`32467ab`，2026-06-30）
 - [x] Knitio 本地 `flutter run`：国内镜像 advisories 缓存 → `Flutter-pub-mirror-advisories-pitfall.md`（2026-06-30）
 - [ ] `03_inbox/` 本文件整理后：合并进项目地图或删除重复段落
 - 评估是否将「内购档位维护」链到 `02_audit_risk/a面研发checklist/07-Flutter内购loading`
@@ -49,7 +50,7 @@
 | Knitio | Phase 6/7 ✅（audit + phase7 gate 已修） | 首次 `afba78d`；协议 `859b9c2` |
 | Passoo | 同上 | 首次 `66ef030`；协议 `67d25b0` |
 | Steepo | 同上 | 首次 `2c96c57`；协议 `11879c8` |
-| Pureio | 同上 | 首次 `c22fc89`；协议 `028cf36` |
+| Pureio | 同上 | 首次 `c22fc89`；协议 `028cf36`；UI + demo_mock `32467ab` |
 
 已修复 `scripts/a_side/` 三脚本并同步 global-brain 06/08/09；四仓 Codeup 首次 push + 协议链接已推 master。
 
