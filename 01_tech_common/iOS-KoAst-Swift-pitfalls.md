@@ -99,6 +99,8 @@ grep `[TEST]` 得 20 行（19 项 + 防截屏多 1 行）时**勿强行合并为
 - Slidoo 合包索引：`03_inbox/Slidoo-20260629-B面合包索引.md`
 - Quotoo 合包索引：`03_inbox/Quotoo-20260629-B面合包索引.md`
 - Pureio 合包索引：`03_inbox/Pureio-20260630-B面合包索引.md`
+- Treloo ATT 顺序：`03_inbox/Treloo-20260701-B面合包索引.md`
+- WanFaGuiYi 流水线分工：`01_tech_common/WanFaGuiYi-合包流水线与checklist分工.md`
 
 ---
 
@@ -109,3 +111,33 @@ KoAst 后 B 面启动 VC 工厂返回混淆键（如 `("VD87CyJk" + 0x94)`），
 **修复：** `rg 'ko_v0' ios/Runner/AppDelegate.swift`，改为与 `pwkuLiftwkuCautionCell()` / 工厂返回 dict **同一套**键表达式。
 
 **实案：** Pureio `e6b6aab`；索引 `03_inbox/Pureio-20260630-B面合包索引.md` §踩坑 2。
+
+---
+
+## 4. OC B 面：ATT 先于 changeRoot（Treloo 2026-07-01）
+
+### 现象
+
+审核包（策略 flag=YES）路径：**先** `changeRootViewController` **再** 调 ATT 入口 → 真机 ATT 不弹或极难看到。
+
+### 根因
+
+登录 VC 路由表 A 面分支（Treloo `VnCompareLookPairCell`）：
+
+```objc
+// ❌
+changeRootViewController();
+vnCountKeywordHitsAr();  // 内部 requestTrackingAuthorization
+```
+
+B 面分支若 **同步** 切 Web 而不等 ATT `done`，同理。
+
+### 修复
+
+ATT 门控带 `done` block → 在 ATT 完成回调（**主线程**）里再切 root / 进 Web。`changeRootViewController` 内 `dispatch_async(main)` + `[window endEditing:YES]`。
+
+### 实案
+
+| 项目 | Commit |
+|------|--------|
+| Treloo | `708b9b2` |

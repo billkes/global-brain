@@ -1,7 +1,7 @@
 # Flutter 图片资源对齐踩坑
 
 > 通用流程见 `02_audit_risk/a面研发checklist/03-Flutter图片资源对齐/SKILL.md`  
-> 案例：Treloo（87-0701）`03_inbox/Treloo-20260630-A面修复索引.md` §7
+> 案例：Treloo（87-0701）`03_inbox/Treloo-20260630-A面修复索引.md` §7 · Petloo（87-0701）`03_inbox/Petloo-20260701-A面索引.md` §Assets
 
 ---
 
@@ -62,6 +62,22 @@ Treloo 曾误报 6 个 pack/chip 为 UNUSED，实际均被 seed 引用。
 | `audit_assets.py` | exit 1（seed 误报） | exit 1（预期，seed 仍不扫） |
 
 保留的 11 张：grain、scrim、doodle、export_frame、chip×3、pack×4；Welcome / 空态 / Tab scene 无 raster 依赖。
+
+---
+
+## Petloo 87-0701 对照
+
+| 指标 | 对齐前 | 对齐后 |
+|------|--------|--------|
+| 磁盘 PNG | 13 | **8**（= manifest live = `TeqpeAssetPathsqe`） |
+| uniform PLACEHOLDER | **10 张同 MD5**（代码路径 `teqpe_*`） | **0**（Agent GenerateImage ×8） |
+| manifest live | tab_scene×3 + root_grain（lib 未引用） | **8 条 teqpe_* + empty_mark** |
+| layout slot 占位 | 5（含 welcome_hero） | 已删 |
+| 孤儿常量 | `rootGrainqe` | 已删 |
+| `audit_assets.py` | exit 1（5 UNUSED） | **exit 0** |
+| `phase9_asset_gate` | True（**未覆盖代码路径占位**） | True |
+
+**Petloo 特有风险**：Phase10 通过时，manifest 验的是 layout slot，**运行时 8 张 `teqpe_*` 仍可全是 uniform 条纹 PLACEHOLDER**（10 同 MD5）。须按 `TeqpeAssetPathsqe` 重写 manifest 并 Agent 补图。索引 `03_inbox/Petloo-20260701-A面索引.md` §Assets。
 
 ---
 

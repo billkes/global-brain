@@ -42,8 +42,10 @@ Reioyy 等少数包用 `while (deBuying)` 轮询 + `_deHidePurchaseLoader`，不
 |----|------|
 | **现象** | Apple 支付弹窗点取消后控制台 `Unhandled Exception: storekit2_purchase_cancelled` |
 | **根因** | StoreKit 2 取消以异常抛出，未 catch |
-| **修复** | `buyConsumable` / purchase 调用处 catch 该异常（及 `PlatformException`），静默结束流程并 `hideLoader`；**不算购买失败**，勿弹错误 Toast |
+| **修复** | `buyConsumable` / purchase 调用处 catch 该异常（及 `PlatformException`），静默结束流程并 `hideLoader` / **`vnFinishPurchaseCycleAr()`**；**不算购买失败**，勿弹错误 Toast |
+| **Provider 模式** | `VnIapLaneAr`：`vnIsPurchaseCancelAr` 识别 code/message；`vnFinishPurchaseCycleAr()` 置 `purchaseInProgress=false` + `notifyListeners`；stream 侧 `error`/`canceled` 同样 finish + `completePurchase` |
 | **适用** | 所有 StoreKit 2 + `in_app_purchase` 包 |
+| **案例** | Treloo `vn_iap_lane_ar.dart` + `test/a_side/iap_cancel_test.dart`（2026-07-01） |
 
 ### font_awesome_flutter 版本锁
 
@@ -108,6 +110,7 @@ rg -n 'onStateChanged|onStateFeChanged' <项目>/lib --glob '*store*' --glob '*p
 | Vinioo / Claiyy | `onStateChanged*: () { setState(...); if (!purchaseInProgress*) _hideLoader*(); }` |
 | Skiioy | `if (!purchaseFeInProgress && loaderFeShown) { _hideFeLoader(); markFeLoaderHidden(); }` |
 | Reioyy | `while (deBuying) { await delay; }` 后 `_deHidePurchaseLoader()`；stream 里 cancel/error 须 `_deEndPurchaseFlow()` |
+| **Provider / Treloo** | `ChangeNotifier` + `Consumer`：`vnLockedAr = purchaseInProgress` 锁 UI；lane 内 **`vnFinishPurchaseCycleAr()`** 在 cancel catch 与 stream 终态调用；overlay 绑同一 flag |
 
 | 情况 | 判定 |
 |------|------|

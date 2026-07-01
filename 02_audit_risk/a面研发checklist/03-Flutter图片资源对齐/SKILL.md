@@ -169,6 +169,7 @@ fix(assets): 对齐 Flutter 图片资源与代码引用
 | **JSON seed 间接引用**（Treloo 类） | `assets/**/*_seed*.json` 内 `coverAsset` / `thumbnailAsset` 等；`audit_assets.py` 不扫 JSON → 误报 UNUSED；Agent 须 rg JSON 字段后再删 |
 | **layout slot 占位不在 image_prompts**（Treloo 类） | Phase3 `本包资源布局.json` 的 `assetSlots` 写入条纹 PLACEHOLDER，实现改 Icon/文案/别名路径后 lib 未引用 → 删 PNG + `assetSlots` 置空；**不以 slot 为准** |
 | **phase9 通过但磁盘仍有占位** | gate 只验 manifest live；须 Agent 目视 + 删 layout slot 占位 |
+| **manifest live ≠ 代码路径**（Petloo 类） | Phase3 slot（tab_scene）在 manifest，实现改 `teqpe_*` 别名 + Icon 欢迎页 → phase9 True 但 **10 张 runtime PNG 同 MD5 占位**；manifest 改指向 `*AssetPaths*` 实际 const，Agent 补图 |
 | 常量已定义但 UI 用 Icon | 删 PNG + 删常量 |
 | helper 间接引用 | 读 helper 体，纳入引用集；勿当 UNUSED 删除 |
 | `image_prompts` 标 skipped 但代码仍引用 | `skipped: false` 并生成 |

@@ -54,9 +54,13 @@
 | 项 | 说明 |
 |----|------|
 | **现象** | 用户取消 Apple 支付 → `Unhandled Exception: storekit2_purchase_cancelled` |
-| **根因** | StoreKit 2 取消走异常路径 |
-| **修复** | `buyConsumable` 外层 catch；静默 `_finishPurchaseCycle` + `hideLoader`；**勿**当错误弹 Toast |
+| **根因** | StoreKit 2 取消走异常路径（`buyConsumable` await 抛出，不一定先到 `purchaseStream`） |
+| **修复** | `buyConsumable` 外层 `on PlatformException catch`；识别 `code == storekit2_purchase_cancelled` 或 message 含 cancel；调用统一 **`vnFinishPurchaseCycleAr()`**（或 `_finishPurchaseFlow`）复位 `purchaseInProgress` + `notifyListeners`；**勿** AlertDialog / 错误 Toast |
+| **stream 侧** | `PurchaseStatus.error` 且 error.message 含 cancel、`PurchaseStatus.canceled` 同样走 finish + **`completePurchase`**（`pendingCompletePurchase` 时） |
+| **duplicate** | message 含 `duplicate_product` / `storekit_duplicate` → 静默 finish，勿当失败弹窗 |
 | **适用** | `in_app_purchase` + iOS StoreKit 2 |
+| **Provider 参考** | Treloo `VnIapLaneAr.vnIsPurchaseCancelAr` / `vnFinishPurchaseCycleAr` / `vnCompletePurchaseIfNeededAr`（`vn_iap_lane_ar.dart`，2026-07-01） |
+| **测试** | `test/a_side/iap_cancel_test.dart` — 取消识别 + finish cycle；需 `trelooTestInit()` 初始化 binding |
 
 ## font_awesome_flutter / Color.withValues
 
@@ -89,7 +93,7 @@
 | **根因** | 仅 overlay 显隐绑 `purchaseInProgress`，列表按钮与 AppBar **未读同一 flag** |
 | **修复** | `Consumer`/`vnLockedAr = purchaseInProgress` → 返回 `onPressed: null`、刷新 disabled、各卡 `vnEnabledAr: !locked`；overlay 与按钮同帧 rebuild |
 | **与 GetX 对照** | Passoo 用 **`Obx`**；Provider 批次用 **`notifyListeners` + Consumer**，语义等价 |
-| **案例** | Treloo `vn_coin_store_ar.dart`（2026-07-01） |
+| **案例** | Treloo `vn_coin_store_ar.dart`（2026-07-01）；**Treloo `vn_iap_lane_ar.dart` cancel catch**（2026-07-01） |
 
 ## Coin Store 美化验收（工具包 §8 对齐）
 
