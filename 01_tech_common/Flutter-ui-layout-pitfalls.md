@@ -75,6 +75,16 @@
 | **文档冲突** | 功能文档写「large top padding」时，若产品/UI 验收要求**正中**，以居中为准 |
 | **案例** | Treloo `vn_silk_folio_ar.dart` `_VnFolioEmptyAr`（2026-07-01） |
 
+## SingleChildScrollView 内空态/Column 水平贴左
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 空态组件有 `mainAxisAlignment: center` + `textAlign: center`，但整体仍**贴左上角** |
+| **根因** | 竖向 `SingleChildScrollView` 子 `Column` **仅 shrink-wrap 内容宽度**；未占满 viewport 宽，块级内容在 cross 轴默认 **start** |
+| **修复** | `ConstrainedBox(constraints: BoxConstraints(minHeight: …, minWidth: constraints.maxWidth))` + `crossAxisAlignment: CrossAxisAlignment.center` |
+| **适用** | 共享空态 widget（如 `TeqpeEmptyZenqe`）、ScrollView 内居中表单/CTA |
+| **案例** | Petloo `teqpe_shared_widgetsqe.dart` `TeqpeEmptyZenqe`（2026-07-01） |
+
 ## Theme pack 换肤须 ColorScheme + 独立 export 边框图
 
 | 项 | 说明 |
@@ -443,6 +453,17 @@
 | **修复** | 底栏改 **`Column`**：主 CTA 全宽；次操作 `OutlinedButton` 全宽或 `Wrap` |
 | **案例** | Braoio `bepy_search_epy_layer.dart` Daily Prompt 区（2026-07-01） |
 
+## PageView 轮播卡：固定高度 + AspectRatio Column 纵向溢出
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Lane Scroll / Story carousel：`RenderFlex overflowed by ~50px on the bottom`；约束约 `w=380, h=200` |
+| **根因** | 外层 **`SizedBox(height: 200)`** 包 `PageView` 卡片，内层 **`Column` + `AspectRatio(16/9)`** 按**卡片宽度**算图高（~213px），再加 `Padding` + 日期文案，总高 > 200 |
+| **误判** | 只加 `ClipRect` 或略增 carousel 高度——能消黄条但图仍被裁或各屏不一致 |
+| **修复** | 去掉 `AspectRatio`；图片区改 **`Expanded`** 占 Column 剩余高度（`_storyImageqe` 仍 `BoxFit.cover`）；文案 **`maxLines: 1` + `TextOverflow.ellipsis`** |
+| **适用** | `viewportFraction` PageView、固定高度 story/banner 卡、Column 堆「大图 + 单行 caption」 |
+| **案例** | Petloo `teqpe_lane_scrollqe.dart` `_storyCardqe`（2026-07-01） |
+
 ## DropdownButton value 不在 items 中（红屏 assertion）
 
 | 项 | 说明 |
@@ -452,6 +473,215 @@
 | **修复** | ① 空数据 fallback 同时含 **`[now - 1, now]`**；② 渲染前 **`resolve`**：若 `!items.contains(value)` 则回退 `items.last` / 倒数第二项；③ **`value` 用解析后的局部变量**，勿直接绑可能过期的 state |
 | **Row 内溢出** | 另见产品要求：`DropdownButtonFormField` 在 `Row` 内须 **`isExpanded: true`** |
 | **案例** | Petloo `teqpe_year_compareqe.dart` Year Compare 双下拉（2026-07-01） |
+
+## IntrinsicHeight + GridView/shrinkWrap 红屏（Compare 预览卡）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Compare years 预览区空白；`RenderShrinkWrappingViewport does not support returning intrinsic dimensions`；栈指向 `IntrinsicHeight` |
+| **根因** | `IntrinsicHeight` 包 `Row(crossAxisAlignment: stretch)`，子列内 **`GridView.builder(shrinkWrap: true)`**（lazy viewport）须算 intrinsic height → 断言失败 |
+| **修复** | ① **去掉 `IntrinsicHeight`**，Row 用 `crossAxisAlignment: center` 或固定高列 ② 照片墙改 **`LayoutBuilder` + 固定 `Row`/`Column` 网格**（勿 shrinkWrap GridView）③ 固定高容器内 cell 尺寸取 **`min(宽算, 高算)`** |
+| **适用** | 双列对比卡、导出预览、任何「等高列 + 内嵌网格」 |
+| **案例** | Petloo `teqpe_export_renderqe.dart` `teqpeComparePreviewqe`（2026-07-01 对话批次） |
+
+## Year Compare 导出卡：固定高 + 数据封顶（Petloo）
+
+| 项 | 说明 |
+|----|------|
+| **需求** | 年度对比卡信息密度高但**高度恒定**；统计/标签/图片不可撑破或换行溢出 |
+| **列高** | 每列 **`SizedBox(height: 402)`** + 内层 **`ClipRect`** |
+| **统计数** | `_compareFormatCountqe`：> **99** 显示 **`99+`**；主指标 / mini stat 外包 **`FittedBox(scaleDown)`** |
+| **Top pet** | **`maxLines: 1` + `TextOverflow.ellipsis` + `softWrap: false`** |
+| **里程碑标签** | 最多 **2** 个 chip；label **8 字截断**；超出类型 **`+N`** 小 chip；chip 内 count 同样 99+ |
+| **季节柱** | 固定 **`SizedBox(height: 32)`** + 柱区 `Expanded` |
+| **照片** | 固定 **2×3 = 6** 张（`teqpeCompareMaxPhotoDisplayqe`）；网格区 **`height: 72`**；余量 **`+N`**（99+ 封顶）；空槽占位 icon |
+| **快照数据** | `TeqpeCompareYearSnapshotqe`：moments / photos / activeMonths / milestoneTotal / voice / topPet / milestoneTotals / seasonCounts |
+| **视觉** | 外框深色渐变 +「YEAR IN REVIEW」；内列白卡 + VS 徽章 |
+| **案例** | Petloo `teqpe_export_renderqe.dart` · `teqpe_year_compareqe.dart`（2026-07-01 对话批次） |
+
+## Petloo A 面 ice-blue 二级页美化范式（87-0701 · Phase 精修）
+
+> 前缀 `teqpe` · Provider · 视觉锁 radius **2→4** 卡片 · `TeqpeIceThemeqe` primary `#2E6F94`
+
+| 模式 | 实现要点 |
+|------|----------|
+| **分区标题** | 左 **4×20 `primary` 竖条** + `titleMedium`（`_sectionHeaderqe`） |
+| **表单/信息卡** | `Material(surfaceContainerHighest)` + `BorderRadius.circular(4)` + `outline` 65% 描边 + `padding: 16` |
+| **AppBar 操作** | 36×36 **`primaryContainer`** 圆角方钮 + `outline` 边框（Compare / Export / Delete 等） |
+| **宠物 accent** | 列表/Chip 用 **`Color(pet.accentColorqe)`** 头像首字母；行卡左 **4dp 色条** |
+| **Milestone 展示** | 与 Log 页共用 icon 表（Playtime/Grooming/…）；详情 ON=**success 色 pill + ✓**；Board tally **count>0 高亮** |
+| **底部主 CTA** | `Column` + `Expanded(SingleChildScrollView)` + **`SafeArea` 全宽 `FilledButton`**（Manage Pets / Log Moment） |
+| **Coin Store** | 渐变余额卡 + **`AnimatedSwitcher`** 数字；Regular **2 列网格** + 渐变 Buy；Promo 横滑 + 折扣 %；查询中 **shimmer** |
+| **Lane Scroll 轮播** | 固定高 PageView；图区 **`Expanded` + `Stack` 底渐变 scrim** 叠 pet 名；多页 **圆点指示器**；archive 行对齐 Milestone Recent |
+| **空态** | 复用 **`TeqpeEmptyZenqe`**（见上条 minWidth 居中） |
+
+| 页 | 文件 |
+|----|------|
+| 空态居中 | `teqpe_shared_widgetsqe.dart` |
+| Manage Pets | `teqpe_manage_petsqe.dart` |
+| Log Moment | `teqpe_log_momentqe.dart` |
+| Moment Detail | `teqpe_moment_detailqe.dart` |
+| Milestone Board | `teqpe_milestone_boardqe.dart` + `TeqpeIndexTileqe` |
+| Lane Scroll | `teqpe_lane_scrollqe.dart` |
+| Coin Store | `teqpe_coin_storeqe.dart` |
+| Tab Shell 底栏 | `teqpe_shell/teqpe_tab_railqe.dart` |
+| Collage Pin Board | `teqpe_collage_boardqe.dart` |
+| Add Pin Sheet | `teqpe_add_pin_sheetqe.dart` |
+| Year Compare | `teqpe_year_compareqe.dart` |
+| Year Compare Export | `teqpe_export_renderqe.dart` `teqpeComparePreviewqe` |
+| Yearly Recap Export | `teqpe_export_renderqe.dart` |
+
+**易错**：`TeqpeMilestoneTogglesqe.activeCountqe` 是 **方法** `activeCountqe()` 非 getter；旧 Flutter 用 **`withOpacity`** 勿写 `withValues`；async 后读 `context` 须 **`mounted`**。
+
+**验收**：`flutter test test/pages/* test/flows/main_tool_flow_test.dart`；Lane Scroll 仍遵守 §PageView 轮播卡（图 `Expanded` 勿 AspectRatio 撑破固定高）。
+
+## Helm pill 按钮窄宽溢出
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `RenderFlex overflowed` on `Row` inside pill button；dialog 双按钮、横向 pill 行、Tab 底栏 `Expanded` 内均可能触发 |
+| **根因** | `Row(mainAxisSize: min)` + 固定 `horizontal: 24` padding；父级约束仅 ~48–130pt 宽 |
+| **修复** | label 外包 **`FittedBox(fit: BoxFit.scaleDown)`** + **`Flexible` + `TextOverflow.ellipsis`**；勿仅缩 padding |
+| **案例** | Runioy `fapon_helm_pill_button.dart`（2026-07-01，Phase 7 17 fail → 0 fail） |
+
+## KeyboardVeil 内再套 ListView
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `Vertical viewport was given unbounded height` |
+| **根因** | `FaponVelmKeyboardVeil` 默认包 **`SingleChildScrollView`**，child 再为 **`ListView`** → 双 scroll + 无界高 |
+| **修复** | KeyboardVeil 内改 **`Column`**（或 `faponScrollable: false` + 单层 ListView）；单层 scroll 即可 |
+| **案例** | Runioy `fapon_velm_remix_workshop_layer.dart`（2026-07-01） |
+
+## Bottom sheet 固定高 Column 小屏溢出
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Filter / Goal sheet 底部 chip + 按钮区 overflow ~20–30px（375 高） |
+| **根因** | `height: MediaQuery * 0.45~0.5` 内 **`Column` + `Spacer` + 多行 Wrap** 无滚动 |
+| **修复** | 中间 chip 区 **`Expanded` + `SingleChildScrollView`**；底栏 Row 保留固定 |
+| **案例** | Runioy `fapon_helm_filter_sheet_layer.dart`（2026-07-01） |
+
+## Report concern 假请求 UX（录屏 / 演示）
+
+| 项 | 说明 |
+|----|------|
+| **需求** | 举报页点击 Send 后 **勿调 mailto**；展示 loading → 假成功 → 自动返回上一页 |
+| **流程** | 校验非空 → `barrierDismissible: false` 的 `AlertDialog` + `CircularProgressIndicator` → `Future.delayed(~1.2s)` → `if (!mounted) return` → 关 dialog → `Report sent` SnackBar → `Navigator.pop` |
+| **防重入** | `_sending` 标志 + 按钮 `onPressed: null` |
+| **文案** | 页脚去掉「opens in mail app」；成功文案统一 **Report sent** |
+| **依赖** | 可移除该页 `url_launcher`；`reportEmail` 常量可保留供协议 MD 引用 |
+| **案例** | Petloo `teqpe_report_laneqe.dart`（2026-07-01） |
+
+## Yearly Recap frame 安全区（9:16 导出卡）
+
+| 项 | 说明 |
+|----|------|
+| **现象 A** | 装饰 frame 内容侵入边框：标题 / milestone / mosaic 被 `teqpe_recap_frameqe` 裁切 |
+| **修复 A** | **`_TeqpeRecapFrameLayoutqe`**：letterbox `7/18` + inner 横向 16%、上 22%、下 20%；`Positioned` 锁安全区；文案 title/moments/top pet **各 1 行**；milestone **Wrap + ClipRect ≤2 行**；**有图时** mosaic 占安全区高 **≥54%**（无图不占 mosaic 高，见 §Yearly Recap mosaic 槽位数量） |
+| **现象 B** | 预览区裁切 / 双重缩放 |
+| **修复 B** | `LayoutBuilder` 算 scale → **`Transform.scale`** 包 `RepaintBoundary`（阴影在 boundary 外）；导出 logical **320×568** 不变 |
+| **勿** | 安全区内 `Column+Spacer` 撑破 `Positioned` 高度；`FittedBox` 再套已 scale 的 `SizedBox` 双重缩放 |
+| **案例** | Petloo `teqpe_export_renderqe.dart` / `teqpe_recap_previewqe.dart`（2026-07-01） |
+
+## Yearly Recap mosaic 槽位数量（最多 2 张 · 无图不占位）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 产品要求 recap **最多 2 图**；Simulator 看似正常，**真机**出现 **4 个图片槽**（2×2）；**0 张图**时仍至少 **4 个空 placeholder** |
+| **根因** | ① `_mosaicFilesqe` **`take(4)` + while 补 `null` 至 4 项** ② `GridView.count(crossAxisCount: 2)` **固定循环 4 cell** ③ `minMosaicShareOfContentqe` 无图仍占安全区 **54%** |
+| **误判** | Simulator 预览 scale 后只露出第一行 2 格 → 误以为「已是 2 槽」 |
+| **修复** | 常量 **`teqpeRecapMaxMosaicSlotsqe = 2`**；返回 **`List<File>`**（只含真实文件，**勿 null padding**）；`mosaicSlotCount==0` → **`minMosaicHeight=0` + 不渲染 mosaic Row**；1～2 张用 **`Row` + `Expanded` + `AspectRatio(1)`**，勿 2×2 GridView |
+| **去重** | 仍用 **`Set<String> seenPathsqe`**（相对路径）；先 pin 后当年 moment（与 moment 数无关） |
+| **案例** | Petloo `teqpe_recap_previewqe.dart` · `teqpe_export_renderqe.dart`（2026-07-01 对话批次） |
+
+## Provider Store 缺 `foundation.dart` → iOS 编译失败
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Xcode / `flutter run`：`Inferred type argument 'XxxGate' doesn't conform to the bound 'ChangeNotifier?' of 'ChangeNotifierProvider'`；同文件 **`extends_non_class`**、`notifyListeners isn't defined` |
+| **根因** | Model 写 `extends ChangeNotifier` 但**未** `import 'package:flutter/foundation.dart';`（或 `material.dart`）；Dart 解析不到 Flutter 的 `ChangeNotifier`，Provider 泛型约束失败 |
+| **修复** | Store 类文件补 **`import 'package:flutter/foundation.dart';`**（与同包其它 Store 一致，如 `TeqpeLaneStoreqe`） |
+| **验收** | `flutter analyze lib/.../teqpe_app.dart lib/.../xxx_gate.dart` → 0 error |
+| **案例** | Petloo `teqpe_wallet_gateqe.dart`（2026-07-01） |
+
+## Yearly Recap mosaic 去重（path 级 · 已并入上条槽位逻辑）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 2×2 前两格同图；`Moments logged: 2` 但仅 1 张不重复附件 |
+| **根因** | collage pin 循环 **无 path 去重**；多 moment 共用 `photoRelativePathqe` |
+| **修复** | 统一 `tryAddPhotoqe` + **`Set<String> seenPathsqe`**；先 pin 后当年 moment；**最多 2 张 unique**（见上条，勿再 pad 至 4） |
+| **产品语义** | moment 数 ≠ 图数；recap 展示 **不重复照片** |
+| **案例** | Petloo `teqpe_recap_previewqe.dart` `_mosaicFilesqe`（2026-07-01） |
+
+## Tally sheet / 模态列表无空态
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Bottom sheet / 弹窗 `ListView` 数据源为空时 **整页空白**（仅标题栏） |
+| **修复** | 与全页空态一致：条件分支 → **`TeqpeEmptyZenqe`**（icon/插画 + copy + CTA）；弹窗内 CTA 可 **pop + push** 目标页 |
+| **案例** | Petloo `TeqpeTallySheetqe`：`activePetsqe.isEmpty` → No tallies yet + Manage pets（2026-07-01） |
+
+## Add Pin / 内容型 Bottom Sheet 动态高度
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `showModalBottomSheet` 默认半屏 + 裸 `ListView`：条目少时 **大片空白**；无 drag handle / 标题 |
+| **修复** | `isScrollControlled: true` + `backgroundColor: transparent` + **`DraggableScrollableSheet`**；`initialChildSize = (header + n×rowH) / screenH` **clamp 0.32–0.72**；顶 **40×4 handle** + title + Close；列表 **卡片行** + `ListView.separated` 绑 `scrollController` |
+| **已选态** | 已 pin 项 **opacity + Already pinned**，`onTap: null` |
+| **案例** | Petloo `TeqpeAddPinSheetqe.showqe`（2026-07-01） |
+
+## Collage Pinboard 全格展示
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `itemCount: pins.length` 仅 1  pin 时 **单格贴角**，pinboard 不像 mood board |
+| **修复** | `itemCount: slotCount()`（6 或 9）；已填 pin + **空槽 ghost**（描边 + `push_pin_outlined`，tap → add）；画布 **`empty_collage` 低 opacity 底纹** + 渐变 surface + 阴影 |
+| **导出** | `RepaintBoundary` 包画布与预览一致（含空槽） |
+| **案例** | Petloo `teqpe_collage_boardqe.dart` `_pinboardCanvasqe`（2026-07-01） |
+
+## Petloo Tab Shell 底栏（3 Tab · underline 非 pill）
+
+| 项 | 说明 |
+|----|------|
+| **规范** | 视觉蓝图：**primary 图标 + 2px 下划线**，unselected `secondary` 60%；**禁止 pill**（与 Runioy 等不同） |
+| **实现** | **`TeqpeTabRailqe`**：`enum TeqpeTabSlotqe`；左右 margin 12；`AnimatedPositioned` 32×2 指示条；`InkWell` + `AnimatedScale` |
+| **文件** | `teqpe_shell/teqpe_tab_railqe.dart` |
+| **案例** | Petloo（2026-07-01） |
+
+## Petloo 全屏半透明 Shell 背景（Welcome + Tab）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Welcome / Milestone / Lane 空态「太白太简约」，仅 `grainShell` @ 6% 几乎不可见 |
+| **模式** | Stack 自下而上：① `ColoredBox(surface)` ② **`splashFrost` `BoxFit.cover`** @ light **0.52** / dark **0.38** ③ **surface 渐变 scrim**（light **0.38→0.31**）④ grain @ 6% ⑤ corner blob |
+| **Welcome** | 独立 Scaffold Stack（不经 Tab Shell）；内容与 Boot Lane 同 asset `teqpe_splash_frostqe.png` |
+| **Tab 三页** | 改 **`TeqpeShellStackqe`** 一次生效；`TeqpeTabShellqe` = `TeqpeGlobalBackground` → ShellStack → transparent Scaffold |
+| **勿** | 各 Tab 子页再叠一层全屏背景（违反 GlobalBackground 只包 Shell 一次） |
+| **案例** | Petloo `teqpe_welcome_gateqe.dart` · `teqpe_shell_stackqe.dart`（2026-07-01 对话批次） |
+
+## Premium 空态插画覆盖清单（Petloo · app-wide）
+
+| 项 | 说明 |
+|----|------|
+| **机制** | `premiumArtUnlockedqe` → `teqpeEmptyIllustrationForqe(slot, true)` → `TeqpeEmptyZenqe.illustrationPathqe` @ **opacity 0.3** |
+| **slot 表** | `board`→empty_board · `lane`→empty_lane · `collage`→empty_collage · 其它→empty_state_mark |
+| **已接 TeqpeEmptyZenqe** | Milestone 全页空 · Lane 全页空 · Collage · Tally sheet · Milestone Recent · Lane 筛选空（2026-07-01 补） |
+| **自定义空态须手动接** | **Manage pets** `_emptyBannerqe` 不经过 `TeqpeEmptyZenqe` → 易漏 premium；改法：读 wallet + 同 illustration 分支 |
+| **unlock 链** | 未解锁时 `showUnlockLinkqe` + `onUnlockqe` → `TeqpePremiumArtqe`（50 coins） |
+| **grep 验收** | `rg TeqpeEmptyZenqe\|_emptyBanner\|No pets\|Nothing matches` 逐页核对 `illustrationPathqe` / 自定义 banner |
+| **案例** | Petloo `teqpe_manage_petsqe.dart` · `teqpe_lane_scrollqe.dart` · `teqpe_milestone_boardqe.dart`（2026-07-01） |
+
+## 重构 import 误删 Legal WebView（Petloo Welcome）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Welcome 改背景后 iOS 编译失败：`TeqpeLegalWebqe isn't defined` |
+| **根因** | 清理「未使用 import」时删掉 **`teqpe_dialog_gateqe.dart`**，但 **`TeqpeLegalWebqe` 定义在该文件**（非 `teqpe_legal_urlsqe.dart`） |
+| **修复** | 恢复 `import 'teqpe_dialog_gateqe.dart';`；改 Welcome 背景时保留 legal / dialog 相关 import |
+| **验收** | `flutter analyze teqpe_welcome_gateqe.dart`；真机点 Terms + Privacy |
+| **案例** | Petloo `teqpe_welcome_gateqe.dart`（2026-07-01） |
 
 ## 关联
 

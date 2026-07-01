@@ -67,6 +67,17 @@
 | **保存** | `precacheImage` 模板/缩略图；`endOfFrame` + `toImage(pixelRatio: 3)` → **`Gal.putImageBytes`** |
 | **案例** | `vn_export_summary_card_ar.dart` + `vn_export_preview_ar.dart`（2026-07-01） |
 
+## Petloo Year Compare 双列导出卡（YEAR IN REVIEW · WYSIWYG）
+
+| 项 | 说明 |
+|----|------|
+| **结构** | **`teqpeComparePreviewqe`** 固定宽 **340**；`RepaintBoundary` 仅包预览卡（阴影在 boundary 外） |
+| **数据** | **`TeqpeCompareYearSnapshotqe`** 聚合年维度：moments / photos / activeMonths / tags 合计 / voice / topPet / milestoneTotals / seasonCounts |
+| **布局铁则** | **勿 `IntrinsicHeight` + GridView**；照片 **2×3 固定格** + **`LayoutBuilder` 手排 Row/Column**；列 **`SizedBox(height:402)` + `ClipRect`** |
+| **溢出策略** | 统计 **99+**；宠物名 **ellipsis**；标签 **最多 2 + `+N`**；图片 **最多 6 + `+N`** |
+| **Save** | 10 coins 确认 → `teqpeCaptureWidgetPngqe(_exportKey)` → `Gal.putImageBytes` |
+| **案例** | Petloo `teqpe_export_renderqe.dart` · `teqpe_year_compareqe.dart`（2026-07-01 对话批次） |
+
 ## 导出门禁：预览不扣费，Save 成功后再扣
 
 | 项 | 说明 |
