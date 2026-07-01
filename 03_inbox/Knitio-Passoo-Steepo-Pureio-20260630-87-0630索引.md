@@ -170,7 +170,7 @@ flutter run
 | 根因 | ① `webview_flutter_wkwebview` 3.18+ 认证挑战 pigeon 回归；② `loadRequest` 在 WebView 入树前触发 |
 | 修复 | `dependency_overrides: webview_flutter_wkwebview: 3.17.0`；`await setOnHttpAuthRequest`；**勿调 setOnSSlAuthError（3.17 未实现）**；`addPostFrameCallback` 再 load |
 | 文件 | `rised_legal_web_layer.dart` |
-| 沉淀 | `cursor-ios-batch/docs/Flutter常见陷阱.md` §6 |
+| 沉淀 | `01_tech_common/Flutter-legal-webview-pitfalls.md`；`cursor-ios-batch/docs/Flutter常见陷阱.md` §6 |
 
 ### Steepo Welcome 内容补充（2026-06-30）
 

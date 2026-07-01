@@ -39,3 +39,17 @@ python3 scripts/generate_image_prompts.py output/{批次}/Knitio-Flutter/Knitio 
 ## 自动化
 
 脚本/CI 用 `python3 -m batch --task ...`，不经过 `./run.sh`；续跑需自行传入已有 output（当前 CLI 未暴露 `--output`，仅 `./run.sh` 菜单支持）。
+
+## Phase 6 done 后 orchestrator 跳过 — 人工补完（不改脚本）
+
+**已知限制**：Phase 6 已 `done` 时整包跳过，Phase 7+ 失败也不会自动重跑。可在 Cursor Agent **工作目录 = `{App}-Flutter/{App}`** 内人工补完：
+
+| 步骤 | 动作 | 产出 |
+|------|------|------|
+| Phase 7 | 修 lib/test → `flutter test` 全绿 → 写 `test/tester-report.md`（`Remaining failures: None.`） | gate：`batch/phase7_report_gate.py` |
+| Phase 8 | 已有 `demo_mock/` 则标记 done | manifest |
+| Phase 9 | 写 `ROUTE_DEMO_PLAN.md` | 录屏路线稿 |
+| Phase 10 | 按 `image_prompts.md` 写入成品 PNG（GenerateImage / `generate-assets`） | 覆盖占位图 |
+| 收尾 | 更新 `.build-state.json`：`phase7`~`phase10` = `done`，删 `phase7_failure_reason` | 流水线 ✅ |
+
+**案例**：Runioy（2026-07-01）Agent Phase 7 断连 → 39/39 tests + 6 PNG + 手动改 `.build-state.json`；索引 `03_inbox/Runioy-20260701-A面索引.md`。
