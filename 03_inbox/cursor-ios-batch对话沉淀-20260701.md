@@ -189,3 +189,16 @@
 - 批次地图：`01_tech_common/cursor-ios-batch项目地图.md` §5
 - 功能对齐总表：`03_inbox/项目功能对齐索引.md`
 - Petloo B 面：`03_inbox/Petloo-20260701-B面合包索引.md`
+- Braoio B 面：`03_inbox/Braoio-20260701-B面合包索引.md`
+
+---
+
+## Braoio B 面合包 check（2026-07-01）
+
+| 项 | 说明 |
+|----|------|
+| **合包仓** | `WanFaGuiYi/a_side_packages/Braoio/` · 分支 `*_rename` |
+| **初检** | #1 Bonjour/LocalNetwork · #5 丢 UserDefaults · #10 ATT 切 root 顺序 |
+| **修复** | `65c8e0f` / `f11e76f` / `38ae4c0` |
+| **域名** | `rubyrise.today` 四子域 + `braoioxhk.onelink.me`（用户核对 ✅） |
+| **索引** | `03_inbox/Braoio-20260701-B面合包索引.md` |

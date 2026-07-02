@@ -60,6 +60,31 @@ PrivacyInfo：`sandrise.today` · OneLink：`petloojyn.onelink.me`
 
 ---
 
+## 7. Braoio 首次 B 面 check（2026-07-01）
+
+**路径：** `WanFaGuiYi/a_side_packages/Braoio/Braoio/`  
+**分支：** `【LanLin_Web_OC_R_Stage_18.4】/feature/ios_1.1.0_rename`  
+**`<B面代码>`：** `ios/Runner/Braoio/`（无 `Core/`，**OC `.m`** role 目录）  
+**流水线：** Step 0–10 已完成（`eccf8e5`）
+
+| # | 初检 | 用户确认 / 修复 |
+|---|------|----------------|
+| 1 | ❌ Bonjour + 中文 LocalNetwork | ✅ 已修 `65c8e0f` |
+| 2–3,7–9,11–13 | ✅ | — |
+| 4–6 | ⏳ | 用户确认无问题 |
+| 5 | ❌ 丢 A 面 UserDefaults/CA92.1 | ✅ 已修 `f11e76f` |
+| 10 | ❌ A 面先 changeRoot 再 ATT；B 面同步进 Web | ✅ 已修 `38ae4c0`（`beginSplashAssetPreloadEpy:done:`） |
+
+**生产域名（Step 4 基线 `dcd01ed`）：**  
+`halomatrix` / `glowview` / `holler` / `flow-sink`.rubyrise.today  
+PrivacyInfo：`rubyrise.today` · OneLink：`braoioxhk.onelink.me`
+
+**修复 commit 链：** `65c8e0f` → `f11e76f` → `38ae4c0`
+
+完整索引：`03_inbox/Braoio-20260701-B面合包索引.md`
+
+---
+
 ## 3. run.sh 检查步骤对照（精华表）
 
 | run 步骤 | 名称 | 与 checklist 关系 |
@@ -102,5 +127,6 @@ PrivacyInfo：`sandrise.today` · OneLink：`petloojyn.onelink.me`
 | 流水线 vs checklist | `01_tech_common/WanFaGuiYi-合包流水线与checklist分工.md` |
 | Treloo B 面 | `03_inbox/Treloo-20260701-B面合包索引.md` |
 | Petloo B 面 | `03_inbox/Petloo-20260701-B面合包索引.md` |
+| Braoio B 面 | `03_inbox/Braoio-20260701-B面合包索引.md` |
 | Treloo A 面 | `03_inbox/Treloo-20260630-A面修复索引.md` |
 | 功能对齐索引 | `03_inbox/项目功能对齐索引.md` |
