@@ -72,6 +72,8 @@ python3 -m batch task ready      # 验签
 
 **PM deck 牌池（v2）**：六维写入 `task.csv`（`mainFeature`←primaryUserGoal 等）；主维 **30**、`emptyStateTone` **20**。同上 inbox 文档。
 
+**13 维 deck-combo 账本（2026-07-02）**：PM 6 + Designer 7 合并抽卡，全局 tuple 唯一（`data/registry/deck-combo-ledger.json`）；批内单维可重复，单维 balance 为软提示。详见 `03_inbox/cursor-ios-batch-deck-combo-ledger-20260702.md`。
+
 **产 A 总库**（名称 + 首个商品Code）：飞书 Bitable 在线；准备阶段 `batch task sync-feishu` 写入 task.csv。  
 **主题库**：同上 sync-feishu；`43-analysis/` 仅 4.3 复盘，**不是** prep 数据源。
 
