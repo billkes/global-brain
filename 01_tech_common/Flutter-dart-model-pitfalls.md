@@ -38,6 +38,19 @@ factory GatherEpyEntry.fromTutorial(TutorialEpyRecord t) => GatherEpyEntry(
 
 ---
 
+## Equatable `props` 过窄导致 working draft 更新被 Cubit 吞掉
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Drill Draft 调滑块/tag 后进入 Session log / Photo / Voice 子页保存，返回 builder 滑块与 tag 恢复默认；附件字段也可能未写入 |
+| **根因** | 实体 `props` 仅 `[id, savedAt]`；`faponUpdateDraft` 改 intensity/sessionLog 等时 **Equatable 判等 → Cubit 不 emit**；builder 本地 `setState` 仍显示新值，子页读 stale `faponWorkingDraft`；返回时 sync 用旧 draft 覆盖本地 |
+| **修复** | `props` 纳入全部可变字段；子页 push 前 **flush 本地 draft 到 Bloc**；返回后 sync；builder 增加 attachments 摘要区 |
+| **自检** | 搜 `extends Equatable` + `props => [` 是否漏业务字段；改 slider 后 `bloc.state.workingDraft` 是否同步 |
+| **案例** | Runioy `fapon_merk_drill_record.dart` + `fapon_merk_draft_builder_layer.dart`（2026-07-02） |
+| **索引** | `03_inbox/Runioy-20260702-导航与Draft状态.md` |
+
+---
+
 ## Gather Ledger 书签 Save 重复条目（须 upsert by tutorialId）
 
 | 项 | 说明 |
@@ -68,6 +81,7 @@ await sessionEpyNode.persistGatherEntryepy(entry);
 
 ## 关联
 
+- Runioy Draft working draft：`03_inbox/Runioy-20260702-导航与Draft状态.md` §3
 - Braoio 修复索引：`03_inbox/Braoio-20260701-A面索引.md` §Attach Step Shot Attach failed · §Gather upsert 同教程一条记录
 - UI SnackBar 泛化错误文案：`01_tech_common/Flutter-ui-layout-pitfalls.md`
 - Widget test（本 bug 现有用例仅测页面渲染，未覆盖 attach 写入）：`01_tech_common/Flutter-widget-test-pitfalls.md`

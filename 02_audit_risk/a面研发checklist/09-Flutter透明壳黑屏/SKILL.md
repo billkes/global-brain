@@ -162,6 +162,8 @@ fix(ui): 修复主壳 Tab 透明 Scaffold 黑屏
 | 用户说「底部应有背景图」 | 先修 surface 底色，0.07 grain 才会显现 |
 | push 的子页（表单/详情）不透明 Scaffold | 不在本步范围，它们用 theme.scaffoldBackgroundColor |
 | **`Navigator.push` 子页仍用透明 Scaffold** | ❌ 须包 **GlobalBackground**（Quotoo 详情/Desk 子页）；与 Tab 黑屏同族，见 `Flutter-ui-layout-pitfalls.md` §push 子页 |
+| **MaterialApp `onGenerateRoute` Boot/Welcome 裸跳** | ❌ Splash/Welcome/Legal/Store 须 `RouteMap.faponPageRoute`；勿假设只有 Tab 会黑屏（Runioy 2026-07-02） |
+| **push 仍用裸 `MaterialPageRoute`** | ❌ 统一改 `RouteMap.faponPageRoute(Child())`；home Tab Shell 若自含 `ColoredBox+grain` 可除外 |
 
 ## 附加资源
 
@@ -169,3 +171,4 @@ fix(ui): 修复主壳 Tab 透明 Scaffold 黑屏
 - UI 规范：`cursor-ios-batch/output/<批次>/<包>/Flutter UI规范.md` §7 Global Background Root
 - 对比度规范：`<项目>/暗黑模式与对比度规范.md` §三 禁止组合
 - Gloioo 修复文件示例：`tr_shell_navigator_iu.dart`
+- Runioy MaterialApp 路由包装示例：`fapon_crest_route_map.dart` · `fapon_global_background.dart`（2026-07-02）

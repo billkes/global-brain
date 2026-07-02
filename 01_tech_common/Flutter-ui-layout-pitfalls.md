@@ -212,20 +212,20 @@
 
 ## Tab Shell FAB 不在 bottomNavigationBar 上方（跨层级定位）
 
-> **高频、易误判、曾反复踩坑**（Knitio Stitch Loop 2026-06-30；同类 PageView + 自定义 segment bar 架构至少出现 3 次）。
+> **高频、易误判、曾反复踩坑**（Knitio Stitch Loop 2026-06-30；Runioy Tab Shell 2026-07-02；同类 PageView / IndexedStack + 自定义 segment bar 架构至少出现 **4** 次）。
 
 | 项 | 说明 |
 |----|------|
-| **现象** | FAB 悬在屏幕中下部，与底部导航栏之间有大段空白（约一张卡片高）；`Positioned(bottom: 16)` 已写仍无效；背景纹理铺满全屏，误以为「容器已经到底」 |
+| **现象** | FAB 悬在屏幕中下部，与底部导航栏之间有大段空白（约一张卡片高）；或 FAB **底边贴住 / 略压** bottom nav 顶边；`Positioned(bottom: 16)` / `Padding(bottom: 72)` 已写仍无效；背景纹理铺满全屏，误以为「容器已经到底」 |
 | **误判** | ① 以为列表 `padding-bottom: 100` 是主因；② 以为 `MediaQuery.removePadding` / 去掉 SafeArea 即可；③ 在 **PageView 子页 Scaffold** 里用 `Stack + Positioned` 或自定义 `FloatingActionButtonLocation` 微调 inset |
 | **根因（层级）** | FAB 与底部导航 **不在同一 Scaffold 布局系统**：<br>`Column → Expanded → Stack → Positioned(FAB)` 与 `Column → SafeArea(segmentBar)` 是兄弟节点。Flutter **不会**自动把前者 FAB 贴到后者导航上方。<br>外层 `Stack` 背景（grain/纹理）**全屏铺底**，透明 Tab 页透出背景，造成「内容区已到底」的假象；实际 FAB 的参考系可能是 **PageView 子页/内容高度**，而非 segment bar 顶边。 |
 | **伴随现象** | 列表条目少时，文档流在 FAB 附近「结束」，下方仍是可滚动/可透视的空白——这是 **短内容 + 满高 viewport** 的正常留白，与 FAB–导航间距问题是两回事。 |
-| **错误修法（无效或反复）** | Tab 内 `Scaffold.floatingActionButton`；`Expanded` 内 `Stack` + `Positioned(bottom: N)`；仅改 `FloatingActionButtonLocation.getOffset`；只减列表 bottom padding |
+| **错误修法（无效或反复）** | Tab 内 `Scaffold.floatingActionButton`；`Expanded` 内 `Stack` + `Positioned(bottom: N)`；子页 FAB 外包 `Padding(bottom: 72)` 硬猜 nav 高度；仅改 `FloatingActionButtonLocation.getOffset`；只减列表 bottom padding |
 | **正确修法** | **Shell 层单一 `Scaffold`**，三件套同屏：<br>`body: PageView(...)`<br>`bottomNavigationBar: segmentBar`（或 `NavigationBar`）<br>`floatingActionButton: 条件 FAB`<br>`floatingActionButtonLocation: FloatingActionButtonLocation.endFloat`（默认）<br>Flutter `_ScaffoldLayout` 会把 FAB **自动抬到 bottomNavigationBar 之上**（标准 margin ~16）。 |
 | **结构示意** | ✅ `Scaffold(body, bottomNavigationBar, floatingActionButton)`<br>❌ `Column(Expanded(Stack(PageView, Positioned FAB)), segmentBar)` |
 | **排查清单** | 1. FAB 与 nav 是否同一个 `Scaffold`？<br>2. FAB 是否仍在 `PageView` 某一子页内？<br>3. 是否有多层 `Scaffold` 嵌套导致 body 高度被压缩？<br>4. 空白是 **FAB↔nav** 还是 **最后一条列表↔FAB**？（后者短列表正常，加 `SliverFillRemaining` 仅影响滚动观感）<br>5. 改 Shell 结构后须 **Hot Restart**，非 Hot Reload |
-| **适用** | Story / PageView + 自定义底部 segment bar + Tab 级 FAB（Knitio `YsMainShellLk`、同类工具包 Tab 架构） |
-| **案例** | `Knitio-Flutter` `ys_main_shell_lk.dart`：`Observer → Scaffold(body: PageView, bottomNavigationBar: _YsStorySegmentBarLk, floatingActionButton: YsStitchAddPatternFabLk)` |
+| **适用** | Story / PageView / **IndexedStack** + 自定义底部 segment bar + Tab 级 FAB（Knitio `YsMainShellLk`、Runioy `FaponVelmTabShellLayer`、同类工具包 Tab 架构） |
+| **案例** | `Knitio-Flutter` `ys_main_shell_lk.dart`：`Observer → Scaffold(body: PageView, bottomNavigationBar: _YsStorySegmentBarLk, floatingActionButton: YsStitchAddPatternFabLk)`<br>`Runioy-Flutter` `fapon_velm_tab_shell_layer.dart`：`Stack(grain) → Scaffold(body: IndexedStack, bottomNavigationBar, floatingActionButton: 按 tabIndex 条件 FAB)`；子页 `FaponHelmForgeLaneLayer` / `FaponVelmAlbumHomeLayer` **只保留 body**，删内层 `floatingActionButton` + `bottom: 72` |
 
 ## Shelf Bento 已完成卡片 Column 溢出（固定高度 + displayLarge）
 
@@ -714,14 +714,75 @@
 | **修复** | label 外包 **`FittedBox(fit: BoxFit.scaleDown)`** + **`Flexible` + `TextOverflow.ellipsis`**；勿仅缩 padding |
 | **案例** | Runioy `fapon_helm_pill_button.dart`（2026-07-01，Phase 7 17 fail → 0 fail） |
 
+## Runioy Coin Store 横滑 Regular pill 纵向 overflow
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `Column` in `_FaponProductPill` **`overflowed by ~2px on the bottom`**；约束约 `w=102, h=138`（外层 `SizedBox(height: 168)` − padding − border） |
+| **根因** | 横滑 `ListView` **不给子项撑满 cross 轴高度**，但 Column 内容（40 icon + title + **`FaponHelmPillButton` ~48pt**）总高 > 可用内高 |
+| **修复** | ① 外层 **`SizedBox(height: 176)`** + 每项 **`SizedBox(height: 176, child: pill)`** 让 `Spacer()` 有剩余空间 ② 卡 padding 14→12；coins 用 **`titleMedium`** ③ skeleton 同步固定高 |
+| **勿** | 仅 +2px 列表高而不给子项 explicit height（Spacer 仍可能算错） |
+| **案例** | Runioy `fapon_velm_coin_store_layer.dart`（2026-07-02 UI 精修） |
+
+## Runioy ice-blue 二级页美化范式（87-0701 · Phase 精修续）
+
+> 前缀 `fapon` · Bloc · Playfair + Source Sans 3 · pill 28 · doodle `CustomPaint`
+
+| 模式 | 实现要点 |
+|------|----------|
+| **引导卡** | 渐变 `primaryContainer→surface` + 圆 icon 槽 + 标题/副标题 + 可选 count badge + 右上 doodle |
+| **双入口卡** | Form Photo 等：**Row 两 Expanded，高 148**，圆 icon + label + subtitle |
+| **Catalog 行** | 52 缩略图 + 右下角肌群 icon；展开 **`AnimatedRotation` chevron** + `AnimatedCrossFade` 子列表 |
+| **详情** | Hero 渐变（**AppBar 保留 drill title，Hero 用 Saved drill + 肌群，勿重复 title**）+ 三列 stat pill + 分区 `_FaponDetailCard` |
+| **Chip** | checkpoint `primary` / goal `faponSuccess` 描边 pill |
+| **测试** | 保留 `textContaining('Muscle group:')` 等；标题 duplicate → `findsOneWidget` 失败 |
+
+| 页 | 文件 |
+|----|------|
+| Coin Store | `fapon_velm_coin_store_layer.dart` |
+| Muscle Catalog | `fapon_crest_muscle_catalog_layer.dart` |
+| Form Photo | `fapon_drift_form_photo_layer.dart` |
+| Saved Drill Detail | `fapon_drift_drill_detail_layer.dart` |
+| Forge Lane Home | `fapon_helm_forge_lane_layer.dart` |
+| Drill Album Home | `fapon_velm_album_home_layer.dart` |
+| Remix Workshop | `fapon_velm_remix_workshop_layer.dart` |
+| Weekly Summary Compose | `fapon_crest_summary_compose_layer.dart` |
+| Summary Preview Card | `fapon_quell_summary_preview_layer.dart` |
+| Weekly Goal Sheet | `fapon_drift_goal_sheet_layer.dart` |
+
+| **索引** | `03_inbox/Runioy-20260702-UI精修.md` |
+
 ## KeyboardVeil 内再套 ListView
 
 | 项 | 说明 |
 |----|------|
-| **现象** | `Vertical viewport was given unbounded height` |
+| **现象** | `Vertical viewport was given unbounded height` → **白屏** |
 | **根因** | `FaponVelmKeyboardVeil` 默认包 **`SingleChildScrollView`**，child 再为 **`ListView`** → 双 scroll + 无界高 |
-| **修复** | KeyboardVeil 内改 **`Column`**（或 `faponScrollable: false` + 单层 ListView）；单层 scroll 即可 |
-| **案例** | Runioy `fapon_velm_remix_workshop_layer.dart`（2026-07-01） |
+| **修复** | **`faponScrollable: false`** + 单层 **`ListView`**（补 `keyboardDismissBehavior: onDrag`）；或 KeyboardVeil 内改 **`Column`** 勿再套 ListView |
+| **案例** | Runioy `fapon_velm_remix_workshop_layer.dart`（2026-07-02 对话续批） |
+
+## Runioy 3:4 导出卡（Weekly Summary Preview）固定高分配
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 预览卡内 **出现滚动条**；session 列表被 footer goal 区 **裁切**；导出 PNG 缺内容 |
+| **根因** | `AspectRatio(3/4)` 内 **`Expanded` + `ListView`**：ListView 在固定高内仍按内容 intrinsic 撑开 / 溢出 |
+| **修复** | session 区改 **`LayoutBuilder` + `Column`**（**禁止**卡内 ListView/ScrollView） |
+| **行高** | `rowH = (maxH - gaps) / count`，clamp **26–36**；`<32` 走 **compact**（减 padding、隐藏 icon） |
+| **溢出** | 仍放不下时显示 **`+N more sessions`**，勿滚动 |
+| **固定区** | header + 三 stat pill + divider + footer goal ring 用 **固定高度**；仅中间 session 区 `Expanded` |
+| **导出** | 外层页面可用 `ListView` 包 `RepaintBoundary`；**卡内**必须无 scroll |
+| **对齐** | `视觉蓝图.md` · Imagery：ice gradient + grain 7% + doodle；Premium 徽章 |
+| **案例** | Runioy `fapon_quell_summary_preview_layer.dart` · `_FaponExportDrillList`（2026-07-02） |
+
+## Runioy Bottom Sheet 对比度（Goal Sheet 等）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 副标题、滑块刻度 1/14、hint 卡、Quick pick 未选、Cancel 按钮 **对比不足** |
+| **根因** | 主题 `labelSmall` 默认 **secondary**；hint 用 **`primaryContainer` 浅底 + onSurface 0.78**；sheet 底 **渐变洗字** |
+| **修复** | sheet 底改 **纯色 `surface`**；正文/hint 用 **`onSurface` / onSurface 0.78**；hint 卡 **`surfaceContainerHighest` + outline 0.42**；Cancel 用 Theme 把 **primary→onSurface** |
+| **案例** | Runioy `fapon_drift_goal_sheet_layer.dart`（2026-07-02） |
 
 ## Bottom sheet 固定高 Column 小屏溢出
 
@@ -736,12 +797,14 @@
 
 | 项 | 说明 |
 |----|------|
-| **需求** | 举报页点击 Send 后 **勿调 mailto**；展示 loading → 假成功 → 自动返回上一页 |
-| **流程** | 校验非空 → `barrierDismissible: false` 的 `AlertDialog` + `CircularProgressIndicator` → `Future.delayed(~1.2s)` → `if (!mounted) return` → 关 dialog → `Report sent` SnackBar → `Navigator.pop` |
-| **防重入** | `_sending` 标志 + 按钮 `onPressed: null` |
-| **文案** | 页脚去掉「opens in mail app」；成功文案统一 **Report sent** |
+| **需求** | 举报页 **无邮箱输入**；点击 Send/Submit 后 **勿调 mailto**；展示 loading → 假成功 |
+| **范式 A（Dialog）** | 校验非空 → `barrierDismissible: false` 的 `AlertDialog` + `CircularProgressIndicator` → `Future.delayed(~1.2s)` → `if (!mounted) return` → 关 dialog → `Report sent` SnackBar → `Navigator.pop` |
+| **范式 B（内联按钮 + auto pop）** | 按钮三态 Send / Sending…+spinner / Report Sent 绿渐变 → delay → **`Navigator.pop`**（无 SnackBar） |
+| **范式 C（内联按钮 + 成功页）** | 按钮 `faponLoading` + `Future.delayed(~1.2s)` → **`setState` 切全页成功 Scaffold**（`Icons.check_circle_outline` + **Report sent** + OK pop）；**勿**再留邮箱字段 |
+| **防重入** | `_sending` / `faponSubmitting` 标志 + 按钮 disabled |
+| **文案** | 页脚去掉「opens in mail app」；改为「Reports are reviewed by our support team.»；成功文案统一 **Report sent** |
 | **依赖** | 可移除该页 `url_launcher`；`reportEmail` 常量可保留供协议 MD 引用 |
-| **案例** | Petloo `teqpe_report_laneqe.dart`（2026-07-01） |
+| **案例** | Petloo `teqpe_report_laneqe.dart`（范式 A · 2026-07-01）· Braoio `bepy_report_epy_layer.dart`（范式 B）· **Runioy `fapon_drift_report_form_layer.dart` + `fapon_crest_report_gate.dart`（范式 C · 2026-07-02）** |
 
 ## Yearly Recap frame 安全区（9:16 导出卡）
 
@@ -852,6 +915,40 @@
 | **修复** | 恢复 `import 'teqpe_dialog_gateqe.dart';`；改 Welcome 背景时保留 legal / dialog 相关 import |
 | **验收** | `flutter analyze teqpe_welcome_gateqe.dart`；真机点 Terms + Privacy |
 | **案例** | Petloo `teqpe_welcome_gateqe.dart`（2026-07-01） |
+
+## Runioy Welcome / Boot 透明壳黑屏（87-0701 · MaterialApp 路由）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Welcome 中间 `Spacer()` 区全黑、标题 `onSurface` 叠黑底几乎不可读；Splash 控制台 `Unable to load asset: fapon_quell_splash_veil.png` |
+| **根因 ①** | `MaterialApp.onGenerateRoute` 直出 `FaponMerkWelcomeLayer` / push 子页，**未**包 `FaponGlobalBackground`；`Scaffold(transparent)` 透出路由默认黑底（同 #09 Tab 黑屏，非 Tab 场景） |
+| **根因 ②** | `FaponVelmAssetLane` 含 4 条 **不在** `image_prompts.json` / 磁盘的路径（splash veil、export base/premium、root skin）；Phase10 仅验 manifest 6 张 |
+| **根因 ③** | Welcome 未引用已有 `welcome_ger_hero_plane_yy.png`，中间留白像「黑屏」 |
+| **修复** | ① `FaponCrestRouteMap.faponPageRoute(child, faponShowFrost: …)` 统一包装 **named + 全部 push**（home Tab Shell 除外，自有 `ColoredBox+grain` Stack）<br>② `FaponGlobalBackground`：surface → 可选 frost（Welcome）→ grain @ 7%<br>③ Welcome 居中 hero 圆角卡 + 底渐变 scrim<br>④ asset 常量改指向 manifest live 6 张（splash 复用 welcome hero；export 复用 grain/tab scene） |
+| **检测** | `rg 'MaterialPageRoute' lib --glob '*.dart'` 除 home 外应全走 `faponPageRoute`；`rg 'fapon_quell_splash_veil\|fapon_export_card' lib assets image_prompts.json` 应为 0 或已对齐 |
+| **验收** | `flutter test` 39/39；真机 Welcome / Splash / push 详情 / Coin Store 主体为 surface 色 |
+| **文件** | `fapon_crest_route_map.dart` · `fapon_global_background.dart` · `fapon_merk_welcome_layer.dart` · `fapon_velm_asset_lane.dart` |
+| **案例** | Runioy（2026-07-02 对话批次） |
+
+## Runioy MaterialApp 路由级 GlobalBackground 包装（通用范式）
+
+| 项 | 说明 |
+|----|------|
+| **适用** | 非 GetX、用 `onGenerateRoute` + 大量 `Navigator.push(MaterialPageRoute)` 的 Bloc/MVC 包 |
+| **模式** | RouteMap 静态方法：<br>`static Route<void> faponPageRoute(Widget page, {bool faponShowFrost = false}) => MaterialPageRoute(builder: (_) => GlobalBackground(faponShowFrost: frost, child: page));`<br>named 路由除 **自含底色的 Shell** 外一律 `faponPageRoute`；push 点改 `Navigator.push(RouteMap.faponPageRoute(Child()))` |
+| **勿** | 只在 Tab Shell 铺底色、Boot/Welcome/push 子页裸跳；Welcome 仅 `Spacer()` 无 hero |
+| **案例** | Runioy `fapon_crest_route_map.dart`（2026-07-02） |
+
+## Runioy initialRoute 栈：勿 popUntil(isFirst)（87-0701）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Save 成功或 Tab 根页侧滑返回 → Splash 启动页冻结 |
+| **根因** | `MaterialApp(initialRoute: '/splash')` 使 **`isFirst` = Splash**；`pushReplacementNamed` 未必清栈；pop 回 Splash 时自动跳转不再执行 |
+| **修复** | Boot → Home：**`pushNamedAndRemoveUntil(..., (_) => false)`**<br>Home 根：**`PopScope(canPop: false)`**<br>流程结束回主页：同上或 **`popUntil(name == /home)`**，**禁止 `isFirst`**<br>Splash：**`activate` 兜底重路由** |
+| **自检** | 搜 `popUntil` + `isFirst`；Forge Lane 侧滑是否仍回 Splash |
+| **案例** | Runioy `fapon_quell_save_confirm_layer.dart` · `fapon_quell_splash_layer.dart` · `fapon_crest_route_map.dart`（2026-07-02） |
+| **索引** | `03_inbox/Runioy-20260702-导航与Draft状态.md` |
 
 ## 关联
 

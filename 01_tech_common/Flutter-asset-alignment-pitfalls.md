@@ -113,6 +113,26 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 ---
 
+## Runioy 87-0701 对照（代码路径 ≠ manifest）
+
+| 指标 | 对齐前 | 对齐后 |
+|------|--------|--------|
+| manifest live PNG | **6** | **6**（不变） |
+| 磁盘 PNG | 6 | 6 |
+| lib 引用路径 | **10**（含 4 条 phantom：`fapon_quell_splash_veil`、`fapon_export_card_*`、`fapon_velm_root_skin`） | **6**（= manifest = `FaponVelmAssetLane`） |
+| 运行时报错 | Splash `Asset not found`；Welcome 黑区 + 标题对比度差 | 0 asset 断言 |
+| phase9 gate | True（**未覆盖 phantom 路径**） | True |
+
+**Runioy 特有风险（Braoio manifest 变体）**：
+
+1. Phase3 Agent 在 `FaponVelmAssetLane` 写入 **语义化路径**（splash veil、export frame），但 Phase10 只落地 manifest 6 条。
+2. Welcome hero **`welcome_ger_hero_plane_yy.png` 已在磁盘**，Welcome UI 未引用，中间 `Spacer()` 叠透明 Scaffold → 用户报「黑屏」。
+3. 与 #09 叠加：Boot / Legal / Store / 16 处 push 子页均无 GlobalBackground。
+
+**对齐操作**：phantom 常量改指向 live PNG 或删孤儿；`faponPageRoute` 包装路由；Welcome 加 hero 卡。详见 `03_inbox/Runioy-20260702-黑屏修复.md`。
+
+---
+
 ## Phase10 程序化 render ≠ Agent 真图（Braoio 类）
 
 | 信号 | 说明 |

@@ -11,6 +11,16 @@
 | **修复** | query 失败 / `notFoundIDs` 非空时仍渲染本地 `IapProduct` catalog；StoreKit 价格可 overlay，不阻塞列表 |
 | **适用** | 工具包批次（见 `工具包Flutter产品要求.md`）；Annioo / Nibioy 等四包已修 |
 
+## query 失败 error banner 误报（catalog 已展示）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 模拟器上商品列表与 catalog 价正常，顶部仍显示 **Could not load products** + Reload |
+| **根因** | UI 条件写 **`queryFailed && productDetails.isEmpty`** 或 **`response.error != null`**；StoreKit 空结果时 `queryFailed=true` 但本地 catalog 仍可渲染 |
+| **修复** | 错误条仅当 **Store 不可用**：`queryFailed && !storeAvailable && !querying`；catalog 兜底价由 `faponPriceLabel` 回退静态 label，**不阻塞列表** |
+| **勿** | query 失败就全页 error 态隐藏 Regular/Promo 区 |
+| **案例** | Runioy `fapon_velm_coin_store_layer.dart` `_faponShowQueryError`（2026-07-02）；沉淀 `03_inbox/Runioy-20260702-UI精修.md` |
+
 ## Row 内 ElevatedButton 无限宽度
 
 | 项 | 说明 |

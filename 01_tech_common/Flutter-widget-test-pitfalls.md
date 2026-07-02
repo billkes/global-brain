@@ -156,12 +156,14 @@ Gate 实现：`batch/phase7_report_gate.py` · 地图 §9。
 
 | 项 | 说明 |
 |----|------|
-| **场景** | 测 Send → loading → success → `Navigator.pop` 回上一页 |
-| **导航** | 从 Profile 进 report：先 **`session*Node.tabIndex* = 2`**（或对应 Tab 下标）再 `pumpWidget(homeRoute)`；勿只 `initialRoute: /report` 后直接 `pop`（栈空） |
+| **场景** | 测 Send/Submit → loading → 成功态（SnackBar+pop **或** 成功页 **或** auto pop 回 Tab） |
+| **导航** | 从 Profile/Pace Desk 进 report：先 **`tabIndex = 2`** 再 `pumpWidget(homeRoute)`；**仅测表单页**时可 `runioyPumpPage` / `pumpWidget` 直接挂 `ReportFormLayer` |
 | **tap 歧义** | Profile 列表与 AppBar 均有「Report a Concern」→ 用 **`find.text('Report a Concern').last`** 点列表行 |
-| **时序断言** | tap 后 **`pump()` 一次** 断言 `Sending…` + `CircularProgressIndicator`；再用 **`pump(Duration(milliseconds: 1300))`** 等 mock delay — **勿** `pumpAndSettle`（async 未结束会超时） |
-| **成功态** | 再 `pump(800ms)` 后断言已回到 Profile（如 `Coin Store` 可见） |
-| **案例** | Braoio `test/pages/report_concern_form_test.dart`（2026-07-01） |
+| **时序断言** | tap 后 **`pump()` 一次** 断言 `CircularProgressIndicator`；再用 **`pump(Duration(milliseconds: 1300))`** 等 mock delay — **勿** `pumpAndSettle`（async 未结束会超时） |
+| **成功态 A** | Braoio：再 `pump(800ms)` 后断言已回到 Profile（如 `Coin Store` 可见） |
+| **成功态 B** | Runioy：delay 后断言 **`find.text('Report sent')`**（全页成功 Scaffold，OK 才 pop） |
+| **负向** | 断言 **`Contact email (optional)` `findsNothing`**（A 面举报页不应再收邮箱） |
+| **案例** | Braoio `test/pages/report_concern_form_test.dart`（2026-07-01）· **Runioy 同文件（2026-07-02，+mock 提交流程）** |
 
 ---
 
