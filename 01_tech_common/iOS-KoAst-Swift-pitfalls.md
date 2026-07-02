@@ -101,6 +101,7 @@ grep `[TEST]` 得 20 行（19 项 + 防截屏多 1 行）时**勿强行合并为
 - Pureio 合包索引：`03_inbox/Pureio-20260630-B面合包索引.md`
 - Treloo ATT 顺序：`03_inbox/Treloo-20260701-B面合包索引.md`
 - Petloo ATT 顺序：`03_inbox/Petloo-20260701-B面合包索引.md`
+- Braoio ATT 顺序（OC `beginSplashAssetPreloadEpy:done:`）：`03_inbox/Braoio-20260701-B面合包索引.md`
 - WanFaGuiYi 流水线分工：`01_tech_common/WanFaGuiYi-合包流水线与checklist分工.md`
 
 ---
