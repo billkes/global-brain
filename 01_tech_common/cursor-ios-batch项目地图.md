@@ -7,16 +7,21 @@
 
 ## 1. 是什么
 
-Python + Cursor Agent 驱动的 **Flutter 马甲包批量生产**流水线：按 `tasks/{批次}/` 台账逐包跑 **Phase 1–10**，产出落在 `output/{日期}-{序号}-{批次}/`。
+Python + Cursor Agent 驱动的 **Flutter 马甲包批量生产**流水线：按根目录 **`task.csv`** 台账逐包跑 **Phase 1–10**，产出平铺在 `output/{App}-Flutter/{App}/`。
 
 唯一 CLI 入口：
 
 ```bash
 cd cursor-ios-batch
-python3 -m batch --task tasks/87-0629
+python3 -m batch task sync-feishu  # 飞书在线：产A + 主题库 → task.csv
+python3 -m batch task fill      # 跑批前：四维 + PM + Designer
+python3 -m batch task audit      # 严格自审（含飞书对齐）
+python3 -m batch task ready      # 验签
+./run.sh                         # 或 ./run.sh --name Fanioo / --row 2
 ```
 
-交互菜单：`./run.sh`（含断点续跑，见 `cursor-ios-batch断点续跑.md`）。
+交互菜单：`./run.sh`（含断点续跑，见 `cursor-ios-batch断点续跑.md`）。  
+**2026-07 重构详情**：`03_inbox/cursor-ios-batch-task.csv平铺重构-20260702.md`。
 
 ---
 
@@ -24,18 +29,24 @@ python3 -m batch --task tasks/87-0629
 
 | 路径 | 职责 |
 |------|------|
-| `tasks/{批次}/` | **任务台账**：`data.csv`（10 列）、`data.txt`（队列）、`names.txt`、`themes-cn.txt`、`首个商品Code.txt` 等 |
-| `output/{日期}-{序号}-{批次}/` | **批次产出**：`{AppName}-Flutter/{AppName}/` 为单包 workspace |
-| `assets/` | 全局静态资源真源（含 `iap-products.json`、PrivacyInfo 模板） |
-| `batch/` | Python 流水线（orchestrator、pipeline、iap_catalog、dimension_ledger 等） |
-| `docs/` | 规范文档（跑批时会复制子集到 workspace） |
-| `prompts/flutter/` | Phase 1–10 Agent 提示词 |
-| `project-commands/` | Cursor 命令说明（队列、命名、商品 Code、Git 手册） |
-| `data/` | 产A总库 CSV（名称+商品Code）、contentpack-registry.json 等 |
-| `config/config.yaml` | 运行时配置（如 agent_isolation） |
-| `scripts/` | alloc 组合、A 面 audit、demo_mock 等（**不迁入全局大脑**） |
+| **`task.csv`** | **唯一批次台账**（27 列；`# batchId:` 注释标识批次） |
+| `scripts/batch/` | Python 流水线（orchestrator、pipeline、task_cli、git_ops 等）；入口 `PYTHONPATH=scripts python3 -m batch` |
+| `scripts/a_side/`、`demo_mock/` 等 | A 面 audit、demo 导入等 |
+| `output/{App}-Flutter/{App}/` | **平铺单包 workspace**（无 `{日期}-{序号}-{批次}/` 壳） |
+| `output/{App}-Flutter/.git` | 单包 Git 仓库根（Phase 3 后 init） |
+| `output/_reports/` | 批次报告与详细日志 |
+| `data/static/` | 全局静态资源真源（IAP 目录、PrivacyInfo 模板、AppIcon、Dart 模板） |
+| `data/registry/` | contentpack-registry、tool-registry、四维账本、**batch-runs.json** |
+| `data/imports/` | **产 A 总库** CSV（名称 + 首个商品Code）；主题库本地导出已停 |
+| `data/decks/` | 差异化卡组（pm-deck、designer-deck）；**PM 主维 30 / 空态 20，Designer 七维各 30**（2026-07-02 全维扩池，见 inbox 沉淀） |
+| `data/evolution/` | 进化知识库 |
+| `docs/`、`prompts/flutter/` | 规范与 Phase Agent 提示词 |
+| `docs/commands/` | Cursor 命令说明（队列、命名、商品 Code、**Git 手册**） |
+| `config/config.yaml` | 运行时配置（sandbox、重试等） |
 
 **单包 workspace 关键文件**：`.build-state.json`、`功能文档.md`、`iap-catalog.generated.md`、`iap-products.json`、`lib/**/`*iap*`.dart`、`本包登记信息.json`。
+
+> 旧 `tasks/{批次}/`、`data/archive/` 已删除；历史以 registry + 在线表格为准。
 
 ---
 
@@ -43,13 +54,26 @@ python3 -m batch --task tasks/87-0629
 
 | 步骤 | 命令/动作 | 产出 |
 |------|-----------|------|
-| 1 | `ios-01-prepare-queue` | 审核队列、写 `data.txt` |
-| 2 | `ios-02-prepare-product-codes` | 填 CSV「首个商品Code」（查重读产A总库 CSV） |
-| 3 | `ios-03-prepare-dimensions` | `python3 -m batch.dimension_ledger draw --csv tasks/{批次}/data.csv` |
+| 1 | `feishu sync-theme list-available` | 挑可用主题（使用人为空，状态空或待使用） |
+| 2 | `batch task pick-theme --theme-code B0xxxx` | 10 候选名 + productFlow + 主题列（**不写仓库地址**） |
+| 3 | 人审名称 → `rename-row`；手填 **协议风格 / 隐私文件 / 仓库地址** | 手填三列 |
+| 4 | `python3 -m batch task fill` | 四维 + PM + Designer（fill 不校验手填三列是否已填） |
+| 5 | `python3 -m batch task audit` | 飞书对齐 + 批内多样性 / 跨批冷却 |
+| 6 | `python3 -m batch task ready` | 验签通过后 `./run.sh` |
 
-CSV 四维/协议/隐私/商品 Code 为空时跑批会报错，需先补齐。
+**禁止**：产A 反查主题、Agent 读 `43-analysis/` 填主题/产A（见 `.cursor/rules/cib-批次准备.mdc`）。  
+**sync-feishu**：已绑定行对齐产A 全称/Code + 主题 6 列，不替代 pick-theme 新增行。
 
-**产 A 总库**（名称 + 首个商品Code）：在线表格导出 → `data/iOS 上包任务&进度表_产A任务_自定义看.csv`；取代 `approved-names.txt` / `approved-product-codes.txt`。跑批加载批次 CSV 时会对照总库并打印警告（`batch/prod_a_registry.py`）。
+详情：`03_inbox/cursor-ios-batch-批次准备pick-theme-20260702.md` · `03_inbox/cursor-ios-batch-准备阶段飞书约束-20260702.md`。
+
+产包阶段 **Phase 1 只读 task.csv 中的 PM 牌**，不再运行时 `assign_deck()`。
+
+**Designer deck 牌池（v2）**：七维写入 `task.csv`（`colorTemperature`、`shapeLanguage`、`typographyPersonality`、`navigationPattern`、`heroVisualMotif`、`interactionFlavor`、`iconStyle`）。**2026-07-02 全维扩至 30** 以降低批内/跨批碰撞。详见 `03_inbox/cursor-ios-batch-deck全维扩池-20260702.md`（含牌面优化替换表）。
+
+**PM deck 牌池（v2）**：六维写入 `task.csv`（`mainFeature`←primaryUserGoal 等）；主维 **30**、`emptyStateTone` **20**。同上 inbox 文档。
+
+**产 A 总库**（名称 + 首个商品Code）：飞书 Bitable 在线；准备阶段 `batch task sync-feishu` 写入 task.csv。  
+**主题库**：同上 sync-feishu；`43-analysis/` 仅 4.3 复盘，**不是** prep 数据源。
 
 ---
 
@@ -72,26 +96,26 @@ CSV 四维/协议/隐私/商品 Code 为空时跑批会报错，需先补齐。
 
 ---
 
-## 5. Git 与远端（脚本不做 git）
+## 5. Git 与远端（Phase 自动 commit，可选 push）
 
-- 批次 **不自动** init/commit/push。
-- 每包独立仓库根：`output/{批次}/{AppName}-Flutter/`。
-- CSV「仓库地址」→ Codeup `linlin/{AppName}-Flutter.git`。
-- 手册：`project-commands/Git仓库操作命令.md`。
+- **仓库根**：`output/{AppName}-Flutter/`（Phase 3 脚手架成功后 `git init`）。
+- **Phase 3–10**：`batch/git_ops.py` 按固定 message 自动 commit（如 `chore(phase3): flutter scaffold` … `chore(phase10): production assets`）。
+- **单包结束**：`task.csv`「仓库地址」非空则 `git push`（默认分支 `master`，可用 `GIT_DEFAULT_BRANCH` 覆盖）。
+- 手册：`docs/commands/Git仓库操作命令.md`。
 - **远端不存在**时 `git push` 报「未知的仓库路径」→ 需在 Codeup 先建空仓库或改路径后再推。
 - **87-0630 四包**（Knitio / Passoo / Steepo / Pureio）：2026-06-30 已首次 push + 协议链接；**Steepo** A 面 UI + demo_mock（`810bcfb`）、**Passoo**（`a1c5b5a`）、**Knitio** UI/demo（`f0f6c18`）、**Pureio** A 面 UI + demo_mock（`32467ab`）已 push；**Knitio / Pureio** B 面 13 步 check 见 `03_inbox/Knitio-20260630-B面合包索引.md`、`03_inbox/Pureio-20260630-B面合包索引.md`；总索引 `03_inbox/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md`。
 - **87-0701 Treloo-Flutter**：2026-07-01 独立仓首次 push（12 commit，`master` → `linlin/Treloo-Flutter.git`，HEAD `5c25439`）；索引 `03_inbox/Treloo-20260630-A面修复索引.md`。
 - **87-0701 Petloo-Flutter**：2026-07-01 独立仓首次 push（16 commit + assets fix，`master` → `linlin/Petloo-Flutter.git`，**远端 HEAD `26cc7bd`**）；A 面：Phase7 33 tests、**assets 8 张真图对齐**、OneDrive 协议（本地未 push）、wkwebview 3.17 防闪退、Year Compare Dropdown；索引 `03_inbox/Petloo-20260701-A面索引.md` · assets `01_tech_common/Flutter-asset-alignment-pitfalls.md` §Petloo · WebView `01_tech_common/Flutter-legal-webview-pitfalls.md` · Dropdown `01_tech_common/Flutter-ui-layout-pitfalls.md` §DropdownButton value。**B 面** 13 步 check（Step 8 后）：#1/#5/#10 已修 `d3cbdf1`…`ecccbd8`；`sandrise.today` / `petloojyn.onelink.me`；索引 `03_inbox/Petloo-20260701-B面合包索引.md`。
 - **87-0701 Runioy-Flutter**：2026-07-01 独立仓首次 push（15 commit，`master` → `linlin/Runioy-Flutter.git`，HEAD `9ee7897`）；索引 `03_inbox/Runioy-20260701-A面索引.md`。
-- **87-0701 Braoio-Flutter**：2026-07-01 独立仓首次 push（13 commit，`master` → `linlin/Braoio-Flutter.git`，HEAD `b3bb27a`）；索引 `03_inbox/Braoio-20260701-A面索引.md`。
+- **87-0701 Braoio-Flutter**：2026-07-01 独立仓首次 push（13 commit，`master` → `linlin/Braoio-Flutter.git`，A 面 HEAD `b3bb27a`）；A 面索引 `03_inbox/Braoio-20260701-A面索引.md`。**B 面** 13 步 check（Step 0–10 后）：#1/#5/#10 已修 `65c8e0f`…`38ae4c0`；`rubyrise.today` / `braoioxhk.onelink.me`；索引 `03_inbox/Braoio-20260701-B面合包索引.md`。
 
-A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常：A-Crush 提交 `assets/` + `batch/`，各 Flutter 仓各推一次。
+A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常：A-Crush 提交 `data/static/` + `batch/`，各 Flutter 仓各推一次。
 
 ---
 
 ## 7. 批次产出物（报告 + 详细日志）
 
-每次 `run_mixed_batch` 结束，在 `output/{批次}/` 自动生成**同名时间戳**两份文件：
+每次 `run_mixed_batch` 结束，在 `output/_reports/` 自动生成**同名时间戳**两份文件：
 
 | 文件 | 内容 |
 |------|------|
@@ -104,7 +128,11 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 
 ## 8. Phase 6 a面审计（语义等价，非字面 token）
 
-脚本目录：`cursor-ios-batch/scripts/a_side/`（与 global-brain `02_audit_risk/a面研发checklist/06|08|09/scripts/` 同步）。
+脚本目录：`cursor-ios-batch/scripts/a_side/`（与 global-brain checklist scripts 双向同步）。
+
+**Phase 6 自动**：`audit_legal_urls` · `audit_permission_runtime` · `audit_iap_loading` · `audit_dialog_textfield` · `audit_shell_background` · `audit_audio_playback`。
+
+**产包后手动**：`audit_assets`（含 JSON seed）· `audit_placeholders` · `install_generated.py` — 见 `scripts/a_side/README.md`。
 
 | 脚本 | 认什么（除字面量外） |
 |------|-------------------|
@@ -149,7 +177,9 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 |------|------|
 | `prompts/flutter/phase9_asset_generator.txt` | Phase 10 Agent 配图 prompt |
 | `pipeline._phase10_asset_generator` | 批次最后一步（需 Phase 7 通过） |
-| `batch/phase9_asset_gate.py` | gate：live 路径存在且 ≥5120B |
+| `batch/phase9_asset_gate.py` | gate：live 路径存在、≥5120B、**无 MD5 重复** |
+| `scripts/a_side/audit_assets.py` | lib + JSON seed 引用对齐 |
+| `scripts/a_side/install_generated.py` | Agent PNG → assets（`--force`） |
 | `python3 -m batch generate-assets <flutter_dir>` | **Cursor 多任务单包** — 只跑 Agent 配图 |
 | `python3 scripts/generate_image_prompts.py` | 同上（薄封装） |
 
@@ -159,14 +189,29 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 
 ---
 
-## 14. 产A总库校验（2026-07）
+## 14. 产A总库与 task.csv（2026-07）
 
 | 项 | 说明 |
 |----|------|
-| **模块** | `batch/prod_a_registry.py` + `batch/tests/test_prod_a_registry.py` |
-| **数据** | `cursor-ios-batch/data/iOS 上架任务&进度表_产A任务_自定义看.csv`（及主题库 CSV）；说明见 `data/产A总库说明.md` |
-| **接入** | `BatchConfig.prod_a_registry_csv`；`load_tasks_from_csv_and_queue(..., prod_a_registry_path=...)` 在 CLI 选批次后校验 theme code |
-| **新批次** | `tasks/87-0701/`、`87-0702/`、`87-0703/`（2026-06-30 入库，commit `8da18ff`） |
+| **产 A 模块** | `batch/prod_a_registry.py` — 名称 + 首个商品Code 查重 |
+| **产 A 来源** | 飞书 Bitable「产A任务·准备工作看」（`config/feishu.yaml` → `tbl3WJeV2HQnVsYE`） |
+| **台账** | 根目录 `task.csv`（27 列）；`batch/task_schema.py` / `csv_tasks.py` |
+| **主题 join** | `batch/theme_library.py`（临时扫 `*主题库*.csv`；待在线化） |
+| **当前批次** | `87-0701-0703` 合并 12 行（`# batchId:` 注释） |
+
+---
+
+## 15. task.csv 列结构（27 列）
+
+| 分组 | 列 |
+|------|-----|
+| 基础 10 列 | 应用主名称、全称、状态管理、架构模式、命名混淆规则、协议风格、隐私文件、仓库地址、首个商品Code、编程风格 |
+| 应用类型 | `应用类型`（如 `tool_flutter`） |
+| 主题库 7 列 | `主题编号`、`中文主题`、`赛道分类`、`目标人群`、`核心场景`、`本地功能`、`productFlow` |
+| PM 五维 | `mainFeature`、`tab1Name`…`tab3Name`、`toolInputModality`、`toolListLayout`、`signatureFeature`、`monetizationHook`、`emptyStateTone` |
+
+- 旧单列 `themeAngle` 已移除；运行时由 `theme_fields` 从平铺列拼英文 desc。
+- 一次性迁移：`python3 -m batch migrate-theme-columns`。
 
 ---
 
