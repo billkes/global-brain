@@ -167,4 +167,4 @@ fix(legal): 配置隐私协议与用户协议在线链接
 
 - 校验脚本：[scripts/audit_legal_urls.py](scripts/audit_legal_urls.py)
 - WebView 真机闪退：`01_tech_common/Flutter-legal-webview-pitfalls.md`
-- 批次命令：`cursor-ios-batch/cursor-home/commands/cib-协议链接.md`
+- 批次命令：`cursor-ios-batch/docs/commands/协议链接命令.md`

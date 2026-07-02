@@ -17,6 +17,13 @@ IMPORT_DEMO_MARKERS = (
     '"list"',
 )
 
+IMPORT_DEMO_CANONICAL_MARKERS = (
+    "terminate_app",
+    "flush_prefs_daemon",
+    "preferencesKeyPrefix",
+    'separators=(",", ":")',
+)
+
 IMPORT_DEMO_LEGACY_PATTERNS = (
     re.compile(r'get_app_container["\'],\s*["\']booted["\']'),
     re.compile(r"get_app_container,\s*['\"]booted['\"]"),
@@ -70,6 +77,13 @@ def audit_import_demo(script: Path) -> list[str]:
         if marker not in text:
             issues.append(f"MISSING: import_demo.py 缺少多模拟器能力标记 `{marker}`")
 
+    for marker in IMPORT_DEMO_CANONICAL_MARKERS:
+        if marker not in text:
+            issues.append(
+                f"MISSING: import_demo.py 缺少 canonical 标记 `{marker}` "
+                "(prefs 前缀 / 紧凑 JSON / terminate+cfprefsd)"
+            )
+
     if "BootedSimulator" not in text and "booted_simulator" not in text.lower():
         issues.append("MISSING: import_demo.py 缺少 booted 设备结构/解析逻辑")
 
@@ -85,7 +99,7 @@ def audit(project: Path) -> list[str]:
         issues.append("MISSING: demo_mock/ directory")
         return issues
 
-    for script in ("generate_media.py", "import_demo.py"):
+    for script in ("generate_media.py", "import_demo.py", "audit_demo_mock.py"):
         if not (root / script).is_file():
             issues.append(f"MISSING: demo_mock/{script}")
 
@@ -105,6 +119,13 @@ def audit(project: Path) -> list[str]:
     for key in REQUIRED_MANIFEST_KEYS:
         if key not in manifest:
             issues.append(f"MANIFEST: missing key '{key}'")
+
+    prefix = manifest.get("preferencesKeyPrefix")
+    if prefix != "flutter.":
+        issues.append(
+            'MANIFEST: preferencesKeyPrefix should be "flutter." '
+            "(iOS shared_preferences 实际 key 为 flutter.<logicalKey>)"
+        )
 
     placeholders = manifest.get("placeholders") or []
     ph_files = {entry.get("file") for entry in placeholders if entry.get("file")}
@@ -153,7 +174,8 @@ def audit(project: Path) -> list[str]:
                 count = len(data)
                 if count < 3 or count > 5:
                     issues.append(
-                        f"LIST: {json_path.relative_to(root)} has {count} items (need 3-5 for screenshot lists)"
+                        f"LIST: {json_path.relative_to(root)} has {count} items "
+                        "(need 3-5 for screenshot lists)"
                     )
 
     return issues

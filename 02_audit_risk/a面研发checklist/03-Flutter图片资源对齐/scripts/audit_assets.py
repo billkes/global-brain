@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Audit Flutter raster assets vs lib/test references. Exit 1 if misaligned."""
+"""Audit Flutter raster assets vs lib/test/JSON seed references. Exit 1 if misaligned."""
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -12,6 +13,10 @@ CONST_HINTS = ("constants", "asset_vault", "app_constants")
 ASSET_RE = re.compile(r"['\"](assets/[^'\"]+\.(?:png|jpg|jpeg|webp|svg))['\"]")
 CONST_RE = re.compile(
     r"static const String (\w+)\s*=\s*['\"](assets/[^'\"]+\.(?:png|jpg|jpeg|webp|svg))['\"]"
+)
+JSON_ASSET_KEY_RE = re.compile(
+    r"(?:Asset|Photo|Path|Thumbnail|Cover|RelativePath)",
+    re.I,
 )
 
 
@@ -31,7 +36,42 @@ def disk_assets(project: Path) -> set[str]:
     return out
 
 
-def collect_references(project: Path) -> set[str]:
+def json_seed_assets(project: Path) -> set[str]:
+    """Paths referenced from ``assets/**/*.json`` (tutorial/entity seed files)."""
+    out: set[str] = set()
+    assets = project / "assets"
+    if not assets.is_dir():
+        return out
+    for jp in assets.rglob("*.json"):
+        try:
+            data = json.loads(jp.read_text(encoding="utf-8", errors="ignore"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        out |= _walk_json_asset_paths(data)
+    return out
+
+
+def _walk_json_asset_paths(node: object) -> set[str]:
+    found: set[str] = set()
+    if isinstance(node, dict):
+        for key, val in node.items():
+            if isinstance(val, str) and JSON_ASSET_KEY_RE.search(key):
+                if val.startswith("assets/") and val.split(".")[-1].lower() in {
+                    "png",
+                    "jpg",
+                    "jpeg",
+                    "webp",
+                    "svg",
+                }:
+                    found.add(val)
+            found |= _walk_json_asset_paths(val)
+    elif isinstance(node, list):
+        for item in node:
+            found |= _walk_json_asset_paths(item)
+    return found
+
+
+def collect_dart_references(project: Path) -> set[str]:
     files = list((project / "lib").rglob("*.dart"))
     test = project / "test"
     if test.is_dir():
@@ -73,6 +113,10 @@ def collect_references(project: Path) -> set[str]:
     return referenced
 
 
+def collect_references(project: Path) -> set[str]:
+    return collect_dart_references(project) | json_seed_assets(project)
+
+
 def main(argv: list[str]) -> int:
     if len(argv) != 2:
         print("Usage: audit_assets.py <flutter_project_dir>", file=sys.stderr)
@@ -81,11 +125,12 @@ def main(argv: list[str]) -> int:
     project = Path(argv[1]).expanduser().resolve()
     disk = disk_assets(project)
     refs = collect_references(project)
+    seed_only = json_seed_assets(project)
     unused = sorted(disk - refs)
     missing = sorted(refs - disk)
 
     print(f"project: {project.name}")
-    print(f"disk={len(disk)} referenced={len(refs)}")
+    print(f"disk={len(disk)} referenced={len(refs)} json_seed={len(seed_only)}")
 
     if unused:
         print(f"\nUNUSED ({len(unused)}):")
