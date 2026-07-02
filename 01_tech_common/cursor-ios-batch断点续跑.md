@@ -9,7 +9,7 @@
 
 - 断点状态：各包 workspace 下 `.build-state.json`（**10 个 Phase**：`phase1` … `phase10`）。
 - 续跑目录：`output/{日期}-{序号}-{批次名}/`，菜单列出同批次已有目录。
-- **Phase 6 已完成**：orchestrator **整包跳过**（即使 Phase 7+ 未完成 — 已知限制）。
+- **全流程已完成**（Phase 10 done）：orchestrator **整包跳过**。
 - Phase 未完成或 `failed`：pipeline 从对应 Phase 重试。
 - 强制重头：`cfg.force_rerun=True`，重置 `.build-state.json`。
 - **编号迁移**：2026-06 前旧断点若仅有 9 个 Phase，且 `phase8`=录屏、`phase9`=配图，续跑前请 **`--force` 重置**（现 phase8=demo_mock，phase9=录屏，phase10=配图）。
@@ -36,13 +36,23 @@ python3 -m batch generate-assets output/{批次}/{App}-Flutter/{App}
 python3 scripts/generate_image_prompts.py output/{批次}/Knitio-Flutter/Knitio ...
 ```
 
+## Agent 运行进度（2026-07-01）
+
+- **实时输出**：`cursor_runner` 将 CLI stdout **tee 到终端 + `{App}/.agent-last-run.log`**；开始时打印 `tail -f` 路径。
+- **心跳**：默认每 60s 打印 `Agent 仍在运行 · 第 k/n 次 · 已 M 分钟`（`CURSOR_AGENT_HEARTBEAT_SEC=0` 关闭）。
+- **文案**：日志里 `Connection lost` = **CLI 内建重连**（Cursor 云端）；进程未退出仍在跑。脚本外层重试仅在 **CLI 已退出且日志含连接异常** 时出现。
+- **配置**：`config.env` → `CURSOR_AGENT_STREAM=1`（默认）、`CURSOR_AGENT_HEARTBEAT_SEC=60`。
+- **并行**：多包同时 `run.sh` 易触发云端断连；Agent 重 Phase 建议串行。
+
 ## 自动化
 
 脚本/CI 用 `python3 -m batch --task ...`，不经过 `./run.sh`；续跑需自行传入已有 output（当前 CLI 未暴露 `--output`，仅 `./run.sh` 菜单支持）。
 
-## Phase 6 done 后 orchestrator 跳过 — 人工补完（不改脚本）
+## Phase 6 done 后 orchestrator 跳过 — 已移除（2026-07-01）
 
-**已知限制**：Phase 6 已 `done` 时整包跳过，Phase 7+ 失败也不会自动重跑。可在 Cursor Agent **工作目录 = `{App}-Flutter/{App}`** 内人工补完：
+原「Phase 6 done 整包跳过」已改为 **仅 Phase 10 done 跳过**。Phase 7 failed 可直接断点续跑，**无需**手改 `phase6→failed`。
+
+人工补完步骤仍适用于 Agent 完全失败时：
 
 | 步骤 | 动作 | 产出 |
 |------|------|------|

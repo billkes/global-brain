@@ -1,6 +1,6 @@
 # cursor-ios-batch 内购档位维护
 
-> 真源：`A-Crush/cursor-ios-batch/assets/iap-products.json`  
+> 真源：`A-Crush/cursor-ios-batch/data/static/iap-products.json`  
 > 生成逻辑：`batch/iap_catalog.py`（`REGULAR_COUNT` / `PROMO_COUNT`）
 
 ---
@@ -36,7 +36,7 @@
 
 每个 workspace 启动时会：
 
-- 拷贝 `assets/iap-products.json` → workspace 根 + `assets/`
+- 拷贝 `data/static/iap-products.json` → workspace 根 + `assets/`
 - 按 CSV「首个商品Code」生成 `iap-catalog.generated.md`（后缀式 `Pica00`→`Pica19` 或前缀式 `00Lattice`→`19Lattice`）
 - 复制 `ios-iap-page-schemes.md`、`内购项列表参考.md`
 
@@ -64,7 +64,7 @@ Phase 3 静态校验：`lib/**/*.dart` 须包含 catalog 全部 productId。
 
 ## 5. 提交策略
 
-1. **A-Crush**：`assets/iap-products.json` + `batch/iap_catalog.py` + 相关 docs/tests  
+1. **A-Crush**：`data/static/iap-products.json` + `batch/iap_catalog.py` + 相关 docs/tests  
 2. **各 Flutter 仓**：单独 commit + push（Nibioy / Annioo / Slidoo / Quotoo 等）
 
 87-0629 四包已于 2026-06-29 完成 20 档同步与去标签推送（commits：`8754c48`→`fca9435` 真源；各 Flutter 仓 `3917b84` 系列及后续 tag 修复）。

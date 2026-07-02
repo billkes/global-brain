@@ -9,13 +9,13 @@
 | 类型 | 典型原因 | 示例（87-0629） |
 |------|----------|-----------------|
 | **仅 IAP 前缀重复** | `首个商品Code` 与历史包撞车 | Annioo：`Bloom00`→`Year00` |
-| **应用名/副标题重复** | 主名或「副标题1 & 副标题2」与 `approved-names` / 他批撞车 | Reselio→**Quotoo**（`Neat & Mark` 与 Floroo/Kodry 重复；`-elio` 近 Nelio） |
+| **应用名/副标题重复** | 主名或「副标题1 & 副标题2」与产 A 总库 / 他批撞车 | Reselio→**Quotoo**（`Neat & Mark` 与 Floroo/Kodry 重复；`-elio` 近 Nelio） |
 
 查重参考：
 
-- `data/approved-names.txt`（主名 6 字母、副标题组合）
-- `data/approved-product-codes.txt`
-- 同批 `tasks/{批次}/names.txt`
+- 飞书 Bitable「产A任务·准备工作看」（`batch feishu prod-a check` / `batch/prod_a_registry.py` 在线拉取）
+- `data/registry/contentpack-registry.json`
+- 根目录 `task.csv` 同批行
 
 ---
 
@@ -23,11 +23,9 @@
 
 ### Step 1 — 只改 task（等人审）
 
-改 `tasks/{批次}/`：
+改根目录 **`task.csv`** 对应行：
 
-- `data.csv`（应用主名称、全称、仓库地址、首个商品Code）
-- `data.txt`（队列应用名）
-- `names.txt`、`themes-cn.txt`、`首个商品Code.txt`
+- 应用主名称、全称、仓库地址、首个商品Code、中文主题等
 
 **不改** `output/`、不改代码。用户确认名称后再 Step 2。
 
@@ -38,7 +36,7 @@
 1. **改代码**：IAP productId、显示名、协议/产品 MD 内品牌名、`Info.plist`、`pubspec.yaml` assets 路径  
 2. **改 lib 包目录名**（如 `flryk_reselio`→`flryk_quotoo`）及 import  
 3. **改目录名**：`{Old}-Flutter/{Old}` → `{New}-Flutter/{New}`  
-4. **更新** `data/contentpack-registry.json` 中 `name`（若在 A-Crush 仓内）  
+4. **更新** `data/registry/contentpack-registry.json` 中 `name`（若在 A-Crush 仓内）  
 5. **Git**：各 Flutter 仓 commit + push；用户在 Codeup **改远端仓库名/路径** 或新建仓库  
 
 IAP 仅改前缀时：改 `*iap*product*.dart`、`iap-catalog.generated.md`、`功能文档.md` IAP 表即可，不必改名。
@@ -47,7 +45,7 @@ IAP 仅改前缀时：改 `*iap*product*.dart`、`iap-catalog.generated.md`、`�
 
 ## 3. IAP 重复修正清单
 
-- [ ] `tasks/.../data.csv` + `首个商品Code.txt`
+- [ ] `task.csv` 对应行「首个商品Code」
 - [ ] `lib/**` 内全部 `Tier00`→`Quote00` 类 **17/20 档** productId
 - [ ] `iap-catalog.generated.md`、`功能文档.md`
 - [ ] ASC 用新 ID 建商品，勿再用旧前缀
@@ -83,6 +81,6 @@ IAP 仅改前缀时：改 `*iap*product*.dart`、`iap-catalog.generated.md`、`�
 
 ## 6. 项目内详细手册
 
-- Git：`cursor-ios-batch/project-commands/Git仓库操作命令.md`
-- 命名：`project-commands/应用名生成提示词.md`
-- 商品 Code：`project-commands/商品Code生成提示词.md`
+- Git：`cursor-ios-batch/docs/commands/Git仓库操作命令.md`
+- 命名：`docs/commands/应用名生成提示词.md`
+- 商品 Code：`docs/commands/商品Code生成提示词.md`

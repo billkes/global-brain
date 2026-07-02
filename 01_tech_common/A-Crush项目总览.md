@@ -25,23 +25,20 @@
 A-Crush/
 ├── README.md                 # Codeup 默认说明（非业务文档）
 └── cursor-ios-batch/         # ★ 全部业务能力在此
-    ├── batch/                # Python 编排与 Phase 实现
-    ├── tasks/{批次}/         # 批次台账（跑批输入）
-    ├── output/{日期}-{序号}-{批次}/  # 批次产出（跑批输出）
-    ├── assets/               # IAP 真源、四维账本、PrivacyInfo 模板等
-    ├── data/                 # 全局登记表、approved-names、approved-product-codes
+    ├── task.csv              # 唯一批次台账（27 列，# batchId: 注释）
+    ├── scripts/batch/        # Python 编排与 Phase 实现
+    ├── output/{App}-Flutter/ # 平铺产出（无批次日期壳）
+    ├── data/                 # registry、imports（产A总库）、static、decks
     ├── docs/                 # 规范（会复制子集进 workspace）
     ├── prompts/flutter/      # 各 Phase 的 Agent 提示词
-    ├── project-commands/     # ios-01/02/03 等 Cursor 命令说明
-    ├── project-rules/        # 项目结构规则
-    ├── cursor-home/          # 同步到 ~/.cursor 的全局命令/规则/skills 源
-    ├── scripts/              # alloc 组合、A 面 audit、demo_mock 等
-    ├── 43-analysis/          # 4.3 分析（{MMDD}/ 按次隔离，含独立 node_modules）
-    └── config/               # config.yaml / config.env（运行时开关）
+    ├── docs/commands/        # ios-01/02/03、Git 手册、协议链接等
+    ├── scripts/a_side/     # A 面 audit、demo_mock 等
+    ├── 43-analysis/          # 4.3 分析（{MMDD}/ 按次隔离）
+    └── config/               # config.yaml / config.env
 ```
 
-**Agent 工作目录**（单包）：`output/…/{RepoName}-Flutter/{AppName}/`  
-**Git 仓库根**：`{RepoName}-Flutter/`（其下 `{AppName}/` 为 Flutter 工程）。
+**Agent 工作目录**（单包）：`output/{AppName}-Flutter/{AppName}/`  
+**Git 仓库根**：`output/{AppName}-Flutter/`（Phase 3 后 init，Phase 3–10 自动 commit；有仓库地址则 push）。
 
 ---
 
@@ -50,59 +47,51 @@ A-Crush/
 ```mermaid
 flowchart LR
   subgraph prepare [批次准备]
-    T[主题库 / 人工选题]
-    Q[data.txt 队列]
-    C[data.csv 台账]
-    N[ios-01 命名]
-    P[ios-02 商品Code]
-    D[ios-03 四维抽卡]
+    T[主题库 / 在线表格]
+    C[task.csv 台账]
+    F[task fill 四维+PM]
+    A[task audit / ready]
   end
   subgraph run [批量生产]
-    B[python3 -m batch / run.sh]
-    O[output 各包 workspace]
+    B[./run.sh / python3 -m batch]
+    O[output 平铺各包]
   end
   subgraph post [交付与下游]
-    G[手动 Git push Codeup]
+    G[Git auto commit + optional push]
     L[online-doc 在线协议]
     S[App Store Connect]
     W[B 面合包 WanFaGuiYi 等]
   end
-  T --> Q --> C
-  N --> C
-  P --> C
-  D --> C
+  T --> C
+  F --> C
+  A --> C
   C --> B --> O --> G --> S
   O --> L
   G --> W
 ```
 
-### 3.1 批次准备（`tasks/{批次}/`）
+### 3.1 批次准备（`task.csv`）
 
-| 文件 | 作用 |
-|------|------|
-| `data.txt` | 队列：`类型\|应用主名称\|英文描述`（与 `batch/queue.py` 一致） |
-| `data.csv` | **10 列台账**（与 data.txt 行序一一对应） |
-| `names.txt` / `themes-cn.txt` / `首个商品Code.txt` | 辅助列文件，便于人工核对 |
-| `dimension-diff-scope.txt` | ios-03 抽卡时参照的历史批次（分散四维） |
+| 步骤 | 命令/动作 | 作用 |
+|------|-----------|------|
+| 1 | 填 `task.csv` 基础 10 列 + 主题库平铺列 | 名称、仓库、主题编号/中文主题/赛道等 |
+| 2 | `python3 -m batch task fill` | 四维 + PM 五维 |
+| 3 | `python3 -m batch task audit` | 批内唯一 + 跨批冷却（严格） |
+| 4 | `python3 -m batch task ready` | 验签后 `./run.sh` |
 
-**data.csv 十列**：应用主名称、全称、状态管理、架构模式、命名混淆规则、协议风格、隐私文件、仓库地址、首个商品Code、编程风格。
+**27 列结构**见 `cursor-ios-batch项目地图.md` §15。  
+**2026-07 重构**：`03_inbox/cursor-ios-batch-task.csv平铺重构-20260702.md`。
 
-**准备命令链**（Cursor `/ios-01` → `/ios-02` → `/ios-03`）：
-
-1. 队列 + 马甲包命名 → 写 `data.txt` / 全称  
-2. 首个商品Code → 查 `approved-product-codes.txt`  
-3. 四维抽卡 → `python3 -m batch.dimension_ledger draw --csv tasks/{批次}/data.csv` + **批次多样性自审**
-
-缺列时 `python3 -m batch --task …` 会直接报错退出。
+缺必填列时 `./run.sh` / `task ready` 会报错退出。
 
 ### 3.2 批量生产（核心）
 
 **入口**：
 
 - 交互：`./run.sh`（选批次、范围、新建/断点续跑）  
-- 自动化：`python3 -m batch --task tasks/87-0629`（可选 `--name` / `--row`）
+- 自动化：`./run.sh` 或 `python3 -m batch`（可选 `--name` / `--row`；`./run.sh` 已设 PYTHONPATH）
 
-**编排**：`batch/orchestrator.py` → 逐包调用 `FlutterPipeline`（`tool_flutter` / `contentpack` / `videostream`）。
+**编排**：`scripts/batch/orchestrator.py` → 逐包调用 `FlutterPipeline`（`tool_flutter` / `contentpack` / `videostream`）。
 
 **单包 Phase（Flutter 工具包当前主线，README 称 1–8）**：
 
@@ -123,12 +112,12 @@ flowchart LR
 
 | 数据 | 路径 | 用途 |
 |------|------|------|
-| 包登记表 | `data/contentpack-registry.json` | 主题、创新 Tab、布局、代码组合；Phase 1 前「已占用」 |
-| 工具包登记 | `data/tool-registry.json` | 原生工具包 |
-| 四维账本 | `assets/dimension-combos-ledger.json` | 1400 组合抽卡去重 |
+| 包登记表 | `data/registry/contentpack-registry.json` | 主题、创新 Tab、布局、代码组合、`batchId`；Phase 1 前「已占用」 |
+| 工具包登记 | `data/registry/tool-registry.json` | 原生工具包 |
+| 四维账本 | `data/registry/dimension-combos-ledger.json` | 1400 组合抽卡去重 |
+| 产 A 总库 | 飞书 Bitable「产A任务·准备工作看」（在线只读） | 名称 + 首个商品Code 查重 |
+| 批次台账 | 根目录 `task.csv` | 27 列唯一真相源 |
 | 代码组合 | `scripts/alloc_code_combo.py` + 本包 `本包代码组合.json` | 60 天冷却（config `evolution.cooldown_days`） |
-| 过审名称 | `data/approved-names.txt` | 主名 6 字母 + 副标题组合 |
-| 过审商品Code | `data/approved-product-codes.txt` | IAP 前缀 |
 
 Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局三元组、主题 Jaccard 等冲突 → 一次差异化修复 → 再 append 登记表。
 
@@ -136,7 +125,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 
 | 步骤 | 负责 | 说明 |
 |------|------|------|
-| Git | **人工** | 脚本默认不 push；见 `project-commands/Git仓库操作命令.md` |
+| Git | **脚本 + 人工** | Phase 3–10 自动 commit；有「仓库地址」则 push；见 `docs/commands/Git仓库操作命令.md` |
 | 已产包修正 | Agent + 人工 | 重复名/IAP/改名不重跑全批 → `cursor-ios-batch已产包修正流程.md` |
 | IAP 调价 | A-Crush 真源 + 各 Flutter 仓 | `assets/iap-products.json`（12+8=20 档，**表格无标签则不写 tags**） |
 | 法律协议在线版 | **online-doc** | 与 `docs/法律协议规范.md` 配合；详见 `01_tech_common/online-doc项目总览.md` |
@@ -149,7 +138,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 
 **三条轴**（见项目 `docs/03-差异化与过审.md`）：
 
-1. **产品/设计**：主题 angle、创新 Tab、Feed/Detail/Profile 布局、配色/字体/动效 → 登记表 + Phase 1 相似度  
+1. **产品/设计**：主题平铺列（编号/赛道/人群/场景等）、创新 Tab、Feed/Detail/Profile 布局 → 登记表 + Phase 1 相似度  
 2. **代码/工程**：状态管理 × 架构 × 命名混淆 × 编程人设（CSV 四维）+ alloc 组合 → Phase 3 脚手架 + Phase 4 实现  
 3. **时间**：同一代码组合 **60 天冷却**；同批内 ios-03 **多样性自审**
 
@@ -170,7 +159,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | `runtime.phase1_cache` | Phase 1 缓存 |
 | `build.max_build_fix_rounds` | 编译失败 Agent 修复轮数 |
 | `evolution.cooldown_days` | 代码组合冷却 |
-| `git.*` | 远端模板（批量仍默认不自动 push） |
+| `git.*` | 远端模板；`batch/git_ops.py` 单包 Phase commit + 可选 push |
 
 ---
 
@@ -189,7 +178,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 
 | 位置 | 放什么 |
 |------|--------|
-| **global-brain** | 跨项目结论：本总览、IAP 维护、已产包修正、断点续跑、A/B 面 checklist、**Flutter-legal-webview-pitfalls** |
+| **global-brain** | 跨项目结论：本总览、IAP 维护、已产包修正、断点续跑、A/B 面 checklist、**App-Store-Guideline-4.3-Spam**、**Flutter-legal-webview-pitfalls** |
 | **A-Crush 本地** | 源码、登记表 JSON、prompt 模板、output 产出、config 密钥 |
 | **online-doc** | 协议在线文档生成（白名单另一项目）；主入口 `01_tech_common/online-doc项目总览.md` |
 
@@ -203,7 +192,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 2. `cursor-ios-batch项目地图.md`（目录与 Git 约定）  
 3. 按任务类型：`cursor-ios-batch内购档位维护.md` / `cursor-ios-batch已产包修正流程.md` / `cursor-ios-batch断点续跑.md`  
 4. 项目本地 `cursor-ios-batch/docs/文档索引.md` → 按需深入  
-5. 风控：`02_audit_risk/a面研发checklist/`、`b面合并checklist/`  
+5. 风控：`02_audit_risk/App-Store-Guideline-4.3-Spam.md` → `a面研发checklist/`、`b面合并checklist/`  
 
 ---
 
@@ -219,7 +208,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | 首次 push | 各 `{App}-Flutter` 内 `git init` + push（Codeup 须先有仓库）；87-0701 四包见 `03_inbox/*-20260701-A面索引.md` |
 | 协议链接回填 | `02_audit_risk/a面研发checklist/04-Flutter协议链接/SKILL.md` |
 | 协议 WebView 真机闪退 | `01_tech_common/Flutter-legal-webview-pitfalls.md`（锁 wkwebview 3.17） |
-| 4.3 分析 | `43-analysis/{MMDD}/` 按批次生成报告；结论索引到风控库 |
+| 4.3 拒审 / 条文 | 先读 `02_audit_risk/App-Store-Guideline-4.3-Spam.md`；**0630 复盘** `0630-4.3复盘结论.md`；分析见 `43-analysis/{MMDD}/` |
 
 ---
 
@@ -232,6 +221,8 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | `cursor-ios-batch断点续跑.md` | run.sh 续跑机制 |
 | `cursor-ios-batch内购档位维护.md` | 12+8 IAP、已产包同步 |
 | `cursor-ios-batch已产包修正流程.md` | 改名、IAP 前缀、两步法 |
+| `02_audit_risk/App-Store-Guideline-4.3-Spam.md` | Apple 4.3 (a)(b) 官方原文 · 中文要点 · 批量映射 |
+| `02_audit_risk/0630-4.3复盘结论.md` | 0630 批次 16 包挂 7 · 新产线 registry 字段撞车主因 |
 | `Flutter-legal-webview-pitfalls.md` | 协议 WebView iOS 闪退（wkwebview 3.17 + auth 回调） |
 | `03_inbox/项目功能对齐索引.md` | 能力登记表 |
 | `03_inbox/cursor-ios-batch对话沉淀-20260629.md` | 单次批次决策快照 |
