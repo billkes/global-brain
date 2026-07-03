@@ -455,7 +455,7 @@
 | **模式** | `showModalBottomSheet<ImageSource>`：`Take Photo` / `Choose from Library` → 共用 `_vnAddPhotoAr(vnForMirrorAr:)` |
 | **权限** | 按选中源 **`Permission.camera`** 或 **`Permission.photos`**；camera pick 包 try/catch → `Camera unavailable` |
 | **SnackBar** | reference → `Photo attached`；mirror → `Mirror photo saved`（字段 `vnPhotoRelativePathAr` / `vnMirrorPhotoRelativePathAr`） |
-| **案例** | Treloo `vn_look_detail_ar.dart`（2026-07-01） |
+| **案例** | Treloo `vn_look_detail_ar.dart`（2026-07-01）；Wardio `wrdui_composeui_look_layer.dart` Compose Look **Add Mirror Photo**（2026-07-03） |
 
 ## Coin Store Regular 网格行距过大 + Promo 左条溢出
 
@@ -703,7 +703,7 @@
 | **根因** | `IntrinsicHeight` 包 `Row(crossAxisAlignment: stretch)`，子列内 **`GridView.builder(shrinkWrap: true)`**（lazy viewport）须算 intrinsic height → 断言失败 |
 | **修复** | ① **去掉 `IntrinsicHeight`**，Row 用 `crossAxisAlignment: center` 或固定高列 ② 照片墙改 **`LayoutBuilder` + 固定 `Row`/`Column` 网格**（勿 shrinkWrap GridView）③ 固定高容器内 cell 尺寸取 **`min(宽算, 高算)`** |
 | **适用** | 双列对比卡、导出预览、任何「等高列 + 内嵌网格」 |
-| **案例** | Petloo `teqpe_export_renderqe.dart` `teqpeComparePreviewqe`（2026-07-01 对话批次） |
+| **案例** | Petloo `teqpe_export_renderqe.dart` `teqpeComparePreviewqe`（2026-07-01 对话批次）；**Wardio** `WrduiFlowuiPanel` accent-left 内嵌 `GridView.count(shrinkWrap)` → PulseGrid hot restart 红屏（2026-07-03）→ 改 Stack 左条 |
 
 ## Year Compare 导出卡：固定高 + 数据封顶（Petloo）
 

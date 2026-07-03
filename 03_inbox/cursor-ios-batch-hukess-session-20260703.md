@@ -1,26 +1,100 @@
 # cursor-ios-batch 对话沉淀（hukess-end · 2026-07-03）
 
-## 本轮交付总览（最新 · Skinoo Glowplan Season goal 圆环 · hukess-end）
+## 本轮交付总览（最新 · Wardio Mirror 双源选图 · hukess-end）
 
 | 主题 | 状态 | 说明 |
 |------|------|------|
-| 圆环尺寸 + 根因 | ✅ | CustomPaint 全尺寸；**58% 卡宽 clamp 168–220** |
-| 圆环视觉 | ✅ | round cap · ocean 渐变 · 柔光 · RichText KPI + check-ins |
-| Widget test | ✅ | **`iksDonutKpiMe`** 替代 `find.text('3/7')` |
-| 第二大脑 | ✅ | `03_inbox/cursor-ios-batch-Skinoo-hukess-glowplan-donut-size-20260703.md` · `Flutter-ui-layout-pitfalls.md` |
+| Mirror 硬绑相机 | ✅ | Add Mirror Photo → bottom sheet：Take Photo / Choose from Library |
+| 权限分流 | ✅ | camera → 拍摄页；gallery → `Permission.photos`（含 limited） |
+| SnackBar | ✅ | 选图成功 → `Mirror photo saved` |
+| IAP / loading 审计 | ✅ | 购买逻辑、Flow Panel loader、查询 spinner 对齐 #07 |
+| 主流程测试 | ✅ | `main_tool_flow_test.dart` pass |
+| 第二大脑 | ✅ | `03_inbox/cursor-ios-batch-Wardio-hukess-mirror-photo-dual-source-20260703.md` |
 
-**触发链**：圆环太小 → 放大无效（M3 ~36px 根因）→ 视觉升级 → 尺寸过大回调 → `/hukess-end`。
+**触发链**：用户截图 Compose Look Mirror 需相册 → `/hukess-start` 审计购买/loading/权限 → 双源选图 → 测绿 → `/hukess-commit` → `/hukess-end`。
 
-**改动文件**（`Skinoo/`）：
-- `lib/.../ikbsy_glowplan_iks_home_kp.dart`
-- `lib/.../ikbsy_shared_iks_widgets_me.dart`
-- `test/helpers/ikbsy_test_harness.dart` · `test/flows/main_tool_flow_test.dart`
+**改动文件**（`Wardio/`）：`wrdui_composeui_look_layer.dart` · `test/flows/main_tool_flow_test.dart`
 
-**项目路径**：`cursor-ios-batch/output/Skinoo-Flutter/Skinoo`
-
-**详录**：`03_inbox/cursor-ios-batch-Skinoo-hukess-glowplan-donut-size-20260703.md`
+**详录**：`03_inbox/cursor-ios-batch-Wardio-hukess-mirror-photo-dual-source-20260703.md`
 
 ---
+
+## 历史 · Wardio 黑屏路由 + Season Filter + demo_mock · hukess-end
+
+| 主题 | 状态 | 说明 |
+|------|------|------|
+| 黑屏根因 | ✅ | 透明 Scaffold + 裸 `MaterialPageRoute` → 透出 Navigator 黑底；overlay 用 opaque 路由 + 黑 scrim 变纯黑 |
+| 路由修复 6 处 | ✅ | Capsule/Weekly Export、Voice Memo 改 `wrduiPageuiRoute` / `wrduiOverlayuiRoute` |
+| Mirror 相机 | ✅ | 非纯黑：`wrduiPageuiRoute` + 透明 Scaffold + FlowPanel 取景 |
+| Season Filter | ✅ | Quick Actions 空 `break` → 循环 `All→Spring→…→Winter→All` |
+| demo_mock | ✅ | 补全 4 looks + 5 PNG · clear + import · UDID `78E6A252-…` |
+| 购买/loading/权限 | ✅ | IAP 逻辑与 Store loading 已审；Podfile 四宏（前轮已修） |
+| 主流程测试 | ✅ | `main_tool_flow_test.dart` pass（Export 返回等 600ms） |
+| 第二大脑 | ✅ | `03_inbox/cursor-ios-batch-Wardio-demo-mock-20260703.md` · 本文件 |
+
+**触发链**：录音/Export 黑屏 → 全库审计 7 处裸路由 → 修 6+Mirror → Season Filter 无响应 → demo_mock clear+import → `/hukess-commit` + `/hukess-end`。
+
+**关键改动**（`Wardio/`）：
+- `lib/.../wrdui_globalui_background.dart` — 新增 `wrduiOverlayuiRoute(opaque:false)`
+- `wrdui_lookui_detail_layer.dart` · `wrdui_composeui_look_layer.dart` · `wrdui_weeklyui_pulse_layer.dart`
+- `wrdui_voiceui_memo_overlay.dart` · `wrdui_mirrorui_capture_overlay.dart`
+- `wrdui_blendui_desk_tab.dart` — Season Filter 循环
+- `demo_mock/manifest.json` · `json/looks.json` · `media/`
+
+**冷启动验收**：Simulator 图标启动 · 4 looks · 跳过 Welcome · free 2 / coins 25。
+
+**详录**：`03_inbox/cursor-ios-batch-Wardio-demo-mock-20260703.md` · `02_audit_risk/a面研发checklist/09-Flutter透明壳黑屏/SKILL.md`
+
+---
+
+## 历史 · Wardio 权限运行时 · hukess-end
+
+| 主题 | 状态 | 说明 |
+|------|------|------|
+| 权限根因 | ✅ | `ios/Podfile` 缺 `PERMISSION_*=1` → `request()` 恒 denied，Gallery 直接弹自定义「No photos permission」 |
+| Podfile 宏 | ✅ | `CAMERA` / `MICROPHONE` / `PHOTOS` / `PHOTOS_ADD_ONLY` + `pod install` |
+| 导出 fallback | ✅ | Capsule / Weekly export：`photosAddOnly` → fallback `photos` |
+| Dart 审计 | ✅ | 选图 `isLimited` 已正确；相机/麦克风只判 `isGranted`；plist 四键齐全 |
+| 主流程测试 | ✅ | `main_tool_flow_test.dart` pass |
+| 第二大脑 | ✅ | `03_inbox/cursor-ios-batch-Wardio-permission-runtime-20260703.md` |
+
+**触发链**：`/hukess-start` 检查权限（Compose Look Gallery 截图）→ 对齐 A 面 checklist #02 → 修 Podfile + 导出 fallback → 测绿 → `/hukess-end`。
+
+**改动文件**（`Wardio/`）：
+- `ios/Podfile`
+- `lib/.../wrdui_capsuleui_export_preview.dart`
+- `lib/.../wrdui_weeklyui_export_preview.dart`
+
+**项目路径**：`cursor-ios-batch/output/Wardio-Flutter/Wardio`
+
+**验证提示**：模拟器需全量 rebuild（hot restart 不够）后 Gallery 才弹系统授权窗。
+
+**详录**：`03_inbox/cursor-ios-batch-Wardio-permission-runtime-20260703.md` · 同型参考 `01_tech_common/cursor-ios-batch-Fanioo-permission-runtime-20260703.md`
+
+---
+
+## 历史 · Wardio Shell FAB 美化 · hukess-end
+
+| 主题 | 状态 | 说明 |
+|------|------|------|
+| FAB 视觉 | ✅ | `WrduiShelluiFab`：primary→secondary 渐变 · 半透 icon 槽 · hard shadow pill |
+| FAB 显示时机 | ✅ | 仅 BlendDesk tab + drawer 关闭；`onDrawerChanged` 联动隐藏 |
+| Shell 层级 | ✅ | 单一 Scaffold 挂 FAB，对齐视觉锁 §Shell FAB |
+| 主流程测试 | ✅ | `Key('wrdui_shell_new_look_fab')` · 断言 `No looks for Summer` / `1 looks · Summer` |
+| 第二大脑 | ✅ | `03_inbox/cursor-ios-batch-Wardio-hukess-fab-polish-20260703.md` |
+
+**触发链**：`/hukess-start`（assets 检测 + 欢迎页上下文）→ 用户续 **美化 FAB / 合适时机显示** → 实现 + 测绿 → `/hukess-end`。
+
+**改动文件**（`Wardio/`）：
+- `lib/.../wrdui_sharedui_widgets.dart`
+- `lib/.../wrdui_byte_mesh/wrdui_bay/wrdui_drawerui_shell.dart`
+- `test/flows/main_tool_flow_test.dart`
+
+**详录**：`03_inbox/cursor-ios-batch-Wardio-hukess-fab-polish-20260703.md` · 关联 `03_inbox/cursor-ios-batch-Wardio-hukess-welcome-polish-20260703.md`（同包欢迎页/assets 前置）
+
+---
+
+## 历史 · Skinoo Glowplan Season goal 圆环 · hukess-end
 
 ## 历史 · Skinoo 三详情页 + Season goal 弹窗 · hukess-end
 
