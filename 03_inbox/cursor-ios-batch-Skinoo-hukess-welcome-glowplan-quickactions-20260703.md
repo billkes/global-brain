@@ -40,7 +40,7 @@
 | **Season goal** | **`IkbsyBlobIksCardby`** 包 donut + Set Goal |
 | **Quick actions** | **`IkbsySectionIksHeaderby`** + blob 卡内 **`IkbsyQuickIksActionRowby`** 列表 |
 | **Create Folder** | 去掉 Quick actions 内重复按钮；**FAB + 空态 CTA** 双入口 |
-| **空态 FAB 避让** | `IkbsyEmptyIksZenby(iksReserveTrailingKp: 72)` 缩 CTA 右宽，防与 FAB 重叠 |
+| **空态 FAB 避让** | ~~`iksReserveTrailingKp: 72`~~ **已废弃**（2026-07-03 致 CTA 左偏；见 `cursor-ios-batch-Skinoo-hukess-empty-cta-center-20260703.md`） |
 | **FAB** | Tab Shell **`IkbsyShellIksFabby`** · 仅 Glowplan tab |
 
 **文件**：`ikbsy_glowplan_iks_home_kp.dart` · `ikbsy_tab_iks_shell_kp.dart` · `ikbsy_shared_iks_widgets_me.dart`
