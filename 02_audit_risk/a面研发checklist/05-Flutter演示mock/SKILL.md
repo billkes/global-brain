@@ -250,6 +250,7 @@ python3 import_demo.py import --udid <UDID>
 | **Braoio** | **`gather_ledger_v1`（prefs JSON 串）** | **`screenshots`** → `user_media/photos/mock_step_*.png` | Gather Ledger 列表（4 条）、Saved Recipe Detail（prepNote + step screenshots）、Compose Week Card、Profile 余额 |
 | **Runioy** | **`drill_album_v1`（prefs JSON 串）** | **`formPhotoPath`** → `user_media/photos/demo_*_form.png` | Drill Album 列表（4 条）、Saved Drill Detail、Remix Workshop、Weekly Summary Export、Pace Desk 余额 |
 | **Inkloo** | **`practice_sheets_v1` + `habit_logs_v1`（Documents JSON 文件）** | **`photoRelativePath`** → `user_media/photos/demo_*.png` | Script Entry Velocity、Shelf 列表（4 条）、Sheet Detail 附图、Export Summary、Atelier 余额 |
+| **Skinoo** | **`skinoo_season_folders_v1` + `skinoo_combos_v1` + `skinoo_followalong_v1` 等 6 vault（prefs JSON 串）** | **`labelPhotoPath`** → `user_media/photos/mock_*.png` | Glowplan 季节 folder + 进度圆环、FollowShelf 列表（4 combo + 3 pin）、Folder Detail AM/PM、Dermal 余额 |
 
 **demo_mock 截图金额惯例**（87-0630 四包统一，非 IAP catalog）：
 

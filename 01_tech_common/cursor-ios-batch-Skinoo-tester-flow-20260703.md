@@ -3,6 +3,7 @@
 | 项 | 结论 |
 |----|------|
 | Harness | `test/flutter_test_config.dart` 关 `GoogleFonts` CDN；`test/helpers/ikbsy_test_harness.dart` mock：`path_provider` / `image_picker` / `record`（`com.llfbandit.record/messages`）/ `permission_handler` / `gal`（`GalPlatform` + channel）/ `in_app_purchase`；prefs 键 **`coin_balance_v1`**（非 `coin_balance`）。 |
+| 竖滚 helper | **`iksPrimaryVerticalScrollMe()`** — 优先 `CustomScrollView` descendant `Scrollable`；Glowplan 精修后须 **`scrollUntilVisible`** 再 tap folder / Set Goal / Export |
 | Bloc 启动 | `main()` 为 async；flow 用 harness **`ikbsyBuildFlowTestApp()`** 预建 `MultiBlocProvider` + `iksLoadWalletMe`/`iksLoadAllMe`，再 `pumpWidget`，勿依赖 `runApp` 时序。 |
 | Welcome | 不设 `welcomeAccepted`；Splash **1800ms** → `ikbsyPumpMs(2200)`；勾选 **`CupertinoIcons.square`** → **Agree**。 |
 | 动画 | **勿**调已移除的 `disableAnimations()`；固定 `pump` + `ikbsyPumpMs(600)`。 |
