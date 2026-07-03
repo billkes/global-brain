@@ -188,6 +188,23 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 ---
 
+## Skinoo 87-0701 对照（Phase10 占位 + slot 脱节 → Agent GenerateImage）
+
+| 指标 | 对齐前 | 对齐后 |
+|------|--------|--------|
+| 磁盘 PNG | 12 | **6**（= `IkbsyAssetIksLaneby`） |
+| lib 引用 | 6 | **6** |
+| layout slot 占位 | 6（tab_scene×3 + grain/hero/empty） | **0**（`assetSlots: []`） |
+| live 图 | Phase10 三横条 grain + 通用渐变框 | **Agent GenerateImage ×6** |
+| `audit_assets.py` | exit 1（6 UNUSED） | **exit 0** |
+| `audit_placeholders.py` | exit 0（MD5 各异仍占位） | exit 0 |
+
+**Skinoo 特有风险**：视觉锁已写 6 raster + Cupertino icon，但 manifest 仍 12 条 slot；Phase10 live 6 张目视仍为条纹/框线占位。grain 别名 `ikbsy_grain_iks_shell_kp` 非 slot `root_grain_layer_jh`。
+
+索引：`01_tech_common/cursor-ios-batch-Skinoo-assets-align-20260703.md` · `03_inbox/cursor-ios-batch-Skinoo-assets-agent-gen-20260703.md`。
+
+---
+
 ## 清理 checklist（单包）
 
 - [ ] `find assets -name '*.png'` 与 lib + seed JSON 引用集对照（含 `*Asset*`、`thumbPath`、`steps[]` 等 tutorial manifest 字段）

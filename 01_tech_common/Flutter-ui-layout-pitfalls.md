@@ -447,6 +447,26 @@
 | **SnackBar** | reference → `Photo attached`；mirror → `Mirror photo saved`（字段 `vnPhotoRelativePathAr` / `vnMirrorPhotoRelativePathAr`） |
 | **案例** | Treloo `vn_look_detail_ar.dart`（2026-07-01） |
 
+## Coin Store Regular 网格行距过大 + Promo 左条溢出
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Regular 两行卡片间空白巨大；Promo 左侧 primary 竖条延伸到 footer 下方 |
+| **根因** | `SliverGridDelegateWithFixedCrossAxisCount` **`childAspectRatio` 过小**（如 0.92）→ 单元格高于内容；Promo `SizedBox(height:196)` 固定高但内容 Column `mainAxisSize.min`，左条 `Positioned bottom:0` 仍撑满 Stack |
+| **修复** | Regular **`childAspectRatio` ≈1.15–1.2**；Promo 降车道高（如 **168**）+ 卡片背景 **`height: double.infinity`** |
+| **案例** | Bakioo `kaibu_coin_kab_store.dart` `_KabStoreVisuals`（2026-07-03） |
+
+## Coin Store Regular 网格小屏纵向溢出（固定 mainAxisExtent）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 320pt 下 `_KabRegularCardiu` Column **`overflowed by ~27px on the bottom`**；约束约 `w=101, h=95.8` |
+| **根因** | `childAspectRatio: 1.18` 格高不足；卡内 icon + 双行 coins + Buy pill 总高 > 内容区；`KaibuSlantKabCardiu` 左条 14px 再占宽 |
+| **修复** | 改 **`mainAxisExtent: 148`**；卡内单行 `N coins` + **`Spacer`** + **`kabCompact` Buy pill**（`vertical: 6`）；Promo 卡底栏同样 `Spacer` |
+| **测试** | 直 pump `KaibuCoinKabStoreLayeriu`；`tester.takeException() isNull` @ 320/375/390 |
+| **勿** | 只缩价签 `FittedBox` 不增格高 |
+| **案例** | Bakioo `kaibu_coin_kab_store.dart`（2026-07-03 hukess） |
+
 ## Coin Store 促销行 ListTile overflow
 
 | 项 | 说明 |
@@ -1083,6 +1103,18 @@
 | **案例** | Inkloo Tab1 `uy_script_tab_view_pj.dart` 对齐 Tab2 `uy_shelf_tab_view_pj.dart`（2026-07-02 对话批次） |
 | **索引** | `03_inbox/Inkloo-20260702-A面索引.md` |
 
+## Skinoo GemStore 内购双区 + 溢出（ocean blob · 2026-07-03）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | ① 促销卡 `BOTTOM OVERFLOWED BY 27px`（固定 `SizedBox(height:168)`）<br>② `Limited-time offers` 分区标题 `RenderFlex overflowed 54px` 右侧<br>③ Regular 网格卡底溢 ~8px；blob 阴影右上角被 GridView 裁切 |
+| **根因** | 促销定高低于 intrinsic 内容；`IkbsySectionIksHeaderby` 标题 Row 无 `Expanded`；`childAspectRatio` 过大 + 卡片纵向堆叠过高；`IkbsyBlobIksCardby` 背层 `top:8 right:-6` 超出网格单元 |
+| **修复** | Regular：单行 `N coins` + 自适应 `aspectRatio`（`<340`→1.26 else 1.34）+ 单元 padding；Promo：`ListView.horizontal` 高 **172** + 渐变横卡 + `OutlinedButton`；分区标题 `Expanded`+`ellipsis`+可选副标题；Deal/Top pick 角标卡内定位 |
+| **差异化** | Regular 白 blob 网格 + `FilledButton`；Promo 渐变横滑 + 左色条 + `Save %` + `Get deal ·` |
+| **测试** | `test/flows/gem_store_test.dart` — 320/375/390 无 overflow |
+| **文件** | `ikbsy_gem_iks_store_kp.dart` · `ikbsy_shared_iks_widgets_me.dart` |
+| **详录** | `01_tech_common/cursor-ios-batch-Skinoo-gemstore-ui-polish-20260703.md` |
+
 ---
 
 ## Inkloo Browse Drills 弹窗美化（dusty rose · 87-0702）
@@ -1246,6 +1278,143 @@
 | **详情壳** | Hero 卡 + gold bar 分节 + `_RtfamDetailCard` slab |
 | **案例** | Fanioo `rtfam_look_detail_layer.dart` · `rtfam_shared_widgets.dart` |
 | **索引** | `01_tech_common/cursor-ios-batch-Fanioo-look-detail-adaptive-photo-20260703.md` |
+
+## Skinoo Glowplan 首页 + Shell FAB 精修（ocean+slate · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 标题贴刘海；季节 chip 图标/字不居中；快捷按钮散乱；空态 Create Folder 与 FAB 重叠；FAB 默认方角 |
+| **修复** | ① **`SafeArea` 自定义顶栏**（居中标题 + 右侧 Free 徽章）② **`IkbsySeasonIksChipby`** 自绘 pill（icon+label 居中）③ 进度 donut / Quick actions 进 **`IkbsyBlobIksCardby`**；去掉 Wrap 内重复 Create Folder（FAB 专责）④ scroll **`padding bottom 140`** 避 FAB 遮挡列表 ⑤ **`IkbsyShellIksFabby`** 有机圆角 + hard shadow |
+| **空态 CTA 居中（续 2026-07-03）** | **勿** `IkbsyEmptyIksZenby(iksReserveTrailingKp: 72)` 单侧右 padding——会导致 Create Folder **左偏**；CTA 与标题同轴 **`width: infinity` 对称 padding** 即可 |
+| **Quick actions 禁用对比度（续）** | `IkbsyQuickIksActionRowby` 禁用态用 **`outline` 色** + 图标槽降饱和；勿 `onSurface @ 0.38` |
+| **Quick actions 禁用提示（续 2026-07-03）** | 加 **`iksDisabledHintMe`**；禁用时 **`onTap` 仍响应** → **`iksShowSnackMe` SnackBar**；勿 `onTap:null` 静默 |
+| **测试** | 创建：`scrollUntilVisible(Create Folder)` + 空态 CTA；竖滚 **`iksPrimaryVerticalScrollMe()`** |
+| **Season goal 圆环（续 2026-07-03 · 定稿）** | ① **根因**：M3 `CircularProgressIndicator`+`Stack` 环恒 ~36px，改 `iksSizeMe` 无效 → **`CustomPaint` `_IkbsyDonutRingPainter` 全尺寸绘制** ② **尺寸**：**`LayoutBuilder` → `maxWidth*0.58` clamp 168–220**（勿 0.72/200–280）③ **视觉**：`StrokeCap.round` · ocean SweepGradient · blur 柔光 · 内盘 `primaryContainer@35%` · RichText **3**/7 + **`check-ins`** · **`iksMotionDuration/Curve`** ④ **stroke** `iksSizeMe*0.082` ⑤ 标签在环上方 · **`Align` 居中** |
+| **案例** | Skinoo `ikbsy_glowplan_iks_home_kp.dart` · `ikbsy_tab_iks_shell_kp.dart` · `ikbsy_shared_iks_widgets_me.dart`（2026-07-03 hukess） |
+
+## Skinoo Routine Folder Detail header + actions（ocean+slate · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Header blob 卡右侧大块浅蓝「占位」；四个 `OutlinedButton` Wrap 宽度不齐；空态偏上 |
+| **根因** | Blob 偏移 shadow 外露 + 内容仅 Chip/两行字左对齐；未复用 Glowplan **`IkbsyQuickIksActionRowby`** |
+| **修复** | ① header **`Padding(top:6, right:6)`** + 季节 icon 槽 + 双 stat tile ② Actions 进 blob 卡 list row ③ 空态 **`ConstrainedBox(minHeight: screen×0.32)`** 包 `IkbsyEmptyIksZenby` |
+| **勿** | 空 routine 页继续用 Wrap `OutlinedButton`；header 仅 M3 `Chip` |
+| **案例** | `ikbsy_folder_iks_detail_kp.dart`（2026-07-03 hukess） |
+| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-folder-detail-ui-20260703.md` |
+
+## Skinoo FollowShelf 筛选 bottom sheet（ocean+slate · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Concern / Product Type 弹窗为默认 M3 **FilterChip**，扁平、无 handle、无 scale-in |
+| **修复** | **`IkbsyFilterIksChipby`** blob 选中态；**`showGeneralDialog`** bottom + **scale 0.9→1 fade**；handle + icon 标题 + 选中计数；maxH **48%** + scroll |
+| **勿** | 纯 `showModalBottomSheet` slide-only（与 visual lock 冲突） |
+| **案例** | `ikbsy_modals_iks_sheets_kp.dart` `_iksFilterSheetKp`（2026-07-03 hukess） |
+| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-filter-glowplan-ui-20260703.md` |
+
+## Skinoo Create Folder bottom sheet（ocean+slate · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 新建 folder 弹窗为默认 M3 `ChoiceChip` + 纯 slide bottom sheet，与 filter / visual lock 不一致 |
+| **修复** | **`showGeneralDialog`** bottom + **scale 0.9→1 fade**；handle + blob 头 + 副标题；**`IkbsySeasonIksChipby`**；全宽 **`SizedBox(width: MediaQuery.width)`** |
+| **测试** | Key **`iks_create_folder_name_me`** / **`iks_create_folder_submit_me`**（勿 `find.text('Spring').first` 误点首页 chip） |
+| **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowCreateFolderSheetMe`（2026-07-03 hukess） |
+| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+
+## Skinoo Check-in bottom sheet（ocean+slate · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Check-in 为裸 `SwitchListTile` 长列表 + 按钮在 scroll 末尾；600pt widget test 点不到 Save |
+| **修复** | scale-in 壳 + AM/PM 分组卡片行 + 步骤 icon；**中间 Flexible scroll + footer pinned**（Save / Voice） |
+| **测试** | Key **`iks_checkin_note_me`** / **`iks_checkin_submit_me`** |
+| **勿** | 全页 `SingleChildScrollView` 包按钮；多 Scrollable 上 `scrollUntilVisible` |
+| **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowCheckinSheetMe`（2026-07-03 hukess） |
+| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+
+## Skinoo Build routine bottom sheet（ocean+slate · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Build routine 为裸 `SwitchListTile` + 默认 M3 输入 + slide bottom sheet，与 Check-in / visual lock 不一致 |
+| **修复** | **`showGeneralDialog`** scale-in 壳；复用 **`_IkbsyCheckinStepGroupby`** AM/PM 卡片；blob 输入框；**footer pinned Save** |
+| **测试** | Key **`iks_routine_title_me`** / **`iks_routine_notes_kp`** / **`iks_routine_save_me`**；Save 前 **`ensureVisible`** |
+| **勿** | 弹窗未关就 `pageBack` → 首页 `scrollUntilVisible` **Bad state: No element** |
+| **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowRoutineBuilderSheetMe`（2026-07-03 hukess） |
+| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+
+## Skinoo Log product combo bottom sheet（ocean+slate · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Combo journal 为裸 `SwitchListTile` + 默认输入 + slide bottom sheet |
+| **修复** | scale-in 壳；**`_IkbsyProductToggleGroupby`** 产品 icon 卡片；blob 输入；产品图 `ClipRRect` cover；**footer pinned** Gallery/Camera + Save |
+| **测试** | Key **`iks_combo_name_me`** / **`iks_combo_note_kp`** / **`iks_combo_save_me`**；pinned 按钮须 **`ensureVisible`** 再 tap |
+| **勿** | 仍用 **`SwitchListTile`** finder（已改卡片 + `Switch.adaptive`） |
+| **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowComboJournalSheetKp`（2026-07-03 hukess） |
+| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+
+## Welcome 页固定 top padding 未计 Safe Area（Skinoo · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Welcome 水滴 logo 紧贴 Dynamic Island / 状态栏；Splash 同包正常 |
+| **根因** | `SingleChildScrollView` 用 **`EdgeInsets.fromLTRB(24, 48, …)`** 固定顶距，未加 `MediaQuery.padding.top`；Splash 已包 **`SafeArea`** |
+| **修复** | Welcome body 外包 **`SafeArea`**；内层 padding top 改 **24**（Safe Area + 24 呼吸距） |
+| **勿** | 手算 `padding.top + 48` 散落各页；与 Splash 壳层不一致 |
+| **案例** | Skinoo `ikbsy_welcome_iks_layer_me.dart`（2026-07-03 hukess） |
+
+## Welcome 协议 checkbox 与文案垂直不齐（Skinoo · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 协议 `IconButton` checkbox 高于/低于 RichText 首行 |
+| **根因** | **`IconButton` 48×48 最小触控区** + `CrossAxisAlignment.start` |
+| **修复** | 紧凑 **`InkWell` + `Icon(size:22)`** + Row **`CrossAxisAlignment.center`** |
+| **勿** | 仅改 `center` 仍用 `IconButton` |
+| **案例** | Skinoo `ikbsy_welcome_iks_layer_me.dart`（2026-07-03 hukess） |
+
+## PageView 多 Tab 列表行距不一致（同组件不同 Tab）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Tab1 列表卡片有间距，Tab2 同型行组件紧贴无缝 |
+| **根因** | 一 Tab 的 `SliverList`/`ListView` 有 **`Padding(bottom: 10)`**，另一 Tab `itemBuilder` 直接 return 行 / `Dismissible` / `CheckboxListTile` |
+| **修复** | 统一每条外包 **`EdgeInsets.only(bottom: 10)`**（或 `ListView.separated`）；多分支 itemBuilder 先组 widget 再统一 Padding |
+| **适用** | PageView / IndexedStack 多 Tab 共用 `*Row` 组件的工具包 |
+| **案例** | Bakioo `kaibu_heatshelf_kab_hub.dart` vs `kaibu_crumbvault_kab_hub.dart`（2026-07-03） |
+
+## Skinoo Journal Combo Detail 重叠 + 占位图（ocean+slate · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | FollowShelf 进 Journal Detail：M3 `Chip` 标签粗糙；demo `ERROR BUILD` 产品图 raw `BoxFit.contain` 撑满；底部 Export 预览标题与模板图重叠 |
+| **根因** | 详情页 copy-paste 早期布局；`IkbsyComboExportIksCardby` 用 `Stack` 左上 `Padding` 叠字于 `BoxFit.contain` 模板；Journal 路由 `iksShowExportMe:false` 仍渲染 export 预览 |
+| **修复** | Hero blob：季节 icon + folder pill + 类型 tag pill + quote 气泡 + 4:3 `ClipRRect cover` 产品图；**Active products / Skin concerns** 分区；export 预览仅 `iksShowExportMe` 时显示；export 卡 **`IkbsyBlobIksCardby` + 底部 gradient scrim 白字** |
+| **demo 图** | `demo_mock` 的 ERROR BUILD 水印占位保留；勿换真图，仅改善 frame/cover |
+| **案例** | `ikbsy_detail_iks_pages_me.dart` · `ikbsy_export_iks_preview_me.dart`（2026-07-03 hukess） |
+| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-combo-detail-ui-20260703.md` |
+
+## Skinoo Follow Pin Detail AM/PM 列表（ocean+slate · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | FollowShelf 进 Follow-along Detail：M3 `Chip` + 纯文本 bullet 列表；AM/PM 与 builder note 挤在单卡内 |
+| **根因** | 早期 `IkbsyFollowIksDetailby` 未对齐 Folder/Combo Detail 的 blob + section 体系 |
+| **修复** | Hero blob（bookmark icon + season/pinned pill）；**Morning/Evening ritual** 双 section + 逐步 icon 行（序号 + 步骤关键词 icon）；builder note 独立 section + lightbulb 气泡 |
+| **案例** | `ikbsy_detail_iks_pages_me.dart` `IkbsyFollowIksDetailby`（2026-07-03 hukess） |
+| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-follow-pin-detail-ui-20260703.md` |
+
+## Skinoo Season goal progress 弹窗（ocean+slate · 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 点 Glowplan 进度环 → 裸 bottom sheet：纯文本 Completed/Remaining/Target + `TextButton` Close |
+| **修复** | 对齐 Create Folder：**`showGeneralDialog` scale-in** + 全宽壳；season icon 头 + **`IkbsyProgressIksDonutby`**；三列 stat tile；完成 banner；**FilledButton Close**（Key `iks_goal_breakdown_close_me`） |
+| **案例** | `ikbsy_dialog_iks_gate_me.dart` `iksShowGoalBreakdownSheetKp`（2026-07-03 hukess） |
+| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-goal-breakdown-sheet-20260703.md` |
 
 ## 关联
 

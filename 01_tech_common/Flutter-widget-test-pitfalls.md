@@ -168,6 +168,22 @@ Gate 实现：`batch/phase7_report_gate.py` · 地图 §9。
 
 ---
 
+## 底部 TabBar 遮挡 + IndexedStack 离屏 Scrollable（Swaioo · 2026-07-03）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `tap()` missed；或 `swuvaWaitForText timeout` 进不了详情 |
+| **根因 1** | 列表卡片中心 Y 落在 **bottomNavigationBar** 命中区（测试视口 ~600px） |
+| **根因 2** | **IndexedStack** 保留离屏 Tab；`find Scrollable.first` 滚错列表 |
+| **tap** | 卡片用 **上部偏移**（`top + 32`），勿用 `getCenter`；列表区加 **bottom padding ~96** |
+| **scroll** | `_swuvaVerticalScrollNear(text)`：从 target 找 **同一 Scaffold** 内 Scrollable |
+| **bottomBar 按钮** | `ensureVisible` 优先；勿对 bottomNavigationBar 文案强绑 body `scrollUntilVisible` |
+| **InkWell** | 祖先匹配需 **`onTap != null`**；`GestureDetector` 需 **`onTap != null`** 排除滚动手势 |
+| **FLUTTER_TEST** | `BackdropFilter` 漏点 → 测试用 `GestureDetector`；相机/导出/ prefs 短路 |
+| **案例** | Swaioo `swuva_test_harness.dart` · `main_tool_flow_test.dart`（2026-07-03） |
+
+---
+
 ## Tab 切换 widget test（MobX + TabBar 自定义 body）
 
 | 项 | 说明 |
@@ -277,6 +293,17 @@ Gate 实现：`batch/phase7_report_gate.py` · 地图 §9。
 | **修复（test）** | 切 Tab：**`find.text('Atelier').last`**（底栏通常在 tree 较后） |
 | **修复（assert）** | 期望出现次数改 **`findsWidgets`** 而非 `findsOneWidget` |
 | **案例** | `main_tab_shell_test.dart` · `atelier_tab_test.dart`（2026-07-02 UI 精修） |
+
+---
+
+## Skinoo donut KPI RichText 与 find.text（87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `expect(find.text('3/7'), findsOneWidget)` → **Found 0** |
+| **根因** | `IkbsyProgressIksDonutby` 中心 KPI 拆为 **RichText 多 TextSpan**（完成数 / 总数分色） |
+| **修复** | harness **`iksDonutKpiMe(ratio)`** — `RichText.text.toPlainText()` 或 `Text.data` 匹配 |
+| **案例** | Skinoo `main_tool_flow_test.dart`（2026-07-03 Glowplan 圆环精修） |
 
 ---
 
