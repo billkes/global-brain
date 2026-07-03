@@ -295,9 +295,15 @@ Swift Compiler Error: Value of type 'QiknkWeekqiRailBuilder' has no member 'meas
 
 **处理：** Step 7–9 完成后**再跑一遍 #13**（AppDelegate 三行 + Runner `SWIFT_ACTIVE_COMPILATION_CONDITIONS`），userId 表达式按**新混淆符号**重新 `rg '用户 ID'` 复制，勿沿用旧类名。
 
+### 报错 D：Step 10 自动修正误改 DEBUG 文案（Runioy 2026-07-02）
+
+**现象：** Step 10 把 OC `AppDelegate.m` 里正确的 `进入A面了id=` 改成 `userId:` 格式，#13 初检 ❌。
+
+**处理：** checklist #13 恢复标准文案；**勿假设 Step 10 已做对 #13**。实案：`d0dea4d` → `fc29627`；索引 `03_inbox/Runioy-20260702-B面合包索引.md` §踩坑 3。
+
 ---
 
-### 报错 D：`Cannot find 'KoKernel' in scope`（重跑 Step7 前旧写法残留）
+### 报错 E：`Cannot find 'KoKernel' in scope`（重跑 Step7 前旧写法残留）
 
 **原因：** AppDelegate 仍引用 Step6 的 `KoKernel.ko_shared`，但 Core 已是混淆后类型。
 

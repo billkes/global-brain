@@ -110,7 +110,8 @@ rg -n 'requestTrackingAuthorization|vnUpdateSavedLookEntry|vnCountKeyword' <B面
 | B 面：先 ATT 门控，**同步**切 Web（未等 ATT `done`） | ❌ |
 
 **Treloo 实案（2026-07-01）**：A 面分支先 `changeRootViewController` 再 ATT → 审核包不弹；修复为 ATT `done` 回调后再切 root。B 面同理：进 Web 须等 ATT 回调。  
-**Petloo 实案（2026-07-01）**：`KoPortalCtrl` 路由表同反模式 → `ko_initTrackingWithDone:` + `AppDelegate.m` 主线程 `endEditing`（`ecccbd8`）。
+**Petloo 实案（2026-07-01）**：`KoPortalCtrl` 路由表同反模式 → `ko_initTrackingWithDone:` + `AppDelegate.m` 主线程 `endEditing`（`ecccbd8`）。  
+**Runioy 实案（2026-07-02）**：`FaponHelmWeeklyTargetDonutView` 同反模式 → `faponToggleCheckpointCell:done:` 回调内再 `changeRootViewController` / 进 Web（`8cee4fe`）；Step 10 误改 AppDelegate `进入A面了id=` → #13 `fc29627` 恢复。
 
 **修复模板（OC）**：ATT 入口增加 `done` block → 在 `vnComposeExportFrameLayoutAr` 等 ATT 完成回调（主线程）里再切 root / 进 Web；`changeRootViewController` 内 `dispatch_async(main)` + `endEditing:YES`。
 

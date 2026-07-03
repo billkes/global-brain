@@ -76,7 +76,8 @@ rg 'NSLocalNetworkUsageDescription' <合并>/ios/Runner/Info.plist -A 1
 | 无上述项 | ✅ |
 
 **Treloo 实案（2026-07-01）**：合包带入 Bonjour + 中文 LocalNetwork → 删两项即可。  
-**Petloo 实案（2026-07-01）**：同 Treloo 模式 → `d3cbdf1` 删 Bonjour/LocalNetwork + ATT 文案含 Petloo。
+**Petloo 实案（2026-07-01）**：同 Treloo 模式 → `d3cbdf1` 删 Bonjour/LocalNetwork + ATT 文案含 Petloo。  
+**Runioy 实案（2026-07-02）**：同 Treloo 模式 → `2021e82` 删 Bonjour/LocalNetwork。
 
 ### Step 6: CFBundleDisplayName
 

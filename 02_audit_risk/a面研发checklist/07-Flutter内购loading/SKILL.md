@@ -5,7 +5,7 @@ description: >-
   覆盖进页 query 商品、购买弹窗/遮罩、取消/失败/重复单后 loader 未关闭、
   purchaseInProgress 与 onStateChanged 联动。
   当用户提到「内购 loading」「内购无限转圈」「purchase loader」「Coin Store 卡住」
-  「内购页 loading」「IAP loading」时使用。
+  「内购页 loading」「IAP loading」「内购充值卡死」「spinner 不转」时使用。
 ---
 
 # 07 Flutter 内购 Loading
@@ -17,13 +17,16 @@ description: >-
 | 场景 | 表现 |
 |------|------|
 | 进内购页 | 顶部/整页 loading 一直转，商品列表不出现 |
+| 点 Buy 后 | **整页卡死**、spinner **不转**、Apple 支付 **不出现**（showDialog await 死锁） |
 | 点 Buy 后取消 Apple 支付 | 「Processing purchase…」弹窗/遮罩不消失 |
 | 购买失败 / 重复单 | 同上，页面被 loader 挡住 |
 
 **根因（常见）**：
 
 1. **进页 query**：`_querying = true` 后无 `finally` 置 false，或 `queryProductDetails` 异常未收尾。
-2. **购买 loader**：`showLoader` 后仅在「加币成功」或「buyConsumable 抛错」时 `hideLoader`；`purchaseStream` 收到 cancel/error/duplicate 时 service 已 `_finishPurchaseCycle()`，但 **view 的 `onStateChanged` 未监听 `!purchaseInProgress` 去关 loader**。
+2. **购买 loader**：`showLoader` 后仅在「加币成功」或 `buyConsumable` 抛错时 `hideLoader`；`purchaseStream` 收到 cancel/error/duplicate 时 service 已 `_finishPurchaseCycle()`，但 **view 的 `onStateChanged` 未监听 `!purchaseInProgress` 去关 loader**。
+3. **误 pop 路由**：`onStateChanged` 里 `_tryPopLoader()` 条件过宽（`!buying && !loaderShown`），**进页 query init** 也会触发 → **内购页闪退**。须 view 侧 **`_loaderVisible` 仅 showDialog 后为 true** 才 pop（详见 `Flutter-iap-storekit-pitfalls.md` §进页 init 误 pop）。
+4. **showDialog await 死锁**：`showLoader` 内 **`await showDialog`** → 须 pop 才返回；`buyConsumable` 在 `await showLoader()` **之后** → Apple 支付永不弹出 → loader 永不关。详见 `Flutter-iap-storekit-pitfalls.md` §购买中 loading · **Inkloo 2026-07-02**。
 
 Reioyy 等少数包用 `while (deBuying)` 轮询 + `_deHidePurchaseLoader`，不走路径 2，属合规变体。
 
@@ -46,6 +49,16 @@ Reioyy 等少数包用 `while (deBuying)` 轮询 + `_deHidePurchaseLoader`，不
 | **Provider 模式** | `VnIapLaneAr`：`vnIsPurchaseCancelAr` 识别 code/message；`vnFinishPurchaseCycleAr()` 置 `purchaseInProgress=false` + `notifyListeners`；stream 侧 `error`/`canceled` 同样 finish + `completePurchase` |
 | **适用** | 所有 StoreKit 2 + `in_app_purchase` 包 |
 | **案例** | Treloo `vn_iap_lane_ar.dart` + `test/a_side/iap_cancel_test.dart`（2026-07-01） |
+
+### showDialog await 死锁（点 Buy 整页卡死）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 点 Buy → Processing 弹窗出现 → **卡死**、spinner 不转、Apple 支付不出 |
+| **根因** | `await showDialog` 在 `buyConsumable` 之前；dialog pop 依赖 purchase 终态，purchase 依赖 buyConsumable |
+| **修复** | `showDialog(...)` **勿 await**；`await WidgetsBinding.instance.endOfFrame`；loader 用 **`CircularProgressIndicator`**（勿静态 `FaIcon(spinner)`） |
+| **适用** | 所有 showDialog 作购买 loader 的内购页 |
+| **案例** | Inkloo `uy_coin_store_view_pj.dart`（2026-07-02）；沉淀 **`03_inbox/Inkloo-20260702-内购充值卡死.md`** |
 
 ### font_awesome_flutter 版本锁
 
@@ -73,6 +86,8 @@ Reioyy 等少数包用 `while (deBuying)` 轮询 + `_deHidePurchaseLoader`，不
 | 仅 `onCoinBalanceChanged` 关 loader | cancel/error/duplicate 也须关 loader |
 | 进内购页在 `main.dart` 注册 `purchaseStream.listen` | 懒加载：仅进入 Coin Store 页时 init + listen |
 | 购买中无全屏遮罩 | 点 Buy 后 **`ModalBarrier` + `CircularProgressIndicator`**（或等价 overlay），`purchaseInProgress` phase 控制显隐 |
+| **`showLoader` 内 `await showDialog`** | **`showDialog(...)` 勿 await**；仅 `await endOfFrame` 后调 `buyConsumable`；见 IAP pitfalls §购买中 loading |
+| `_tryPopLoader` 在 `!buying && !loaderShown` 时无条件 `Navigator.pop` | 仅 **`_loaderVisible==true`**（showLoader 后）才 pop；见 IAP pitfalls §进页 init 误 pop |
 
 ## 检测
 
@@ -102,8 +117,13 @@ rg -n 'queryProductDetails|deQueryProducts|_queryFeProducts|_queryProductsaO|_qu
 
 ```bash
 rg -n '_hideLoader|_hideFeLoader|_deHidePurchaseLoader|showLoader|showFeLoader|_showLoader' <项目>/lib --glob '*.dart'
+rg -n 'await showDialog' <项目>/lib --glob '*store*' --glob '*coin*' --glob '*iap*'
 rg -n 'onStateChanged|onStateFeChanged' <项目>/lib --glob '*store*' --glob '*purchase*' --glob '*iap*' --glob '*token*'
 ```
+
+| 情况 | 判定 |
+|------|------|
+| showLoader / uyShowLoader 回调内 **`await showDialog`** | ❌ 死锁风险 |
 
 | 模式 | 正确写法 |
 |------|----------|
@@ -144,6 +164,7 @@ python3 scripts/audit_iap_loading.py <项目>
 |------|------|------|
 | query 无 finally 收尾 | N | 文件:方法 |
 | 购买 loader 未联动 onStateChanged | M | 文件 |
+| showLoader 内 await showDialog | L | 文件:行号 |
 | main 过早 listen | K | 文件:行号 |
 ```
 
@@ -183,23 +204,37 @@ python3 scripts/audit_iap_loading.py <项目>
 
    Skiioy 模式保留 `loaderFeShown` + `markFeLoaderHidden()`。
 
-3. **Reioyy 模式**：确认 `_deProcessOne` 对 cancel/error/canceled 均调用 `_deEndPurchaseFlowEi()`；`_deBuyEi` 在 `while (deBuying)` 结束后 `_deHidePurchaseLoaderEi()`。
+3. **showDialog 购买 loader**（勿阻塞 buyConsumable）：
 
-4. **验证**：
+   ```dart
+   uyShowLoaderPj: () async {
+     if (!mounted) return;
+     _loaderVisible = true;
+     showDialog<void>(context: context, barrierDismissible: false, ...);
+     await WidgetsBinding.instance.endOfFrame;
+   },
+   ```
+
+   Service：`await showLoader()` → `buyConsumable()`（showLoader 须非阻塞返回）。
+
+4. **Reioyy 模式**：确认 `_deProcessOne` 对 cancel/error/canceled 均调用 `_deEndPurchaseFlowEi()`；`_deBuyEi` 在 `while (deBuying)` 结束后 `_deHidePurchaseLoaderEi()`。
+
+5. **验证**：
 
    ```bash
    python3 scripts/audit_iap_loading.py <项目>
    flutter analyze <项目>/lib
    ```
 
-5. **手工复现**（必做）：进 Coin Store → 等列表出现 → 点 Buy → Apple 弹窗 **取消** → loader 须立即消失；再试一次 **成功购买** → loader 消失且余额更新。
+6. **手工复现**（必做）：进 Coin Store → 等列表出现 → 点 Buy → **loading 会转且 Apple 弹窗出现** → **取消** → loader 须立即消失；再试 **成功购买** → loader 消失且余额更新。
 
 ## 提交信息
 
 ```
-fix(iap): 修复内购页 loading 不消失
+fix(iap): 修复内购页 loading 不消失 / 充值卡死
 
 - query 商品在 finally 中清除 querying 状态
+- showLoader 内 showDialog 勿 await，避免阻塞 buyConsumable
 - 购买 cancel/error/重复单时通过 onStateChanged 关闭 loader
 ```
 
@@ -209,7 +244,8 @@ fix(iap): 修复内购页 loading 不消失
 |------|------|
 | `onStateChanged: () => setState(() {})` | 加 `!purchaseInProgress` → `_hideLoader()` |
 | Skiioy Overlay loader | `onStateFeChanged` 里判 `loaderFeShown` |
-| Reioyy AlertDialog loader | 保持 while + stream 结束 `_deEndPurchaseFlow` |
+| Reioyy AlertDialog loader | 保持 while + stream 结束 `_deEndPurchaseFlow`；**showDialog 勿 await** |
+| showLoader 内 `await showDialog` | 改 fire-and-forget + `endOfFrame`；loader 用 `CircularProgressIndicator` |
 | 整页 querying  spinner（Skiioy） | query 仍须 finally；与购买 loader 分开处理 |
 | `PurchaseStatus.pending` 长期不回调 | 四包共有低概率风险；可文档注明，非本步必改 |
 

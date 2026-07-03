@@ -280,4 +280,4 @@ fix(media): 修复录音后无法回放
 
 - 校验脚本：[scripts/audit_audio_playback.py](scripts/audit_audio_playback.py)
 - 批次产品要求：`工具包Flutter产品要求.md` §5.4.1–5.4.2、§5.5
-- **典型案例（真机验证）**：Gloioo `TrMediaBridgeIu.trToggleVoiceIu` + `TrVoiceMemoPlayerIu` + `TrFiringComposeIu`
+- **典型案例（真机验证）**：Gloioo `TrMediaBridgeIu.trToggleVoiceIu` + `TrVoiceMemoPlayerIu` + `TrFiringComposeIu` · **Inkloo** `UyVoiceMemoPlayerPj` + `uyShowVoiceRecorderPj` + `uy_template_fill_view_pj.dart`（2026-07-02 · `03_inbox/Inkloo-20260702-填表页Modal与录音回放.md`）

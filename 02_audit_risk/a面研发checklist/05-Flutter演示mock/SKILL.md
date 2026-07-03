@@ -58,10 +58,13 @@ test -f <项目>/demo_mock/import_demo.py
 ### Step 3: 自动校验（推荐）
 
 ```bash
+# 传 Flutter 工程根（含 pubspec.yaml），勿传 demo_mock/ 子目录
+python3 demo_mock/audit_demo_mock.py <项目>
+# 或本技能 canonical 脚本：
 python3 scripts/audit_demo_mock.py <项目>
 ```
 
-脚本路径：本技能目录 `05-Flutter演示mock/scripts/audit_demo_mock.py`。退出码 `0`=完整，`1`=有问题。
+脚本路径：项目内 `demo_mock/audit_demo_mock.py` 或本技能目录 `05-Flutter演示mock/scripts/audit_demo_mock.py`。退出码 `0`=完整，`1`=有问题，**`2`=路径非 Flutter 工程根**（常见误：`audit_demo_mock.py demo_mock/`）。
 
 ### Step 4: 对照 ROUTE_DEMO_PLAN（若有）
 
@@ -246,6 +249,7 @@ python3 import_demo.py import --udid <UDID>
 | **Petloo** | **`teqpe_pets_v1` + `teqpe_moments_v1` + `teqpe_collage_v1`（prefs JSON 串）** | **`photoRelativePath`** → `user_media/photos/mock_*_*.png` | Milestone Board tally / Recent、Lane 轮播、Collage 4 pin、Year Compare、Keeper Hub 余额 |
 | **Braoio** | **`gather_ledger_v1`（prefs JSON 串）** | **`screenshots`** → `user_media/photos/mock_step_*.png` | Gather Ledger 列表（4 条）、Saved Recipe Detail（prepNote + step screenshots）、Compose Week Card、Profile 余额 |
 | **Runioy** | **`drill_album_v1`（prefs JSON 串）** | **`formPhotoPath`** → `user_media/photos/demo_*_form.png` | Drill Album 列表（4 条）、Saved Drill Detail、Remix Workshop、Weekly Summary Export、Pace Desk 余额 |
+| **Inkloo** | **`practice_sheets_v1` + `habit_logs_v1`（Documents JSON 文件）** | **`photoRelativePath`** → `user_media/photos/demo_*.png` | Script Entry Velocity、Shelf 列表（4 条）、Sheet Detail 附图、Export Summary、Atelier 余额 |
 
 **demo_mock 截图金额惯例**（87-0630 四包统一，非 IAP catalog）：
 
@@ -341,6 +345,32 @@ python3 import_demo.py import --udid <UDID>
 - 字段对齐 `FaponMerkDrillRecord.faponFromJson`（`formPhotoPath` / `isRemix` / `blendWeights`）
 - 已 commit：`Runioy-Flutter` **`2fb3177`**
 - 索引：`03_inbox/Runioy-20260702-demo_mock.md`
+
+**Inkloo 标准流程**（87-0702）：
+
+```bash
+cd Inkloo/demo_mock
+python3 generate_media.py
+python3 import_demo.py clear --udid <UDID>
+python3 import_demo.py import --udid <UDID>
+# 完全杀 App 冷启动
+```
+
+- manifest：`preferencesKeyPrefix: "flutter."`；**vault 走 Documents 文件**（`copy` → `practice_sheets_v1.json` / `habit_logs_v1.json`），**非** prefs `{{FILE:}}` 串
+- **4 practice sheets** + **4 habit logs**（规范 3–5）；首条 Running Horizontal Sweep + 附图
+- prefs：`last_sheet_draft_v1` · `templates_unlocked_v1: [uy_clerical_rubbing_pj]`
+- 截图金额：`coin_balance: 25`、`free_remaining_v1: 2`
+- 字段对齐 `UyPracticeSheetPj.uyFromJsonPj` / `UyHabitLogPj.uyFromJsonPj`
+- **2026-07-02 已验证**：`generate_media` → `clear` → `import`（iPhone 16 Plus 1 · `78E6A252-8692-423B-BFCC-FA9237C779CE`）；plist 5 个 `flutter.*` 键 + Documents 4 sheets + 2 PNG
+- 索引：`03_inbox/Inkloo-20260702-demo_mock.md`
+
+**Documents vault 验收**（勿只查 plist）：
+
+```bash
+C=$(xcrun simctl get_app_container <UDID> test.duckegg.ios data)
+test -f "$C/Documents/practice_sheets_v1.json" && test -d "$C/Documents/user_media/photos"
+plutil -p "$C/Library/Preferences/test.duckegg.ios.plist" | rg 'flutter\.'
+```
 
 ## 提交信息
 
