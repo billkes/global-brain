@@ -1,7 +1,7 @@
 # Flutter 图片资源对齐踩坑
 
 > 通用流程见 `02_audit_risk/a面研发checklist/03-Flutter图片资源对齐/SKILL.md`  
-> 案例：Treloo（87-0701）`03_inbox/Treloo-20260630-A面修复索引.md` §7 · Petloo（87-0701）`03_inbox/Petloo-20260701-A面索引.md` §Assets · **Braoio（87-0701）** `03_inbox/Braoio-20260701-A面索引.md` §Assets
+> 案例：Treloo（87-0701）`03_inbox/Treloo-20260630-A面修复索引.md` §7 · Petloo（87-0701）`03_inbox/Petloo-20260701-A面索引.md` §Assets · **Braoio（87-0701）** `03_inbox/Braoio-20260701-A面索引.md` §Assets · **Inkloo（87-0702）** `03_inbox/Inkloo-20260702-A面索引.md` §Assets lib-first 对齐
 
 ---
 
@@ -143,6 +143,48 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 | 目视 | 读 `root_grain` / thumb / step — 无烹饪图解即须 GenerateImage |
 
 **Agent 必做**：以 lib 常量 + JSON seed + `本包视觉锁.assetBrief` 建完整引用集；manifest 重写覆盖全部 live 路径；勿因 phase9 True 或 MD5 无重复而跳过补图。
+
+---
+
+## Inkloo 87-0702 对照（Phase10 程序化 → lib-first Agent 对齐）
+
+### Phase10 初态（程序化 render，gate True 但非真图）
+
+| 指标 | 值 |
+|------|-----|
+| 磁盘 PNG | 13 |
+| manifest | 13 entries（`assetBrief` 7 + `assetSlots` 6） |
+| 来源 | `render_image_prompts_local.py` |
+| phase9 gate | True（13/13 ≥5120B） |
+| 目视 | 条纹/框线/渐变占位风（MD5 各异仍非主题真图） |
+
+### 对话续跑 lib-first 对齐后
+
+| 指标 | 对齐前 | 对齐后 |
+|------|--------|--------|
+| 磁盘 PNG | 13 | **7**（= `UyAssetPathsPj` + `UyShellBackgroundPj`） |
+| lib 引用 | 7 unique | **7**（不变） |
+| manifest live | 13 | **7** |
+| layout slot 占位 | 6（tab_scene×3 + glyph×2 + root_grain） | **0**（`assetSlots: []`） |
+| 条纹/框线 PLACEHOLDER | tab_scene×3 + grain/header/sparkline 等 | **0**（Agent GenerateImage ×7） |
+| `audit_assets.py` | 未跑 / 6 UNUSED | **exit 0** |
+| phase9 gate | True（**未覆盖 lib≠manifest 脱节**） | True（7/7） |
+
+**Inkloo 特有风险（Petloo slot 变体 + Phase10 假通过）**：
+
+1. **manifest 13 条 ≠ lib 7 条**：Phase3 `assetSlots`（tab_scene、welcome_hero、empty_state、root_grain）写入磁盘 + manifest，实现改 **Icon 空态**（`FontAwesomeIcons.boxOpen`）、Welcome 仅 scrim、Tab 无 raster → 6 张孤儿 PNG。
+2. **phase9 / `phase6_image_placeholder: 0` 不可信**：程序化 render 每张 MD5 不同、≥5120B，目视仍为三横条 tab_scene / 圆角框 sparkline。
+3. **权威引用集**：`UyAssetPathsPj`（7 const）+ `uy_ui_helpers_pj.dart` 硬编码 grain/blob；**不以** `assetSlots` / 13 条 manifest 为准。
+
+**保留 7 张**（全在 `uy_media_raster_pu_pj/`）：
+
+- `uy_paper_grain_bf_pj` · `uy_corner_blob_ro_pj` · `uy_splash_skin_pu_pj` · `uy_welcome_scrim_bg_pj` · `uy_export_card_tm_pj` · `uy_sparkline_panel_bg_pj` · `uy_template_header_bg_pj`
+
+**已删 6 张 UNUSED**：`root_grain_layer` · tab_scene×3 · `welcome_hero_plane` · `empty_state_mark`（glyph 桶已空，pubspec 根可保留）。
+
+**操作**：删 6 UNUSED → `image_prompts.json` 缩至 7 条 → 清 `assetSlots` → Agent **GenerateImage ×7** 覆盖同路径 → `audit_assets.py` 验收。
+
+索引：`03_inbox/Inkloo-20260702-A面索引.md` §Assets lib-first 对齐。
 
 ---
 

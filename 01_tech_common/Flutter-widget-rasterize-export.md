@@ -87,6 +87,20 @@
 | **修复** | 进预览：只 **`vnCanExportWithoutDialogAr()`** 资格校验（不足弹 Insufficient Coins）；**Save to Photos**：再校验 → 金币路径弹 Confirm → **`Gal.putImageBytes` 成功后** 才 `vnConsumeExportGateAr` + mark spent |
 | **顺序** | 先写相册成功，再扣费；扣费前 **`vnWasFreeAr = freeRemaining > 0`** 快照定 label（Free tier / 90 coins） |
 | **案例** | Treloo `vn_look_detail_ar.dart`、`vn_silk_folio_ar.dart`、`vn_export_preview_ar.dart`（2026-07-01） |
+| **Inkloo 案例** | `uyEnsureExportEligiblePj` / `uyPlanExportChargePj` / `uyCommitExportChargePj`（2026-07-02）；详见 §Inkloo Progress Summary 导出 |
+
+## Inkloo Progress Summary 导出（2026-07-02）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Script Tab 进预览前 `uyConfirmExportGatePj` 即扣 free/coins；预览返回仍被扣；Save 失败也扣费 |
+| **修复** | 拆三门禁：`uyEnsureExportEligiblePj`（进预览只校验）→ `uyPlanExportChargePj`（Save 前确认付费）→ **`Gal` 成功后** `uyCommitExportChargePj` + `uyMarkSheetExportSpentPj`（**2026-07-02 后续已移除 Share / share_plus**） |
+| **卡片** | `UyExportSummaryCardPj` 固定 **900×1200**（`uyExportCardWidthPj` / `uyExportCardHeightPj`）；预览 `FittedBox` + `RepaintBoundary` 同一棵树；`precacheImage` + 双帧 flush |
+| **反馈** | 免费：`Progress summary saved to Photos · N free exports remaining`；付费：追加 `25 coins used` |
+| **入口** | Script Tab `_uyExportFromTabPj` · Template Fill `_uyExportPj` · Sheet Detail AppBar + 底部 CTA |
+| **验收** | `flutter test` 41/41；手动：0 free 预览不扣 → Save 确认后才扣 |
+| **案例** | `uy_export_preview_view_pj.dart` · `uy_modals_pj.dart` · `uy_app_bloc_pj.dart` |
+| **索引** | `03_inbox/Inkloo-20260702-导出门禁与导出卡.md` |
 
 ## 导出模板 PNG 分工：装饰归图 / 线框归代码
 

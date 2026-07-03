@@ -272,6 +272,27 @@
 | **修复** | 背景用 `colorScheme.surface → primaryContainer` 渐变；字标 `onSurface → primary`；副标题 `outline` |
 | **案例** | Knitio `ys_neon_theme_lk.dart` `ysSplashGradientLk` / `ysWordmarkGradientLk` + `ys_boot_flow_lk.dart` |
 
+## 全屏图 scrim 勿用 dark 模式 onSurface（洗白而非压暗）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 系统暗黑时 Splash / Welcome 仍像浅色；用户认为 App「没有深色模式」 |
+| **根因** | 遮罩写 `colorScheme.onSurface.withOpacity(...)`；**dark 主题下 onSurface 是浅色字**（如 `#EDE8E5`），叠在浅色 PNG 上会洗白 |
+| **修复** | 抽 **`uyImageScrimPj` / `uyHeroScrimGradientPj`**：light 用 `onSurface`（深字色压暗）；dark 用 **`surface` 或 `Colors.black`** 压暗；`MaterialApp` 引导态也须 `darkTheme + themeMode.system` |
+| **案例** | Inkloo `uy_inkloo_theme_pj.dart` · `uy_splash_view_pj.dart` · `uy_welcome_view_pj.dart`（2026-07-02） |
+
+## Inkloo dark 隐藏 shell corner blob（dusty rose · 87-0702）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 系统暗黑时主 Tab / Sheet Detail 右上、左下仍见 rose blob，与 `#1A1716` surface 冲突 |
+| **根因** | `UyShellBackgroundPj` 仅调低 blob opacity，未区分 light/dark |
+| **修复** | **`if (!uyIsDarkPj)`** 才渲染 shell 两角 blob；Coin Store **页级**右上 blob 同步隐藏；**Promo 大卡内** blob 可保留（卡片装饰） |
+| **保留** | surface `ColoredBox` + paper grain @ 7%（dark 仍可见 faint 纹理） |
+| **勿** | dark 下用更低 opacity 凑合；勿删 Promo 卡内 blob 除非产品明确要求 |
+| **案例** | Inkloo `uy_ui_helpers_pj.dart` · `uy_coin_store_view_pj.dart`（2026-07-02 对话续） |
+| **索引** | `03_inbox/Inkloo-20260702-深色模式修复.md` §② |
+
 ## Tab 页 hero 图溢出到屏幕角（Positioned 负偏移）
 
 | 项 | 说明 |
@@ -949,6 +970,282 @@
 | **自检** | 搜 `popUntil` + `isFirst`；Forge Lane 侧滑是否仍回 Splash |
 | **案例** | Runioy `fapon_quell_save_confirm_layer.dart` · `fapon_quell_splash_layer.dart` · `fapon_crest_route_map.dart`（2026-07-02） |
 | **索引** | `03_inbox/Runioy-20260702-导航与Draft状态.md` |
+
+## Bottom Tab pill：切换时取消激活项也有动画 / 水波纹（旧 per-item pill）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 3 Tab 底栏用 **per-item `AnimatedContainer` pill**（`primaryContainer`）；点另一 Tab 或 **PageView 滑动**时，**刚被取消选中的项**也播放背景淡出；已选中项再点仍有 **InkWell 水波纹** |
+| **根因** | 每个 tab 项统一包 **`AnimatedContainer(duration: 200ms)`**，`color` 从 `primaryContainer → transparent` 会 **双向插值**；`InkWell(onTap: …)` 未区分已选 / 未选 |
+| **修复（旧方案）** | ① **`duration: uySelected ? 200ms : Duration.zero`** ② 已选中 **`onTap: null`** + 透明 splash |
+| **更优（Inkloo 2026-07-02 UI 精修）** | 改 **浮動膠囊 + 单块 `AnimatedPositioned` 滑块**（见下节），从根上避免「每项各自 AnimatedContainer 双向 lerp」 |
+| **案例** | Inkloo 初版 `_uyTabItemPj` per-item pill（2026-07-02 早批）→ 同日续跑改为 `_UyFloatingTabBarPj` |
+
+---
+
+## Inkloo 浮動膠囊底栏（dusty rose · PageView + Bloc）
+
+| 项 | 说明 |
+|----|------|
+| **模式** | **`Padding(horizontal: uyHorizontalInset)`** + **`DecoratedBox` 阴影** + **`ClipRRect(sheetTopRadius 28)`** + 纸纹 **`paper_grain@5%`** + outline 边框 |
+| **滑块** | **`LayoutBuilder`** 算 `tabWidth`；**`Stack`** 内 **`AnimatedPositioned`**（280ms `easeOutCubic`）铺 **primary pill**（左右 margin 6）；上层 **`Row` + Expanded** 放 tab 项 |
+| **Tab 项** | 选中：**`onPrimary` 字/icon** + **`AnimatedScale(1)`**；未选：**`onSurfaceVariant`** + scale **0.96**；**保留 onTap**（可重复点当前 tab） |
+| **SafeArea** | **`bottom: viewPadding.bottom + 8`**，勿贴死屏幕底 |
+| **勿** | ① 全宽 `border-top` 扁条（与视觉锁 floating 导航脱节）② 每项独立 pill 背景 AnimatedContainer（见上节双向 lerp）③ 未选字用 `primary`（对比不足） |
+| **测试** | AppBar 与子页同 label 时 **`find.text('Shelf').last`** tap 底栏 |
+| **文件** | `uy_tab_shell_view_pj.dart` `_UyFloatingTabBarPj` / `_UyTabItemPj` |
+| **索引** | `03_inbox/Inkloo-20260702-UI精修.md` |
+
+---
+
+## Inkloo 自定义 filter / style tag（对比度 · 弃 FilterChip）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Shelf Filter / Script Style 用 M3 **`FilterChip` / `ChoiceChip`**：未选白底浅边、选中灰褐底深字，**对比不足** |
+| **修复** | 自订 **`_uyFilterTagPj` / `_UyStyleTagPj`**：<br>未选 **`surfaceContainerHighest` + `onSurface@0.32` 边框 1.5 + onSurface 字 w600**<br>选中 **`primary` 底 + `onPrimary` + check 12px + 可选 primary shadow** |
+| **动画** | **`AnimatedContainer` 180ms** 仅改 decoration，勿双向 lerp 整页 |
+| **适用** | 同一视觉锁内所有 multi-select 筛选、书体切换 chip |
+| **案例** | `uy_modals_pj.dart` Shelf Filter · `uy_script_tab_view_pj.dart` Script Style |
+| **索引** | `03_inbox/Inkloo-20260702-UI精修.md` |
+
+---
+
+## Inkloo dusty-rose Bottom Sheet 美化范式（Stroke Log · 对齐 Shelf Filter）
+
+> 前缀 `uyipj` · Bloc · dusty rose `#A8727A` · `UyInklooThemePj.uySheetTopRadiusPj = 28`
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Stroke Habit Log Sheet 仅裸 `Chip` + `IconButton.filled` + 单行 `TextField`，层次弱、与已精修的 Shelf Filter 脱节 |
+| **模式** | **同一包内已精修 sheet 为模板**（Shelf Filter `_UyShelfFilterSheetPj`），勿另起一套 Material 默认样式 |
+| **壳** | `showModalBottomSheet`：`isScrollControlled: true` · **`backgroundColor: surface`** · `useRootNavigator: true` · **`SafeArea(top: false)`** · padding = **`viewInsets.bottom + viewPadding.bottom`** · 内层 **`SingleChildScrollView`** |
+| **顶栏** | 居中 **40×4 drag handle**（`outline@55%`）→ **40×40 `primaryContainer` icon 槽** + **`titleLarge` + 副标题 `bodyMedium` muted** + 右上 **`TextButton` Cancel**（保留文案，测试依赖 `find.text('Cancel')`） |
+| **元信息卡** | `surfaceContainerHighest` + outline 边框；左 **script style pill**（`primaryContainer` 浅底 + primary 字）；右 **calendar icon + 日期** |
+| **计数区** | 分区标题 + hint；内卡 **`primaryContainer→surfaceContainerHighest` 渐变** + primary 浅描边；**48×48 圆形 ± 钮**（primary 底 + shadow；0 时 minus **disabled 灰**）；数字 **`AnimatedSwitcher` + `ScaleTransition`** + 「strokes」caption |
+| **备注** | 分区标题「Note」；`TextField` **`filled: true`** + `surfaceContainerHighest` + **`noteSticky` prefixIcon** + 圆角 12 + focused primary 2px 边框；`minLines:1` `maxLines:3` |
+| **Save** | 全宽 **`FilledButton.icon`** · 高 **`uyButtonMinHeightPj` (48)** · **`uyPillRadiusPj` 圆角** · `floppyDisk` icon |
+| **键盘** | 整 sheet 包 **`uyKeyboardDismissShellPj`**；Cancel / Save 前 **`uyDismissKeyboardPj`**（与 #06 bottom sheet TextField 同族，widget test 已验） |
+| **勿** | ① 裸 `Chip` / 默认 `IconButton.filled` 无阴影 ② sheet 无 `backgroundColor` 导致半透明洗底 ③ 改 Cancel 为仅 xmark 却不改 test ④ Save/Cancel 直接 pop 不收键盘 |
+| **测试** | `stroke_habit_log_sheet_test.dart` · `dialog_textfield_test.dart`（Cancel + 输入后关闭无红屏） |
+| **案例** | Inkloo `uy_modals_pj.dart` `_UyHabitLogSheetPj` / `uyShowHabitLogSheetPj`（2026-07-02 对话批次） |
+| **索引** | `03_inbox/Inkloo-20260702-A面索引.md` |
+
+**复用原则**：Inkloo 其余 bottom sheet 精修时优先 **handle + icon 标题行 + 卡片分区 + pill 主 CTA**，与 Shelf Filter / Stroke Log 对齐。**已落地**：Photo Attach · Voice Recorder（2026-07-02 对话续跑，见 `03_inbox/Inkloo-20260702-填表页Modal与录音回放.md`）。
+
+---
+
+## Script Tab 胶囊 Row overflow → 列表卡 + cacheExtent（375pt）
+
+| 项 | 说明 |
+|----|------|
+| **现象 A** | Phase 7：`RenderFlex overflowed by ~30px` — 三枚 `ActionChip` 横排 |
+| **修复 A（初版）** | 改 **`Wrap`** + Key |
+| **现象 B（UI 精修后）** | Tab Shell 内 widget test **`Export Summary` Found 0**；Quick Action tap 偏到 modal |
+| **根因 B** | **`CustomScrollView` viewport 懒构建**：屏外 sliver（Export 卡）未 mount；页面总高 > 一屏 |
+| **修复 B** | ① Quick Actions 改 **单列表卡**（三行 `_UyQuickActionRowPj` + Divider）② **`CustomScrollView(cacheExtent: 1200)`** ③ 书体 tag 对齐 Filter 自订样式 |
+| **案例** | Inkloo `uy_script_tab_view_pj.dart`（2026-07-02 对话批次） |
+| **索引** | `03_inbox/Inkloo-20260702-UI精修.md` · widget test §Tab 页 cacheExtent |
+
+---
+
+## Coin Store SKU 横滑（窄屏 · 旧方案）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Coin Store 内购 SKU 卡片 Row 在 375pt 溢出 |
+| **修复** | SKU 区外包 **`SingleChildScrollView(scrollDirection: Axis.horizontal)`** |
+| **案例** | Inkloo 初版 `uy_coin_store_view_pj.dart`（2026-07-02 Phase 7）；**后续已改** §Inkloo Coin Store 双区差异化 |
+
+## Inkloo Coin Store 双区差异化（dusty rose · 87-0702）
+
+| 项 | 说明 |
+|----|------|
+| **合规** | Regular / Limited-Time Promo **两区独立**；**禁止两区同为普通竖向单列表** |
+| **Regular** | **账本面板**：单圆角容器 + 行间 `Divider`；行内左色条 + 圆形 coin 图标 + 数量 + 右侧 **`FilledButton`（`primary` 底 + `onPrimary` 字 + w700）** |
+| **Promo** | **横向展示大卡**（~268×248）：渐变底 + corner blob + `Limited · save N%` + 划线原价 + 白底 `Get deal` CTA；与 Regular **形态完全不同** |
+| **对比度** | **勿** Regular 价钮用 `FilledButton.tonal`（灰褐底 + 深字，对比不足）；改实心 primary |
+| **背景** | 页内 paper grain + corner blob；余额区全幅渐变 + coins 图标 |
+| **进页 bug** | init/query 误 pop 路由 → 见 `Flutter-iap-storekit-pitfalls.md` §进页 init 误 pop |
+| **文件** | `lib/uyipj_inkloo/uyipj_flux_path/uy_coin_store_view_pj.dart` |
+| **测试** | Regular 首屏断言 `90 coins`；Promo 须 **`scrollUntilVisible('Limited-Time Promo')`**（账本过长 + sliver 懒构建） |
+| **案例** | Inkloo 2026-07-02 对话批次（进页闪退修复 → 布局重构 → 按钮对比度） |
+
+## PageView Tab 子页顶部安全区不一致
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 同一 Tab Shell 内，**Tab1 标题/首行内容顶到状态栏/刘海**，Tab2 正常留白 |
+| **根因** | PageView 各子页 **壳层不统一**：有的用 **`CustomScrollView` + 自绘 title band**（无 `SafeArea` / `AppBar`），有的用 **`Scaffold + AppBar`**（系统自动 `MediaQuery.padding.top`） |
+| **修复** | **对齐已有正确 Tab**：改 **`Scaffold(backgroundColor: Colors.transparent)` + `AppBar(backgroundColor: Colors.transparent, title: …)`**；删掉重复的自定义 title sliver/band，内容进 `body` |
+| **适用** | `PageView` / `IndexedStack` + 多 Tab 一级页；外层 Shell **未**包 `SafeArea(top: true)` |
+| **勿** | ① 只给首 sliver 手算 `MediaQuery.padding.top` 而另一 Tab 仍用 AppBar（后续难维护）<br>② 在外层 PageView 统一 `SafeArea` 却保留内层重复 title band<br>③ 误以为底栏 `SafeArea(top: false)` 会帮 body 顶距 |
+| **案例** | Inkloo Tab1 `uy_script_tab_view_pj.dart` 对齐 Tab2 `uy_shelf_tab_view_pj.dart`（2026-07-02 对话批次） |
+| **索引** | `03_inbox/Inkloo-20260702-A面索引.md` |
+
+---
+
+## Inkloo Browse Drills 弹窗美化（dusty rose · 87-0702）
+
+> 前缀 `uyipj` · 对齐 §Inkloo dusty-rose Bottom Sheet 范式（Shelf Filter / Stroke Log）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Drill Picker 仅居中标题 + 裸 `ListTile` + 灰底字母栏；列表稀疏、无交互层次 |
+| **模式** | **同包已精修 sheet 为模板**（`_UyShelfFilterSheetPj` / `_UyHabitLogSheetPj`） |
+| **顶栏** | handle · **listOl** 40×40 槽 · `Browse Drills` + 副标题「Pick from alphabet index · {style}」· **xmark 关闭** |
+| **字母条** | primary 圆徽章 + 动态 copy（`N drills on shelf X` / 空字母 **`Letter X · empty shelf`**） |
+| **列表** | **`_UyDrillPickerCardPj`**：`surfaceContainerHighest` 卡 + 书体 icon + meta chip（style/stage/grid）+ footer 一行 + premium **coins pill** + chevron |
+| **索引** | 圆角容器；**有 drill 字母** `primaryContainer` 浅底；选中 **primary pill + shadow** |
+| **空态** | 圆形容器 bookOpen + 居中说明；**header 与 center 勿重复同一句 empty copy**（见 widget test 条） |
+| **文件** | `uy_modals_pj.dart` · `uyShowDrillPickerPj` · `_UyDrillPickerBodyPj` |
+| **案例** | Inkloo（2026-07-02 对话批次） |
+| **索引** | `03_inbox/Inkloo-20260702-DrillPicker与填表页精修.md` |
+
+---
+
+## Inkloo Template Fill 字格 GridView 空荡（hint + 固定行高）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 填表页字格无 placeholder；2×2 时单格 ~170px 高；Reflection / Stroke 与字格之间大片留白 |
+| **根因** | `SliverGridDelegateWithFixedCrossAxisCount` **默认 `childAspectRatio: 1`** → 格宽≈格高；各区块 **`padding: 16`** 叠加 |
+| **修复** | ① 字格 **`mainAxisExtent: 52`**（与 `childAspectRatio` 互斥，二选一）<br>② 每格 **`hintText: 'Char ${i+1}'`** + 分区标题 **Character Grid** + 说明行<br>③ Reflection hint + Stroke hint；两字段 **同组 8px**；Reflection **`minLines: 2`**<br>④ 抽 **`_uyFieldDecorationPj`**（filled · 圆角 12 · outline/focus 统一） |
+| **勿** | 只加 hint 不改 `mainAxisExtent`（仍显空）；Reflection 仍 `minLines: 3` 撑高 |
+| **文件** | `uy_template_fill_view_pj.dart` |
+| **案例** | Inkloo Archive Review / Horizontal Sweep 等 drill 填表（2026-07-02 对话批次） |
+| **索引** | `03_inbox/Inkloo-20260702-DrillPicker与填表页精修.md` |
+
+## Inkloo corner blob 右上角顺时针 90°（dusty rose · 87-0702）
+
+> 视觉锁：`uy_corner_blob_ro_pj.png` 用于 **top-trailing + bottom-leading** 装饰；同一张 raster，两角朝向须不同才自然。
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Splash / Tab Shell / Coin Store 等页 **右上角 blob 与左下角同向**，贴角后形态别扭、不像 organic accent |
+| **根因** | 多处 `Image.asset(uyCornerBlobPj)` 直接复用，未区分 corner 朝向 |
+| **修复** | 抽 **`UyCornerBlobDecorPj`**（`uy_ui_helpers_pj.dart`）：`uyTopRightPj: true` 时包 **`RotatedBox(quarterTurns: 1)`**（Flutter 正 quarter = **顺时针 90°**）；左下角默认不转 |
+| **落点** | `UyShellBackgroundPj`（三 Tab 共用）· `uy_coin_store_view_pj.dart`（页背景 + Promo 大卡右上）；Splash 已移除角 blob |
+| **dark** | shell / 页级角 blob **隐藏**，见 §Inkloo dark 隐藏 shell corner blob |
+| **勿** | 各页手写 `Transform.rotate` 散落；**勿**改 PNG 源文件（保持 lib-first 单 asset） |
+| **测试** | `shell_background_test.dart` · `splash_screen_test.dart` · `coin_store_test.dart` 无需改断言（仅视觉层） |
+| **案例** | Inkloo（2026-07-02 对话批次 · corner blob 朝向精修） |
+| **索引** | `03_inbox/Inkloo-20260702-UI精修.md` §corner blob |
+
+**复用原则**：工具包 dusty-rose / corner accent 类视觉锁，若 **同 blob 贴两对角**，右上角统一 **`quarterTurns: 1`**，左下角保持原图；Promo 卡内 `Positioned(top/right 负值)` 的 blob 亦算右上角变体。
+
+## Inkloo Sheet Detail 卡片分区（dusty rose · 87-0702）
+
+> 二级页 · `UyShellBackgroundPj` · 对齐 Tab 子页 Ink 卡范式
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 详情页 photo + label/value + `Divider` 平铺：层级弱、UUID 占屏、Character Slots 像裸数据 |
+| **模式** | **`SingleChildScrollView` + `Column`** + 分区 **`_UyInkCardPj`**（`elevation:0` · `surfaceContainerHighest` · `outline@0.35` · r=12） |
+| **封面** | 4:3 `ClipRRect`；无图 → 居中 icon 空态卡 |
+| **字元槽** | ~~`Wrap` 编号 chip~~ → **`GridView(crossAxisCount: uyGridDensityPj)`** 只读 cell（2026-07-02 续跑）；空 `(empty)` 描边；有字 `primaryContainer@0.55` |
+| **Reflection** | `uyTintedPj: true`（`primaryContainer` + primary 边） |
+| **Sheet ID** | 展示 **8…4 截短** + `Clipboard` copy；保留 label **`Sheet ID`** 供 test |
+| **CTA** | 底部 **`Export Summary`** `FilledButton.icon`（与 AppBar share 同 gate） |
+| **动效** | 各区块 **`UyDriftFadePj`** 80ms 递增 delay |
+| **案例** | Inkloo `uy_sheet_detail_view_pj.dart`（2026-07-02 对话续跑） |
+| **索引** | `03_inbox/Inkloo-20260702-UI精修.md` §Sheet Detail · **`03_inbox/Inkloo-20260702-详情页字格网格与移除Share.md`**
+
+## Inkloo Sheet Detail 字格网格对齐（编辑页 ↔ 详情页 · 87-0702）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 填表页 `Character Grid` 已是 N×N `GridView`；详情页 Character Slots 仍 `Wrap`/长列表 → 与 **Grid Layout** stat 语义冲突 |
+| **修复** | 详情 **`_UySlotGridPj`**：`crossAxisCount: uyGridDensityPj.clamp(1,5)` · `mainAxisExtent: 52` · spacing 8（与 `uy_template_fill_view_pj.dart` 一致） |
+| **cell** | Stack：左上序号 + 居中字；`shrinkWrap` + `NeverScrollableScrollPhysics` 嵌在 `SingleChildScrollView` |
+| **slot 数** | 不必等于 `density²`；按列表长度铺格，末行可空 |
+| **案例** | Inkloo `uy_sheet_detail_view_pj.dart`（2026-07-02 对话续跑） |
+| **索引** | `03_inbox/Inkloo-20260702-详情页字格网格与移除Share.md` §1 |
+
+## Inkloo Shelf 列表 Hero + Stack（dusty rose · 87-0702）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 默认 M3 `Card` 无描边；仅 hero + 72px 行；单条时下方大片空白；filter 无结果误用 empty 文案 |
+| **模式** | 顶栏 **「N sheets saved」** + 可选 **Filtered** pill · **Latest** hero（16:10 · 图底黑渐变 · Latest/Premium 角标 · metadata pill · 圆形容器 chevron）· **`Earlier sheets`** 标题 + `_UyInkCardShellPj` 行卡 |
+| **缩图空态** | `primaryContainer → surfaceContainerHighest` 渐变 + icon（勿纯灰 `tableCells`） |
+| **筛选空态** | `uyFilterStyles/Stages` 非空且列表空 → **独立 copy**（勿「shelf is empty」） |
+| **底距** | `ListView` **`padding bottom: 96`** 避浮动底栏挡末项 |
+| **案例** | Inkloo `uy_shelf_tab_view_pj.dart`（2026-07-02 对话续跑） |
+| **索引** | `03_inbox/Inkloo-20260702-UI精修.md` §Shelf 列表 |
+
+## Inkloo Photo Attach Sheet（dusty rose · 87-0702）
+
+> 对齐 §Inkloo dusty-rose Bottom Sheet · Template Fill → Attach Practice Photo
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 裸 `Row` + 两个 `InkWell` 图标；无 handle/标题；预览态无卡片 |
+| **壳** | `isScrollControlled` · `surface` · r=28 · `SafeArea(top:false)` · `SingleChildScrollView` |
+| **来源** | 双卡 `_uySourceCardPj`：`surfaceContainerHighest` + outline · `UyTwoColorIconPj` · Camera/Gallery + hint |
+| **预览** | 4:3 `AspectRatio` + Confirm pill + Retake |
+| **文件** | `uy_modals_pj.dart` · `_UyPhotoAttachSheetPj` |
+| **测试** | `practice_photo_attach_flow_test.dart` |
+| **索引** | `03_inbox/Inkloo-20260702-填表页Modal与录音回放.md` |
+
+## Inkloo Voice Recorder Sheet（dusty rose · 87-0702）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 固定 `height: 180` + `surfaceContainerHighest` 灰条；计时 + 单钮，像点击无反应 |
+| **壳** | 同 Photo Attach sheet |
+| **计时区** | 渐变卡 · primary 大计时 · 录中红点 · `AnimatedSwitcher` |
+| **CTA** | pill Start；录中 **error 色 Stop & Save** |
+| **录音** | mono AAC · 直写目标路径 · 停录 **≥512B**（见 #08） |
+| **文件** | `uy_modals_pj.dart` · `_UyVoiceRecorderPj` |
+| **测试** | `voice_memo_recorder_panel_test.dart` |
+| **索引** | `03_inbox/Inkloo-20260702-填表页Modal与录音回放.md` |
+
+## Inkloo 填表页附加照片比例展示（87-0702）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | compose 页缩略图 **80×80 + `BoxFit.cover`** → 竖图只露中间横条 |
+| **修复** | 全宽 **`BoxFit.contain`** + **`surfaceVariant` 底**（对齐 §附件截图 pillarbox） |
+| **勿** | 固定高度裁切；仅 `contain` 无底色（易黑边） |
+| **文件** | `uy_template_fill_view_pj.dart` · `_UyAttachedPhotoPreviewPj` |
+| **索引** | `03_inbox/Inkloo-20260702-填表页Modal与录音回放.md` |
+
+## Inkloo Customize Layout 选中态 + 面板（87-0702）
+
+| 项 | 说明 |
+|----|------|
+| **现象 A** | `ActionChip` toggle 展开面板但 **chip 无选中态** → 用户以为点击无效 |
+| **现象 B** | 面板裸 `Row` + `IconButton` ± · 默认 `InputDecoration` |
+| **修复 A** | **`_UyActionToggleChipPj`**：primary 实底 + ✓ + shadow（同 filter tag） |
+| **修复 B** | Ink 卡 **`Layout Options`** 标题行 · Grid/Slot **渐变计数卡 + 圆形 ±** · 字段走 **`_uyFieldDecorationPj`** |
+| **动画** | `AnimatedCrossFade` 300ms 展开（保留） |
+| **测试文案** | 保留 `Grid density` / `Header label` / `Footer note` / `Slot count` / bounds |
+| **文件** | `uy_template_fill_view_pj.dart` |
+| **测试** | `template_customize_panel_test.dart` |
+| **索引** | `03_inbox/Inkloo-20260702-填表页Modal与录音回放.md` |
+
+## Fanioo 浮动底栏 + 侧 hex 小屏重叠（87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Runway 左 hex「+」/ Vaultline 右 hex「筛选」在小屏被 segment bar 挡住一部分 |
+| **根因** | `Stack` + `Center(280px bar)` + `Positioned(left/right:0)` 侧钮与居中 bar 横向重叠 |
+| **修复** | `LayoutBuilder` + **`Row` 分槽**（Tab0: hex+bar；Tab1: bar+hex；Profile: 仅 bar）；bar 宽 `(maxW - sideReserve).clamp(200,280)`；标签 `FittedBox(scaleDown)` |
+| **勿** | 侧 icon 与 segment 用 Stack z-index 叠放 |
+| **案例** | Fanioo `rtfam_tab_shell.dart`（2026-07-03） |
+| **索引** | `01_tech_common/cursor-ios-batch-Fanioo-tab-nav-small-screen-20260703.md` |
+
+## Fanioo Look Detail 详情图全宽自适应（87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 详情页媒体图在固定高度容器（200/160）+ `BoxFit.contain`，方图两侧留白 |
+| **根因** | `rtfamSoftPhotoPreview` 强制 `height` + contain |
+| **修复** | 不传 `rtfamHeight` → `Image.file(width: infinity, fit: BoxFit.fitWidth)`；ListView 内高度随比例；固定预览区（Lane Tone）仍传 height |
+| **详情壳** | Hero 卡 + gold bar 分节 + `_RtfamDetailCard` slab |
+| **案例** | Fanioo `rtfam_look_detail_layer.dart` · `rtfam_shared_widgets.dart` |
+| **索引** | `01_tech_common/cursor-ios-batch-Fanioo-look-detail-adaptive-photo-20260703.md` |
 
 ## 关联
 

@@ -34,10 +34,22 @@
 
 | 项 | 说明 |
 |----|------|
-| **现象** | 点 Buy 后用户仍可重复点击；或 cancel 后遮罩不消失 |
-| **根因** | 无全屏 phase 遮罩；`purchaseInProgress` 未驱动 UI |
-| **修复** | `Stack` + **`ModalBarrier`** + `CircularProgressIndicator`；`purchaseInProgress` false 或 catch 取消后移除 |
+| **现象** | 点 Buy 后用户仍可重复点击；或 cancel 后遮罩不消失；或 **整页卡死、spinner 不转** |
+| **根因** | 无全屏 phase 遮罩；`purchaseInProgress` 未驱动 UI；**或 `uyShowLoader` 内 `await showDialog` 阻塞 `buyConsumable`**（dialog 须 pop 才返回，而 pop 依赖 purchase 终态 → 死锁） |
+| **修复** | `Stack` + **`ModalBarrier`** + `CircularProgressIndicator`；`purchaseInProgress` false 或 catch 取消后移除；**若用 showDialog：`showDialog(...)` 勿 await**，仅 `await endOfFrame` 后调 `buyConsumable` |
 | **适用** | 所有内购页 |
+| **案例** | Inkloo `uy_coin_store_view_pj.dart`（2026-07-02） |
+
+## 进页 init / query 状态变更误 pop 内购页（Navigator.pop 关错层）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 点 Coin Store **闪进闪退**；第二次点无反应或导航异常 |
+| **根因** | `onStateChanged` 里为关购买 loader 写 `_tryPopLoader()`，条件用 **`!buying && !purchaseLoaderShown`**（或 service 侧 `_uyPurchaseLoaderShownPj == false`）。**进页 query 初始化**时 buying/loader 均为 false → `Navigator.canPop()` 为真 → **pop 掉 Coin Store 路由本身**（loader 未开时也执行 pop） |
+| **修复** | View 侧维护 **`_loaderVisiblePj`**（或等价）：仅在 **`showDialog` / showLoader 前设 true**；`_tryPopLoader` **先判 `_loaderVisible`**，pop 成功后置 false；**勿**用 service 的 `purchaseLoaderShown==false` 单独触发 pop |
+| **勿** | `if (canPop()) pop()` 无 guard — 会把 push 进来的内购页当 loader 关掉 |
+| **测试** | push 进 Store → `pump(500ms×2)` → 仍 **`find.text('Coin Store')`**；见 `test/pages/coin_store_test.dart` §stays open after IAP init |
+| **案例** | Inkloo `uy_coin_store_view_pj.dart`（2026-07-02 对话批次） |
 
 ## GetX：purchaseInProgress 必须用 Obx
 
@@ -114,7 +126,7 @@
 | Promo | 与 Regular **分区**；角标 + 划线原价；横向滚动 |
 | 合规 | 底部 consumable / Apple 处理 caption |
 | **禁止** | App 侧 `Timer` / `.timeout()` 结束支付 loading（见上文） |
-| **主题化** | 勿三包同型：按视觉锁改分区叙事/图标（例 Braoio 厨房 Pantry Jar + Market Ticket，见 `Flutter-ui-layout-pitfalls.md` §Braoio Coin Store） |
+| **主题化** | 勿三包同型：按视觉锁改分区叙事/图标（例 Braoio 厨房 Pantry Jar + Market Ticket；**Inkloo** Regular 账本 + Promo 横滑大卡，见 `Flutter-ui-layout-pitfalls.md` §Inkloo Coin Store） |
 
 ## 关联
 

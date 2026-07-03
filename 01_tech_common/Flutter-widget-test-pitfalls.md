@@ -114,7 +114,8 @@ Future<void> testExecutable(Future<void> Function() testMain) async {
 | **修复 B** | 保留 sliver：test 内 **`scrollUntilVisible(find.text('Limited Promo'), …)`** 或增大 `cacheExtent` |
 | **勿** | 删 `Limited Promo` 断言 — 合规必选分区标题 |
 | **对比** | Treloo 同类（内容变高）用 scrollUntilVisible；Braoio 87-0701 选 eager Column 更简单 |
-| **案例** | Braoio `bepy_coin_epy_store.dart` + `test/pages/coin_store_test.dart`（2026-07-01） |
+| **Inkloo 账本 + sliver** | Regular **12 行账本**撑高首屏；Promo 在 **`SliverToBoxAdapter` 屏外** → 短 pump 时 `Limited-Time Promo` **Found 0**；test 用 **`scrollUntilVisible`** 或首屏只断言 Regular |
+| **案例** | Braoio `bepy_coin_epy_store.dart` + `test/pages/coin_store_test.dart`（2026-07-01）；**Inkloo** `uy_coin_store_view_pj.dart` + `coin_store_test.dart` §promo showcase renders after scroll（2026-07-02） |
 
 ---
 
@@ -193,6 +194,92 @@ Gate 实现：`batch/phase7_report_gate.py` · 地图 §9。
 
 ---
 
+## Harness disableAnimations 已废弃（Inkloo）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `test/helpers/*_harness.dart` 编译失败：`disableAnimations()` 不存在 |
+| **根因** | 新版 Flutter `WidgetTester` **无** `disableAnimations()` API |
+| **修复** | 删调用；用 **`settleBounded` / 固定 `pump(Duration)`** 替代；Modal 用 **`inklooPumpModalPj`** |
+| **案例** | Inkloo `inkloo_test_harness.dart` Wave 0（2026-07-02） |
+
+---
+
+## Modal useRootNavigator + bounded pump（Inkloo）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Drill Picker / Habit Log / Shelf Filter 测试 `Found 0` 或 tap 命中错误 overlay |
+| **根因** | `showModalBottomSheet` 默认 nested navigator；测试 overlay 与 Tab Shell context 不一致 |
+| **修复 A（lib）** | Modal 入口 **`useRootNavigator: true`** |
+| **修复 B（test）** | **`inklooPumpModalPj(tester)`** + **`ensureVisible`** 再 tap；大 sheet 用 smoke size 断言 |
+| **案例** | Inkloo `uy_modals_pj.dart` + `alphabet_index_drill_picker_sheet_test.dart` 等（2026-07-02） |
+
+---
+
+## Modal 空态 duplicate text → findsOneWidget 失败（Inkloo Drill Picker）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `expect(find.text('No drills on this shelf letter yet'), findsOneWidget)` → **Found 2** |
+| **根因** | 美化后在 **header 状态条** 与 **center 空态** 复用同一句 copy |
+| **修复** | header 空字母用 **不同文案**（如 `Letter Z · empty shelf`）；**仅 center 保留**测试断言句 |
+| **案例** | Inkloo `_UyDrillPickerBodyPj` + `alphabet_index_drill_picker_sheet_test.dart`（2026-07-02） |
+| **索引** | `03_inbox/Inkloo-20260702-DrillPicker与填表页精修.md` |
+
+---
+
+## SnackBar root ScaffoldMessenger（Inkloo）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Template Fill 保存后 `find.text('Sheet saved')` → **Found 0** |
+| **根因** | 子 route `Scaffold` 上 show snackbar；测试 MaterialApp 只看 root messenger |
+| **修复** | `uyShowSnackPj` 改 **`ScaffoldMessenger.of(context, rootNavigator: true)`**；测试 **`pump` 加长**（async save） |
+| **案例** | Inkloo `uy_ui_helpers_pj.dart` + `template_fill_workspace_test.dart`（2026-07-02） |
+
+---
+
+## Tab 页 CustomScrollView cacheExtent → 断言屏外文案 Found 0（Inkloo）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Tab Shell 内 `flutter test`：`find.text('Export Summary')` → **Found 0**；直接 `inklooScaffoldBody(单页)` 可能仍通过 |
+| **根因** | PageView 子页 **`CustomScrollView` + 多个 `SliverToBoxAdapter`**：超出 viewport + 默认 **`cacheExtent`** 的 sliver **懒构建**，子树未 mount |
+| **修复 A（lib）** | **`CustomScrollView(cacheExtent: 1200)`**（或足够覆盖末 sliver） |
+| **修复 B（test）** | 断言前 **`scrollUntilVisible`** / **`ensureVisible`**；或只测 smoke phone size |
+| **与 Coin Store 区别** | Coin Store 是 **`SliverChildBuilderDelegate` 真懒加载**；Tab 页是 **`SliverToBoxAdapter` 在 cache 外仍可能不 layout** |
+| **案例** | Inkloo Script Tab Export 卡（2026-07-02 UI 精修） |
+| **索引** | `03_inbox/Inkloo-20260702-UI精修.md` |
+
+---
+
+## 二级页 SliverList 屏外字段 Found 0（Inkloo Sheet Detail）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `practice_sheet_detail_test.dart`：`find.text('Sheet ID')` → **Found 0**；页面上明明有该 label |
+| **根因** | 详情用 **`CustomScrollView` + `SliverList`**：末段 metadata 在 viewport/cache 外时 **子树未 mount**（比 Tab 页 `SliverToBoxAdapter` 更严） |
+| **修复 A（lib）** | 字段需被 test 断言时改 **`SingleChildScrollView` + `Column`**（eager 全量子树） |
+| **修复 B（test）** | 断言前 **`scrollUntilVisible(find.text('Sheet ID'))`** |
+| **连带** | 同页 **Standard** 若 badge + Details 双写 → `findsOneWidget` 失败；Tier **只保留一处** |
+| **案例** | Inkloo `uy_sheet_detail_view_pj.dart`（2026-07-02 对话续跑） |
+| **索引** | `03_inbox/Inkloo-20260702-UI精修.md` §测试联动 |
+
+---
+
+## AppBar 标题与底栏 label 重名 → tap 歧义（Inkloo）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `tester.tap(find.text('Atelier'))` → **ambiguous** 或 hit 错层 |
+| **根因** | UI 精修后 Atelier/Script 等 Tab 子页加 **`AppBar(title: 同名)`**，与 **底栏 label** 重复 |
+| **修复（test）** | 切 Tab：**`find.text('Atelier').last`**（底栏通常在 tree 较后） |
+| **修复（assert）** | 期望出现次数改 **`findsWidgets`** 而非 `findsOneWidget` |
+| **案例** | `main_tab_shell_test.dart` · `atelier_tab_test.dart`（2026-07-02 UI 精修） |
+
+---
+
 ## 关联
 
 - Phase 7 gate：`01_tech_common/cursor-ios-batch项目地图.md` §9
@@ -200,3 +287,4 @@ Gate 实现：`batch/phase7_report_gate.py` · 地图 §9。
 - Dart 模型 runtime 失败（const 列表）：`01_tech_common/Flutter-dart-model-pitfalls.md`
 - Braoio 全量修复索引：`03_inbox/Braoio-20260701-A面索引.md`
 - Runioy Phase 7 人工补跑：`03_inbox/Runioy-20260701-A面索引.md`
+- Inkloo Phase 7 全绿：`03_inbox/Inkloo-20260702-A面索引.md`
