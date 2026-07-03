@@ -85,6 +85,16 @@
 | **适用** | 共享空态 widget（如 `TeqpeEmptyZenqe`）、ScrollView 内居中表单/CTA |
 | **案例** | Petloo `teqpe_shared_widgetsqe.dart` `TeqpeEmptyZenqe`（2026-07-01） |
 
+## 空态 CTA 勿用 asymmetric padding 避让 FAB
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 空态 icon/文案居中，主按钮（Create Folder 等）**左偏**，右留白明显更大 |
+| **根因** | 为避开 shell 右下角 FAB，给 CTA 包 **`EdgeInsets.only(right: N)`**（如 `iksReserveTrailingKp: 72`）；仅缩右侧，cross 轴视觉中心偏移 |
+| **修复** | 去掉单侧 padding；空态 Column 用 **`crossAxisAlignment: CrossAxisAlignment.center`**；CTA 保持对称全宽。FAB 避让改 **scroll bottom padding** 或减少重复入口，勿牺牲水平居中 |
+| **适用** | 共享空态 widget + Tab Shell FAB 并存（Skinoo Glowplan 等） |
+| **案例** | Skinoo `IkbsyEmptyIksZenby` / `ikbsy_glowplan_iks_home_kp.dart`（2026-07-03） |
+
 ## Theme pack 换肤须 ColorScheme + 独立 export 边框图
 
 | 项 | 说明 |
