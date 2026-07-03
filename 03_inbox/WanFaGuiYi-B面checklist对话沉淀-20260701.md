@@ -117,6 +117,38 @@ PrivacyInfo：`rubyrise.today` · OneLink：`braoioxhk.onelink.me`
 3. **ATT 与切 root 顺序**：策略成功分支须 **ATT done 回调后** 再 `changeRootViewController` / 进 Web（A/B 两路径都要查）。
 4. **OC B 面**：`<B面代码>` 可能是 `.m` 非 Swift；#4/#12 rg 须含 `*.{swift,m,h}`。
 5. **Step 8 后勿全仓 rg 域名/敏感字** → git Step 4 基线 + 明文区。
+6. **Step 10 误改 #13**：自动修正可能把 AppDelegate `进入A面了id=` 改成 `userId:` → checklist #13 须恢复（Runioy `d0dea4d` → `fc29627`）。
+
+---
+
+## 8. Runioy B 面 check（2026-07-02）
+
+**合包仓：** `WanFaGuiYi/a_side_packages/Runioy/Runioy/` · `*_rename`  
+**`<B面代码>`：** `ios/Runner/Runioy/`（无 `Core/`，**OC `.m`**，前缀 `Fapon*`）
+
+| # | 初检 | 修复 |
+|---|------|------|
+| 1 | ❌ Bonjour + 中文 LocalNetwork | ✅ `2021e82` |
+| 4/6 | ⏳ | ✅ 人工核对 `sapphirerise.site` / `runioyvsw.onelink.me` |
+| 10 | ❌ 先 changeRoot 再 ATT；B 面同步进 Web | ✅ `8cee4fe`（`faponToggleCheckpointCell:done:` 回调内路由） |
+| 13 | ❌ Step 10 改掉 `进入A面了id=` | ✅ `fc29627` |
+
+其余 #2–#9/#11/#12 初检即 ✅。完整索引：`03_inbox/Runioy-20260702-B面合包索引.md`
+
+---
+
+## 9. Inkloo（87-0702 · 2026-07-02）
+
+**合包仓：** `WanFaGuiYi/a_side_packages/Inkloo/Inkloo/` · `*_rename`  
+**`<B面代码>`：** `ios/Runner/Inkloo/`（无 `Core/`，**OC `.m`**，前缀 `Uy*`）
+
+| # | 初检 | 修复 |
+|---|------|------|
+| 4/6 | ⏳ | ✅ 人工核对 `balmyglow.ink` / `inkloodjv.onelink.me` |
+| 10 | ❌ A 面先 changeRoot 再 ATT；B 面同步进 Web | ✅ `e0740d1`（`uyObtainWelcomeScreenPj:done:` 回调内路由） |
+| 13 | ❌ 仅有 `userId:` 无 `进入A面了id=` | ✅ `3f894a6` |
+
+#1 初检即 ✅（无 Bonjour 残留）。其余 #2–#3/#5/#7–#9/#11/#12 初检即 ✅。完整索引：`03_inbox/Inkloo-20260702-B面合包索引.md`
 
 ---
 
@@ -128,5 +160,7 @@ PrivacyInfo：`rubyrise.today` · OneLink：`braoioxhk.onelink.me`
 | Treloo B 面 | `03_inbox/Treloo-20260701-B面合包索引.md` |
 | Petloo B 面 | `03_inbox/Petloo-20260701-B面合包索引.md` |
 | Braoio B 面 | `03_inbox/Braoio-20260701-B面合包索引.md` |
+| **Runioy B 面** | **`03_inbox/Runioy-20260702-B面合包索引.md`** |
+| **Inkloo B 面** | **`03_inbox/Inkloo-20260702-B面合包索引.md`** |
 | Treloo A 面 | `03_inbox/Treloo-20260630-A面修复索引.md` |
 | 功能对齐索引 | `03_inbox/项目功能对齐索引.md` |
