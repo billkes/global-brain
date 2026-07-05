@@ -22,3 +22,7 @@ Podfile 三宏与 Info.plist 四键已对齐；Welcome 无权限弹窗 — 无�
 
 - `2_领域/App-Store-审核风控/a面研发checklist/02-Flutter权限运行时/SKILL.md`
 - `4_归档/会话沉淀-已完成/Wardio/cursor-ios-batch-Wardio-permission-runtime-20260703.md`
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Paiooi]]
+- 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

@@ -11,3 +11,7 @@
 | **对照** | `Flutter-widget-rasterize-export.md` §导出门禁；Seasonal Recap 同文件 **无** coin/free gate（audit-extra-5 独立） |
 
 **Agent 验收**：MVP 包 gate 可在 view 层，只要 gal 成功后扣费、第 4 次弹 Confirm 即可 PASS。
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Paiooi]]
+- 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

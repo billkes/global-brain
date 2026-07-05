@@ -9,3 +9,7 @@
 | **Band Detail** | Apply → `PiaiiSetiiDetailSamplePpmAction`（内存 sample，无 lastEditedAt） |
 | **Sheet 校验** | `_PiaiiQuickEditiiSheet`：`PiaiiAppFeatureFlags.piaiiPpmiiMin/Max` 0.0–5.0；无效 inline **Enter a value between 0 and 5**；有效 `piaiiPopiiDialog` 关 sheet |
 | **勿漏** | 批次 Programmer 常只接 Band Detail；Reading Detail 须单独接 double-tap + Redux 更新路径 |
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Paiooi]]
+- 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

@@ -13,7 +13,7 @@
 
 ## 活跃会话（_sessions/）
 
-- [[_sessions/Paiooi/]] — Paiooi 20 篇（20260704）
+- [[_sessions/索引-Paiooi]] — Paiooi 20 篇（20260704）
 - [[_sessions/_cross/cursor-ios-batch-hukess-session-20260704]]
 - [[_sessions/_cross/cursor-ios-batch-视觉蓝图-v2-20260705]]
 

@@ -14,3 +14,7 @@ Tab names **BandTree / NookLedger / CalmDesk** plus deck combo (category tree + 
 ## Assets
 
 Only five raster slots (grain, geo pattern, splash scrim, two export frames); empty states icon-only per bold typographic deck—skip empty_state PNG slots to avoid Phase10 orphan placeholders.
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Paiooi]]
+- 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

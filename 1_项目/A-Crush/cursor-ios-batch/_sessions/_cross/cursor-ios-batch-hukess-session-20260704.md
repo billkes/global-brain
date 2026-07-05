@@ -119,3 +119,6 @@ python3 -m batch task ready
 - `task add` 四维组合（状态管理/架构/命名规则/编程风格）须批次内互不重复；自动分配可能撞车，需手动调 `task.csv` 后 `task fill-deck`。
 - `test_task_add` 会向真实 `deck-combo-ledger.json` 写入 `batchId=add-test` 条目；提交前须清理或改测试隔离 ledger。
 - Agent 命名校验偶发失败（副标题/商品Code 规则），可重试或 `--deterministic`。
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

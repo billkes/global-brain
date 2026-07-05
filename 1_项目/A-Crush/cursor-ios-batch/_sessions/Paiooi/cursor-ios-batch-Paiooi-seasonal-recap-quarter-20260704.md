@@ -11,3 +11,7 @@
 | **路由** | push 经 `PiaiiNaviiCoordinator.piaiiPageiiRoute` 已包 `PiaiiGlobaliiBackground` |
 
 **Agent 验收**：有当季数据时预览卡显示 Avg PPM + Checks logged；无当季数据时 bold 空态；Share 不弹 coin 对话框。
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Paiooi]]
+- 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

@@ -24,3 +24,7 @@
 
 - Redux `copyWith` 多键 nullable 筛选：Apply 须 **replace** 而非 merge。
 - 手风琴混合 readings + checks：两路数据须共用同一 AND/OR 规则。
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Paiooi]]
+- 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

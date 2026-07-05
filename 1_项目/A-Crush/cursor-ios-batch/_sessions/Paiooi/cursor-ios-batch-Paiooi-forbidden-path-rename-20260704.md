@@ -18,3 +18,7 @@ Programmer 阶段常见漏网：`piaii_shared_widgets.dart`（`_widgets`）、`p
 ## 预防
 
 Phase Programmer 收尾加一步：`find lib -name '*_widgets*' -o -name '*_service*'` 与 `主题代码布局.txt` 的 `FORBIDDEN_NAME_FRAGMENTS` 对齐。
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Paiooi]]
+- 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

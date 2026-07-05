@@ -7,3 +7,7 @@
 | **修复** | `NotificationListener<ScrollNotification>` 读 `metrics.pixels`；`backgroundColor: offset>80 ? surface : transparent`；`surfaceTintColor: transparent`；`forceMaterialTransparency: offset<=80`；hero 态 back/title 用 `onPrimary` |
 | **文件** | Paiooi `piaii_band_detail_layer.dart`（audit-extra-8） |
 | **勿** | 只靠 `scrolledUnderElevation` 无 threshold；忘记 `forceMaterialTransparency`（M3 仍半透明） |
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Paiooi]]
+- 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

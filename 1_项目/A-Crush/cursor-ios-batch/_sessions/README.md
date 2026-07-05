@@ -45,3 +45,9 @@ cursor-ios-batch-<项目名>-<主题>-<YYYYMMDD>.md
 - [[MOC-全局大脑]] — 顶层入口
 - [[提纯节奏]] — 跨项目共性提纯规则
 - [[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]] — 提纯目标
+
+## 图谱导航
+
+- 活跃包索引：[[_sessions/索引-Paiooi]] — Paiooi 会话清单
+- 新会话文末须加 `## 导航`，链回对应包索引或 [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+

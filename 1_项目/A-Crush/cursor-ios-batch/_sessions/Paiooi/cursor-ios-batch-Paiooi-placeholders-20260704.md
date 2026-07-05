@@ -26,3 +26,7 @@
 ## 结论
 
 audit-11 path 对齐通过后，须单独跑 audit-12：phase9 / assets 脚本不验 uniform MD5；splash 可合法跳过 PNG（gradient-only + manifest skipped）。
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Paiooi]]
+- 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

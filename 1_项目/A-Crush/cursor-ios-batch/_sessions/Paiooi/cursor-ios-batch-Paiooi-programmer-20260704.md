@@ -17,3 +17,7 @@
 
 - `flutter pub get` + `flutter analyze` → **No issues found**（2026-07-04）。
 - iOS：`Info.plist` 四权限英文文案 + Podfile `PERMISSION_CAMERA/PHOTOS/MICROPHONE=1` + `webview_flutter_wkwebview: 3.17.0` override。
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Paiooi]]
+- 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
