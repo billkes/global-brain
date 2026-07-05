@@ -15,4 +15,4 @@
 
 ## 关联
 
-- [[1_项目/A-Crush/cursor-ios-batch/MOC]] — 当前活跃批次
+- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]] — 当前活跃批次

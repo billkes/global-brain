@@ -45,4 +45,4 @@
 
 ## 关联
 
-- [[1_项目/A-Crush/cursor-ios-batch/MOC]] — 项目地图、断点续跑、内购档位
+- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]] — 项目地图、断点续跑、内购档位

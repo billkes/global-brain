@@ -20,8 +20,8 @@
 
 ## 关联项目
 
-- [[1_项目/A-Crush/cursor-ios-batch/MOC]]
+- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
 
 ## 关联审核
 
-- [[App-Store-审核风控/MOC]]
+- [[App-Store-审核风控/MOC-App-Store-审核风控]]

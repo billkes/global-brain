@@ -13,5 +13,5 @@
 
 ## 关联
 
-- [[2_领域/iOS-Flutter-开发/MOC]] — 提纯目标
+- [[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]] — 提纯目标
 - [[提纯节奏]] — 提纯规则
