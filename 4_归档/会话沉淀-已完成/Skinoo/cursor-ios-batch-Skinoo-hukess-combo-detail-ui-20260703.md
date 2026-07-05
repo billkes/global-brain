@@ -67,3 +67,7 @@
 |------|------|
 | `cursor-ios-batch-Skinoo-hukess-folder-detail-ui-20260703.md` | blob header / section header 先例 |
 | `Flutter-ui-layout-pitfalls.md` | §Skinoo Journal Combo Detail |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

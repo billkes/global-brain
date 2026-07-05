@@ -8,3 +8,7 @@
 | **勿** | 只给 Heatshelf 手算 `MediaQuery.padding.top` 而 Shell 仍满屏 |
 | **文件** | `kaibu_tab_kab_shell.dart` · `kaibu_heatshelf_kab_hub.dart` · `kaibu_crumbvault_kab_hub.dart` |
 | **验收** | `flutter test test/flows/main_tool_flow_test.dart` pass |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

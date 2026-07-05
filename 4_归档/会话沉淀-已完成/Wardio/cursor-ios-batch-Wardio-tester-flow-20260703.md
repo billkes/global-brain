@@ -8,3 +8,7 @@
 | FAB | Quick Actions 也有 `New Look` → 用 **`find.byType(FloatingActionButton)`** 点 FAB。 |
 | 公式 | Summer 筛选 + Summer/Brunch/Pastel → Harmony **92**（非功能文档 82）；Avg 展示 `92.0`。 |
 | 导出 | mock `gal` `putImage`；free tier `3→2`；SnackBar `Capsule card saved to Photos`。 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

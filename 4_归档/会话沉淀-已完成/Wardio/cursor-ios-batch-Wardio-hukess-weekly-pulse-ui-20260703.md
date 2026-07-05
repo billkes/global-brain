@@ -34,3 +34,7 @@
 ## 入口
 
 Drawer → Metrics → **Week Pulse**；或 PulseGrid → Week Pulse tile；BlendDesk 快捷工具栏 weekPulse。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

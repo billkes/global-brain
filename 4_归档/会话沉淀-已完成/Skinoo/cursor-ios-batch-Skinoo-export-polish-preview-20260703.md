@@ -82,3 +82,7 @@ cd Skinoo && flutter test test/flows/main_tool_flow_test.dart
 ---
 
 **会话状态**：✅ 已结案 · 2026-07-03 hukess-end
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

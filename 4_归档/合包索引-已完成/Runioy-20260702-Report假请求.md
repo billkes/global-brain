@@ -56,3 +56,6 @@ Runioy 采用 **范式 C**（见 `Flutter-ui-layout-pitfalls.md`）：
 
 - Petloo：`4_归档/合包索引-已完成/Petloo-20260701-A面索引.md` §Report concern 假请求（范式 A）
 - Braoio：`4_归档/合包索引-已完成/Braoio-20260701-A面索引.md` §Report concern 假请求 + UI 精修（范式 B）
+
+## 导航
+- 归档：[[4_归档/MOC-归档]]

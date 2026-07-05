@@ -70,3 +70,7 @@
 - `2_领域/iOS-Flutter-开发/Flutter-widget-test-pitfalls.md` — §Skinoo donut KPI RichText
 - `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-filter-glowplan-ui-20260703.md` — 同页 Quick actions / 空态
 - `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-welcome-glowplan-quickactions-20260703.md` — 同页首轮精修
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

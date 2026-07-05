@@ -33,3 +33,7 @@ python3 import_demo.py import --udid <UDID>
 | `import --udid 78E6A252-…` | 5 copy + 5 prefs keys |
 
 冷启动预期：跳过 Welcome · Heatshelf 3 条 · Crumbvault Active 3 + Archived 1 · Batchroom 25 coins / free exports 2。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

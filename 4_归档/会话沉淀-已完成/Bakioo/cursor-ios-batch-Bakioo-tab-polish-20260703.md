@@ -10,3 +10,7 @@
 | **Batchroom** | 补 AppBar + 渐变钱包（quota 半透明白 pill + onPrimary 字）+ 分组菜单单卡 |
 | **底栏** | 未选 tab 字色 `onSurface@72%` |
 | **文件** | `kaibu_shared_kab_widgets.dart` · 三 hub · `kaibu_theme_kab_hub.dart` chipTheme |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

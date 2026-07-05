@@ -5,3 +5,7 @@ Bakioo Phase 1 maps **primaryUserGoal (daily one-liner)** to Daily Bake Line on 
 Differentiation vs registry: tabs Heatshelf/Crumbvault/Batchroom unused; contrasts TasteBoard/Plates/Whisk Bench; no seed `默认内容列表.json` — user-imported recipe cards only.
 
 PM note: Phase 7 Main Tool Flow stays on Heatshelf compose→checklist→daily line→session→weekend export; batch tag is Crumbvault secondary path. Dual free-tier keys avoid conflating export and batch-tag monetization hooks.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

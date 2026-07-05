@@ -7,3 +7,7 @@
 | **安装** | Agent 输出 → cover crop 至 `image_prompts.json` `recommendedSize` → 写回 manifest 路径 |
 | **验收** | 10 张均 ≥5120B；`main_tool_flow_test` pass |
 | **注意** | `install_generated.py` 默认 1024² 勿用；竖版须按 manifest 尺寸 cover fit |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

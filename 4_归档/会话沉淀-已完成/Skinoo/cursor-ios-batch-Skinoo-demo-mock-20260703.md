@@ -57,3 +57,7 @@ python3 import_demo.py import --udid <UDID>
 | 触发 | `/hukess-start` clear import → `/hukess-end` |
 | 模拟器 | iPhone 16 Plus 1 · `78E6A252-8692-423B-BFCC-FA9237C779CE` |
 | 索引 | `1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-hukess-session-20260703.md` §Skinoo demo_mock |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

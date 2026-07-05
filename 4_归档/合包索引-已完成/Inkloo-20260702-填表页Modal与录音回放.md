@@ -112,3 +112,6 @@ cd Inkloo && flutter test \
 | 录音回放 checklist | `2_领域/App-Store-审核风控/a面研发checklist/08-Flutter录音回放/SKILL.md` |
 | 填表字格（前序） | `4_归档/合包索引-已完成/Inkloo-20260702-DrillPicker与填表页精修.md` |
 | A 面索引 | `4_归档/合包索引-已完成/Inkloo-20260702-A面索引.md` |
+
+## 导航
+- 归档：[[4_归档/MOC-归档]]

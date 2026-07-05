@@ -29,3 +29,7 @@
 ## Splash
 
 Variant **B** — 55/45 split; read `Theme.of(context)` — no hardcoded dark splash in light system mode.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Nailoo]]
+- 归档：[[4_归档/MOC-归档]]

@@ -11,3 +11,7 @@
 | **RepaintBoundary VM** | `toImage` 在 widget test 易失败；harness 设 `iksBypassRasterSaveMe` 走 `Gal.putImageBytes` stub（Wardio `Get.testMode` 同类） |
 | **Polish VM** | 同 flag 可跳过 confirm dialog，真机仍走 `iksShowConfirmDialogMe` |
 | **案例** | Skinoo `main_tool_flow_test.dart` 1/1 green |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

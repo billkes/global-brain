@@ -39,3 +39,7 @@
 - Tab/Welcome/空态无 raster 时，删 slot + 清 `assetSlots`，勿保留 manifest 12 条。
 - `install_generated.py` 统一 resize 1024×1024；竖屏 scrim 用 `BoxFit.cover` 可接受。
 - 索引：`4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-assets-agent-gen-20260703.md`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

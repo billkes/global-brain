@@ -23,3 +23,7 @@
 ## pub get
 
 - 部分環境 `flutter pub get` 因 pub advisories null-check 崩潰；可 `--offline` 複用同 SDK 批次 lock 再補 `mobx`/`flutter_mobx`。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Ordiio]]
+- 归档：[[4_归档/MOC-归档]]

@@ -19,3 +19,7 @@
 4. **分区标题 Row 无 Expanded** → Slab 标题长文案右侧溢出。
 
 **项目路径**：`cursor-ios-batch/output/Skinoo-Flutter/Skinoo`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

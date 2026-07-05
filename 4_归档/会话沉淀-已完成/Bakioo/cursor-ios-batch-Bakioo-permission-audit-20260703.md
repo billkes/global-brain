@@ -12,3 +12,7 @@
 **验收**：`audit_permission_runtime.py` exit 0 · `main_tool_flow_test` pass
 
 **上架前**：改 Podfile 后 `cd ios && pod install` 再真机验四条弹窗。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

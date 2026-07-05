@@ -9,3 +9,7 @@
 | **文件** | `kaibu_coin_kab_store.dart` · `test/helpers/kaibu_test_harness.dart` · `test/flows/coin_store_test.dart` |
 
 **勿**：仅 `FittedBox` 价签而不增格高——Column 总高仍超约束。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

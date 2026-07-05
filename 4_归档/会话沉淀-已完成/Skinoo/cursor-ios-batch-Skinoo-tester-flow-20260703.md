@@ -10,3 +10,7 @@
 | Routine Builder | AM/PM 各有一个 **Cleanse** `SwitchListTile`；按文案 tap 会 ambiguous → 循环 **`find.byType(SwitchListTile)`** 全开。 |
 | Export | Glowplan **`CustomScrollView`** 末行 Export 需 **`scrollUntilVisible`**；`RepaintBoundary.toImage` + mock `gal` 断言 SnackBar 与 **`Free uses remaining: 3→2→1`**。 |
 | Polish | 二次 Confirm（Polish dialog + gate）；先 Polish 再 Save，各耗 1 free tier。 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

@@ -66,3 +66,7 @@ cd Fanioo && dart analyze lib/rtfam_fanioo/rtfam_open_port/rtfam_mod_open_port/r
 ```
 
 Profile → Report concern → 填寫 → Send → 成功頁 → OK。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

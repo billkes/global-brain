@@ -7,3 +7,7 @@
 | Iter1 根因 C | **Quick Share Card** 导出后仍在 Preview 页 → **`pageBack`** 回 Entry Detail 再 tap **Export Prep Card**。 |
 | Harness | `naujiRebindPlatformMocks()` 每次 pump/tap 前重申 `GoogleFonts.config.allowRuntimeFetching = false` + `naujiBypassRasterExport`。 |
 | 启动 | BootGate / store 在 `FLUTTER_TEST` 下 splash=0、docs=systemTemp；`pumpWidget` 后 `naujiPumpMs(600)` + `naujiSettleBounded` 即可见 Shade 空态。 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Nailoo]]
+- 归档：[[4_归档/MOC-归档]]

@@ -219,3 +219,7 @@ python3 import_demo.py import --udid 78E6A252-8692-423B-BFCC-FA9237C779CE
 | **修复** | `kaibu_crumbvault_kab_hub.dart`：`late kabTile` 分支后统一 `Padding(bottom: 10)` |
 | **沉淀** | `Flutter-ui-layout-pitfalls.md` §PageView 多 Tab 列表行距不一致 · `tab-polish-20260703.md` 补 Crumbvault 行 |
 | **未做** | hukess-start 内购页 audit（本轮仅列表间距） |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-_cross]]
+- 归档：[[4_归档/MOC-归档]]

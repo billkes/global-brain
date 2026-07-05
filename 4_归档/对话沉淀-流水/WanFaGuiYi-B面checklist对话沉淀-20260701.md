@@ -164,3 +164,6 @@ PrivacyInfo：`rubyrise.today` · OneLink：`braoioxhk.onelink.me`
 | **Inkloo B 面** | **`4_归档/合包索引-已完成/Inkloo-20260702-B面合包索引.md`** |
 | Treloo A 面 | `4_归档/合包索引-已完成/Treloo-20260630-A面修复索引.md` |
 | 功能对齐索引 | `3_资源/项目功能对齐索引.md` |
+
+## 导航
+- 归档：[[4_归档/MOC-归档]]

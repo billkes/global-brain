@@ -10,3 +10,7 @@
 
 ## marker
 - 已在 `purchaseStream.listen` 前注入 `print('>>>>> A面内购监听');`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

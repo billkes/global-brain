@@ -64,3 +64,7 @@ python3 -c "import json,plistlib; d=plistlib.load(open('$C/Library/Preferences/$
 
 - 参考：`2_领域/App-Store-审核风控/a面研发checklist/05-Flutter演示mock/SKILL.md`
 - 路径：`cursor-ios-batch/output/Fanioo-Flutter/Fanioo/demo_mock/`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

@@ -23,3 +23,7 @@
 ## 案例
 
 Swaioo `swuva_rhythm_uv_pack_tab.dart` · `swuva_weekflow_uv_tab.dart` · `swuva_shared_uv_widgets.dart` · `swuva_app_uv_router.dart`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Swaioo]]
+- 归档：[[4_归档/MOC-归档]]

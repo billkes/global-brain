@@ -63,3 +63,7 @@
 - 深 `primaryContainer` 卡片文字：用 `onPrimaryContainer`，勿用默认 `onSurface`。
 - 金色 secondary 选中态文字：用 `rtfamOnAccent(fill)`，勿用 `onPrimary`（cream on gold 对比不足）。
 - 欢迎页等暗 scrim 全屏：前景 pin 浅色 ink + 固定 gradient overlay，勿跟浅色主题 `onSurface`。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

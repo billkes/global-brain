@@ -42,3 +42,7 @@
 
 - 欢迎页勿只用顶部小卡片；用 **viewport minHeight + spaceBetween** 或 hero/CTA 分区填满屏。
 - oat+taupe 包可复用 Splash hero 圆标，避免 per-page 新 raster（视觉锁 forbid corner stickers）。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

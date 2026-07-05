@@ -60,3 +60,7 @@
 
 - `2_领域/App-Store-审核风控/a面研发checklist/08-Flutter录音回放/SKILL.md`
 - `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-voice-timer-20260703.md`（同 sheet 计时器）
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

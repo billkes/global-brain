@@ -5,3 +5,7 @@ Fanioo Phase 1 maps **primaryUserGoal (countdown timers)** to comeback/event tim
 Differentiation vs registry: tab names Runway/Vaultline unused elsewhere; mainFeature explicitly fuses countdown + lane vault + cooldown skip—not generic countdown apps (Spans/Plotyy) nor Wovla-style inspiration folders alone.
 
 PM note: keep Phase 7 Main Tool Flow on Runway compose→filter→countdown→export path; do not add Feed or publish surfaces.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

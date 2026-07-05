@@ -7,3 +7,7 @@ Deck mapping: **inputModality clipboard one-shot** on Style Brief **Paste Produc
 Tab names **Shade / Bloom / Profile** align with subtitle "Shade & Bloom"; Bloom unused in registry. Phase 7 Main Tool Flow locked to Shade style chip → paste → save → Bloom → Quick Share Card export. No Feed, no publish, no cloud AI. Icons: Material names in 功能文档 only.
 
 Differentiation vs Inkloo (same deck draw, different domain): nail style folio vs calligraphy drill folio; Bloom pinned sections vs Inkloo ledger layout; nahpi MVC+Provider vs Inkloo nagji combo.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Nailoo]]
+- 归档：[[4_归档/MOC-归档]]

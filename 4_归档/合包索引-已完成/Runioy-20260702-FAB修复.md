@@ -27,3 +27,6 @@
 ## 沉淀
 - `2_领域/iOS-Flutter-开发/Flutter-ui-layout-pitfalls.md` §Tab Shell FAB（Runioy 案例 + `bottom: 72` hack 条目）
 - `4_归档/合包索引-已完成/Runioy-20260701-A面索引.md` §A 面修复要点
+
+## 导航
+- 归档：[[4_归档/MOC-归档]]

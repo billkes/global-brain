@@ -81,3 +81,7 @@ dart analyze lib/rtfam_fanioo/rtfam_skin/rtfam_shared_widgets.dart
 - `Fanioo/视觉蓝图.md` — Look Composer §268、Coin Store §321
 - `4_归档/会话沉淀-已完成/Fanioo/cursor-ios-batch-Fanioo-designer-visual-lock-20260703.md` — navy+gold 总锁
 - `2_领域/iOS-Flutter-开发/Flutter-ui-layout-pitfalls.md` — 375pt Wrap、透明 Shell
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

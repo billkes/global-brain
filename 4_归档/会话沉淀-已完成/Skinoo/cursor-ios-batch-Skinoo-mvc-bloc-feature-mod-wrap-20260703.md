@@ -25,3 +25,7 @@
 - Catalog 硬編碼 20 SKU（`iap-catalog.generated.md`），不以 StoreKit 本地配置。
 - 購買中 `ModalBarrier` 全屏遮罩；禁 App 側 purchase timeout。
 - Free tier key `free_remaining_v1`；primary export 走 freeRemaining，拋光走 coin gate + AlertDialog。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

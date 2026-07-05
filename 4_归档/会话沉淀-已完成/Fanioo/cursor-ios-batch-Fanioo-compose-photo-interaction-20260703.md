@@ -143,3 +143,7 @@ cd Fanioo && dart analyze \
 - `4_归档/会话沉淀-已完成/Fanioo/cursor-ios-batch-Fanioo-iap-compose-ui-polish-20260703.md`
 - `4_归档/会话沉淀-已完成/Fanioo/cursor-ios-batch-Fanioo-sheet-textfield-dispose-20260703.md`
 - `1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-hukess-session-20260703.md`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

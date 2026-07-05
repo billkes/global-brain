@@ -7,3 +7,7 @@
 | Harness | mock prefs/path/image_picker/record/permission/gal/IAP + `iksBypassRasterSaveMe`；勿 `disableAnimations()` / 勿 `pumpAndSettle` 无 cap。 |
 | Free tier 断言 | Export preview 三次 gate：Save→Polish→Save，`Free uses remaining: 3→2→0`。 |
 | lib | Phase 7 Tester **勿改 lib**；Programmer 已修 splash/boot/sheet/SnackBar/export layout。 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

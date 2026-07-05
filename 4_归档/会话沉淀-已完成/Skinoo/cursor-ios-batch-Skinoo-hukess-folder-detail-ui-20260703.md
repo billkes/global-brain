@@ -70,3 +70,7 @@
 | `cursor-ios-batch-Skinoo-hukess-filter-glowplan-ui-20260703.md` | Quick action / 空态居中先例 |
 | `Flutter-ui-layout-pitfalls.md` | §Skinoo Glowplan · blob shadow padding |
 | `视觉蓝图.md` §Routine Folder Detail | 布局验收源 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

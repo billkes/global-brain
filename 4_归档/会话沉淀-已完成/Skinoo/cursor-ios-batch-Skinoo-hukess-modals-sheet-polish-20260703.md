@@ -92,3 +92,7 @@
 - `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-designer-visual-lock-20260703.md`
 - `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-filter-glowplan-ui-20260703.md`（filter sheet 同模板先例）
 - `2_领域/iOS-Flutter-开发/Flutter-ui-layout-pitfalls.md` §Skinoo Create Folder / Check-in / Build routine / Log product combo
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

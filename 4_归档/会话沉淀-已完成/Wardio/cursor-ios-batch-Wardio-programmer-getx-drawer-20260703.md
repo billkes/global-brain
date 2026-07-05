@@ -16,3 +16,7 @@
 - `flutter pub get` + `flutter analyze` → 0 error（仅 info：deprecated surfaceVariant 等）
 - 无 StoreKit scheme / `.timeout()` / `Timer` 内购 watchdog
 - Legal WebView：`webview_flutter_wkwebview: 3.17.0` override + `setOnHttpAuthRequest` + post-frame `loadRequest`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

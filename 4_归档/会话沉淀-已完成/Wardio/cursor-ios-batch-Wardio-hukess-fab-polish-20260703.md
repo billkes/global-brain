@@ -28,3 +28,7 @@
 - oat+taupe 包 FAB 用 **渐变 pill + onPrimary 前景**，勿裸 `FloatingActionButton.extended` 仅设 backgroundColor（对比度陷阱见 `Flutter-ui-layout-pitfalls.md` §Braoio FAB）
 - drawer shell 打开侧栏时 **隐藏 FAB**，避免与 drawer 叠层
 - 空态仍保留 **Add First Look + FAB** 双入口（Getting Started 面板文案「Or tap New Look below」）
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

@@ -7,3 +7,7 @@ Phase 1 PM for Swaioo must read **`本包代码组合.json`** (or scaffold `本�
 **Rule:** `codeAntiCorrelation.dartCodePrefix` in `本包登记信息.json` must byte-match `本包代码组合.json`; PM `功能文档.md` Code layout section must cite the same folder basenames. Phase 3 scaffold overwrites wrong values — fix at PM to avoid Designer/Programmer drift.
 
 **Swaioo deck lock (87-0701-0703):** RhythmPack / Weekflow / FlairHall; offline pack vault + calendar save + quick-fill + flair unlock; Phase 7 Main Tool Flow = pack browse → Quick Fill → formation photo → calendar save → checklist export (3 free).
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Swaioo]]
+- 归档：[[4_归档/MOC-归档]]

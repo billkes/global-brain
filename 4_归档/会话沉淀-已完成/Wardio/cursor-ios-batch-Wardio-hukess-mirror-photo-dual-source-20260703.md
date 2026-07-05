@@ -45,3 +45,7 @@ cd Wardio && flutter test test/flows/main_tool_flow_test.dart
 - 权限前置：`4_归档/会话沉淀-已完成/Wardio/cursor-ios-batch-Wardio-permission-runtime-20260703.md`
 
 **触发链**：用户截图 Compose Look + `/hukess-start`（购买/loading/权限）→ Mirror 双源选图 → 测绿 → `/hukess-end`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

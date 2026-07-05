@@ -8,3 +8,7 @@
 | Clipboard | flow 内 **`Clipboard.setData`** 再 tap **Paste Product Note**；断言 SnackBar **Pasted from clipboard**。 |
 | 导出 | Share / Prep Preview **`Future.delayed(200ms)`** 后 card ready → export 前 **`naujiPumpMs(400)`**；`Save to Photos` 后 **`naujiPumpMs(1200)`** 等 `RepaintBoundary.toImage` + mock `gal`；免费档 **3→2→1**（Share 再 Prep）。 |
 | Tab | 底栏 **Bloom** 用 **`find.text('Bloom').last`**；Bloom 区段头 **`French · 1`**。 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Nailoo]]
+- 归档：[[4_归档/MOC-归档]]

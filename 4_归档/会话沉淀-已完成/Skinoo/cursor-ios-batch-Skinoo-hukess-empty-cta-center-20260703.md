@@ -44,3 +44,7 @@ Glowplan 无 folder 空态：icon / 标题 / 副标题水平居中，**Create Fo
 
 - `2_领域/iOS-Flutter-开发/Flutter-ui-layout-pitfalls.md` — §空态 CTA 勿用 asymmetric padding 避让 FAB
 - `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-welcome-glowplan-quickactions-20260703.md` — 原引入 `iksReserveTrailingKp` 的会话（已 supersede 避让方案）
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

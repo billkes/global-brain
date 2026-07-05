@@ -22,3 +22,7 @@
 ## Asset paths (lib-first)
 
 5 rasters under `本包维度锁.json` roots (`bundle_root_bn/` …); no tab/empty/IAP icon PNGs. Export frame + chrome accent are theme-critical—generate real art in Phase 9, not stripe placeholders.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

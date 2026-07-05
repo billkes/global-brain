@@ -6,3 +6,7 @@
 | Iter2 Tester | **仅 Phase 7**：Programmer 已修 lib 后，现有 `test/flows/main_tool_flow_test.dart` + `kaibu_test_harness.dart` **无需改动**；pipeline 只跑 `test/flows/`。 |
 | Harness 清单 | `flutter_test_config.dart` 关 CDN；mock prefs/path/image_picker/permission/gal/IAP/`CameraPlatform`/`RecordPlatform`/`GalPlatform`；Splash `kaibuPumpMs(1600)`；固定 pump 勿 `pumpAndSettle` / 勿 `disableAnimations()`。 |
 | Flow 断言链 | Welcome 跳过 → FAB 建 `Sunday Sourdough` → Detail 图标进 Prep/Daily/Session → Weekend Plan export `3→2` + SnackBar `Weekend plan saved to Photos`。 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

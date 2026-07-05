@@ -14,3 +14,7 @@
 
 - `flutter pub get` + `flutter analyze` → 0 error（info 级 lint 可留）
 - `flutter test test/widget_test.dart` pass
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

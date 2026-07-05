@@ -82,3 +82,7 @@
 - `4_归档/会话沉淀-已完成/Wardio/cursor-ios-batch-Wardio-hukess-welcome-polish-20260703.md` — 欢迎页子项（本文件 supersede 扩展）
 - `4_归档/会话沉淀-已完成/Wardio/cursor-ios-batch-Wardio-hukess-ui-polish-20260703.md` — 技术摘要
 - `2_领域/iOS-Flutter-开发/Flutter-ui-layout-pitfalls.md` — §IntrinsicHeight + GridView（补 Wardio 案例）
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

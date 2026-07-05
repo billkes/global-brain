@@ -81,3 +81,6 @@ python3 -c "import json; print(len(json.load(open('$C/Documents/practice_sheets_
 
 - `2_领域/App-Store-审核风控/a面研发checklist/05-Flutter演示mock/SKILL.md` §Inkloo 标准流程 · §audit 路径 · §Documents vault 验收
 - 首条对齐 `ROUTE_DEMO_PLAN.md`：Running Horizontal Sweep + Evening practice + Shelf Hero
+
+## 导航
+- 归档：[[4_归档/MOC-归档]]

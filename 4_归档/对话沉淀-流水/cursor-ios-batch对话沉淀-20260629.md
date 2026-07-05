@@ -116,3 +116,6 @@
 - 13 步 check：`4–6` 已核对 `peakrisejuice.xyz` / `quotoojwx.onelink.me`；`9`/`10`/`12`/`13` 已修。
 - 关键沉淀：加密域名用 `bb8d5ab` KoData git 基线；`flCloseSlowPresetTierYk` 无条件 ATT；`FlExportMemoState` frame==8 内层重复 `包名`。
 - 索引：**`4_归档/合包索引-已完成/Quotoo-20260629-B面合包索引.md`**（Quotoo 仓 `9151cb7`…`c97405d`）。
+
+## 导航
+- 归档：[[4_归档/MOC-归档]]

@@ -7,3 +7,7 @@
 | Flow 断言 | Summer 筛选 + Summer/Brunch/Pastel → Harmony **92**（含 filter+season 对齐 +8）；`wrduiTapText(.last)` 点 **Save to Photos**；free tier `3→2`；回 BlendDesk 见 `1 looks for Summer` / `92.0`。 |
 | 清理 | `test/flows/` 仅保留 **`main_tool_flow_test.dart`**；勿留 debug 用例。 |
 | Iter2 验证 | 本地 `flutter test test/flows/main_tool_flow_test.dart` 绿；pipeline 仍只跑 `test/flows/`。 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

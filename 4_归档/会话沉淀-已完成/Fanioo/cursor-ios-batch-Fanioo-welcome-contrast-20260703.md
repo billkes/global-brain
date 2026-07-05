@@ -29,3 +29,7 @@
 - **暗底全屏页**（welcome / splash 类 scrim 图）：前景 ink **不要**盲跟 `Theme.of(context).textTheme` 的 `onSurface`；按背景实际明度 pin 浅色字或加固定 gradient scrim。
 - 金色 CTA / 选中态：按钮字用 `onSecondary` 或 `rtfamOnAccent(fill)`，勿用 `onPrimary`（cream on gold 不足）。
 - 视觉蓝图「scrim @ 35%」≈ 固定 dark gradient overlay，优于 theme 双向 `colorBlendMode`。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

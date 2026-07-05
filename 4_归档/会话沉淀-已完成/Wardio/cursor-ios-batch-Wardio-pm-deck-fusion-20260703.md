@@ -7,3 +7,7 @@ CSV theme (season-classified inspiration folder, mirror photos, capsule export) 
 Tab names **BlendDesk / PulseGrid / Capsule Cove** unused in registry. Primary free-tier export = Capsule Wardrobe Card (`free_remaining_v1`, count 3). Phase 7 Main Tool Flow locked to BlendDesk compose → formula preview → save → capsule export to Photos.
 
 No Feed, no publish, no cloud AI. Icons: Material names in 功能文档 only.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

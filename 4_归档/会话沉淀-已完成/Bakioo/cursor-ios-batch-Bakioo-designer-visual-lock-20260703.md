@@ -23,3 +23,7 @@
 ## PM ↔ deck fusion note
 
 PM Screen Inventory tab names (Heatshelf/Crumbvault/Batchroom) and Material icon names preserved; **navigation chrome** follows deck pager+dots, not traditional BottomNavigationBar.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

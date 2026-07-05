@@ -8,3 +8,7 @@
 | 导航 | Prep Checklist / Log Session 在 Detail **AppBar 图标**（`checklist_outlined` / `note_add_outlined`），非文案按钮。 |
 | 录音 | record mock 在 `start` 写 **≥512B** 文件，否则 Save Session 失败。 |
 | 导出 | mock `gal` + photos 权限 granted；断言 `Free plan exports remaining: 3→2` 与 SnackBar `Weekend plan saved to Photos`。 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

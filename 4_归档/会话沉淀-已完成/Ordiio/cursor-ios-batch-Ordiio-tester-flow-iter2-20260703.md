@@ -7,3 +7,7 @@
 | Harness | mock prefs/path/image_picker/record/permission/gal/IAP + `maoraBypassRasterExport`；`maoraRebindPlatformMocks()` 在 `pumpWidget` 后；勿 `disableAnimations()` / 勿无 cap `pumpAndSettle`。 |
 | Flow 断言 | Habit Fit **87**（Weekly+Refresh+kitchen+note，非文档 78）；Session cadence **`Weekly` 用 `.last`**；`pageBack` ×3 回 Tab；free tier `3→2`。 |
 | lib | Phase 7 Tester **勿改 lib**；Programmer 已修 splash/boot/MobX runInAction/export layout。 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Ordiio]]
+- 归档：[[4_归档/MOC-归档]]

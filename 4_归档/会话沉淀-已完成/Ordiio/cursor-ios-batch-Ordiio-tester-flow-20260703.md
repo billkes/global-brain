@@ -9,3 +9,7 @@
 | Habit Fit | Weekly + Refresh + habit note + kitchen zone → 实算 **87**（非文档 78）；断言 `Kitchen · Fit 87`。 |
 | 导航栈 | ZoneAtlas → Browser → Remix → Export Preview → **`pageBack` ×3** 回 Tab（文档写 twice 与栈深不符）。 |
 | Export | Preview `_maoraReady` 200ms 后 `RepaintBoundary.toImage`；`Save to Photos` 后 **`pump(1200ms)`** 断言 SnackBar 与 **`Free exports remaining: 3→2`**。 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Ordiio]]
+- 归档：[[4_归档/MOC-归档]]

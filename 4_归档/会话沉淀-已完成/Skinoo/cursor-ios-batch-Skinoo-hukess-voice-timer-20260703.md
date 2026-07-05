@@ -55,3 +55,7 @@
 ## 复用要点
 
 录音 UI 若有 `Duration _elapsed` 展示，**必须**配 `Timer.periodic`（或 record 包 amplitude/state 流）并在 `stop` + `dispose` 取消；仅有初始 `Duration.zero` 是常见漏项。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

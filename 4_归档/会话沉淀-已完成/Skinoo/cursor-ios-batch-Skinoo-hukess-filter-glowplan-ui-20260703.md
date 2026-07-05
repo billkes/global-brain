@@ -114,3 +114,7 @@ FollowShelf → 点两个筛选图标 → handle/标题/chip 选中态/Apply·Cl
 
 - `main_tool_flow_test.dart` 在「Spring Hydration → Build Routine」仍 **Bad state: No element**（前轮即存在，与本会话 UI 改动无关）
 - 本轮未跑 GemStore 内购视觉 audit（hukess-start 清单项 ⏭️）
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

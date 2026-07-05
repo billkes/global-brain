@@ -7,3 +7,7 @@ CSV theme (storage technique diagrams by room zone, handbook, before-after logs,
 Tab names **ZoneAtlas / TipShelf / OrderVault** unused in registry. Primary free-tier export = Declutter Checklist Card (`free_remaining_v1`, count 3). Phase 7 Main Tool Flow locked to ZoneAtlas Kitchen → remix → before-after log → save handbook → checklist export to Photos.
 
 No Feed, no publish, no cloud AI. Icons: Material names in 功能文档 only. MVVM + MobX + maora prefix per CSV.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Ordiio]]
+- 归档：[[4_归档/MOC-归档]]

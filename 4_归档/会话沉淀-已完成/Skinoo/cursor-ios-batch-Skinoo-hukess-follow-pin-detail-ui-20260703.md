@@ -36,3 +36,7 @@
 |------|------|
 | `cursor-ios-batch-Skinoo-hukess-folder-detail-ui-20260703.md` | AM/PM band 先例 |
 | `cursor-ios-batch-Skinoo-hukess-combo-detail-ui-20260703.md` | blob hero / section header 先例 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

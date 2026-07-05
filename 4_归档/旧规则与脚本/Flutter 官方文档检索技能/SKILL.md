@@ -78,3 +78,6 @@ website-main/
 - 引用文档时标注来源路径（如 `sites/docs/src/content/ui/widgets/index.md`）
 - 代码块注明引用自官方示例或文档推导
 - 若本地文档无匹配内容，明确告知用户而非编造
+
+## 导航
+- 归档：[[4_归档/MOC-归档]]

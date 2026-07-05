@@ -7,3 +7,7 @@ CSV theme (广场舞 difficulty-tier practice library, formation photos, checkli
 Tab names **RhythmPack / Weekflow / FlairHall** unused in registry. Primary free-tier export = Rehearsal Checklist Card (`free_remaining_v1`, count 3). Phase 7 Main Tool Flow locked to RhythmPack pack browse → Quick Fill → formation photo → calendar save → checklist export to Photos.
 
 No Feed, no publish, no cloud AI. Icons: Material names in 功能文档 only. Currency: Flow coins; SKUs 00Dance–19Dance.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Swaioo]]
+- 归档：[[4_归档/MOC-归档]]

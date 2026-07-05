@@ -30,3 +30,7 @@
 **真机验收**：删 App 重装 → ATT → Debug 看 `进入A面了id=` → Coin Store IAP。
 
 **关联**：`2_领域/App-Store-审核风控/b面合并checklist/` · Runioy 同模式实案 `4_归档/合包索引-已完成/Runioy-20260702-B面合包索引.md`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

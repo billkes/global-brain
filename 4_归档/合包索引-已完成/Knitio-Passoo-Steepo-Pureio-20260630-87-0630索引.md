@@ -383,3 +383,6 @@ flutter run
 | B 面 13 步 checklist | `2_领域/App-Store-审核风控/b面合并checklist/SKILL.md` |
 | Git 手册 | `cursor-ios-batch/project-commands/Git仓库操作命令.md` |
 | 对话沉淀 | `4_归档/合包索引-已完成/cursor-ios-batch对话沉淀-20260629.md` |
+
+## 导航
+- 归档：[[4_归档/MOC-归档]]

@@ -24,3 +24,7 @@
 - 底部导航栏遮挡：tap 用上部偏移，勿用 widget 几何中心
 - `scrollUntilVisible` 前先 `ensureVisible`，避免 bottomNavigationBar 文案误绑 body Scrollable
 - `InkWell` 祖先需 `onTap != null`，排除滚动手势 Detector
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Swaioo]]
+- 归档：[[4_归档/MOC-归档]]

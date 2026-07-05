@@ -89,3 +89,7 @@
 
 - `2_领域/iOS-Flutter-开发/Flutter-ui-layout-pitfalls.md` — §Welcome Safe Area · §Welcome checkbox · §Skinoo Glowplan · §Quick action 禁用 SnackBar
 - `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-tester-flow-20260703.md` — harness 竖滚 helper（若已吸收）
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

@@ -82,3 +82,7 @@ dart analyze lib/ikbsy_skinoo/ikbsy_spark_flow/ikbsy_mod_spark_flow/ikbsy_dermal
 - `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-designer-visual-lock-20260703.md`
 - `4_归档/会话沉淀-已完成/Fanioo/cursor-ios-batch-Fanioo-report-concern-20260703.md`
 - `2_领域/iOS-Flutter-开发/Flutter-ui-layout-pitfalls.md` §Report concern 假请求 UX
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

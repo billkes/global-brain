@@ -73,3 +73,7 @@
 ## 触发链
 
 截图反馈 Regular 行距 + Promo 溢出 → 布局修 → `/hukess-start` IAP 审计 → 修 #2–#5 + 测试 → clear/import → `/hukess-commit` → `/hukess-end`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

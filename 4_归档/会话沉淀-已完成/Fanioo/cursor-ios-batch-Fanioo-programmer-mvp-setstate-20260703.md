@@ -24,3 +24,7 @@
 ## 资产
 
 - 运行时 5 张 PNG 对齐 `本包视觉锁.json` assetBrief（`bundle_root_bn/`）；Tab 无 raster，空态 icon only。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

@@ -7,3 +7,7 @@
 | **修复** | `wrduiClearSnackui()` + 在 `WrduiCapsuleuiExportPreview.initState()` 清 snackbars |
 | **通用** | 跨页 push 若底部有 primary CTA，上一页 SnackBar 可能遮 tap；入口页 initState 或 push 前 `clearSnackBars()` |
 | **案例** | Wardio Phase 7 Programmer fix（2026-07-03） |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

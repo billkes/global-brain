@@ -11,3 +11,7 @@
 | **Export VM** | `RepaintBoundary.toImage` 易失败；**`maoraBypassRasterExport`** + `Gal.putImageBytes` stub；Export Preview **Save to Photos 移到卡片上方** |
 | **Flow test 辅助** | **`maoraSetTallPhoneSurface(1080×2400)`**；Session cadence **`Weekly` 用 `.last`**；SnackBar 挡 tap → **`clearSnackBars`** 后再 Export/Save |
 | **案例** | Ordiio `main_tool_flow_test.dart` 1/1 green |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Ordiio]]
+- 归档：[[4_归档/MOC-归档]]

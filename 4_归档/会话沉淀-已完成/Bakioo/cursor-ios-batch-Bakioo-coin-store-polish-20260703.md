@@ -15,3 +15,7 @@
 | **文件** | `kaibu_coin_kab_store.dart` · `kaibu_iap_kab_presenter.dart` |
 
 **续会话审计收尾**：见 `cursor-ios-batch-Bakioo-coin-store-iap-audit-20260703.md`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

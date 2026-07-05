@@ -8,3 +8,7 @@
 | 表单 | Countdown sheet 用 **`find.bySemanticsLabel('Event label'/'Days'/…)`**，避免与 Compose 层 TextField 索引冲突。 |
 | 录音 | record mock 在 `start` 写 **≥512B** 文件，否则 Voice Note Save 失败。 |
 | 导出 | mock `gal` 的 `putImageBytes` + photos 权限 granted；断言 free tier `3→2` 与 Vaultline `STREET` 分组。 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

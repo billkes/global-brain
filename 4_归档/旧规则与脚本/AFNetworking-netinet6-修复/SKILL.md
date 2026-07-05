@@ -229,3 +229,6 @@ fix(ios): strip redundant netinet6/in6.h import for Xcode 26+ SDK
 - `Dir.glob` 全局扫描会覆盖所有含该 import 的 Pod，无需为每个库单独写补丁
 - 不要直接长期修改 `Pods/` 目录下的文件——应通过 Podfile `post_install` 持久化
 - Flutter 工程务必先 `flutter pub get` 再 `pod install`，避免 `Generated.xcconfig` 缺失
+
+## 导航
+- 归档：[[4_归档/MOC-归档]]

@@ -26,3 +26,7 @@ cd Fanioo && dart analyze lib/rtfam_fanioo/rtfam_open_port/rtfam_mod_open_port/r
 ## 關聯
 - `cursor-ios-batch-Fanioo-iap-compose-ui-polish-20260703.md`（同批次 slab/section 語言）
 - `Flutter-ui-layout-pitfalls.md` §Braoio Saved Recipe Detail 用户内容优先（全寬大圖）
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

@@ -79,3 +79,7 @@
 ## 手工复验
 
 进 Coin Store → catalog 可见 → refresh 见 spinner → 模拟器点 Buy（无 SKU）见 SnackBar → 真机 Buy → Flow Panel loader → 取消后 loader 消失且无 Toast → 成功到账余额 `AnimatedSwitcher` 更新。
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

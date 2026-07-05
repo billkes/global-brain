@@ -10,3 +10,7 @@
 | **Weekend plan 单食谱** | export 层 `_kabSelectedRecipes` 在 ids 未 resolve 且仅 1 条 active 时 fallback，避免 silent early return。 |
 
 **案例：** Bakioo `main_tool_flow_test.dart`（2026-07-03）
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

@@ -18,3 +18,7 @@
 - RepaintBoundary on 3:4 export card only (no ListView inside fixed card)
 - Empty states raster-only (no icon font)
 - GemStore Regular grid + Promo horizontal scroll (dual section, not same list)
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Nailoo]]
+- 归档：[[4_归档/MOC-归档]]

@@ -24,3 +24,7 @@
 ## Asset paths (lib-first)
 
 7 rasters under `panel_raster_tj/`; icons Material Symbols Outlined only. Phase 9 must generate real paper/grain art—not stripe placeholders.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

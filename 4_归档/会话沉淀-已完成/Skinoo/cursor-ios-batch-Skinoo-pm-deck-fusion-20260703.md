@@ -5,3 +5,7 @@ Skinoo Phase 1 maps **primaryUserGoal (plan/schedule personal goals)** to per-se
 Differentiation vs registry: tab trio Glowplan/FollowShelf/Dermal unused elsewhere; mainFeature fuses season-first folders + follow-along shelf + label-photo combo journal + export polish—not GlowTips cards, Routine-tab photo timelines, or generic countdown apps (Spans/Plotyy).
 
 PM note: Phase 7 Main Tool Flow must stay on Glowplan season → check-in → combo → export/polish path; no Feed or publish surfaces.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]

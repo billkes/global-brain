@@ -9,3 +9,7 @@
 | **Shell** | Tab 页 `KaibuGlobalKabShelliu(kabShowHeroMotif:false, kabShowPaperGrain:false)` 避免与实景背景叠水印 |
 | **验收** | manifest live 10 条均 ≥5120B；`main_tool_flow_test` pass |
 | **上架前** | 有 Pexels/Unsplash key 可对 tab_scene 跑 `fetch_prompt_assets.py` 换真摄影图，路径不变 |
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Bakioo]]
+- 归档：[[4_归档/MOC-归档]]

@@ -18,3 +18,7 @@ Info.plist 已有 `NSCameraUsageDescription`、`NSMicrophoneUsageDescription`、
 
 - 相册**选图**：`!isGranted && !isLimited` 才拒绝（compose_layer 已正确）
 - 相册**保存**：先 `photosAddOnly`，fallback `photos`，仅 `isGranted`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]
+- 归档：[[4_归档/MOC-归档]]

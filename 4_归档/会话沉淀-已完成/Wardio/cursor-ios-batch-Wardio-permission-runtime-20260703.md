@@ -30,3 +30,7 @@ Info.plist 四键齐全；Dart 选图已正确判 `isGranted || isLimited`。
 
 - `4_归档/会话沉淀-已完成/Fanioo/cursor-ios-batch-Fanioo-permission-runtime-20260703.md`
 - `2_领域/App-Store-审核风控/a面研发checklist/02-Flutter权限运行时/SKILL.md`
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Wardio]]
+- 归档：[[4_归档/MOC-归档]]

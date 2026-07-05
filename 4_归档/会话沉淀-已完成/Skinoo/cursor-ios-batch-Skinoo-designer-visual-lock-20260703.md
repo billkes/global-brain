@@ -25,3 +25,7 @@
 ## Asset paths (lib-first)
 
 6 rasters under `bundle_root_it/` (`bundle_tex_lane_kp` + `bundle_ui_lane_me`); icons Cupertino only. Phase 9 must generate real ocean/grain/blob art—not stripe placeholders.
+
+## 导航
+- 上级：[[4_归档/会话沉淀-已完成/索引-Skinoo]]
+- 归档：[[4_归档/MOC-归档]]
