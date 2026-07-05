@@ -148,3 +148,6 @@ ATT 门控带 `done` block → 在 ATT 完成回调（**主线程**）里再切 
 | Petloo | `ecccbd8`（`KoPortalCtrl` `ko_initTrackingWithDone:` + `AppDelegate.m` 主线程 endEditing） |
 | Braoio | `38ae4c0`（`beginSplashAssetPreloadEpy:done:`） |
 | Runioy | `8cee4fe`（`FaponHelmWeeklyTargetDonutView` `faponToggleCheckpointCell:done:`） |
+
+## 导航
+- 上级：[[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]

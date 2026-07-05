@@ -23,3 +23,6 @@ Pick-theme 全流程：`2_领域/cursor-ios-batch-流水线/cursor-ios-batch-批
 ## 主题可用性（20260702 晚）
 
 飞书主题库未占用行的「使用状态」在线值为 **待使用**，不是空字符串。`is_theme_row_available` 已改为：使用人为空 且（状态为空 **或** 待使用）。已使用/有使用人仍排除。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

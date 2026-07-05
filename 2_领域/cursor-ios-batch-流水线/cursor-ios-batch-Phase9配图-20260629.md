@@ -27,3 +27,6 @@
 
 - Phase 7：`flutter test` 全绿曾因 FAIL 子串误挂 → gate 修复后可续跑 7/8/9
 - Phase 6 done 后 orchestrator 整包跳过 → 续跑 Phase 7+ 需 `--force` 或改 skip 逻辑
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

@@ -84,3 +84,6 @@ IAP 仅改前缀时：改 `*iap*product*.dart`、`iap-catalog.generated.md`、`�
 - Git：`cursor-ios-batch/docs/commands/Git仓库操作命令.md`
 - 命名：`docs/commands/应用名生成提示词.md`
 - 商品 Code：`docs/commands/商品Code生成提示词.md`
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

@@ -96,3 +96,6 @@ await sessionEpyNode.persistGatherEntryepy(entry);
 - Braoio 修复索引：`4_归档/合包索引-已完成/Braoio-20260701-A面索引.md` §Attach Step Shot Attach failed · §Gather upsert 同教程一条记录
 - UI SnackBar 泛化错误文案：`2_领域/iOS-Flutter-开发/Flutter-ui-layout-pitfalls.md`
 - Widget test（本 bug 现有用例仅测页面渲染，未覆盖 attach 写入）：`2_领域/iOS-Flutter-开发/Flutter-widget-test-pitfalls.md`
+
+## 导航
+- 上级：[[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]

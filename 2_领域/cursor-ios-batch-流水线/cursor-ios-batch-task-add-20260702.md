@@ -18,3 +18,6 @@ python3 -m batch task add --count N --batch-id <batchId>
 
 - **task add + ready** = 全部安全检测
 - **run** = 零检查，只开 Phase
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

@@ -96,3 +96,6 @@ csv_tasks  →  _designer_deck_cards() 校验 fill 值 ∈ 牌池 frozenset
 ## 完整 30 张（真源快照）
 
 原 16 + 上表 14，顺序见 `designer-deck.json`；末 14 条起为新增段。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

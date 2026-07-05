@@ -63,3 +63,6 @@
 2. `pytest scripts/batch/tests/test_decks.py -q`  
 3. 已有 `task.csv` 行只引用旧牌仍合法；新批次 `task fill` 用新池  
 4. 扩池后更新本文件或 `cursor-ios-batch-designer-deck-colorTemperature扩充-20260702.md` 交叉链接
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

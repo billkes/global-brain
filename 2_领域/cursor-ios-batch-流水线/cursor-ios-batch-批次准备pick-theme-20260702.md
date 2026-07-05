@@ -41,3 +41,6 @@ feishu sync-theme list-available
 ## 验证
 
 Folioo 试跑已验收满意后移除；批次仍为 9 包（87-0701-0703）。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

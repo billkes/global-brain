@@ -20,3 +20,6 @@ python3 cursor-ios-batch/scripts/render_image_prompts_local.py \
 ## 注意
 - 本地渲染为程序化渐变/纹理，非 Midjourney 成品；上架前可用 `generate-assets` 再换高保真图。
 - Nailoo 必须覆盖 `nauji_skin/*`（lib 引用），勿只补根目录 slot 图。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

@@ -64,3 +64,6 @@
 **沿用位置**
 - 本仓库：`cursor-ios-batch/scripts/batch/git_ops.py::ensure_cursorignore`
 - 未来 monorepo：在根 `.cursorignore` 加 `sub-project-a/` `sub-project-b/`。
+
+## 导航
+- 上级：[[2_领域/Cursor-Agent-工程化/MOC-Cursor-Agent-工程化]]

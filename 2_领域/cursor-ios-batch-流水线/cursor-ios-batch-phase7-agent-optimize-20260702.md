@@ -17,3 +17,6 @@ Phase 7 总耗时 ~50min，但 `flutter test` 仅 ~20s。卡点在于 **Cursor A
 
 ## 续跑 Inkloo
 `./run.sh` → 2 → Inkloo；Phase 7 会重试，Agent 应更快（不跑 test、有 resume 提示）。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

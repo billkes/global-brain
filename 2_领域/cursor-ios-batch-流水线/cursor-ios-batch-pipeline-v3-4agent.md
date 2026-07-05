@@ -62,3 +62,6 @@ Programmer：**先** whitelist 组件 **再** per-screen；Export 单 builder WY
 - Auditor 尾部 analyze 必须用 `_execute_analyze_gate`，不能复用 `_run_programmer_analyze_gate`（会改写 programmer 状态）
 - 新批次测试用 V3；需 V2 Tester 行为时显式 `--legacy-pipeline`
 - V3 合并 Agent 易产出「有章节名无深度」蓝图（Paiooi ~284 行）→ gate 会拒；对标 Nailoo ~517 行
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

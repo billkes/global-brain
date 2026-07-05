@@ -12,3 +12,6 @@
 ## 续跑
 
 Inkloo 等 Phase 6 failed 的包：`./run.sh --name Inkloo` 会从 Phase 6 重试。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

@@ -35,3 +35,6 @@ python3 -m batch.pm_deck_ledger draw   # 别名 → 全 13 维 draw
 ## 批次 87-0701-0703
 
 9 包已自 `task.csv` bootstrap 登记 ledger；Runioy 保留旧牌面，其余 8 包为 global combo 算法重抽结果。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

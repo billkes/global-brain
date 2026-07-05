@@ -52,3 +52,6 @@
 
 - B 面权限配置：`2_领域/App-Store-审核风控/b面合并checklist/01-权限配置/SKILL.md`
 - 单包会话：`1_项目/A-Crush/cursor-ios-batch/_sessions/*/cursor-ios-batch-*-permission-runtime-*.md`
+
+## 导航
+- 上级：[[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]

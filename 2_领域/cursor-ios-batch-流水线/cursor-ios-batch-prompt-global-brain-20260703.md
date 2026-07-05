@@ -11,3 +11,6 @@
 
 - 跨项目规则只维护大脑 `.md`；prompt 只保留 **本包 CSV 维度块 + 工作区必读 + 产出清单**。
 - 新增陷阱 → 写大脑，不要抄进 prompt。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

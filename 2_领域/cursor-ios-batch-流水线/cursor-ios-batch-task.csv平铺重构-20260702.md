@@ -97,3 +97,6 @@ data/
 | A-Crush 总览（结构段已更新） | `1_项目/A-Crush/cursor-ios-batch/A-Crush项目总览.md` |
 | 0630 4.3 复盘 | `2_领域/App-Store-审核风控/0630-4.3复盘结论.md` |
 | Git 手册 | 项目 `docs/commands/Git仓库操作命令.md` |
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

@@ -226,3 +226,6 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | `Flutter-legal-webview-pitfalls.md` | 协议 WebView iOS 闪退（wkwebview 3.17 + auth 回调） |
 | `3_资源/项目功能对齐索引.md` | 能力登记表 |
 | `4_归档/合包索引-已完成/cursor-ios-batch对话沉淀-20260629.md` | 单次批次决策快照 |
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

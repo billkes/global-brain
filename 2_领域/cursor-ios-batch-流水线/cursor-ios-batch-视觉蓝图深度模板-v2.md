@@ -151,3 +151,6 @@ Plan gate 要求：`overlayTokens` + `exportCards` 非空。
 - Prompt：`cursor-ios-batch/prompts/flutter/phase_pm_ui_plan.txt`
 - Gate：`cursor-ios-batch/scripts/batch/pipeline_gates.py`
 - Gold：`output/Nailoo-Flutter/Nailoo/视觉蓝图.md`
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

@@ -97,3 +97,6 @@ B 面 checklist 13 步（增量终检 + 一项一 commit + B面合包索引）
 - Runioy 实案：`4_归档/合包索引-已完成/Runioy-20260702-B面合包索引.md`
 - Inkloo 实案：`4_归档/合包索引-已完成/Inkloo-20260702-B面合包索引.md`
 - 对话沉淀：`4_归档/合包索引-已完成/WanFaGuiYi-B面checklist对话沉淀-20260701.md`
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

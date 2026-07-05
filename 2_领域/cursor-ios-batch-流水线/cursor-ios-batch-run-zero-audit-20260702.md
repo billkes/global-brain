@@ -13,3 +13,6 @@
 ## 注意
 
 产包前必须先 `task ready` 通过；run 不再二次质疑 CSV 安全性。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

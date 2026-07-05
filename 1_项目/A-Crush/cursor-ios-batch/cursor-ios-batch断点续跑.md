@@ -63,3 +63,6 @@ python3 scripts/generate_image_prompts.py output/{批次}/Knitio-Flutter/Knitio 
 | 收尾 | 更新 `.build-state.json`：`phase7`~`phase10` = `done`，删 `phase7_failure_reason` | 流水线 ✅ |
 
 **案例**：Runioy（2026-07-01）Agent Phase 7 断连 → 39/39 tests + 6 PNG + 手动改 `.build-state.json`；索引 `4_归档/合包索引-已完成/Runioy-20260701-A面索引.md`。
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

@@ -122,3 +122,6 @@ Steepo 本地 `flutter build ios --simulator --no-codesign` 已通过。
 - 批次本地跑包：`1_项目/A-Crush/cursor-ios-batch/cursor-ios-batch项目地图.md`
 - 87-0630 四包索引：`4_归档/合包索引-已完成/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md`
 - 录音 checklist 中的镜像示例（仅 pub get）：`2_领域/App-Store-审核风控/a面研发checklist/08-Flutter录音回放/SKILL.md`
+
+## 导航
+- 上级：[[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]

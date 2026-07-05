@@ -92,3 +92,6 @@ Phase 3 静态校验：`lib/**/*.dart` 须包含 catalog 全部 productId。
 | **上架前** | Dart 20 档 ID **必须**与 ASC、`iap-catalog.generated.md` 一致；测试用临时 ID（如 `311400`）须改回 |
 | **沉淀** | `2_领域/iOS-Flutter-开发/Flutter-iap-storekit-pitfalls.md` §沙盒测 SKU |
 | **案例** | Steepo `rised_iap_catalog.dart`（87-0630）；Passoo `wnpau_wn_country_preset_gate.dart` |
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

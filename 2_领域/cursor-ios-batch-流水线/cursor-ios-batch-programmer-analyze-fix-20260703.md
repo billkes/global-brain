@@ -10,3 +10,6 @@
 
 ## 操作
 Swaioo 等 `phase_programmer=failed` 任務直接 `batch run` 續跑即可觸發 analyze 修復 Agent。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

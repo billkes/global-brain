@@ -21,3 +21,6 @@
 Phase 6 保留客观硬检（analyze、依赖、禁词）；语义等价项与 Phase 5 对齐，**不认死字面 token**。
 
 已同步至 global-brain `2_领域/App-Store-审核风控/a面研发checklist/06|08|09` 下同名脚本。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

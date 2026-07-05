@@ -12,3 +12,6 @@
 
 ## Inkloo 续跑
 若 `test/pages/`、`test/a_side/` 仍存在，Pipeline 默认**不会**跑它们；可手动删除以免 Agent 误改。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

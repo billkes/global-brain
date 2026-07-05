@@ -12,3 +12,6 @@
 
 ## Nailoo 当前卡点（非协议）
 Phase 6 仍可能被 `iap_loading`、`shell_background` 硬拦 — 与协议无关。
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

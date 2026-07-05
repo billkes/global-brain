@@ -269,3 +269,6 @@ flutter pub get
 | 临时未分类 | `4_归档/合包索引-已完成/` → 验证后提升 |
 
 **写入只落 `_sessions/<项目>/`**，勿在 `4_归档/合包索引-已完成/` 堆单包会话。
+
+## 导航
+- 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
