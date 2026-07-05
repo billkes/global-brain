@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Obsidian — 本机 UI 状态（随打开标签/布局/图谱缩放变化，不应入库）
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+.obsidian/workspace
+
+# Obsidian — 第三方插件目录（体积大、本机安装；仅 community-plugins.json 可入库）
+.obsidian/plugins/
