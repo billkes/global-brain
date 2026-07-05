@@ -11,4 +11,4 @@
 - `piaiiShowiiDeleteMemoConfirm` on overlay + reading detail; reducer treats `piaiiVoiceiiPath: ''` as clear
 - `RecordConfig` explicit mono AAC 44100
 
-**Ref**: `02_audit_risk/a面研发checklist/08-Flutter录音回放/SKILL.md` · Skinoo voice timer inbox note
+**Ref**: `2_领域/App-Store-审核风控/a面研发checklist/08-Flutter录音回放/SKILL.md` · Skinoo voice timer inbox note

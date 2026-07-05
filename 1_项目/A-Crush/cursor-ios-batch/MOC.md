@@ -1,0 +1,28 @@
+# A-Crush · cursor-ios-batch MOC
+
+> 批次台账：`/Users/ios-dev/Desktop/projects/A-Crush/cursor-ios-batch/task.csv`  
+> 产出目录：`output/{App}-Flutter/`
+
+## 核心笔记
+
+- [[A-Crush项目总览]]
+- [[cursor-ios-batch项目地图]]
+- [[cursor-ios-batch断点续跑]]
+- [[cursor-ios-batch已产包修正流程]]
+- [[cursor-ios-batch内购档位维护]]
+
+## 活跃会话（_sessions/）
+
+- [[_sessions/Paiooi/]] — Paiooi 20 篇（20260704）
+- [[_sessions/_cross/cursor-ios-batch-hukess-session-20260704]]
+- [[_sessions/_cross/cursor-ios-batch-视觉蓝图-v2-20260705]]
+
+## 待产包（task.csv 在列，尚无会话）
+
+Prepoo · Mockoo · Temioo · Teavoo
+
+## 关联
+
+- [[2_领域/cursor-ios-batch-流水线/MOC]]
+- [[2_领域/iOS-Flutter-开发/MOC]]
+- [[4_归档/会话沉淀-已完成/]] — Bakioo / Fanioo / Nailoo / Ordiio / Skinoo / Swaioo / Wardio

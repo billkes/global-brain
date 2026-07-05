@@ -80,7 +80,7 @@ flowchart LR
 | 4 | `python3 -m batch task ready` | 验签后 `./run.sh` |
 
 **27 列结构**见 `cursor-ios-batch项目地图.md` §15。  
-**2026-07 重构**：`01_tech_common/cursor-ios-batch-task.csv平铺重构-20260702.md`。
+**2026-07 重构**：`2_领域/cursor-ios-batch-流水线/cursor-ios-batch-task.csv平铺重构-20260702.md`。
 
 缺必填列时 `./run.sh` / `task ready` 会报错退出。
 
@@ -128,8 +128,8 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | Git | **脚本 + 人工** | Phase 3–10 自动 commit；有「仓库地址」则 push；见 `docs/commands/Git仓库操作命令.md` |
 | 已产包修正 | Agent + 人工 | 重复名/IAP/改名不重跑全批 → `cursor-ios-batch已产包修正流程.md` |
 | IAP 调价 | A-Crush 真源 + 各 Flutter 仓 | `assets/iap-products.json`（12+8=20 档，**表格无标签则不写 tags**） |
-| 法律协议在线版 | **online-doc** | 与 `docs/法律协议规范.md` 配合；详见 `01_tech_common/online-doc项目总览.md` |
-| B 面合包 | 外项目 | 全局 `02_audit_risk/b面合并checklist/` + `01_tech_common/WanFaGuiYi-合包流水线与checklist分工.md` |
+| 法律协议在线版 | **online-doc** | 与 `docs/法律协议规范.md` 配合；详见 `1_项目/online-doc/项目总览.md` |
+| B 面合包 | 外项目 | 全局 `2_领域/App-Store-审核风控/b面合并checklist/` + `2_领域/cursor-ios-batch-流水线/WanFaGuiYi-合包流水线与checklist分工.md` |
 | A 面复检 | checklist + `scripts/a_side/audit_*.py` | 全局已吸收 |
 
 ---
@@ -180,7 +180,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 |------|--------|
 | **global-brain** | 跨项目结论：本总览、IAP 维护、已产包修正、断点续跑、A/B 面 checklist、**App-Store-Guideline-4.3-Spam**、**Flutter-legal-webview-pitfalls** |
 | **A-Crush 本地** | 源码、登记表 JSON、prompt 模板、output 产出、config 密钥 |
-| **online-doc** | 协议在线文档生成（白名单另一项目）；主入口 `01_tech_common/online-doc项目总览.md` |
+| **online-doc** | 协议在线文档生成（白名单另一项目）；主入口 `1_项目/online-doc/项目总览.md` |
 
 **Agent 铁则**：白名单任务开始前读 global-brain 全部 `.md`；任务结束检查是否需回写 inbox/tech_common。**Cursor 会话摘要不会自动入库。**
 
@@ -192,7 +192,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 2. `cursor-ios-batch项目地图.md`（目录与 Git 约定）  
 3. 按任务类型：`cursor-ios-batch内购档位维护.md` / `cursor-ios-batch已产包修正流程.md` / `cursor-ios-batch断点续跑.md`  
 4. 项目本地 `cursor-ios-batch/docs/文档索引.md` → 按需深入  
-5. 风控：`02_audit_risk/App-Store-Guideline-4.3-Spam.md` → `a面研发checklist/`、`b面合并checklist/`  
+5. 风控：`2_领域/App-Store-审核风控/App-Store-Guideline-4.3-Spam.md` → `a面研发checklist/`、`b面合并checklist/`  
 
 ---
 
@@ -205,10 +205,10 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | 只跑一包 | `--name App` 或 `--row N` |
 | 改 IAP 价表 | 改 `assets/iap-products.json` → 已产包同步 → 分仓 push |
 | 重复名/商品Code | 先改 task → 审名 → 已产包修正流程 |
-| 首次 push | 各 `{App}-Flutter` 内 `git init` + push（Codeup 须先有仓库）；87-0701 四包见 `03_inbox/*-20260701-A面索引.md` |
-| 协议链接回填 | `02_audit_risk/a面研发checklist/04-Flutter协议链接/SKILL.md` |
-| 协议 WebView 真机闪退 | `01_tech_common/Flutter-legal-webview-pitfalls.md`（锁 wkwebview 3.17） |
-| 4.3 拒审 / 条文 | 先读 `02_audit_risk/App-Store-Guideline-4.3-Spam.md`；**0630 复盘** `0630-4.3复盘结论.md`；分析见 `43-analysis/{MMDD}/` |
+| 首次 push | 各 `{App}-Flutter` 内 `git init` + push（Codeup 须先有仓库）；87-0701 四包见 `4_归档/合包索引-已完成/*-20260701-A面索引.md` |
+| 协议链接回填 | `2_领域/App-Store-审核风控/a面研发checklist/04-Flutter协议链接/SKILL.md` |
+| 协议 WebView 真机闪退 | `2_领域/iOS-Flutter-开发/Flutter-legal-webview-pitfalls.md`（锁 wkwebview 3.17） |
+| 4.3 拒审 / 条文 | 先读 `2_领域/App-Store-审核风控/App-Store-Guideline-4.3-Spam.md`；**0630 复盘** `0630-4.3复盘结论.md`；分析见 `43-analysis/{MMDD}/` |
 
 ---
 
@@ -221,8 +221,8 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | `cursor-ios-batch断点续跑.md` | run.sh 续跑机制 |
 | `cursor-ios-batch内购档位维护.md` | 12+8 IAP、已产包同步 |
 | `cursor-ios-batch已产包修正流程.md` | 改名、IAP 前缀、两步法 |
-| `02_audit_risk/App-Store-Guideline-4.3-Spam.md` | Apple 4.3 (a)(b) 官方原文 · 中文要点 · 批量映射 |
-| `02_audit_risk/0630-4.3复盘结论.md` | 0630 批次 16 包挂 7 · 新产线 registry 字段撞车主因 |
+| `2_领域/App-Store-审核风控/App-Store-Guideline-4.3-Spam.md` | Apple 4.3 (a)(b) 官方原文 · 中文要点 · 批量映射 |
+| `2_领域/App-Store-审核风控/0630-4.3复盘结论.md` | 0630 批次 16 包挂 7 · 新产线 registry 字段撞车主因 |
 | `Flutter-legal-webview-pitfalls.md` | 协议 WebView iOS 闪退（wkwebview 3.17 + auth 回调） |
-| `03_inbox/项目功能对齐索引.md` | 能力登记表 |
-| `03_inbox/cursor-ios-batch对话沉淀-20260629.md` | 单次批次决策快照 |
+| `3_资源/项目功能对齐索引.md` | 能力登记表 |
+| `4_归档/合包索引-已完成/cursor-ios-batch对话沉淀-20260629.md` | 单次批次决策快照 |

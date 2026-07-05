@@ -4,13 +4,13 @@
 
 | 项 | 状态 | 路径 |
 |----|------|------|
-| 深度模板 doc | ✅ | `01_tech_common/cursor-ios-batch-视觉蓝图深度模板-v2.md` |
+| 深度模板 doc | ✅ | `2_领域/cursor-ios-batch-流水线/cursor-ios-batch-视觉蓝图深度模板-v2.md` |
 | Plan prompt | ✅ | `prompts/flutter/phase_pm_ui_plan.txt` |
 | Legacy designer prompt | ✅ | `prompts/flutter/phase2_designer.txt` |
 | Programmer prompt | ✅ | `prompts/flutter/phase_programmer.txt` |
 | Plan gate | ✅ | `scripts/batch/pipeline_gates.py` `_verify_visual_blueprint_depth` + 视觉锁 V2 键 |
 | 测试 fixture | ✅ | `tests/pipeline_fixtures.py` `minimal_v2_visual_*` |
-| Pipeline V3 文档 | ✅ | `01_tech_common/cursor-ios-batch-pipeline-v3-4agent.md` |
+| Pipeline V3 文档 | ✅ | `2_领域/cursor-ios-batch-流水线/cursor-ios-batch-pipeline-v3-4agent.md` |
 
 ## 强制章节（10）
 

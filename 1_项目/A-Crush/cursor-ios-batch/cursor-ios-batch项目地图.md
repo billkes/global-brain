@@ -21,7 +21,7 @@ python3 -m batch task ready      # 验签
 ```
 
 交互菜单：`./run.sh`（含断点续跑，见 `cursor-ios-batch断点续跑.md`）。  
-**2026-07 重构详情**：`01_tech_common/cursor-ios-batch-task.csv平铺重构-20260702.md`。
+**2026-07 重构详情**：`2_领域/cursor-ios-batch-流水线/cursor-ios-batch-task.csv平铺重构-20260702.md`。
 
 ---
 
@@ -38,7 +38,7 @@ python3 -m batch task ready      # 验签
 | `data/static/` | 全局静态资源真源（IAP 目录、PrivacyInfo 模板、AppIcon、Dart 模板） |
 | `data/registry/` | contentpack-registry、tool-registry、四维账本、**batch-runs.json** |
 | `data/imports/` | **产 A 总库** CSV（名称 + 首个商品Code）；主题库本地导出已停 |
-| `data/decks/` | 差异化卡组（pm-deck、designer-deck）；**PM 主维 30 / 空态 20，Designer 七维各 30**（2026-07-02 全维扩池，见 inbox 沉淀） |
+| `data/decks/` | 差异化卡组（pm-deck、designer-deck）；**PM 主维 30 / 空态 20，Designer 七维各 30**（2026-07-02 全维扩池，见 [[4_归档/合包索引-已完成/]] 沉淀） |
 | `data/evolution/` | 进化知识库 |
 | `docs/`、`prompts/flutter/` | 规范与 Phase Agent 提示词 |
 | `docs/commands/` | Cursor 命令说明（队列、命名、商品 Code、**Git 手册**） |
@@ -55,7 +55,7 @@ python3 -m batch task ready      # 验签
 | 步骤 | 命令/动作 | 产出 |
 |------|-----------|------|
 | 1 | `feishu sync-theme list-available` | 挑可用主题（使用人为空，状态空或待使用） |
-| 2 | `batch task pick-theme --theme-code B0xxxx`（或 `task add --count N`） | 10 候选名 + productFlow + 主题列（**不写仓库地址**）；**N≥2 时一次 Agent 批量命名**，缓存于 `output/_prep/{code}-names.json`（2026-07-04，见 `01_tech_common/_sessions/_cross/cursor-ios-batch-hukess-session-20260704.md`） |
+| 2 | `batch task pick-theme --theme-code B0xxxx`（或 `task add --count N`） | 10 候选名 + productFlow + 主题列（**不写仓库地址**）；**N≥2 时一次 Agent 批量命名**，缓存于 `output/_prep/{code}-names.json`（2026-07-04，见 `1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-hukess-session-20260704.md`） |
 | 3 | 人审名称 → `rename-row`；手填 **协议风格 / 隐私文件 / 仓库地址** | 手填三列 |
 | 4 | `python3 -m batch task fill` | 四维 + PM + Designer（fill 不校验手填三列是否已填） |
 | 5 | `python3 -m batch task audit` | 飞书对齐 + 批内多样性 / 跨批冷却 |
@@ -64,15 +64,15 @@ python3 -m batch task ready      # 验签
 **禁止**：产A 反查主题、Agent 读 `43-analysis/` 填主题/产A（见 `.cursor/rules/cib-批次准备.mdc`）。  
 **sync-feishu**：已绑定行对齐产A 全称/Code + 主题 6 列，不替代 pick-theme 新增行。
 
-详情：`01_tech_common/cursor-ios-batch-批次准备pick-theme-20260702.md` · `01_tech_common/cursor-ios-batch-准备阶段飞书约束-20260702.md`。
+详情：`2_领域/cursor-ios-batch-流水线/cursor-ios-batch-批次准备pick-theme-20260702.md` · `2_领域/cursor-ios-batch-流水线/cursor-ios-batch-准备阶段飞书约束-20260702.md`。
 
 产包阶段 **Phase 1 只读 task.csv 中的 PM 牌**，不再运行时 `assign_deck()`。
 
-**Designer deck 牌池（v2）**：七维写入 `task.csv`（`colorTemperature`、`shapeLanguage`、`typographyPersonality`、`navigationPattern`、`heroVisualMotif`、`interactionFlavor`、`iconStyle`）。**2026-07-02 全维扩至 30** 以降低批内/跨批碰撞。详见 `01_tech_common/cursor-ios-batch-deck全维扩池-20260702.md`（含牌面优化替换表）。
+**Designer deck 牌池（v2）**：七维写入 `task.csv`（`colorTemperature`、`shapeLanguage`、`typographyPersonality`、`navigationPattern`、`heroVisualMotif`、`interactionFlavor`、`iconStyle`）。**2026-07-02 全维扩至 30** 以降低批内/跨批碰撞。详见 `2_领域/cursor-ios-batch-流水线/cursor-ios-batch-deck全维扩池-20260702.md`（含牌面优化替换表）。
 
 **PM deck 牌池（v2）**：六维写入 `task.csv`（`mainFeature`←primaryUserGoal 等）；主维 **30**、`emptyStateTone` **20**。同上 inbox 文档。
 
-**13 维 deck-combo 账本（2026-07-02）**：PM 6 + Designer 7 合并抽卡，全局 tuple 唯一（`data/registry/deck-combo-ledger.json`）；批内单维可重复，单维 balance 为软提示。详见 `01_tech_common/cursor-ios-batch-deck-combo-ledger-20260702.md`。
+**13 维 deck-combo 账本（2026-07-02）**：PM 6 + Designer 7 合并抽卡，全局 tuple 唯一（`data/registry/deck-combo-ledger.json`）；批内单维可重复，单维 balance 为软提示。详见 `2_领域/cursor-ios-batch-流水线/cursor-ios-batch-deck-combo-ledger-20260702.md`。
 
 **产 A 总库**（名称 + 首个商品Code）：飞书 Bitable 在线；准备阶段 `batch task sync-feishu` 写入 task.csv。  
 **主题库**：同上 sync-feishu；`43-analysis/` 仅 4.3 复盘，**不是** prep 数据源。
@@ -105,11 +105,11 @@ python3 -m batch task ready      # 验签
 - **单包结束**：`task.csv`「仓库地址」非空则 `git push`（默认分支 `master`，可用 `GIT_DEFAULT_BRANCH` 覆盖）。
 - 手册：`docs/commands/Git仓库操作命令.md`。
 - **远端不存在**时 `git push` 报「未知的仓库路径」→ 需在 Codeup 先建空仓库或改路径后再推。
-- **87-0630 四包**（Knitio / Passoo / Steepo / Pureio）：2026-06-30 已首次 push + 协议链接；**Steepo** A 面 UI + demo_mock（`810bcfb`）、**Passoo**（`a1c5b5a`）、**Knitio** UI/demo（`f0f6c18`）、**Pureio** A 面 UI + demo_mock（`32467ab`）已 push；**Knitio / Pureio** B 面 13 步 check 见 `03_inbox/Knitio-20260630-B面合包索引.md`、`03_inbox/Pureio-20260630-B面合包索引.md`；总索引 `03_inbox/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md`。
-- **87-0701 Treloo-Flutter**：2026-07-01 独立仓首次 push（12 commit，`master` → `linlin/Treloo-Flutter.git`，HEAD `5c25439`）；索引 `03_inbox/Treloo-20260630-A面修复索引.md`。
-- **87-0701 Petloo-Flutter**：2026-07-01 独立仓首次 push（16 commit + assets fix，`master` → `linlin/Petloo-Flutter.git`，**远端 HEAD `26cc7bd`**）；A 面：Phase7 33 tests、**assets 8 张真图对齐**、OneDrive 协议（本地未 push）、wkwebview 3.17 防闪退、Year Compare Dropdown；索引 `03_inbox/Petloo-20260701-A面索引.md` · assets `01_tech_common/Flutter-asset-alignment-pitfalls.md` §Petloo · WebView `01_tech_common/Flutter-legal-webview-pitfalls.md` · Dropdown `01_tech_common/Flutter-ui-layout-pitfalls.md` §DropdownButton value。**B 面** 13 步 check（Step 8 后）：#1/#5/#10 已修 `d3cbdf1`…`ecccbd8`；`sandrise.today` / `petloojyn.onelink.me`；索引 `03_inbox/Petloo-20260701-B面合包索引.md`。
-- **87-0701 Runioy-Flutter**：2026-07-01 独立仓首次 push（15 commit，`master` → `linlin/Runioy-Flutter.git`，Codeup HEAD `9ee7897`）；**2026-07-02 本地 +9 commit**（A 面 HEAD `fca8426`：黑屏/Report/UI 精修/demo_mock）；A 面索引 `03_inbox/Runioy-20260701-A面索引.md`。**B 面** 13 步 check（Step 0–10 后）：#1/#10/#13 已修 `2021e82`…`fc29627`；`sapphirerise.site` / `runioyvsw.onelink.me`；索引 `03_inbox/Runioy-20260702-B面合包索引.md`。
-- **87-0701 Braoio-Flutter**：2026-07-01 独立仓首次 push（13 commit，`master` → `linlin/Braoio-Flutter.git`，A 面 HEAD `b3bb27a`）；A 面索引 `03_inbox/Braoio-20260701-A面索引.md`。**B 面** 13 步 check（Step 0–10 后）：#1/#5/#10 已修 `65c8e0f`…`38ae4c0`；`rubyrise.today` / `braoioxhk.onelink.me`；索引 `03_inbox/Braoio-20260701-B面合包索引.md`。
+- **87-0630 四包**（Knitio / Passoo / Steepo / Pureio）：2026-06-30 已首次 push + 协议链接；**Steepo** A 面 UI + demo_mock（`810bcfb`）、**Passoo**（`a1c5b5a`）、**Knitio** UI/demo（`f0f6c18`）、**Pureio** A 面 UI + demo_mock（`32467ab`）已 push；**Knitio / Pureio** B 面 13 步 check 见 `4_归档/合包索引-已完成/Knitio-20260630-B面合包索引.md`、`4_归档/合包索引-已完成/Pureio-20260630-B面合包索引.md`；总索引 `4_归档/合包索引-已完成/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md`。
+- **87-0701 Treloo-Flutter**：2026-07-01 独立仓首次 push（12 commit，`master` → `linlin/Treloo-Flutter.git`，HEAD `5c25439`）；索引 `4_归档/合包索引-已完成/Treloo-20260630-A面修复索引.md`。
+- **87-0701 Petloo-Flutter**：2026-07-01 独立仓首次 push（16 commit + assets fix，`master` → `linlin/Petloo-Flutter.git`，**远端 HEAD `26cc7bd`**）；A 面：Phase7 33 tests、**assets 8 张真图对齐**、OneDrive 协议（本地未 push）、wkwebview 3.17 防闪退、Year Compare Dropdown；索引 `4_归档/合包索引-已完成/Petloo-20260701-A面索引.md` · assets `2_领域/iOS-Flutter-开发/Flutter-asset-alignment-pitfalls.md` §Petloo · WebView `2_领域/iOS-Flutter-开发/Flutter-legal-webview-pitfalls.md` · Dropdown `2_领域/iOS-Flutter-开发/Flutter-ui-layout-pitfalls.md` §DropdownButton value。**B 面** 13 步 check（Step 8 后）：#1/#5/#10 已修 `d3cbdf1`…`ecccbd8`；`sandrise.today` / `petloojyn.onelink.me`；索引 `4_归档/合包索引-已完成/Petloo-20260701-B面合包索引.md`。
+- **87-0701 Runioy-Flutter**：2026-07-01 独立仓首次 push（15 commit，`master` → `linlin/Runioy-Flutter.git`，Codeup HEAD `9ee7897`）；**2026-07-02 本地 +9 commit**（A 面 HEAD `fca8426`：黑屏/Report/UI 精修/demo_mock）；A 面索引 `4_归档/合包索引-已完成/Runioy-20260701-A面索引.md`。**B 面** 13 步 check（Step 0–10 后）：#1/#10/#13 已修 `2021e82`…`fc29627`；`sapphirerise.site` / `runioyvsw.onelink.me`；索引 `4_归档/合包索引-已完成/Runioy-20260702-B面合包索引.md`。
+- **87-0701 Braoio-Flutter**：2026-07-01 独立仓首次 push（13 commit，`master` → `linlin/Braoio-Flutter.git`，A 面 HEAD `b3bb27a`）；A 面索引 `4_归档/合包索引-已完成/Braoio-20260701-A面索引.md`。**B 面** 13 步 check（Step 0–10 后）：#1/#5/#10 已修 `65c8e0f`…`38ae4c0`；`rubyrise.today` / `braoioxhk.onelink.me`；索引 `4_归档/合包索引-已完成/Braoio-20260701-B面合包索引.md`。
 
 A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常：A-Crush 提交 `data/static/` + `batch/`，各 Flutter 仓各推一次。
 
@@ -185,9 +185,9 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 | `python3 -m batch generate-assets <flutter_dir>` | **Cursor 多任务单包** — 只跑 Agent 配图 |
 | `python3 scripts/generate_image_prompts.py` | 同上（薄封装） |
 
-**Phase 8 demo_mock**（tool_flutter）：`pipeline._phase8_demo_mock` 写入 `demo_mock/` 脚手架；模板 json 仍须按 Entity 手改。Canonical `scripts/demo_mock/import_demo.py` 支持 **`preferencesKeyPrefix`**、`{{FILE}}` 紧凑 JSON、`{{DAYS_AGO:N}}`、**`terminate_app` + `flush_prefs_daemon`（cfprefsd）**；Phase 8 scaffold 默认带 `flutter.` 前缀。import 后须 **Simulator 图标冷启动**（禁 Hot Restart / import 后再 `flutter run`）。详见 `02_audit_risk/a面研发checklist/05-Flutter演示mock/SKILL.md`。
+**Phase 8 demo_mock**（tool_flutter）：`pipeline._phase8_demo_mock` 写入 `demo_mock/` 脚手架；模板 json 仍须按 Entity 手改。Canonical `scripts/demo_mock/import_demo.py` 支持 **`preferencesKeyPrefix`**、`{{FILE}}` 紧凑 JSON、`{{DAYS_AGO:N}}`、**`terminate_app` + `flush_prefs_daemon`（cfprefsd）**；Phase 8 scaffold 默认带 `flutter.` 前缀。import 后须 **Simulator 图标冷启动**（禁 Hot Restart / import 后再 `flutter run`）。详见 `2_领域/App-Store-审核风控/a面研发checklist/05-Flutter演示mock/SKILL.md`。
 
-**layout slot vs manifest**：Phase 3 除 `image_prompts.json` 外，`本包资源布局.json` 的 `assetSlots` 也会落盘占位 PNG；实现若改 UI 不再引用，Agent 须删磁盘占位并清空 `assetSlots`（见 `01_tech_common/Flutter-asset-alignment-pitfalls.md`）。
+**layout slot vs manifest**：Phase 3 除 `image_prompts.json` 外，`本包资源布局.json` 的 `assetSlots` 也会落盘占位 PNG；实现若改 UI 不再引用，Agent 须删磁盘占位并清空 `assetSlots`（见 `2_领域/iOS-Flutter-开发/Flutter-asset-alignment-pitfalls.md`）。
 
 ---
 
@@ -221,25 +221,25 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 
 | 主题 | 本仓库文件 |
 |------|------------|
-| **A 面业务总览** | `01_tech_common/A-Crush项目总览.md` |
-| 目录与 Git | `01_tech_common/cursor-ios-batch项目地图.md` |
-| 内购 12+8 档位、已产包同步 | `01_tech_common/cursor-ios-batch内购档位维护.md` |
-| 重复名/IAP/改名 | `01_tech_common/cursor-ios-batch已产包修正流程.md` |
-| 能力总索引 | `03_inbox/项目功能对齐索引.md` |
-| A 面 checklist | `02_audit_risk/a面研发checklist/` |
-| 断点续跑 | `01_tech_common/cursor-ios-batch断点续跑.md` |
-| **单包会话沉淀** | `01_tech_common/_sessions/<项目>/`（低优先级；旧顶层 stub 新老兼容，见 `_sessions/README.md`） |
+| **A 面业务总览** | `1_项目/A-Crush/cursor-ios-batch/A-Crush项目总览.md` |
+| 目录与 Git | `1_项目/A-Crush/cursor-ios-batch/cursor-ios-batch项目地图.md` |
+| 内购 12+8 档位、已产包同步 | `1_项目/A-Crush/cursor-ios-batch/cursor-ios-batch内购档位维护.md` |
+| 重复名/IAP/改名 | `1_项目/A-Crush/cursor-ios-batch/cursor-ios-batch已产包修正流程.md` |
+| 能力总索引 | `3_资源/项目功能对齐索引.md` |
+| A 面 checklist | `2_领域/App-Store-审核风控/a面研发checklist/` |
+| 断点续跑 | `1_项目/A-Crush/cursor-ios-batch/cursor-ios-batch断点续跑.md` |
+| **单包会话沉淀** | `1_项目/A-Crush/cursor-ios-batch/_sessions/<项目>/`（低优先级；旧顶层 stub 新老兼容，见 `_sessions/README.md`） |
 | Phase 7 gate | 本文 §9 |
 | Phase 10 配图 | 本文 §10 |
-| Widget test 踩坑 | `01_tech_common/Flutter-widget-test-pitfalls.md` |
-| 架构模式（GetX/MobX/Bloc/Provider） | `01_tech_common/Flutter-architecture-patterns.md` |
-| 权限运行时 | `01_tech_common/Flutter-permission-runtime-pitfalls.md` |
-| 提纯节奏 | `00_rules/提纯节奏.md` |
-| 批次准备 pick-theme | `01_tech_common/cursor-ios-batch-批次准备pick-theme-20260702.md` |
-| task.csv 平铺重构 | `01_tech_common/cursor-ios-batch-task.csv平铺重构-20260702.md` |
-| deck 扩池 / combo ledger | `01_tech_common/cursor-ios-batch-deck全维扩池-20260702.md` · `cursor-ios-batch-deck-combo-ledger-20260702.md` |
-| Pipeline V2 / V3 | `01_tech_common/cursor-ios-batch-pipeline-v2-20260703.md` · `cursor-ios-batch-pipeline-v3-4agent.md` |
-| 国内镜像 pub get 崩溃 | `01_tech_common/Flutter-pub-mirror-advisories-pitfall.md` |
+| Widget test 踩坑 | `2_领域/iOS-Flutter-开发/Flutter-widget-test-pitfalls.md` |
+| 架构模式（GetX/MobX/Bloc/Provider） | `2_领域/iOS-Flutter-开发/Flutter-architecture-patterns.md` |
+| 权限运行时 | `2_领域/iOS-Flutter-开发/Flutter-permission-runtime-pitfalls.md` |
+| 提纯节奏 | `00_meta/提纯节奏.md` |
+| 批次准备 pick-theme | `2_领域/cursor-ios-batch-流水线/cursor-ios-batch-批次准备pick-theme-20260702.md` |
+| task.csv 平铺重构 | `2_领域/cursor-ios-batch-流水线/cursor-ios-batch-task.csv平铺重构-20260702.md` |
+| deck 扩池 / combo ledger | `2_领域/cursor-ios-batch-流水线/cursor-ios-batch-deck全维扩池-20260702.md` · `cursor-ios-batch-deck-combo-ledger-20260702.md` |
+| Pipeline V2 / V3 | `2_领域/cursor-ios-batch-流水线/cursor-ios-batch-pipeline-v2-20260703.md` · `cursor-ios-batch-pipeline-v3-4agent.md` |
+| 国内镜像 pub get 崩溃 | `2_领域/iOS-Flutter-开发/Flutter-pub-mirror-advisories-pitfall.md` |
 
 ---
 
@@ -263,9 +263,9 @@ flutter pub get
 
 | 产出类型 | 落盘路径 |
 |----------|----------|
-| 跨项目通用踩坑、规范、流程 | `01_tech_common/` **顶层** |
-| 单项目单次会话（`cursor-ios-batch-<项目>-<主题>-<日期>.md`） | `01_tech_common/_sessions/<项目>/` |
-| 审核风控 | `02_audit_risk/` |
-| 临时未分类 | `03_inbox/` → 验证后提升 |
+| 跨项目通用踩坑、规范、流程 | `2_领域/` **顶层** |
+| 单项目单次会话（`cursor-ios-batch-<项目>-<主题>-<日期>.md`） | `1_项目/A-Crush/cursor-ios-batch/_sessions/<项目>/` |
+| 审核风控 | `2_领域/App-Store-审核风控/` |
+| 临时未分类 | `4_归档/合包索引-已完成/` → 验证后提升 |
 
-**写入只落 `_sessions/<项目>/`**，勿在 `03_inbox/` 堆单包会话。
+**写入只落 `_sessions/<项目>/`**，勿在 `4_归档/合包索引-已完成/` 堆单包会话。

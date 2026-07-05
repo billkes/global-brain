@@ -11,4 +11,4 @@
 
 **Script**: `audit_audio_playback.py` exit 0 after fix.
 
-**Ref**: `02_audit_risk/a面研发checklist/08-Flutter录音回放/SKILL.md`
+**Ref**: `2_领域/App-Store-审核风控/a面研发checklist/08-Flutter录音回放/SKILL.md`

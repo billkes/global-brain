@@ -90,5 +90,5 @@ Phase 3 静态校验：`lib/**/*.dart` 须包含 catalog 全部 productId。
 | **pubspec** | 移除 `assets/iap-products.json`（若 App 不再读） |
 | **仍保留** | 根 `iap-products.json`、`iap-catalog.generated.md` — batch 文档 / ASC 对照 / 已产包价表同步 |
 | **上架前** | Dart 20 档 ID **必须**与 ASC、`iap-catalog.generated.md` 一致；测试用临时 ID（如 `311400`）须改回 |
-| **沉淀** | `01_tech_common/Flutter-iap-storekit-pitfalls.md` §沙盒测 SKU |
+| **沉淀** | `2_领域/iOS-Flutter-开发/Flutter-iap-storekit-pitfalls.md` §沙盒测 SKU |
 | **案例** | Steepo `rised_iap_catalog.dart`（87-0630）；Passoo `wnpau_wn_country_preset_gate.dart` |
