@@ -122,3 +122,7 @@ fix(ios): 修复 Flutter 权限运行时请求
 - 导出改用 photosAddOnly（fallback photos）
 - 本地通知调度前 requestPermissions（若适用）
 ```
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/a面研发checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

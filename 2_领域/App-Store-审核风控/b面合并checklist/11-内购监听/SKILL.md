@@ -538,3 +538,7 @@ commit message 中必须包含：
 - 程序真正的首页是 iOS 原生的登录页（通过 AppDelegate 设置 rootViewController），不是 Flutter 的 main.dart
 - 检查通过后才能 git commit，有问题时交给人工处理
 - **`_original_a_side` 文件夹必须忽略** — 这是旧的 A 面代码备份，不参与检查。只检查另一个与包名同名的文件夹（如 `Cetra/Cetra/`），那才是合并后的正确代码
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/b面合并checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

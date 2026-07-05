@@ -165,3 +165,7 @@ refactor(b-side): 清理审核敏感字符
 - <文件1>: <旧名> → <新名>
 - <文件2>: ...
 ```
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/b面合并checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

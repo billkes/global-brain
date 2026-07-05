@@ -160,3 +160,7 @@ fix(ui): 修复带输入框弹窗关闭时 controller 红屏
 - 校验脚本：[scripts/audit_dialog_textfield.py](scripts/audit_dialog_textfield.py)
 - 批次文档：`cursor-ios-batch/docs/Flutter常见陷阱.md` §2
 - 批次文档：`cursor-ios-batch/docs/Flutter常见陷阱.md` §2
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/a面研发checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

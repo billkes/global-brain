@@ -128,3 +128,20 @@ description: >-
 ```
 
 确认后进入阶段 A。
+
+## Obsidian 子技能链
+
+- [[2_领域/App-Store-审核风控/a面研发checklist/01-Flutter移除debug角标/SKILL|1. Flutter移除debug角标]]
+- [[2_领域/App-Store-审核风控/a面研发checklist/02-Flutter权限运行时/SKILL|2. Flutter权限运行时]]
+- [[2_领域/App-Store-审核风控/a面研发checklist/03-Flutter图片资源对齐/SKILL|3. Flutter图片资源对齐]]
+- [[2_领域/App-Store-审核风控/a面研发checklist/04-Flutter协议链接/SKILL|4. Flutter协议链接]]
+- [[2_领域/App-Store-审核风控/a面研发checklist/05-Flutter演示mock/SKILL|5. Flutter演示mock]]
+- [[2_领域/App-Store-审核风控/a面研发checklist/06-Flutter对话框输入框/SKILL|6. Flutter对话框输入框]]
+- [[2_领域/App-Store-审核风控/a面研发checklist/07-Flutter内购loading/SKILL|7. Flutter内购loading]]
+- [[2_领域/App-Store-审核风控/a面研发checklist/08-Flutter录音回放/SKILL|8. Flutter录音回放]]
+- [[2_领域/App-Store-审核风控/a面研发checklist/09-Flutter透明壳黑屏/SKILL|9. Flutter透明壳黑屏]]
+
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]
+
+## 导航
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

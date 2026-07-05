@@ -390,3 +390,7 @@ chore(demo): 添加/更新 demo_mock 演示数据包
 - 参考 generate_media：[scripts/generate_media.py](scripts/generate_media.py)
 - 参考 import_demo：[scripts/import_demo.py](scripts/import_demo.py)
 - 批次参考实现：`cursor-ios-batch/output/.../{App}-Flutter/{App}/demo_mock/`
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/a面研发checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

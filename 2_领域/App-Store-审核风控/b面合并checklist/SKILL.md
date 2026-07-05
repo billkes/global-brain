@@ -188,3 +188,24 @@ Step 10 等级：<A/B/C/未知>
 ```
 
 确认后：阶段 0 → A → B。
+
+## Obsidian 子技能链
+
+- [[2_领域/App-Store-审核风控/b面合并checklist/01-权限配置/SKILL|1. 权限配置]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/02-ATS配置/SKILL|2. ATS配置]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/03-版本号/SKILL|3. 版本号]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/04-生产域名/SKILL|4. 生产域名]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/05-PrivacyInfo/SKILL|5. PrivacyInfo]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/06-OneLink/SKILL|6. OneLink]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/07-符号表/SKILL|7. 符号表]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/08-内购库版本/SKILL|8. 内购库版本]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/09-敏感字符/SKILL|9. 敏感字符]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/10-ATT权限弹窗/SKILL|10. ATT权限弹窗]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/11-内购监听/SKILL|11. 内购监听]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/12-环境切换标记/SKILL|12. 环境切换标记]]
+- [[2_领域/App-Store-审核风控/b面合并checklist/13-切换A面DEBUG日志/SKILL|13. 切换A面DEBUG日志]]
+- 索引模版：[[2_领域/App-Store-审核风控/b面合并checklist/B面合包索引模版]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]
+
+## 导航
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

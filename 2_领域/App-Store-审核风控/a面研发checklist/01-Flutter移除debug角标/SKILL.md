@@ -92,3 +92,7 @@ fix(ui): 关闭 MaterialApp DEBUG 角标
 
 - 校验脚本：[scripts/audit_debug_banner.py](scripts/audit_debug_banner.py)
 - 产品要求：`<项目>/工具包Flutter产品要求.md` §发布构建关闭 debugShowCheckedModeBanner
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/a面研发checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

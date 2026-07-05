@@ -296,3 +296,7 @@ fix(ios): 启用 ATT 权限弹窗
 - Info.plist 补 NSUserTrackingUsageDescription
 - Podfile 补 PERMISSION_TRACKING / PERMISSION_APP_TRACKING_TRANSPARENCY 宏
 ```
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/b面合并checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

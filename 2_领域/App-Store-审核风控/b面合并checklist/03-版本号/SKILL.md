@@ -65,3 +65,7 @@ chore(version): 上架版本号锁定为 1.1.0
 
 Info.plist CFBundleShortVersionString 改为字面量 1.1.0，避免 pubspec 漂移。
 ```
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/b面合并checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

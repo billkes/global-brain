@@ -110,3 +110,7 @@ fix(ios): 校正权限配置
 - 文案 App 名修正为 <A面名>
 - Podfile 清理多余 PERMISSION_*：<列表>
 ```
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/b面合并checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

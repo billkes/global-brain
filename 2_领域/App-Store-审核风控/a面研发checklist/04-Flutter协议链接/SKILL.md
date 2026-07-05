@@ -168,3 +168,7 @@ fix(legal): 配置隐私协议与用户协议在线链接
 - 校验脚本：[scripts/audit_legal_urls.py](scripts/audit_legal_urls.py)
 - WebView 真机闪退：`2_领域/iOS-Flutter-开发/Flutter-legal-webview-pitfalls.md`
 - 批次命令：`cursor-ios-batch/docs/commands/协议链接命令.md`
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/a面研发checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

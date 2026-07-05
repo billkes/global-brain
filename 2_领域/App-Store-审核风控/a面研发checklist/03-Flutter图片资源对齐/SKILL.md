@@ -182,3 +182,7 @@ fix(assets): 对齐 Flutter 图片资源与代码引用
 - 路径初筛：[scripts/audit_assets.py](scripts/audit_assets.py)
 - 占位初筛：[scripts/audit_placeholders.py](scripts/audit_placeholders.py)
 - 安装脚本：[scripts/install_generated.py](scripts/install_generated.py)（支持 `--force`）
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/a面研发checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

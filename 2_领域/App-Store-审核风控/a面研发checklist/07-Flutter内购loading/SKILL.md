@@ -253,3 +253,7 @@ fix(iap): 修复内购页 loading 不消失 / 充值卡死
 
 - 校验脚本：[scripts/audit_iap_loading.py](scripts/audit_iap_loading.py)
 - 内购监听时机：`b面合并checklist/11-内购监听/SKILL.md`
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/a面研发checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

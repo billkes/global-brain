@@ -46,3 +46,7 @@ chore(deps): 固定 in_app_purchase 版本为 3.2.1
 
 避免合包后内购库版本漂移导致行为不一致。
 ```
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/b面合并checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

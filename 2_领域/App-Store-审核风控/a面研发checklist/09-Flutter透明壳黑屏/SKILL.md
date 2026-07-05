@@ -172,3 +172,7 @@ fix(ui): 修复主壳 Tab 透明 Scaffold 黑屏
 - 对比度规范：`<项目>/暗黑模式与对比度规范.md` §三 禁止组合
 - Gloioo 修复文件示例：`tr_shell_navigator_iu.dart`
 - Runioy MaterialApp 路由包装示例：`fapon_crest_route_map.dart` · `fapon_global_background.dart`（2026-07-02）
+
+## 导航
+- 上级：[[2_领域/App-Store-审核风控/a面研发checklist/SKILL]]
+- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]
