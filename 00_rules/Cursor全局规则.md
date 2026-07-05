@@ -15,14 +15,16 @@
 白名单项目路径（前缀匹配，当前为精确路径）：
 - /Users/ios-dev/Desktop/projects/A-Crush
 - /Users/ios-dev/Desktop/projects/online-doc
+- /Users/ios-dev/Desktop/projects/WanFaGuiYi/a_side_packages
 
 ## 执行铁则
 1. 获取当前工作区的根目录路径。
 2. 与上方白名单逐条做前缀匹配（支持 * 通配符；精确路径视为完全匹配）。
 3. 匹配成功（白名单内项目）：
-   - 任何任务执行前，必须先读取「全局大脑绝对路径」下的全部 .md 文档，按 00_rules → 01_tech_common → 02_audit_risk → 03_inbox → 04_archive 的优先级理解。
+   - 任何任务执行前，必须先读取「全局大脑绝对路径」下的全部 .md 文档，按 00_rules → 01_tech_common 顶层 → 02_audit_risk → 03_inbox → 01_tech_common/_sessions/<当前项目>/ → 04_archive 的优先级理解。
    - 优先复用已有经验，不重复造轮子。
-   - 任务产生的通用经验、风控规则、踩坑结论，自动分类写入全局大脑对应目录。
+   - 任务产出分类落盘：跨项目通用 → 01_tech_common 顶层；单项目单次会话 → 01_tech_common/_sessions/<项目>/；风控 → 02_audit_risk；临时 → 03_inbox。禁止单次会话写顶层。
+   - 写入只落 canonical 路径（见 `01_tech_common/_sessions/README.md`）。
    - 以读写该路径下的 .md 文件为主；执行 SKILL 需要时，可读取对应 SKILL 目录下的配套脚本。禁止删除 04_archive 以外的内容。
 4. 匹配失败（非白名单项目）：
    - 不读取、不写入全局大脑，按正常逻辑执行任务。
