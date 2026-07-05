@@ -21,11 +21,12 @@
 1. 获取当前工作区的根目录路径。
 2. 与上方白名单逐条做前缀匹配（支持 * 通配符；精确路径视为完全匹配）。
 3. 匹配成功（白名单内项目）：
-   - 任何任务执行前，必须先读取「全局大脑绝对路径」下的全部 .md 文档，按 00_rules → 01_tech_common 顶层 → 02_audit_risk → 03_inbox → 01_tech_common/_sessions/<当前项目>/ → 04_archive 的优先级理解。
+   - 任何任务执行前，必须先读取「全局大脑绝对路径」下的全部 .md 文档，从 00_meta/MOC.md 入口，按 00_meta → 1_项目/<当前项目>/MOC → 2_领域/<主题>/MOC → 3_资源 → 4_归档 的优先级理解。
    - 优先复用已有经验，不重复造轮子。
-   - 任务产出分类落盘：跨项目通用 → 01_tech_common 顶层；单项目单次会话 → 01_tech_common/_sessions/<项目>/；风控 → 02_audit_risk；临时 → 03_inbox。禁止单次会话写顶层。
-   - 写入只落 canonical 路径（见 `01_tech_common/_sessions/README.md`）。
-   - 以读写该路径下的 .md 文件为主；执行 SKILL 需要时，可读取对应 SKILL 目录下的配套脚本。禁止删除 04_archive 以外的内容。
+   - 任务产出分类落盘（PARA）：跨项目通用 → 2_领域/；单项目单次会话 → 1_项目/A-Crush/cursor-ios-batch/_sessions/<项目>/；风控 → 2_领域/App-Store-审核风控/；参考报告 → 3_资源/；已完成 → 4_归档/。禁止单次会话写 2_领域 顶层。
+   - 活跃批次判定：以 A-Crush/cursor-ios-batch/task.csv 与 output/ 为准。
+   - 写入只落 canonical 路径（见 `1_项目/A-Crush/cursor-ios-batch/_sessions/README.md`）。
+   - 以读写该路径下的 .md 文件为主；执行 SKILL 需要时，可读取对应 SKILL 目录下的配套脚本。禁止删除 4_归档/ 以外的内容。
 4. 匹配失败（非白名单项目）：
    - 不读取、不写入全局大脑，按正常逻辑执行任务。
 5. 全局大脑以结论性文本为主；已吸收的 SKILL 目录可保留其附带脚本。禁止把业务项目源码、编译产物、图片、凭证、私密 JSON/密钥等大文件或敏感文件存放到全局大脑。
