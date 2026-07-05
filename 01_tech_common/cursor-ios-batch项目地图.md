@@ -55,7 +55,7 @@ python3 -m batch task ready      # 验签
 | 步骤 | 命令/动作 | 产出 |
 |------|-----------|------|
 | 1 | `feishu sync-theme list-available` | 挑可用主题（使用人为空，状态空或待使用） |
-| 2 | `batch task pick-theme --theme-code B0xxxx` | 10 候选名 + productFlow + 主题列（**不写仓库地址**） |
+| 2 | `batch task pick-theme --theme-code B0xxxx`（或 `task add --count N`） | 10 候选名 + productFlow + 主题列（**不写仓库地址**）；**N≥2 时一次 Agent 批量命名**，缓存于 `output/_prep/{code}-names.json`（2026-07-04，见 `03_inbox/cursor-ios-batch-hukess-session-20260704.md`） |
 | 3 | 人审名称 → `rename-row`；手填 **协议风格 / 隐私文件 / 仓库地址** | 手填三列 |
 | 4 | `python3 -m batch task fill` | 四维 + PM + Designer（fill 不校验手填三列是否已填） |
 | 5 | `python3 -m batch task audit` | 飞书对齐 + 批内多样性 / 跨批冷却 |

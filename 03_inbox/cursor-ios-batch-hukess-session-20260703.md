@@ -1,5 +1,7 @@
 # cursor-ios-batch 对话沉淀（hukess-end · 2026-07-03）
 
+> **更新**：2026-07-04 换批 + 批量命名见 [`cursor-ios-batch-hukess-session-20260704.md`](cursor-ios-batch-hukess-session-20260704.md)
+
 ## 本轮交付总览（最新 · Wardio Mirror 双源选图 · hukess-end）
 
 | 主题 | 状态 | 说明 |
