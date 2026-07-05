@@ -16,7 +16,7 @@
 
 ---
 
-## Swaioo Tester 根因（详见 `01_tech_common/cursor-ios-batch-Swaioo-tester-fix-20260703.md`）
+## Swaioo Tester 根因（详见 `01_tech_common/_sessions/Swaioo/cursor-ios-batch-Swaioo-tester-fix-20260703.md`）
 
 1. **底部 TabBar 遮挡**：Pack 卡片几何中心落在导航栏命中区 → `swuvaTapPackCard` 点上部；网格 `padding-bottom: 96`
 2. **IndexedStack 离屏 Scrollable**：`find Scrollable.first` 滚错 Tab → `_swuvaVerticalScrollNear(target)` 限定当前 Scaffold
@@ -75,6 +75,6 @@ cd cursor-ios-batch
 
 ## 关联沉淀
 
-- `01_tech_common/cursor-ios-batch-Swaioo-tester-fix-20260703.md`
+- `01_tech_common/_sessions/Swaioo/cursor-ios-batch-Swaioo-tester-fix-20260703.md`
 - `01_tech_common/Flutter-widget-test-pitfalls.md` §底部 TabBar + IndexedStack
-- `03_inbox/cursor-ios-batch-87-0701-assets-local-render-20260703.md`
+- `01_tech_common/cursor-ios-batch-87-0701-assets-local-render-20260703.md`
