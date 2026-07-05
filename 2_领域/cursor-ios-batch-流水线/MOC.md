@@ -1,0 +1,48 @@
+# cursor-ios-batch 流水线 MOC
+
+> 跨批次、跨项目的流水线规范与演进记录。
+
+## 核心规范
+
+- [[cursor-ios-batch-pipeline-v3-4agent]]
+- [[cursor-ios-batch-pipeline-v2-20260703]]
+- [[cursor-ios-batch-prompt-global-brain-20260703]]
+- [[cursor-ios-batch-视觉蓝图深度模板-v2]]
+- [[WanFaGuiYi-合包流水线与checklist分工]]
+
+## 批次准备
+
+- [[cursor-ios-batch-准备阶段飞书约束-20260702]]
+- [[cursor-ios-batch-批次准备pick-theme-20260702]]
+- [[cursor-ios-batch-task.csv平铺重构-20260702]]
+- [[cursor-ios-batch-task-add-20260702]]
+
+## Phase 演进
+
+- [[cursor-ios-batch-phase6-legal-soft-warn-20260702]]
+- [[cursor-ios-batch-phase7-agent-optimize-20260702]]
+- [[cursor-ios-batch-phase7-flow-only-manual-qa-20260702]]
+- [[cursor-ios-batch-legal-stub-phase6-20260702]]
+
+## Deck / 主题抽卡
+
+- [[cursor-ios-batch-deck-combo-ledger-20260702]]
+- [[cursor-ios-batch-deck全维扩池-20260702]]
+- [[cursor-ios-batch-designer-deck-colorTemperature扩充-20260702]]
+
+## 审计与日志
+
+- [[cursor-ios-batch-a面审计语义等价-20260629]]
+- [[cursor-ios-batch-run-zero-audit-20260702]]
+- [[cursor-ios-batch-log-dual-layer-20260703]]
+- [[cursor-ios-batch-programmer-analyze-fix-20260703]]
+
+## 历史会话
+
+- [[cursor-ios-batch-87-0701-0703-tester-push-session-20260703]]
+- [[cursor-ios-batch-87-0701-assets-local-render-20260703]]
+- [[cursor-ios-batch-Phase9配图-20260629]]
+
+## 关联
+
+- [[1_项目/A-Crush/cursor-ios-batch/MOC]] — 项目地图、断点续跑、内购档位
