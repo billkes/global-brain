@@ -1,6 +1,7 @@
 # 全局第二大脑 · 顶层 MOC
 
-> PARA + MOC 架构入口。Agent 检索从此开始。
+> PARA + MOC 架构入口。Agent 检索从此开始。  
+> **MOC = Agent 导航目录；wikilink = Obsidian 图谱边。** 详见 [[核心使用规范]] §Obsidian 图谱链接。
 
 ## 一级 MOC
 
