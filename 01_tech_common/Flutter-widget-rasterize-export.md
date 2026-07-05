@@ -158,6 +158,24 @@
 
 **案例**：Braoio `_FilledSlotEpy` / `_RecipeStripEpy`（`bepy_meal_epy_preview.dart`，2026-07-01）
 
+## 导出前 precache 用户 UGC FileImage
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 预览有图，导出 PNG 缺配方/会话缩略图 |
+| **根因** | 只 `precacheImage` 模板 asset，未 precache 用户 `FileImage` |
+| **修复** | Export Preview `initState` / Save 前对 resolve 后的 **`FileImage` 做 `precacheImage`**；WYSIWYG 同一 card widget；阴影放 boundary 外 |
+| **案例** | Bakioo `export-preview-polish` · Wardio `hukess-capsule-export-polish`（2026-07-03） |
+
+## 权限/Gal 失败路径禁止 commit export charge
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 用户拒绝相册权限或 `Gal.putImage` 失败，仍扣 free/coins |
+| **根因** | confirm 后无条件 dispatch charge，未区分 save 结果 |
+| **修复** | **仅 `Gal` 成功后再 commit charge**；permission deny / save fail 走 restore；见 `Flutter-permission-runtime-pitfalls.md` |
+| **案例** | Inkloo 手动 QA · Fanioo · Paiooi · Wardio permission-runtime（2026-07-02–04） |
+
 ## 关联
 
 - A 面 checklist #03 占位图替换：`02_audit_risk/a面研发checklist/03-Flutter图片资源对齐/SKILL.md`

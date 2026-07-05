@@ -201,7 +201,32 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 **Skinoo 特有风险**：视觉锁已写 6 raster + Cupertino icon，但 manifest 仍 12 条 slot；Phase10 live 6 张目视仍为条纹/框线占位。grain 别名 `ikbsy_grain_iks_shell_kp` 非 slot `root_grain_layer_jh`。
 
-索引：`01_tech_common/cursor-ios-batch-Skinoo-assets-align-20260703.md` · `03_inbox/cursor-ios-batch-Skinoo-assets-agent-gen-20260703.md`。
+索引：`01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-assets-align-20260703.md` · `01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-assets-agent-gen-20260703.md`。
+
+---
+
+## Fanioo 87-0703 对照（程序化 render → 多色真图）
+
+| 指标 | 对齐前 | 对齐后 |
+|------|--------|--------|
+| 磁盘 PNG | 11 | **5**（= lib `RtfamAssetPaths`） |
+| layout slot 占位 | tab_scene×3 + grain/hero/empty | **0**（`assetSlots: []`） |
+| live 图 | Phase10 条纹/纯色 stub | **`render_rtfam_assets.py` 多色程序化** 或 Agent GenerateImage |
+| `audit_assets.py` | exit 1（6 UNUSED） | **exit 0** |
+
+索引：`01_tech_common/_sessions/Fanioo/cursor-ios-batch-Fanioo-assets-render-20260703.md`。
+
+---
+
+## Paiooi 87-0704 对照（V3 lib-first 9→4）
+
+| 指标 | 对齐前 | 对齐后 |
+|------|--------|--------|
+| 磁盘 PNG | 9 | **4–5**（= `PiaiiAssetLane`） |
+| layout slot 占位 | tab_scene/welcome/empty | **0** |
+| `audit_assets.py` | exit 1 | **exit 0** |
+
+索引：`01_tech_common/_sessions/Paiooi/cursor-ios-batch-Paiooi-assets-align-20260704.md` · `assets-verify-20260704.md`。
 
 ---
 

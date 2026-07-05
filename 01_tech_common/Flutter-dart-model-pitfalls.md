@@ -79,6 +79,17 @@ await sessionEpyNode.persistGatherEntryepy(entry);
 
 ---
 
+## Demo mock seed ↔ 持久化模型
+
+| 项 | 说明 |
+|----|------|
+| **现象** | import 后列表重复、Filter 错乱、Compose 缺行 |
+| **根因** | mock JSON 未遵守 app upsert/文件名约定 |
+| **修复** | Braoio：**一 `tutorialId` → 一 Gather 行**；Inkloo：`manifest copy[].to` = 实际 Documents 文件名；Runioy：字段对齐 drill `fromJson` |
+| **案例** | Braoio A面索引 · Inkloo demo_mock · Runioy demo_mock（2026-07-01–02） |
+
+---
+
 ## 关联
 
 - Runioy Draft working draft：`03_inbox/Runioy-20260702-导航与Draft状态.md` §3

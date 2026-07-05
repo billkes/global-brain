@@ -117,6 +117,29 @@ Plan gate 要求：`overlayTokens` + `exportCards` 非空。
 
 ---
 
+## Motion Canon（Instant 0ms · Nailoo + Ordiio 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 与视觉锁冲突的 route/tab/sheet 动画 |
+| **根因** | 默认 Material 280ms / `flutter_animate` stagger / `easeOutBack` route |
+| **修复** | routes · tabs · dialogs · sheets **0 ms**；禁 Hero / AnimatedSwitcher 入场；禁 `flutter_animate` stagger |
+| **案例** | Nailoo · Ordiio `designer-visual-lock-20260703`（2026-07-03） |
+
+---
+
+## PM↔Designer Nav Fusion（87-0703 七包）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Programmer 仍做 M3 BottomNavigationBar，与视觉锁冲突 |
+| **根因** | PM 功能文档写 bottom tabs；Designer deck 抽不同 `navigationPattern` |
+| **修复** | **视觉锁 `navigationPattern` 为准**；PM tab 名/icon 映射到实际 chrome；保留 Screen Inventory 屏名 |
+| **映射示例** | Bakioo pager+dots · Fanioo float segment+hex · Nailoo feed→article · Ordiio 5-slot+FAB · Swaioo icons-only · Wardio drawer · Skinoo hub+Cupertino · Paiooi side rail 72pt |
+| **案例** | 七包 `pm-deck-fusion` + `designer-visual-lock`（2026-07-03）；Paiooi side rail（2026-07-04） |
+
+---
+
 ## Plan gate 校验（batch 脚本）
 
 `pipeline_gates._verify_visual_blueprint_depth()` — 章节 heading 存在性 + Export 条数 ≥ 功能文档 Export 节 + 视觉锁扩展键。

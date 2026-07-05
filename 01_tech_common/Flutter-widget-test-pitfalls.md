@@ -307,6 +307,94 @@ Gate 实现：`batch/phase7_report_gate.py` · 地图 §9。
 
 ---
 
+## CDN 已关但 theme 仍调 GoogleFonts（87-0703 七包 iter1/iter2）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Splash 计时结束后目标页文案 Found 0；Welcome / 主 Tab 空态不出现 |
+| **根因** | `flutter_test_config.dart` 已设 `allowRuntimeFetching=false`，但 **theme 层仍直接调 `GoogleFonts.*()`** → VM 缺字体 asset 抛错，树渲染中断 |
+| **修复** | **Programmer**：theme 在 `!allowRuntimeFetching \|\| FLUTTER_TEST` 时回退 seed `TextTheme`；**Tester** 勿改 lib，iter2 重跑 flow；harness init 再设 `allowRuntimeFetching=false` |
+| **案例** | Bakioo iter2 · Nailoo iter1 · Ordiio iter2 · Skinoo iter2 · Wardio iter2（2026-07-03） |
+
+---
+
+## waitForText 替代盲 pump + expect（87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 固定 1800–2200ms 仍偶发 Found 0；或 pump 过长拖慢 suite |
+| **根因** | Splash/boot 时序与固定 delay 不同步 |
+| **修复** | `pumpMs(~1900)` + **`waitForText('目标文案')`**；SnackBar 断言同样用 wait；Export 用 **Key** 定位 CTA |
+| **案例** | Ordiio iter2 · Skinoo iter2（2026-07-03） |
+
+---
+
+## pumpWidget 后 rebind platform mocks（87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 二次 pump 后字体或 platform mock 失效；export bypass 未重申 |
+| **根因** | 树重建覆盖 config；`GalPlatform` / `PathProviderPlatform` 绑定丢失 |
+| **修复** | harness 提供 **`rebindPlatformMocks()`**；init 内再设 `allowRuntimeFetching=false` + raster bypass |
+| **案例** | Nailoo iter1 · Ordiio iter2 · Skinoo iter2（2026-07-03） |
+
+---
+
+## 录音 mock start 须写 ≥512B 文件（87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Save Session / Voice Note Save 失败 |
+| **根因** | 业务校验录音文件过小 |
+| **修复** | record platform mock 在 `start` 写入 **≥512 字节**临时文件 |
+| **案例** | Bakioo · Fanioo `tester-flow-20260703`（2026-07-03） |
+
+---
+
+## 相机 mock — extend CameraPlatform fake（87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 相机路由挂起或 capture 层无 shutter |
+| **根因** | VM 无真实 `CameraPlatform` |
+| **修复** | dev_dep `camera_platform_interface`；extend `CameraPlatform`；`initializeCamera` 发 `CameraInitializedEvent`；tap shutter 用 `Icons.photo_camera` **`.last`** |
+| **案例** | Bakioo · Fanioo · Wardio `tester-flow-20260703`（2026-07-03） |
+
+---
+
+## Main Tool Flow 导出链 — preview ready + gal pump（87-0703 七包）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Preview Save 不可点；`Save to Photos` 后 SnackBar / 免费档断言 Found 0 |
+| **根因** | Preview `initState` 用 `Future.delayed(200–280ms)` 后才 layout；`RepaintBoundary.toImage` + mock `gal` 异步 |
+| **修复** | 进 Preview 后 **`pumpMs(400+)`** 再 tap Save；Save 后 **`pumpMs(1200)`**；断言 **`Free exports remaining: 3→2`**（或 3→2→1） |
+| **案例** | Bakioo · Fanioo · Nailoo · Ordiio · Skinoo · Swaioo · Wardio `tester-flow*.md`（2026-07-03） |
+
+---
+
+## 上一页 SnackBar 遮挡 Export/Save CTA（flow test）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `main_tool_flow_test` tap Save to Photos hit test 命中 SnackBar；Found 0 |
+| **根因** | 上一动作 success snack 仍显示；push Export Preview 后叠在底部 CTA |
+| **修复** | `scaffoldMessengerKey`；push 前或目标页 **`initState` 调 `clearSnackBars()`**；harness `*ClearSnacks()` 在 Export/Save 前先清 |
+| **案例** | Wardio `programmer-snackbar-export` · Skinoo · Ordiio iter2（2026-07-03） |
+
+---
+
+## Export VM：Save CTA 屏外 + tall surface
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Preview Save 不可点 / hit test missed |
+| **根因** | 高卡片 + 底部 toolbar 在 800×600 视口外 |
+| **修复** | **Save 移到卡片上方**；或 test `scrollUntilVisible` / **`1080×2400` tall surface** |
+| **案例** | Skinoo · Ordiio `programmer-fix`（2026-07-03） |
+
+---
+
 ## 关联
 
 - Phase 7 gate：`01_tech_common/cursor-ios-batch项目地图.md` §9

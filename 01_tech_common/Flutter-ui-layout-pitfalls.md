@@ -1123,7 +1123,7 @@
 | **差异化** | Regular 白 blob 网格 + `FilledButton`；Promo 渐变横滑 + 左色条 + `Save %` + `Get deal ·` |
 | **测试** | `test/flows/gem_store_test.dart` — 320/375/390 无 overflow |
 | **文件** | `ikbsy_gem_iks_store_kp.dart` · `ikbsy_shared_iks_widgets_me.dart` |
-| **详录** | `01_tech_common/cursor-ios-batch-Skinoo-gemstore-ui-polish-20260703.md` |
+| **详录** | `01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-gemstore-ui-polish-20260703.md` |
 
 ---
 
@@ -1276,7 +1276,7 @@
 | **修复** | `LayoutBuilder` + **`Row` 分槽**（Tab0: hex+bar；Tab1: bar+hex；Profile: 仅 bar）；bar 宽 `(maxW - sideReserve).clamp(200,280)`；标签 `FittedBox(scaleDown)` |
 | **勿** | 侧 icon 与 segment 用 Stack z-index 叠放 |
 | **案例** | Fanioo `rtfam_tab_shell.dart`（2026-07-03） |
-| **索引** | `01_tech_common/cursor-ios-batch-Fanioo-tab-nav-small-screen-20260703.md` |
+| **索引** | `01_tech_common/_sessions/Fanioo/cursor-ios-batch-Fanioo-tab-nav-small-screen-20260703.md` |
 
 ## Fanioo Look Detail 详情图全宽自适应（87-0703）
 
@@ -1287,7 +1287,7 @@
 | **修复** | 不传 `rtfamHeight` → `Image.file(width: infinity, fit: BoxFit.fitWidth)`；ListView 内高度随比例；固定预览区（Lane Tone）仍传 height |
 | **详情壳** | Hero 卡 + gold bar 分节 + `_RtfamDetailCard` slab |
 | **案例** | Fanioo `rtfam_look_detail_layer.dart` · `rtfam_shared_widgets.dart` |
-| **索引** | `01_tech_common/cursor-ios-batch-Fanioo-look-detail-adaptive-photo-20260703.md` |
+| **索引** | `01_tech_common/_sessions/Fanioo/cursor-ios-batch-Fanioo-look-detail-adaptive-photo-20260703.md` |
 
 ## Skinoo Glowplan 首页 + Shell FAB 精修（ocean+slate · 87-0703）
 
@@ -1311,7 +1311,7 @@
 | **修复** | ① header **`Padding(top:6, right:6)`** + 季节 icon 槽 + 双 stat tile ② Actions 进 blob 卡 list row ③ 空态 **`ConstrainedBox(minHeight: screen×0.32)`** 包 `IkbsyEmptyIksZenby` |
 | **勿** | 空 routine 页继续用 Wrap `OutlinedButton`；header 仅 M3 `Chip` |
 | **案例** | `ikbsy_folder_iks_detail_kp.dart`（2026-07-03 hukess） |
-| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-folder-detail-ui-20260703.md` |
+| **索引** | `01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-hukess-folder-detail-ui-20260703.md` |
 
 ## Skinoo FollowShelf 筛选 bottom sheet（ocean+slate · 87-0703）
 
@@ -1321,7 +1321,7 @@
 | **修复** | **`IkbsyFilterIksChipby`** blob 选中态；**`showGeneralDialog`** bottom + **scale 0.9→1 fade**；handle + icon 标题 + 选中计数；maxH **48%** + scroll |
 | **勿** | 纯 `showModalBottomSheet` slide-only（与 visual lock 冲突） |
 | **案例** | `ikbsy_modals_iks_sheets_kp.dart` `_iksFilterSheetKp`（2026-07-03 hukess） |
-| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-filter-glowplan-ui-20260703.md` |
+| **索引** | `01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-hukess-filter-glowplan-ui-20260703.md` |
 
 ## Skinoo Create Folder bottom sheet（ocean+slate · 87-0703）
 
@@ -1331,7 +1331,7 @@
 | **修复** | **`showGeneralDialog`** bottom + **scale 0.9→1 fade**；handle + blob 头 + 副标题；**`IkbsySeasonIksChipby`**；全宽 **`SizedBox(width: MediaQuery.width)`** |
 | **测试** | Key **`iks_create_folder_name_me`** / **`iks_create_folder_submit_me`**（勿 `find.text('Spring').first` 误点首页 chip） |
 | **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowCreateFolderSheetMe`（2026-07-03 hukess） |
-| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+| **索引** | `01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
 
 ## Skinoo Check-in bottom sheet（ocean+slate · 87-0703）
 
@@ -1342,7 +1342,7 @@
 | **测试** | Key **`iks_checkin_note_me`** / **`iks_checkin_submit_me`** |
 | **勿** | 全页 `SingleChildScrollView` 包按钮；多 Scrollable 上 `scrollUntilVisible` |
 | **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowCheckinSheetMe`（2026-07-03 hukess） |
-| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+| **索引** | `01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
 
 ## Skinoo Build routine bottom sheet（ocean+slate · 87-0703）
 
@@ -1353,7 +1353,7 @@
 | **测试** | Key **`iks_routine_title_me`** / **`iks_routine_notes_kp`** / **`iks_routine_save_me`**；Save 前 **`ensureVisible`** |
 | **勿** | 弹窗未关就 `pageBack` → 首页 `scrollUntilVisible` **Bad state: No element** |
 | **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowRoutineBuilderSheetMe`（2026-07-03 hukess） |
-| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+| **索引** | `01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
 
 ## Skinoo Log product combo bottom sheet（ocean+slate · 87-0703）
 
@@ -1364,7 +1364,7 @@
 | **测试** | Key **`iks_combo_name_me`** / **`iks_combo_note_kp`** / **`iks_combo_save_me`**；pinned 按钮须 **`ensureVisible`** 再 tap |
 | **勿** | 仍用 **`SwitchListTile`** finder（已改卡片 + `Switch.adaptive`） |
 | **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowComboJournalSheetKp`（2026-07-03 hukess） |
-| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+| **索引** | `01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
 
 ## Welcome 页固定 top padding 未计 Safe Area（Skinoo · 87-0703）
 
@@ -1405,7 +1405,7 @@
 | **修复** | Hero blob：季节 icon + folder pill + 类型 tag pill + quote 气泡 + 4:3 `ClipRRect cover` 产品图；**Active products / Skin concerns** 分区；export 预览仅 `iksShowExportMe` 时显示；export 卡 **`IkbsyBlobIksCardby` + 底部 gradient scrim 白字** |
 | **demo 图** | `demo_mock` 的 ERROR BUILD 水印占位保留；勿换真图，仅改善 frame/cover |
 | **案例** | `ikbsy_detail_iks_pages_me.dart` · `ikbsy_export_iks_preview_me.dart`（2026-07-03 hukess） |
-| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-combo-detail-ui-20260703.md` |
+| **索引** | `01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-hukess-combo-detail-ui-20260703.md` |
 
 ## Skinoo Follow Pin Detail AM/PM 列表（ocean+slate · 87-0703）
 
@@ -1415,7 +1415,7 @@
 | **根因** | 早期 `IkbsyFollowIksDetailby` 未对齐 Folder/Combo Detail 的 blob + section 体系 |
 | **修复** | Hero blob（bookmark icon + season/pinned pill）；**Morning/Evening ritual** 双 section + 逐步 icon 行（序号 + 步骤关键词 icon）；builder note 独立 section + lightbulb 气泡 |
 | **案例** | `ikbsy_detail_iks_pages_me.dart` `IkbsyFollowIksDetailby`（2026-07-03 hukess） |
-| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-follow-pin-detail-ui-20260703.md` |
+| **索引** | `01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-hukess-follow-pin-detail-ui-20260703.md` |
 
 ## Skinoo Season goal progress 弹窗（ocean+slate · 87-0703）
 
@@ -1424,7 +1424,56 @@
 | **现象** | 点 Glowplan 进度环 → 裸 bottom sheet：纯文本 Completed/Remaining/Target + `TextButton` Close |
 | **修复** | 对齐 Create Folder：**`showGeneralDialog` scale-in** + 全宽壳；season icon 头 + **`IkbsyProgressIksDonutby`**；三列 stat tile；完成 banner；**FilledButton Close**（Key `iks_goal_breakdown_close_me`） |
 | **案例** | `ikbsy_dialog_iks_gate_me.dart` `iksShowGoalBreakdownSheetKp`（2026-07-03 hukess） |
-| **索引** | `03_inbox/cursor-ios-batch-Skinoo-hukess-goal-breakdown-sheet-20260703.md` |
+| **索引** | `01_tech_common/_sessions/Skinoo/cursor-ios-batch-Skinoo-hukess-goal-breakdown-sheet-20260703.md` |
+
+---
+
+## Instant motion 0ms（视觉锁 · Nailoo + Ordiio 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | route/tab/sheet 动画与视觉锁「instant」冲突 |
+| **根因** | Material 默认 280ms；`flutter_animate` stagger |
+| **修复** | routes/tabs/dialogs/sheets **0 ms**；禁 Hero/AnimatedSwitcher 入场 |
+| **案例** | Nailoo · Ordiio `designer-visual-lock-20260703`（2026-07-03） |
+
+---
+
+## bottom sheet defer controller disposal（Fanioo + Paiooi 87-0703）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `TextEditingController was used after being disposed` |
+| **根因** | `await showModalBottomSheet` 外层立即 dispose；**`defer*ControllerDisposal` 内用 `ModalRoute.of(context)`** 在 pop 后 context 已失效 |
+| **修复** | sheet 独立 StatefulWidget；**defer helper 只收 `Animation<double>? routeAnimation`**，勿传 BuildContext；pop 前 `FocusScope.of(context).unfocus()` |
+| **案例** | Fanioo `sheet-textfield-dispose` · Paiooi `dialog-textfield`（2026-07-03–04） |
+
+---
+
+## 87-0703 批次七包 UI 案例索引（提纯溯源）
+
+| 主题 | 案例包 |
+|------|--------|
+| GlobalBackground + 透明 push | Bakioo · Fanioo · Nailoo · Ordiio · Skinoo · Swaioo · Wardio |
+| Shell FAB 同 Scaffold | 六包（Swaioo 无 FAB） |
+| 375pt chip Wrap | 七包 |
+| FilterChip primary+onPrimary | Nailoo · Ordiio · Swaioo |
+| Coin Store 双区 grid+promo | Fanioo · Skinoo |
+
+单包细节： `01_tech_common/_sessions/<项目>/cursor-ios-batch-*-designer-visual-lock-*.md`
+
+---
+
+## Gallery 选图须 copy 到 `user_media/photos` 相对路径根
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 相册/相机选图后预览空、详情 null、`resolveMediaFile` 失败 |
+| **根因** | `path.startsWith(documentsDir)` 跳过复制，但 relative path 假定文件在 `user_media/photos/` |
+| **修复** | 仅当 path 已在 `*PhotoDir()` 下才 skip；否则 **copy** 到 `user_media/photos/`；相机 **始终** `writeAsBytes` 到 photo dir；预览加 **`ValueKey(photoPath)`** 强制刷新 |
+| **案例** | Fanioo `compose-photo-interaction` · Wardio `hukess-mirror-photo-dual-source`（2026-07-03） |
+
+---
 
 ## 关联
 

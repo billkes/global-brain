@@ -126,7 +126,43 @@
 | Promo | 与 Regular **分区**；角标 + 划线原价；横向滚动 |
 | 合规 | 底部 consumable / Apple 处理 caption |
 | **禁止** | App 侧 `Timer` / `.timeout()` 结束支付 loading（见上文） |
-| **主题化** | 勿三包同型：按视觉锁改分区叙事/图标（例 Braoio 厨房 Pantry Jar + Market Ticket；**Inkloo** Regular 账本 + Promo 横滑大卡，见 `Flutter-ui-layout-pitfalls.md` §Inkloo Coin Store） |
+| **主题化** | 勿三包同型：按视觉锁改分区叙事/图标（例 Braoio 厨房 Pantry Jar + Market Ticket；**Inkloo** Regular 账本 + Promo 横滑大卡，见 `Flutter-ui-layout-pitfalls.md` §Inkloo Coin Store；**Fanioo** navy+gold 双区，见 `_sessions/Fanioo/iap-compose-ui-polish`） |
+
+## 导出免费池 `free_remaining_v1` = 3（87-0703 六包 + Paiooi）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 各包 export gate 不一致；gal 成功前已扣费 |
+| **根因** | PM deck `monetizationHook` 统一；无共享 prefs 键 |
+| **修复** | prefs **`free_remaining_v1` default 3**；第 4 次 Confirm/coins；**gal 成功后再 dispatch/charge**；save 失败 restore |
+| **案例** | Bakioo · Nailoo · Ordiio · Swaioo · Wardio · Skinoo · Paiooi export-countdown（2026-07-03–04） |
+
+## Redux dispatch 与 audit_iap_loading 误 PASS（Paiooi）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `audit_iap_loading.py` 报告 PASS，但购买中仍可点返回 |
+| **根因** | Redux 用 `dispatch(piaiiQueryingii: true)`；脚本正则只匹配 `_querying = true` 赋值写法 |
+| **修复** | 人工仍查 **`finally { dispatch querying:false }`** + `ModalBarrier` overlay；勿仅靠 audit 脚本 |
+| **案例** | Paiooi `iap-loading-20260704`（2026-07-04） |
+
+## Partial query 两策略（禁用 Buy vs 点击前 SnackBar）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Store 可用但部分 SKU 无 `ProductDetails`；模拟器全灰或点 Buy 行为不一致 |
+| **根因** | `notFoundIDs` / query 部分失败时，Buy 策略未与 UX 对齐 |
+| **修复** | **策略 A**：partial hint + **`isProductPurchasable` 禁用 Buy**；**策略 B**：不禁用 UI，**点击前** `containsKey` 检查，缺 SKU 才 SnackBar「refresh」；**取消购买勿**把 `buy()` 返回 false 当 SKU 不可用 |
+| **案例** | Bakioo `coin-store-iap-audit` · Wardio `coin-store-polish` / `hukess-coin-store-session`（2026-07-03） |
+
+## IAP query loading 勿与「catalog 未 loaded」混绑
+
+| 项 | 说明 |
+|----|------|
+| **现象** | query 挂起或 init 失败后整页永久 skeleton / 无法交互 |
+| **根因** | `productsLoaded` / `!queryComplete` 与 `querying` 混用；init 失败未 mark loaded |
+| **修复** | loading **仅绑 `querying`**；init/query 失败仍展示本地 catalog + partial hint；余额卡 refresh spinner，catalog 始终可见 |
+| **案例** | Fanioo `qa-polish-session` · Wardio `coin-store-polish` · Bakioo `coin-store-polish`（2026-07-03） |
 
 ## 关联
 
