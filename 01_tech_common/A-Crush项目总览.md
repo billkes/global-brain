@@ -80,7 +80,7 @@ flowchart LR
 | 4 | `python3 -m batch task ready` | 验签后 `./run.sh` |
 
 **27 列结构**见 `cursor-ios-batch项目地图.md` §15。  
-**2026-07 重构**：`03_inbox/cursor-ios-batch-task.csv平铺重构-20260702.md`。
+**2026-07 重构**：`01_tech_common/cursor-ios-batch-task.csv平铺重构-20260702.md`。
 
 缺必填列时 `./run.sh` / `task ready` 会报错退出。
 

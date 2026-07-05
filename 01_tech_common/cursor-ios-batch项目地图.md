@@ -21,7 +21,7 @@ python3 -m batch task ready      # 验签
 ```
 
 交互菜单：`./run.sh`（含断点续跑，见 `cursor-ios-batch断点续跑.md`）。  
-**2026-07 重构详情**：`03_inbox/cursor-ios-batch-task.csv平铺重构-20260702.md`。
+**2026-07 重构详情**：`01_tech_common/cursor-ios-batch-task.csv平铺重构-20260702.md`。
 
 ---
 
@@ -55,7 +55,7 @@ python3 -m batch task ready      # 验签
 | 步骤 | 命令/动作 | 产出 |
 |------|-----------|------|
 | 1 | `feishu sync-theme list-available` | 挑可用主题（使用人为空，状态空或待使用） |
-| 2 | `batch task pick-theme --theme-code B0xxxx`（或 `task add --count N`） | 10 候选名 + productFlow + 主题列（**不写仓库地址**）；**N≥2 时一次 Agent 批量命名**，缓存于 `output/_prep/{code}-names.json`（2026-07-04，见 `03_inbox/cursor-ios-batch-hukess-session-20260704.md`） |
+| 2 | `batch task pick-theme --theme-code B0xxxx`（或 `task add --count N`） | 10 候选名 + productFlow + 主题列（**不写仓库地址**）；**N≥2 时一次 Agent 批量命名**，缓存于 `output/_prep/{code}-names.json`（2026-07-04，见 `01_tech_common/_sessions/_cross/cursor-ios-batch-hukess-session-20260704.md`） |
 | 3 | 人审名称 → `rename-row`；手填 **协议风格 / 隐私文件 / 仓库地址** | 手填三列 |
 | 4 | `python3 -m batch task fill` | 四维 + PM + Designer（fill 不校验手填三列是否已填） |
 | 5 | `python3 -m batch task audit` | 飞书对齐 + 批内多样性 / 跨批冷却 |
@@ -64,15 +64,15 @@ python3 -m batch task ready      # 验签
 **禁止**：产A 反查主题、Agent 读 `43-analysis/` 填主题/产A（见 `.cursor/rules/cib-批次准备.mdc`）。  
 **sync-feishu**：已绑定行对齐产A 全称/Code + 主题 6 列，不替代 pick-theme 新增行。
 
-详情：`03_inbox/cursor-ios-batch-批次准备pick-theme-20260702.md` · `03_inbox/cursor-ios-batch-准备阶段飞书约束-20260702.md`。
+详情：`01_tech_common/cursor-ios-batch-批次准备pick-theme-20260702.md` · `01_tech_common/cursor-ios-batch-准备阶段飞书约束-20260702.md`。
 
 产包阶段 **Phase 1 只读 task.csv 中的 PM 牌**，不再运行时 `assign_deck()`。
 
-**Designer deck 牌池（v2）**：七维写入 `task.csv`（`colorTemperature`、`shapeLanguage`、`typographyPersonality`、`navigationPattern`、`heroVisualMotif`、`interactionFlavor`、`iconStyle`）。**2026-07-02 全维扩至 30** 以降低批内/跨批碰撞。详见 `03_inbox/cursor-ios-batch-deck全维扩池-20260702.md`（含牌面优化替换表）。
+**Designer deck 牌池（v2）**：七维写入 `task.csv`（`colorTemperature`、`shapeLanguage`、`typographyPersonality`、`navigationPattern`、`heroVisualMotif`、`interactionFlavor`、`iconStyle`）。**2026-07-02 全维扩至 30** 以降低批内/跨批碰撞。详见 `01_tech_common/cursor-ios-batch-deck全维扩池-20260702.md`（含牌面优化替换表）。
 
 **PM deck 牌池（v2）**：六维写入 `task.csv`（`mainFeature`←primaryUserGoal 等）；主维 **30**、`emptyStateTone` **20**。同上 inbox 文档。
 
-**13 维 deck-combo 账本（2026-07-02）**：PM 6 + Designer 7 合并抽卡，全局 tuple 唯一（`data/registry/deck-combo-ledger.json`）；批内单维可重复，单维 balance 为软提示。详见 `03_inbox/cursor-ios-batch-deck-combo-ledger-20260702.md`。
+**13 维 deck-combo 账本（2026-07-02）**：PM 6 + Designer 7 合并抽卡，全局 tuple 唯一（`data/registry/deck-combo-ledger.json`）；批内单维可重复，单维 balance 为软提示。详见 `01_tech_common/cursor-ios-batch-deck-combo-ledger-20260702.md`。
 
 **产 A 总库**（名称 + 首个商品Code）：飞书 Bitable 在线；准备阶段 `batch task sync-feishu` 写入 task.csv。  
 **主题库**：同上 sync-feishu；`43-analysis/` 仅 4.3 复盘，**不是** prep 数据源。
@@ -228,9 +228,17 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 | 能力总索引 | `03_inbox/项目功能对齐索引.md` |
 | A 面 checklist | `02_audit_risk/a面研发checklist/` |
 | 断点续跑 | `01_tech_common/cursor-ios-batch断点续跑.md` |
+| **单包会话沉淀** | `01_tech_common/_sessions/<项目>/`（低优先级；旧顶层 stub 新老兼容，见 `_sessions/README.md`） |
 | Phase 7 gate | 本文 §9 |
 | Phase 10 配图 | 本文 §10 |
 | Widget test 踩坑 | `01_tech_common/Flutter-widget-test-pitfalls.md` |
+| 架构模式（GetX/MobX/Bloc/Provider） | `01_tech_common/Flutter-architecture-patterns.md` |
+| 权限运行时 | `01_tech_common/Flutter-permission-runtime-pitfalls.md` |
+| 提纯节奏 | `00_rules/提纯节奏.md` |
+| 批次准备 pick-theme | `01_tech_common/cursor-ios-batch-批次准备pick-theme-20260702.md` |
+| task.csv 平铺重构 | `01_tech_common/cursor-ios-batch-task.csv平铺重构-20260702.md` |
+| deck 扩池 / combo ledger | `01_tech_common/cursor-ios-batch-deck全维扩池-20260702.md` · `cursor-ios-batch-deck-combo-ledger-20260702.md` |
+| Pipeline V2 / V3 | `01_tech_common/cursor-ios-batch-pipeline-v2-20260703.md` · `cursor-ios-batch-pipeline-v3-4agent.md` |
 | 国内镜像 pub get 崩溃 | `01_tech_common/Flutter-pub-mirror-advisories-pitfall.md` |
 
 ---
@@ -253,4 +261,11 @@ flutter pub get
 
 白名单项目任务结束时，Agent **必须**检查是否有可复用结论未写入 global-brain；Cursor 会话摘要 **不会**自动写入第二大脑。
 
-可写入 `03_inbox/`（临时）→ 验证后提升到 `01_tech_common/` 或 `02_audit_risk/`。
+| 产出类型 | 落盘路径 |
+|----------|----------|
+| 跨项目通用踩坑、规范、流程 | `01_tech_common/` **顶层** |
+| 单项目单次会话（`cursor-ios-batch-<项目>-<主题>-<日期>.md`） | `01_tech_common/_sessions/<项目>/` |
+| 审核风控 | `02_audit_risk/` |
+| 临时未分类 | `03_inbox/` → 验证后提升 |
+
+**写入只落 `_sessions/<项目>/`**，勿在 `03_inbox/` 堆单包会话。
