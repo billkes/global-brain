@@ -6,6 +6,12 @@
 
 - [[项目功能对齐索引]]
 
+## Cursor 用量基线
+
+- [[cursor-usage/README]] — CSV 导出说明 + 分析指标
+- [[cursor-usage/baseline-pro-账期1-模板]] — 完整 Pro 账期用尽回填模板
+- [[cursor-usage/sample-高强度单日-20260706]] — 2026-07-06 四包并行单日样本
+
 ## 提纯报告
 
 - [[提纯报告/purify-report-20260705]]
