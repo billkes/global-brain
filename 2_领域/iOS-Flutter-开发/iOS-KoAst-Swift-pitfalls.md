@@ -79,6 +79,9 @@ rg 'as! \[String\]' <B面代码> --glob '*.swift'
 | Slidoo | `MeqedWeatherTierMeqedCopyProvider.splitRidgeMeqed` case 1 | 外层 `包名` 块 + case 1 内重复 → 删内层 |
 | Quotoo | `FlExportMemoState.flDeselectQuickSealGlyphYk` frame==8 | 外层 `包名` 块 + `bundleId.isEmpty` 内层重复 → 删内层注释 |
 | Pureio | `PwkuJournalwkuPromptEntity.readscroTagwku` entity 包名 | 同上：`bundleId.isEmpty` 内又贴 `[TEST]/[PROD]` → 删内层（`670390f`） |
+| Nailoo | `KoRE06_2.swift` `bundleId.isEmpty` | 嵌套重复「包名」四行块 → 删内层（`63d82ea`） |
+| Ordiio | `KoRE06_2.swift` 同上 | 同上（`7707986`） |
+| Swaioo | `KoNetGate.m` | 重复「API: 获取应用配置」`[TEST]/[PROD]` 注释 → 删重复块（`efbe62c`） |
 | Nibioy | 防截屏双 init | **保留两处 init 标记**；759160b 合并至 `qeBeginExportSession()` 为误修，545570f 已还原（见 `Nibioy-20260629-B面合包索引.md`） |
 
 ### 防截屏 ≠ 可合并的重复标记
@@ -142,12 +145,26 @@ ATT 门控带 `done` block → 在 ATT 完成回调（**主线程**）里再切 
 
 ### 实案
 
-| 项目 | Commit |
-|------|--------|
-| Treloo | `708b9b2` |
-| Petloo | `ecccbd8`（`KoPortalCtrl` `ko_initTrackingWithDone:` + `AppDelegate.m` 主线程 endEditing） |
-| Braoio | `38ae4c0`（`beginSplashAssetPreloadEpy:done:`） |
-| Runioy | `8cee4fe`（`FaponHelmWeeklyTargetDonutView` `faponToggleCheckpointCell:done:`） |
+| 项目 | Commit | 备注 |
+|------|--------|------|
+| Treloo | `708b9b2` | OC |
+| Petloo | `ecccbd8` | OC `ko_initTrackingWithDone:` |
+| Braoio | `38ae4c0` | OC |
+| Runioy | `8cee4fe` | OC |
+| Swaioo | `9081f1f` | OC R，`KoPortalCtrl.m` |
+| Nailoo | `e467320` | Pro Swift `ko_ensureAttRequested` / `ko_whenAttFlowFinished` |
+| Ordiio | `ff1cf4a` | Pro Swift 同上 |
+| Paiooi | `b7cdb71` | Swift R `KoAdjustService` 门控 |
+
+### Pro Swift 门控模板（Nailoo/Ordiio 2026-07-06）
+
+策略成功 → 调 ATT 入口；**所有** `changeRoot` / 进 Web / 切 Flutter 须包在 `ko_whenAttFlowFinished { … }` 内，勿在 ATT 回调外同步切页。
+
+## 5. Flutter Debug 残留 Bonjour（Paiooi 2026-07-06）
+
+`Info.plist` 若含 `NSBonjourServices: _dartVmService._tcp` + `NSLocalNetworkUsageDescription`（Flutter attach 调试用）→ 提审前删除；编辑时勿误删/误改 `NSMicrophoneUsageDescription` 等正式权限键。
+
+**实案：** Paiooi `0850e8f`；会话 [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-四包B面checklist-20260706]]。
 
 ## 导航
 - 上级：[[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]
