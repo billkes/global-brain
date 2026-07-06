@@ -34,6 +34,17 @@
 
 ---
 
+## MobX：ObservableList 内 plain 对象字段变更不刷新 UI
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `Observer` 已包裹页面，点击 toggle（如收藏星标）数据已持久化，UI 需退出重进才变 |
+| **根因** | Model 字段为 plain 类型；`runInAction` 原地改 `list[i].field` 不触发 `ObservableList` 写通知 |
+| **修复** | 变更后用 `toMap`/`fromMap` 或 copy 生成新实例，`maoraTips[idx] = newRecord`；或字段改为 `@observable` Store 类 |
+| **案例** | Ordiio Tip Detail `maoraToggleFavorite`（2026-07-06） |
+
+---
+
 ## Skinoo：MVC + Bloc + feature_mod_wrap
 
 | 项 | 说明 |

@@ -842,7 +842,7 @@
 | **现象** | Filter / Goal sheet 底部 chip + 按钮区 overflow ~20–30px（375 高） |
 | **根因** | `height: MediaQuery * 0.45~0.5` 内 **`Column` + `Spacer` + 多行 Wrap** 无滚动 |
 | **修复** | 中间 chip 区 **`Expanded` + `SingleChildScrollView`**；底栏 Row 保留固定 |
-| **案例** | Runioy `fapon_helm_filter_sheet_layer.dart`（2026-07-01） |
+| **案例** | Runioy `fapon_helm_filter_sheet_layer.dart`（2026-07-01）· **Swaioo** `swuva_modal_uv_sheets.dart` Voice Recorder / Quick Fill（2026-07-06） |
 
 ## Report concern 假请求 UX（录屏 / 演示）
 
@@ -1101,6 +1101,16 @@
 | **测试** | Regular 首屏断言 `90 coins`；Promo 须 **`scrollUntilVisible('Limited-Time Promo')`**（账本过长 + sliver 懒构建） |
 | **案例** | Inkloo 2026-07-02 对话批次（进页闪退修复 → 布局重构 → 按钮对比度） |
 
+## IAP 网格卡 Spacer 导致中间大块空白
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 内购 Regular 区 2 列 Grid 卡片 icon/文案在上、购买钮在下，**中间大片空白** |
+| **根因** | `GridView` 固定 `childAspectRatio` 偏矮（如 0.76）+ 卡片 `Column` 内 **`Spacer()`** 撑满剩余高度 |
+| **修复** | ① **删 `Spacer`**，内容区 `mainAxisSize: min` + `Align(top)` ② 固定目标 cell 高（如 **118pt**）按屏宽算 `aspectRatio = cellWidth / cellHeight` ③ 文案与按钮间固定 `SizedBox(8)` |
+| **勿** | 只调小 padding 不删 Spacer；Promo 横滑卡同理勿用 `Spacer` 推按钮 |
+| **案例** | Ordiio `maora_coin_store_layer.dart`（2026-07-06 对话批次） |
+
 ## PageView Tab 子页顶部安全区不一致
 
 | 项 | 说明 |
@@ -1242,6 +1252,17 @@
 | **文件** | `uy_modals_pj.dart` · `_UyVoiceRecorderPj` |
 | **测试** | `voice_memo_recorder_panel_test.dart` |
 | **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-填表页Modal与录音回放.md` |
+
+## 录音计时 UI 显示 0:00 不递增（Ordiio · 87-0706）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 录中红点 + Stop & Save 已出现，但 `0:00` 永不变化 |
+| **根因** | `_recordSec` 仅在 `start` 时置 0，**未** `Timer.periodic` 或 stream 驱动 `setState` |
+| **修复** | `Timer.periodic(Duration(seconds: 1))` 递增；`stop()` / `dispose()` **必须** `cancel()` |
+| **格式** | `分:秒`（`$min:${sec.padLeft(2,'0')}`），与视觉蓝图 tabular 计时一致 |
+| **文件** | `maora_before_after_layer.dart` |
+| **索引** | [[1_项目/A-Crush/cursor-ios-batch/_sessions/Ordiio/cursor-ios-batch-Ordiio-zoneatlas-ui-voice-fix-20260706]] |
 
 ## Inkloo 填表页附加照片比例展示（87-0702）
 
@@ -1439,14 +1460,46 @@
 
 ---
 
+## Scaffold resize 与 footer viewInsets 双算（键盘 overflow）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 全页表单（Report Concern 等）键盘弹起：`Column` **`overflowed by ~4px on the bottom`**；结构为 `Expanded(ListView)` + 固定底栏按钮 |
+| **根因** | `Scaffold` 默认 **`resizeToAvoidBottomInset: true`** 已缩小 body 高度；底栏再 `Padding(bottom: MediaQuery.viewInsets.bottom + N)` **重复计入键盘 inset** |
+| **修复** | 全页 push 路由：**勿** footer 叠 `viewInsets.bottom`；`SafeArea(top: false)` + 固定 padding；滚动区 `ListView` + `keyboardDismissBehavior: onDrag` |
+| **例外** | **`showModalBottomSheet(isScrollControlled: true)`** 且父级未 resize 时，才在 sheet 内用 **`viewInsets.bottom + viewPadding.bottom`**（见 Inkloo Stroke Log 等） |
+| **案例** | Paiooi `piaii_report_layer.dart`（2026-07-06） |
+
 ## bottom sheet defer controller disposal（Fanioo + Paiooi 87-0703）
 
 | 项 | 说明 |
 |----|------|
-| **现象** | `TextEditingController was used after being disposed` |
-| **根因** | `await showModalBottomSheet` 外层立即 dispose；**`defer*ControllerDisposal` 内用 `ModalRoute.of(context)`** 在 pop 后 context 已失效 |
-| **修复** | sheet 独立 StatefulWidget；**defer helper 只收 `Animation<double>? routeAnimation`**，勿传 BuildContext；pop 前 `FocusScope.of(context).unfocus()` |
-| **案例** | Fanioo `sheet-textfield-dispose` · Paiooi `dialog-textfield`（2026-07-03–04） |
+| **现象 A** | `TextEditingController was used after being disposed` |
+| **现象 B** | sheet 关闭时 **`Looking up a deactivated widget's ancestor is unsafe`**；栈指向 `dispose` → `ModalRoute.of(context)` |
+| **根因** | `await showModalBottomSheet` 外层立即 dispose；**`defer*ControllerDisposal` 内用 `ModalRoute.of(context)`** — pop 动画未结束或 **dispose 阶段 context 已 deactivate** |
+| **修复** | sheet 独立 StatefulWidget；**defer helper 只收 `Animation<double>? routeAnimation`**，勿传 BuildContext；**`didChangeDependencies` 缓存 route animation**（如 `PiaiiSheetiiRouteAnimMixin`）；pop 前 `FocusScope.of(context).unfocus()`；**FocusNode 字段直初始化**，勿 `late` + initState（热重载易 `LateInitializationError`） |
+| **案例** | Fanioo `sheet-textfield-dispose` · Paiooi `dialog-textfield`（2026-07-03–04）· Paiooi `piaiiDeferiiControllerDisposal` + mixin（2026-07-06） |
+
+## 2 列解锁网格卡 Column + Spacer 纵向溢出
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `GridView` 固定 `mainAxisExtent` 内 `PiaiiSquircleiiCard` Column **`overflowed ~10px on the bottom`**；约束约 `w=133, h=128`（格高 − 卡 padding） |
+| **根因** | title + 多行 subtitle + **`Spacer()`** + `FilledButton` 总高 > 内容区；窄宽 subtitle 换行加剧 |
+| **修复** | 略增 **`mainAxisExtent`**；卡 **`Positioned.fill`**；subtitle 改 **`Expanded` + maxLines/ellipsis**；按钮 **`visualDensity: compact`**；减小卡 padding |
+| **案例** | Paiooi `piaii_shortcuts_unlock_layer.dart` Unlock Shortcuts（2026-07-06） |
+
+## Bottom sheet 键盘弹起勿条件卸组件（失焦自动关键盘）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 点 sheet 内 `TextField` → 键盘闪一下立刻收起；或输入框被顶出视野 |
+| **根因** | `build` 内读 **`MediaQuery.viewInsets.bottom > 0`** 做 **`if (!keyboardOpen) Header...`** → 键盘动画触发 rebuild → 输入组件被卸载/重建 → **FocusNode 失焦** |
+| **伴随误修** | sheet 内 **`AnimatedPadding(bottom: viewInsets)`** 与外层 padding **双算**；PPM 预览 badge 进 Row 导致输入时布局跳动 |
+| **修复** | ① **稳定 widget 树**（键盘态不 hide Hero/日期等）② **`showModalBottomSheet(isScrollControlled: true)`** builder 外层 **`Padding(bottom: viewInsets.bottom)`** ③ 内层 **`ConstrainedBox` + `SingleChildScrollView`** ④ `FocusNode` + 延迟 **`Scrollable.ensureVisible`** ⑤ 动态预览（badge）放**独立行** |
+| **勿** | 用 viewInsets 切换两套 UI；sheet 内外同时 AnimatedPadding |
+| **案例** | Paiooi `_PiaiiVaultSaveiiSheet` · `PiaiiSheetiiScrollBody`（2026-07-06） |
+| **索引** | [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-bandtree-vault-sheet-ui-20260706]] |
 
 ---
 
@@ -1472,6 +1525,17 @@
 | **根因** | `path.startsWith(documentsDir)` 跳过复制，但 relative path 假定文件在 `user_media/photos/` |
 | **修复** | 仅当 path 已在 `*PhotoDir()` 下才 skip；否则 **copy** 到 `user_media/photos/`；相机 **始终** `writeAsBytes` 到 photo dir；预览加 **`ValueKey(photoPath)`** 强制刷新 |
 | **案例** | Fanioo `compose-photo-interaction` · Wardio `hukess-mirror-photo-dual-source`（2026-07-03） |
+
+---
+
+## 几何背景上辅助字勿裸用 `outline`（Paiooi 2026-07-06）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 分区标题、列表副标题、弹窗 hint 在 patterned 浅底上发灰难读；渐变 Hero 上 PPM 徽章绿字叠青底 |
+| **根因** | `colorScheme.outline`（~`#64748B`）对比不足；状态色半透明 badge 与渐变背景撞色 |
+| **修复** | ① 抽 `piaiiCaptioniiColor`（浅底 `#475569`）替换 `bodySmall`/`labelSmall` 的 outline；② 渐变头用 `piaiiOnGradientiiMuted`；③ 深色导出帧用固定 `piaiiDarkCardii*` 而非 Theme 字色；④ 渐变上 badge 加 `piaiiOnDarkii`（深底+白字） |
+| **案例** | Paiooi 全包扫 `outline` · [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-export-contrast-ui-20260706]] |
 
 ---
 

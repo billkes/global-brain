@@ -48,6 +48,17 @@
 
 ---
 
+## 并发 request → ERROR_ALREADY_REQUESTING_PERMISSIONS
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 连点选图/录音或跨页面同时 `Permission.*.request()` → 未捕获 `PlatformException`，App 红屏或日志崩溃 |
+| **根因** | `permission_handler` iOS 原生层同一时刻只允许一个权限弹窗 |
+| **修复** | ① 全局串行网关（`Future` 链排队）② 先 `status` 再 `request` ③ UI 层 busy 防抖 ④ 捕获 `ERROR_ALREADY_REQUESTING_PERMISSIONS` 后 delay 再读 `status` |
+| **案例** | Paiooi `welcome-contrast-permission-gate`（2026-07-06）— `PiaiiPermissioniiMeshGate` |
+
+---
+
 ## 关联
 
 - B 面权限配置：`2_领域/App-Store-审核风控/b面合并checklist/01-权限配置/SKILL.md`

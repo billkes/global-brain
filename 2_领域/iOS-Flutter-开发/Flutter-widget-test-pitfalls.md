@@ -395,6 +395,17 @@ Gate 实现：`batch/phase7_report_gate.py` · 地图 §9。
 
 ---
 
+## Widget test：Image.file 无效字节挂起
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 单测跑 60s+ 无结果、exit 1；`Salon Prep Card compose widget` 等卡在 `pump` |
+| **根因** | 测试写入 **`List.filled(0xFF)` 伪 JPEG** 后 `Image.file` 解码失败/重试，帧调度不 idle |
+| **修复** | 布局测 **不传照片**（走 placeholder）；或 harness 写 **真实最小 JPEG**；勿 `pumpAndSettle` 等解码 |
+| **案例** | Nailoo `export_prep_layout_test.dart`（2026-07-06） |
+
+---
+
 ## 关联
 
 - Phase 7 gate：`1_项目/A-Crush/cursor-ios-batch/cursor-ios-batch项目地图.md` §9
