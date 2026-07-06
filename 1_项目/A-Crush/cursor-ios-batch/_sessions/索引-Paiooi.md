@@ -1,6 +1,6 @@
 # Paiooi 会话索引
 
-> 活跃包 Paiooi（87-0703-0705），20 篇会话。
+> 活跃包 Paiooi（87-0703-0705），31 篇会话。
 
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-assets-align-20260704|cursor-ios-batch-Paiooi-assets-align-20260704]]
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-assets-verify-20260704|cursor-ios-batch-Paiooi-assets-verify-20260704]]
@@ -22,6 +22,16 @@
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-shortcut-gestures-unlock-20260704|cursor-ios-batch-Paiooi-shortcut-gestures-unlock-20260704]]
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-sliverappbar-80pt-20260704|cursor-ios-batch-Paiooi-sliverappbar-80pt-20260704]]
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-voice-recorder-overlay-20260704|cursor-ios-batch-Paiooi-voice-recorder-overlay-20260704]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-report-keyboard-overflow-20260706|cursor-ios-batch-Paiooi-report-keyboard-overflow-20260706]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-action-menu-beautify-20260706|cursor-ios-batch-Paiooi-action-menu-beautify-20260706]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-bandtree-vault-sheet-ui-20260706|cursor-ios-batch-Paiooi-bandtree-vault-sheet-ui-20260706]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-iap-ui-refactor-20260706|cursor-ios-batch-Paiooi-iap-ui-refactor-20260706]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-sheet-dispose-shortcuts-overflow-20260706|cursor-ios-batch-Paiooi-sheet-dispose-shortcuts-overflow-20260706]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-nook-vault-detail-filter-ui-20260706|cursor-ios-batch-Paiooi-nook-vault-detail-filter-ui-20260706]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-welcome-contrast-permission-gate-20260706|cursor-ios-batch-Paiooi-welcome-contrast-permission-gate-20260706]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-settle-report-demo-mock-20260706|cursor-ios-batch-Paiooi-settle-report-demo-mock-20260706]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-export-contrast-ui-20260706|cursor-ios-batch-Paiooi-export-contrast-ui-20260706]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-四包B面checklist-20260706|cursor-ios-batch-四包B面checklist-20260706]]（#1/#10/#13）
 
 ## 导航
 - 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
