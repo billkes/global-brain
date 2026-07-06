@@ -10,18 +10,18 @@
 | Paiooi | Paiooi - Calm & Gauge | 小（V3 产包，缺 V2 章节/视觉锁键） | P0 模板 |
 | Nailoo | Nailoo - Shade & Bloom | 大（缺三件套；phase7 600s 超时） | P1 |
 | Ordiio | Ordiio - Space & Order | 大（缺三件套；placeholder 资产 8/12） | P2 |
-| Swaioo | Swaioo - Rhythm & Flow | 大（缺三件套） | P3 |
+| Swaioo | Swaioo - Rhythm & Flow | 小（V2 已补） | P3 |
 
 ## 文档七件套对照
 
 | 文件 | Paiooi | Nailoo | Ordiio | Swaioo |
 |------|--------|--------|--------|--------|
 | 功能文档.md | ✅ | ✅ | ✅ | ✅ |
-| 视觉蓝图.md | ⚠️ V2 章节 | ⚠️ V2 章节 | ⚠️ V2 章节 | ⚠️ V2 章节 |
-| 本包视觉锁.json | ⚠️ V2 键 | ⚠️ V2 键 | ⚠️ V2 键 | ⚠️ V2 键 |
-| 产包计划.md | ✅ | ❌ | ❌ | ❌ |
-| 审计计划.md | ✅ | ❌ | ❌ | ❌ |
-| 资源计划.md | ✅ | ❌ | ❌ | ❌ |
+| 视觉蓝图.md | ✅ V2 | ✅ V2 | ✅ V2 | ✅ V2 |
+| 本包视觉锁.json | ✅ V2 | ✅ V2 | ✅ V2 | ✅ V2 |
+| 产包计划.md | ✅ | ✅ | ✅ | ✅ |
+| 审计计划.md | ✅ | ✅ | ✅ | ✅ |
+| 资源计划.md | ✅ | ✅ | ✅ | ✅ |
 | 默认内容列表.json | ✅ | ✅ | ✅ | ✅ |
 
 ## 视觉蓝图 V2 强制章节（10）
@@ -58,17 +58,19 @@
 1. **Paiooi** — 补 V2 文档 + 视觉锁 → 定为模板  
 2. **Nailoo** — 三件套 + V2 + 修 phase7 超时  
 3. **Ordiio** — 三件套 + V2 + placeholder 资产  
-4. **Swaioo** — 三件套 + V2 + flow test 稳定性  
-5. 四包横向回归清单
+4. **Swaioo** — 三件套 + V2 + Data Contract + flow test ✅  
+5. ✅ 四包横向回归（见 [[cursor-ios-batch-四包横向回归-20260706]]）
 
 ## 进度
 
 | 包 | 文档 V2 | 视觉锁 V2 | 三件套 | 代码/测试 | 状态 |
 |----|---------|-----------|--------|-----------|------|
-| Paiooi | 进行中 | 进行中 | ✅ | audit 已通过 | 🔄 |
+| Paiooi | ✅ | ✅ | ✅ | audit 20/20 PASS | ✅ 文档对齐完成 |
 | Nailoo | ✅ | ✅ | ✅ | flow test ✅（需 pub get） | ✅ 文档对齐完成 |
 | Ordiio | ✅ | ✅ | ✅ | flow test ✅ | ✅ 文档对齐完成 |
-| Swaioo | 待 | 待 | 待 | 待核 | ⏳ |
+| Swaioo | ✅ | ✅ | ✅ | flow test ✅ ~4s；PM+UI+Plan ✅ | ✅ 文档对齐完成 |
+
+横向回归详见 [[cursor-ios-batch-四包横向回归-20260706]]。
 
 ## 导航
 
