@@ -158,6 +158,16 @@
 
 **案例**：Braoio `_FilledSlotEpy` / `_RecipeStripEpy`（`bepy_meal_epy_preview.dart`，2026-07-01）
 
+## 固定浅色导出 frame：字色勿跟 App 深浅主题
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 深色模式下 Export Preview 与 `RepaintBoundary` 导出 PNG 文字几乎看不见；或 meta chip 深底浅字与 cream 框不协调 |
+| **根因** | 模板 PNG **固定浅色**（cream/linen），叠字却用 `Theme.of(context).colorScheme.onSurface` / `textTheme` 默认色 → 深色 App 主题下字变浅色 |
+| **修复** | 导出卡 widget 内 **固定墨色常量**（如 `#3D3229` / `#5C4A42`）；chip 固定浅底 `#F5F0E8` + 深字；**仅复用 theme 的 fontFamily/字号**，不跟 colorScheme |
+| **画框** | 读 PNG 定 **safe inset**（例：左右 15%、顶 16%、底 10%）；勿叠与图内装饰重复的 Pivot/medallion |
+| **案例** | Swaioo `swuva_export_uv_card.dart` + `swuva_checklist_uv_export_tt.png`（20260706）；Nailoo Share 卡 cream footer（20260706） |
+
 ## 导出前 precache 用户 UGC FileImage
 
 | 项 | 说明 |

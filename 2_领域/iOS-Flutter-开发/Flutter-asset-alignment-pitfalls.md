@@ -230,6 +230,43 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 ---
 
+## Swaioo 87-0701 对照（runtime OK + manifest 假红 → GenerateImage）
+
+| 指标 | 对齐前 | 对齐后 |
+|------|--------|--------|
+| 磁盘 PNG | 14（`swuva_*`） | **14** |
+| lib 引用 | 14 | **14** |
+| manifest live | **20**（含 Phase3 slot×6） | **14** |
+| layout slot 占位 | tab_scene×3 + grain/hero/empty | **0**（`assetSlots: []`） |
+| 单张体积 | ~16–82 KB 本地 render | **439 KB–1.9 MB** GenerateImage |
+| `audit_assets.py` | exit 0 | **exit 0** |
+| `audit_placeholders.py` | exit 1（6 MISSING） | **exit 0** |
+| AppIcon MD5 | 三变体相同 | **三变体分化** |
+
+**特有风险**：Designer `assetBrief` 已 14 条且代码已引用，但 `image_prompts.json` 仍 live 20 条 → `audit_placeholders` 报 MISSING，易误判为缺图。Tab/空态按 deck **勿补 raster**。
+
+索引：`1_项目/A-Crush/cursor-ios-batch/_sessions/Swaioo/cursor-ios-batch-Swaioo-assets-align-gen-20260706.md`。
+
+---
+
+## Ordiio 87-0701 对照（Swaioo 同型：runtime OK + manifest 假红）
+
+| 指标 | 对齐前 | 对齐后 |
+|------|--------|--------|
+| 磁盘 PNG | 8（`maora_*_ora`） | **8** |
+| lib 引用 | 8（`MaoraAssetPaths`） | **8** |
+| manifest live | **12**（含 Phase3 slot×4） | **8** |
+| layout slot 占位 | tab_scene×3 + root_grain | **0**（`assetSlots` 改指向 `maora_*`） |
+| `audit_assets.py` | exit 0 | **exit 0** |
+| `audit_placeholders.py` | exit 1（4 MISSING） | **exit 0** |
+| 配图 | 批次占位（MD5 各异） | **GenerateImage ×8** + `install_generated.py --force` |
+
+**特有风险**：grain 别名 `maora_paper_grain_ora` 非 slot `root_grain_layer_no`；Tab/空态/Welcome hero 用 Material Icons，勿补 raster。
+
+索引：`1_项目/A-Crush/cursor-ios-batch/_sessions/Ordiio/cursor-ios-batch-Ordiio-assets-align-gen-20260706.md`。
+
+---
+
 ## 清理 checklist（单包）
 
 - [ ] `find assets -name '*.png'` 与 lib + seed JSON 引用集对照（含 `*Asset*`、`thumbPath`、`steps[]` 等 tutorial manifest 字段）
