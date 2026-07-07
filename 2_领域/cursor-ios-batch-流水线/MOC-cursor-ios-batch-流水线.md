@@ -35,7 +35,9 @@
 
 ## H5 Shell
 
+- [[cursor-ios-batch-h5-kit-deck-十一维-20260707]] — Kit 8 + H5 arch 3 抽卡规范摘要
 - [[_sessions/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — 试点后修复（Auditor 跳过 / H5 Gate / sprite prompt）
+- [[_sessions/_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]] — Kit 十一维全链路落地会话
 
 ## 审计与日志
 

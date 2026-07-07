@@ -20,6 +20,7 @@
 - [[_sessions/_cross/cursor-ios-batch-eruda-h5-debug-20260707]] — H5 临时调试面板 eruda（`data/static/debug/`）
 - [[_sessions/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — h5_shell 试点后 Auditor/Gate/prompt 修复
 - [[_sessions/Pawioo/cursor-ios-batch-Pawioo-h5-shell-rerun-prep-20260707]] — Pawioo 首跑复盘与重跑准备
+- [[_sessions/_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]] — H5 Kit 十一维 + h5VaultPattern 落地
 
 ## Pawioo（h5_shell 试点）
 
