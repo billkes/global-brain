@@ -82,7 +82,49 @@ selected / unselected / disabled 三色 + WCAG ≥4.5:1 说明。
 
 参考 Skinoo GemStore polish 与 Nailoo §22 GemStore。
 
-### 10. Shared Component Whitelist（加深）
+### 10. Welcome Gate Canon
+
+首次启动门闸：**合规骨架固定 + 表达层差异化**（禁止 scheme 库抽奖）。
+
+**槽位表（每包 Plan 必填）：**
+
+| Slot | Token / 规则 | 本包取值（差异化） |
+|------|-------------|-------------------|
+| layoutVariant | hero-top-card-legal \| hero-split-trust \| hero-minimal-pinned \| hero-hex-brand | 来自 heroVisualMotif / shapeLanguage |
+| brandTitle | displaySmall~displayLarge | App 名 |
+| tagline | titleMedium | App subtitle |
+| trustBullets | bodyLarge / labelMedium, ≥2 ≤4 | **必须**引用 Screen Inventory 真实能力，禁止泛化 filler |
+| ageNotice | labelMedium+, **禁止 micro** | 18+ 英文 |
+| legalBlock | card \| inline \| pinned-sheet | 来自 shapeLanguage |
+| ctaLabel | labelMedium | Agree & Continue（可同义） |
+| checkboxStyle | native \| custom-hero | hero 背景 AA 对比 |
+
+**铁律：**
+
+- Anti-Patterns 行「Hero cutout + trust copy on Welcome」在此落地为 trustBullets 槽位。
+- Per-screen §Welcome 须与本表一致；Implementer `renderWelcome` 禁止仅「18+ 一行 + checkbox」。
+- baseline.css：`appearance:none` 须排除 checkbox/radio（见 H5去风味 §3）。
+
+**本包视觉锁 `welcomeSpec`：**
+
+```json
+{
+  "layoutVariant": "hero-top-card-legal",
+  "heroHeightRatio": 0.4,
+  "trustBulletSource": ["reference", "journal", "export"],
+  "legalBlockStyle": "glass-card",
+  "typography": {
+    "brandTitle": "displaySmall",
+    "trustBody": "bodyLarge",
+    "legalBody": "labelMedium"
+  },
+  "ctaVariant": "hero-pinned-gradient"
+}
+```
+
+Gate：`audit_h5_welcome_canon.py` · Plan gate 验 canon 表 + welcomeSpec。
+
+### 11. Shared Component Whitelist（加深）
 
 每组件：**height | padding | radius | typography token | color token | 禁止默认 Material 裸用**。
 
@@ -102,7 +144,7 @@ Programmer **先**实现 whitelist **再** per-screen。
 }
 ```
 
-Plan gate 要求：`overlayTokens` + `exportCards` 非空。
+Plan gate 要求：`overlayTokens` + `exportCards` + **`welcomeSpec`**（含 `layoutVariant` + `trustBulletSource` ≥2）非空。
 
 ---
 
@@ -110,6 +152,7 @@ Plan gate 要求：`overlayTokens` + `exportCards` 非空。
 
 | ID 建议 | 场景 | Pass |
 |---------|------|------|
+| welcome-gate-canon | Welcome `#/welcome` | brand + ≥2 trust + checkbox visible + legal + 18+; 合规区无 micro token |
 | export-wysiwyg | Export 预览 | RepaintBoundary 仅包 card；frame 层可见；preview/export 同一 builder |
 | gemstore-layout | Coin Store | 非 plain ListView；含 balance hero + grid/promo |
 | chip-contrast | Filter/style chips | unselected 文字 vs surfaceVariant ≥4.5:1 |

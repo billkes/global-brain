@@ -8,9 +8,13 @@
 |------|------|------|
 | 20260707 | h5_shell 成品复盘 + PR-A/B 落地 | [[Pawioo/cursor-ios-batch-Pawioo-h5-shell-成品复盘-pr-ab-20260707]] |
 | 20260707 | Home 修复 + 启动闪屏根治 + 流水线 #1–#4 | [[Pawioo/cursor-ios-batch-Pawioo-h5-home与启动闪屏-20260707]] |
+| 20260707 | H5 Tab 历史栈 replace + Gate | [[Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]] |
 | 20260707 | h5_shell 首跑复盘与重跑准备 | [[Pawioo/cursor-ios-batch-Pawioo-h5-shell-rerun-prep-20260707]] |
+| 20260707 | Reference 视觉修复 + 深浅色全栈适配 | [[Pawioo/cursor-ios-batch-Pawioo-reference与深浅色适配-20260707]] |
+| 20260707 | 六层 Gate 视觉与流水线彻底验收 | [[Pawioo/cursor-ios-batch-Pawioo-视觉与流水线彻底验收-20260707]] |
+| 20260707 | Welcome 页优化 + Welcome Gate Canon 流水线落地 | [[Pawioo/cursor-ios-batch-Pawioo-Welcome页优化与Gate-Canon落地-20260707]] |
 | 20260707 | 试点后流水线 6 项修复 | [[_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] |
-| 20260707 | H5 Kit 十一维 + vault 拓扑 | [[_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]] |
+| 20260707 | 协议 MD → legal_bundled 同步 + audit-5b | [[2_领域/cursor-ios-batch-流水线/h5-legal-md-sync-20260707]] |
 
 ## 产出
 
