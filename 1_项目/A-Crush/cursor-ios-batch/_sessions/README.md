@@ -37,7 +37,7 @@ _sessions/
 cursor-ios-batch-<项目名>-<主题>-<YYYYMMDD>.md
 ```
 
-示例：`cursor-ios-batch-Paiooi-iap-loading-20260704.md` → `_sessions/Paiooi/`
+示例：`cursor-ios-batch-Prepoo-iap-loading-20260707.md` → `_sessions/Prepoo/`（归档包见 `4_归档/会话沉淀-已完成/`）
 
 ## 关联
 
