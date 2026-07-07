@@ -245,7 +245,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 **特有风险**：Designer `assetBrief` 已 14 条且代码已引用，但 `image_prompts.json` 仍 live 20 条 → `audit_placeholders` 报 MISSING，易误判为缺图。Tab/空态按 deck **勿补 raster**。
 
-索引：`1_项目/A-Crush/cursor-ios-batch/_sessions/Swaioo/cursor-ios-batch-Swaioo-assets-align-gen-20260706.md`。
+索引：`4_归档/会话沉淀-已完成/Swaioo/cursor-ios-batch-Swaioo-assets-align-gen-20260706.md`。
 
 ---
 

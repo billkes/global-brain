@@ -61,6 +61,7 @@ python3 .../07-Flutter内购loading/scripts/audit_iap_loading.py Swaioo  # OK
 
 ## 导航
 
-- 包索引：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Swaioo]]
+- 包索引：[[4_归档/会话沉淀-已完成/索引-Swaioo]]
 - 批次 MOC：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
 - 归档历史：[[4_归档/会话沉淀-已完成/索引-Swaioo]]
+- 归档：[[4_归档/MOC-归档]]

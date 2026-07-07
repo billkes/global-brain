@@ -42,7 +42,7 @@
 
 ## 导航
 
-- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Swaioo]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-Swaioo]]
 - 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
 - 踩坑：[[2_领域/iOS-Flutter-开发/Flutter-asset-alignment-pitfalls]]
-- 历史归档：[[4_归档/会话沉淀-已完成/索引-Swaioo]]
+- 归档：[[4_归档/MOC-归档]]
