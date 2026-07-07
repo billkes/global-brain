@@ -2,8 +2,6 @@
 
 > 已完成包 Ordiio，共 14 篇。
 
-> 已完成包 Ordiio，6 篇会话。
-
 - [[4_归档/会话沉淀-已完成/Ordiio/cursor-ios-batch-Ordiio-designer-visual-lock-20260703|cursor-ios-batch-Ordiio-designer-visual-lock-20260703]]
 - [[4_归档/会话沉淀-已完成/Ordiio/cursor-ios-batch-Ordiio-pm-deck-fusion-20260703|cursor-ios-batch-Ordiio-pm-deck-fusion-20260703]]
 - [[4_归档/会话沉淀-已完成/Ordiio/cursor-ios-batch-Ordiio-programmer-fix-20260703|cursor-ios-batch-Ordiio-programmer-fix-20260703]]
