@@ -1,0 +1,42 @@
+# h5_shell hash-router 底部 Tab 历史栈 pitfalls（20260707）
+
+> 来源：Pawioo 纯血 H5 底部 Tab 反复切换导致 `history.back()` 逐 Tab 回退。
+
+## 现象
+
+- 底部 3 Tab 切换 N 次后，系统返回或 AppBar `<` 需按 N 次才离开 Tab 区。
+- Tab 根页左上角出现返回按钮（不应存在）。
+
+## 根因
+
+| 点 | 说明 |
+|----|------|
+| 路由 API | `location.hash = '#/…'` 每次 **push** 历史条目 |
+| Tab 绑定 | Tab 按钮用 `data-route` 走通用 `handleRoute`，未区分 Tab 与子页 |
+| AppBar | Tab 根页误设 `back: true`，与堆栈行为叠加 |
+
+## 推荐模式（hash-router + functional-render）
+
+1. **Tab 专用入口**：`data-action="tab"` + `data-tab-route`，handler 内 `navigate(route, true)`。
+2. **Tab 根集合**：`TAB_ROOTS = ['#/reference', '#/journal', '#/household']` + `isTabRoot(hash)`（query 前 pathname 匹配）。
+3. **router.navigate**：`replace == null && isTabRoot(hash)` 时自动 `history.replaceState`；同 hash 仅 `dispatch()`。
+4. **Tab 根 render**：拼接 `tabBar` 的页面 **禁止** `appBar(..., { back: true })`。
+5. **Tab 内筛选**（如 `#/reference?species=`）：同样 replace，避免 chip 堆栈。
+6. **子页**（detail / edit / settings）：继续 push + `history.back()`。
+
+## 反模式
+
+- Tab 与子页共用 `data-route` + 默认 push
+- Tab 根页带返回键
+- Gate 用 `data-route="#/journal|#/reference"` 裸 OR 正则（会误匹配 `{ route: '#/journal' }`）
+
+## 流水线（已并入 20260707）
+
+- `h5_bundle_gate._verify_tab_nav_replace` 软警告（不阻断）
+- 单测：`test_tab_nav_replace_warns_when_tabbar_uses_data_route` / `test_tab_nav_replace_passes_when_configured`
+
+## 导航
+
+- [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]]
+- [[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]]
