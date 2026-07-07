@@ -75,3 +75,4 @@ Monolith `paaow_render.js` 仅 **warning**，不阻塞；下一包 Programmer �
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]]
 - 前序：[[cursor-ios-batch-Pawioo-h5-shell-rerun-prep-20260707]] · [[../_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]]
+- 归档：[[4_归档/MOC-归档]]

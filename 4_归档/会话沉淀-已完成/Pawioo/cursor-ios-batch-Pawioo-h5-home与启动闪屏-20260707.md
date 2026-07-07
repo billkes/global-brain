@@ -72,7 +72,8 @@
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Pawioo]]
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Pawioo/cursor-ios-batch-Pawioo-h5-shell-成品复盘-pr-ab-20260707]]
+- [[4_归档/会话沉淀-已完成/索引-Pawioo]]
+- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-shell-成品复盘-pr-ab-20260707]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]]
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
+- 归档：[[4_归档/MOC-归档]]

@@ -251,6 +251,7 @@ python3 import_demo.py import --udid <UDID>
 | **Runioy** | **`drill_album_v1`（prefs JSON 串）** | **`formPhotoPath`** → `user_media/photos/demo_*_form.png` | Drill Album 列表（4 条）、Saved Drill Detail、Remix Workshop、Weekly Summary Export、Pace Desk 余额 |
 | **Inkloo** | **`practice_sheets_v1` + `habit_logs_v1`（Documents JSON 文件）** | **`photoRelativePath`** → `user_media/photos/demo_*.png` | Script Entry Velocity、Shelf 列表（4 条）、Sheet Detail 附图、Export Summary、Atelier 余额 |
 | **Skinoo** | **`skinoo_season_folders_v1` + `skinoo_combos_v1` + `skinoo_followalong_v1` 等 6 vault（prefs JSON 串）** | **`labelPhotoPath`** → `user_media/photos/mock_*.png` | Glowplan 季节 folder + 进度圆环、FollowShelf 列表（4 combo + 3 pin）、Folder Detail AM/PM、Dermal 余额 |
+| **Pawioo** | **`paaow_pets_v1` + `paaow_logs_v1`（WebKit localStorage JSON 串）** | **`photoPath` / `comfortPhotoPath`** → `selfies/mock_pawioo_*.png` | Journal 列表（4 条）、Compare、Category chart、Household 2 pet、Export / Store 余额 |
 
 **demo_mock 截图金额惯例**（87-0630 四包统一，非 IAP catalog）：
 
@@ -371,6 +372,31 @@ python3 import_demo.py import --udid <UDID>
 C=$(xcrun simctl get_app_container <UDID> test.duckegg.ios data)
 test -f "$C/Documents/practice_sheets_v1.json" && test -d "$C/Documents/user_media/photos"
 plutil -p "$C/Library/Preferences/test.duckegg.ios.plist" | rg 'flutter\.'
+```
+
+**Pawioo 标准流程**（h5_shell · 20260707）：
+
+```bash
+cd Pawioo/demo_mock
+python3 generate_media.py
+python3 import_demo.py clear --udid <UDID>
+python3 import_demo.py import --udid <UDID>
+# 完全杀 App 冷启动（须先至少运行过一次以生成 WebKit localStorage DB）
+```
+
+- manifest：`storageBackend: "h5_webLocalStorage"`；`webLocalStorage` 写入 `welcome_accepted_v1` / `paaow_pets_v1` / `paaow_logs_v1` / `coin_balance_v1` / `free_remaining_v1`
+- **2 pets**（Mochi cat · Kuro dog）· **4 logs**（Compare + Category chart 可用）
+- 占位图路径 **`selfies/mock_pawioo_*.png`**（非 `user_media/`；Bridge 存图目录为 `Documents/selfies/`）
+- 截图金额：`coin_balance_v1: 25` · `free_remaining_v1: 2`
+- import 写 WebKit SQLite `ItemTable`，value 编码 **UTF-16-LE**；bool/int 为 plain string（`"true"` / `"25"`），JSON vault 为 `JSON.stringify` 同形字符串
+- 参考实现：Pawioo-Flutter 远程仓库 `demo_mock/` · 会话 [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-demo-mock灌数-20260707]]
+
+**h5_shell vs tool_flutter 验收**（勿只查 plist）：
+
+```bash
+C=$(xcrun simctl get_app_container <UDID> test.duckegg.ios data)
+find "$C/Library/WebKit" -name localstorage.sqlite3 | head -1
+test -d "$C/Documents/selfies"
 ```
 
 ## 提交信息

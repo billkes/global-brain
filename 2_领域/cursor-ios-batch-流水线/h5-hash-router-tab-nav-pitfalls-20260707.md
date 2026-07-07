@@ -22,13 +22,15 @@
 3. **router.navigate**：`replace == null && isTabRoot(hash)` 时自动 `history.replaceState`；同 hash 仅 `dispatch()`。
 4. **Tab 根 render**：拼接 `tabBar` 的页面 **禁止** `appBar(..., { back: true })`。
 5. **Tab 内筛选**（如 `#/reference?species=`）：同样 replace，避免 chip 堆栈。
-6. **子页**（detail / edit / settings）：继续 push + `history.back()`。
+6. **Tab 内多维筛选 query 合并**（Pawioo Reference 20260707）：渲染层可对多个 query 做 AND，但 `handleChip` 若每次只写 `?species=` 或 `?room=` 会**互斥覆盖**另一维。须从 `router.currentParams` 读取现有参数，更新被点维度后拼接完整 query；同 chip 再点可 toggle 清空该维；仍 `navigate(..., true)`。
+7. **子页**（detail / edit / settings）：继续 push + `history.back()`。
 
 ## 反模式
 
 - Tab 与子页共用 `data-route` + 默认 push
 - Tab 根页带返回键
 - Gate 用 `data-route="#/journal|#/reference"` 裸 OR 正则（会误匹配 `{ route: '#/journal' }`）
+- 多维 chip 筛选 navigate 只写单键 query（丢失其他筛选维）
 
 ## 流水线（已并入 20260707）
 
@@ -38,5 +40,6 @@
 ## 导航
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]]
+- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]]
+- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Reference筛选双维度合并-20260707]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]]

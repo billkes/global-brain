@@ -60,8 +60,9 @@ Pawioo 欢迎页经模拟器验收：内容过少、合规文案 11px（`--font-
 
 ## 导航
 
-- [[索引-Pawioo]]
+- [[4_归档/会话沉淀-已完成/索引-Pawioo]]
 - [[MOC-cursor-ios-batch]]
 - [[2_领域/cursor-ios-batch-流水线/welcome-gate-canon-20260707]]
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-视觉蓝图深度模板-v2]]
+- 归档：[[4_归档/MOC-归档]]

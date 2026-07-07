@@ -61,5 +61,6 @@ Tab 按钮经 `data-route` → `handleRoute` → `navigate(route)`，未传 `rep
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Pawioo]]
+- [[4_归档/会话沉淀-已完成/索引-Pawioo]]
 - [[2_领域/cursor-ios-batch-流水线/h5-hash-router-tab-nav-pitfalls-20260707]]
+- 归档：[[4_归档/MOC-归档]]

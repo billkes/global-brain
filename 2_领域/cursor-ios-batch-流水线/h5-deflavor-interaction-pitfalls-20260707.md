@@ -1,0 +1,136 @@
+# h5_shell 去风味交互 pitfalls（20260707）
+
+> 从 Pawioo Simulator 验收提炼，适用于所有 `h5_shell` 包。
+
+## 1. 列表行 title + sub 用 `<span>` 必须纵向 flex
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Tools / Journal 行标题与副标题挤同一行 |
+| **根因** | `<span>` inline；容器只有 `flex:1; min-width:0` 无 column |
+| **修复** | 文本容器加 `display:flex; flex-direction:column; gap:2px` |
+| **参照** | 已正确：`.{prefix}-home-entry-text`、`.{prefix}-household-chart-text` |
+
+## 2. veil-panel 禁止 stopPropagation
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 弹窗内关闭 / Apply / chip 全部无响应 |
+| **根因** | panel `onclick="event.stopPropagation()"` 阻断 `#root` 点击委托 |
+| **修复** | 移除 stopPropagation；backdrop 误关用 `overlayDismissBlocked(ev, panelSel, closeSel)` |
+| **参照** | Legal modal 无 stopPropagation，仅 outer veil 带 `data-action=legal-close` |
+
+## 3. blockFastDoubleTap 不可绑 touchstart
+
+| 项 | 说明 |
+|----|------|
+| **现象** | **全局点击失效**（Simulator / 真机） |
+| **根因** | touchstart 更新 `lastTouch` 后，同次点击的 touchend 必 ≤320ms → `preventDefault` → 无 synthesized click |
+| **修复** | 仅监听 **touchend**；比较**连续两次 touchend** 间隔 |
+| **禁止** | `entry.htm` 引入 eruda / 任何缺失 debug 脚本 |
+
+## 4. WKWebView 键盘 accessory 条（iOS 壳）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 聚焦 input 底部出现 prev/next/done 原生灰条 |
+| **根因** | WKWebView 默认 form navigation accessory |
+| **修复** | 启动时 swizzle `WKContentView.inputAccessoryView` → `nil`（`PaaowWebViewDeflavor`） |
+| **注意** | 需 **rebuild iOS** |
+
+**双击放大镜**（H5 CSS 仍出现时）：见 [[h5-wkwebview-双击放大镜-pitfalls-20260707]] — H5 CSS + entry 守卫 + 禁 double-tap 手势 + Flutter `enableZoom(false)`；**禁止**全局 `isTextInteractionEnabled=false`（阻断 input 键盘）。
+
+## 5. 空态插图居中
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 空态 card 内 PNG 偏左（用户说「没居中」常指**插图**而非整卡） |
+| **根因** | 页面级 `.c-paaow-empty-img-wrap { margin: 0 auto }` 被 **页面/模块专用选择器** 覆盖为仅 `margin-bottom`（Pawioo Journal：`c-paaow-journal-empty-card .c-paaow-empty-img-wrap`） |
+| **修复** | 专用规则须保留 `margin: 0 auto` + `align-self: center`；img 加 `object-fit: contain; object-position: center` |
+| **勿混淆** | card 垂直居中（page flex / absolute inset）与插图水平居中是不同层；改前先确认用户指哪一层 |
+| **案例** | Pawioo Journal 20260707 · [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Journal空态插图水平居中-20260707]] |
+
+## 6. pickImage 回调须刷新 UI（Bridge B01）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 相册/相机选图后页面无变化，用户以为失败 |
+| **根因** | 回调仅写 `editState.*PhotoPath`，未更新 `<img src>`、无 snack |
+| **修复** | 回调内 DOM 局部更新预览（`bridge.mediaUrl(path)`）；`mediaPort` 未就绪时 `getDeviceInfo` 重试；snack 确认 |
+| **禁止** | 为刷新预览 full `router.dispatch()`（清空已填表单字段） |
+| **参照** | Pawioo `refreshComfortPhotoPreview` · `paaow_render.js`（20260707） |
+
+## 7. blockFastDoubleTap 须排除可交互节点
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 内购 hex/ticket、列表按钮在滚动或跳转后短时内点击无反应 |
+| **根因** | 全局 `touchend` capture 里对连续 touchend ≤320ms 做 `preventDefault`，误伤紧随 scroll/导航后的商品点击 |
+| **修复 A** | `isInteractiveTap(el)`：`button, a, [data-product], [data-route], [data-action]…` 直接 return，不 preventDefault |
+| **修复 B** | 高价值购买控件用 **scroll-aware tap guard**（§10）在 `pointerup` 触发 `handleProduct` + `preventDefault`；**禁止**无条件 `touchend` 直接购买 |
+| **参照** | Pawioo `paaow_entry.htm` · `bindStoreProductTapGuard`（20260707）
+
+## 10. 内购商品 tile 滑动误触支付
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Coin Store hex/ticket 网格上滑动浏览时误拉起 App Store 购买 |
+| **根因** | §7 fix B 曾用无条件 `[data-product] touchend` 兜底 click；tile 密度高，scroll 起手/落点落在 button 上 |
+| **修复** | `bindStoreProductTapGuard`：`pointerdown` 记起点 + 滚动容器 `scrollTop`/`scrollLeft`；位移 >12px 或容器滚动 >3px → 不购买；仅 `pointerup` 确认 tap 后 `handleProduct` |
+| **滚动容器** | 纵向 `#…-store-scroll`；横向 `.…-store-ticket-rail` |
+| **防双触发** | `pointerup` 已处理时 `click` 用 `__…ProductTapHandled(pointerId)` 跳过 |
+| **参照** | Pawioo `paaow_entry.htm`（20260707）· [[Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]] |
+
+## 8. 点击按压反馈（CSS + pointer 双轨）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 可点区域过于静态，用户不确定是否点中 |
+| **根因** | 仅 `cursor:pointer` 无 `:active`/`transition`；iOS WKWebView 纯 `:active` 弱 |
+| **修复 A** | `{prefix}_baseline.css` 加 `--{prefix}-tap-*` token；按钮/Tab/卡片/Chips 统一 `:active`（缩放 0.97–0.985 + brightness/background） |
+| **修复 B** | `{prefix}_entry.htm` 在 `#root` 委托 `pointerdown` → `.u-{prefix}-tap-press`，与 `:active` 共用样式；`touchmove`/`pointerup` 清除 |
+| **排除** | `button[disabled]`、`.{prefix}-settings-row--static`、`[data-empty="1"]` 占位按钮 |
+| **参照** | Pawioo：`paaow_baseline.css` + `paaow_entry.htm`（20260707） |
+
+## 9. SVG 饼/环图单切片 100% 不渲染
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 仅一条日志或单分类占 100% 时，饼图/donut 显示空白圆环，仅圆心数字或 beige 占位 |
+| **根因** | SVG `path` + `A` 弧起终点重合时无法绘制 360°；非 donut 实心饼同理 |
+| **修复 A（donut）** | `donutSeg`：span ≥ 2π−ε 时拆两段 180° 弧递归 |
+| **修复 B（pie）** | 非 donut 满圆改用 `<circle cx cy r fill/>` |
+| **修复 C（视觉）** | 多切片加 rad gap + 背景 track 环；颜色按 `CATEGORIES` 固定下标，勿用过滤后序号 |
+| **缩略图** | Household 入口用 `{ donut: true }` mini ring，禁纯色圆占位 |
+| **参照** | Pawioo `buildPieSvg` · `#/household/chart`（20260707）· [[Pawioo/cursor-ios-batch-Pawioo-CategoryChart页面与入口美化-20260707]] |
+
+## 11. 表单附件按钮行小屏横向溢出
+
+| 项 | 说明 |
+|----|------|
+| **现象** | New Entry 等表单页窄屏出现整页横向滚动 |
+| **根因** | `.{prefix}-form-media-row--attach` 三列 `grid` + secondary 按钮 `width: 100%` 与图标文案撑破列宽 |
+| **修复** | 改 `flex-wrap`：Camera/Gallery `flex: 1 1 calc(50% - gap/2)`；Record `flex: 1 1 100%`；子项 `width: auto; min-width: 0` |
+| **参照** | 同页 chip 行已用 `flex-wrap` · Pawioo `paaow_baseline.css`（20260707）· [[Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]] |
+
+## 自检追加（§12 去风味）
+
+- [ ] 无 `debug/eruda.js` 或等效调试 overlay 进 vault entry
+- [ ] 任意列表/settings 行 title/sub 纵向堆叠
+- [ ] overlay 内按钮可点且 backdrop 可关
+- [ ] iOS 输入框无 accessory 条
+- [ ] 主按钮 / Tab / 列表卡片 / Chip 按压有可见反馈（Simulator 验收）
+- [ ] 内购页滑动浏览不误触购买（`bindStoreProductTapGuard` / §10）
+- [ ] 表单附件按钮行窄屏无横向滚动（§11）
+
+## 导航
+
+- [[MOC-cursor-ios-batch-流水线]]
+- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-H5去风味与交互修复-20260707]]
+- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-H5点击交互反馈优化-20260707]]
+- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页点击加载与差异化重构-20260707]]
+- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-输入框与选图修复-20260707]]
+- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-CategoryChart页面与入口美化-20260707]]
+- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]]
+- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]]
+- [[h5-wkwebview-双击放大镜-pitfalls-20260707]]

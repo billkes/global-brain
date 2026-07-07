@@ -49,7 +49,7 @@ cp data/static/debug/eruda.js output/<包名>/assets/<vault>/debug/eruda.js
 
 ## 关联包
 
-- Pawioo（`h5_shell`，`task.csv` 在列）— 当前 H5 入口 `assets/paaew_vault/paaew_entry.htm`
+- Pawioo（`h5_shell`，已归档）— H5 入口示例 `assets/paaow_vault/paaow_entry.htm`
 
 ## 导航
 
