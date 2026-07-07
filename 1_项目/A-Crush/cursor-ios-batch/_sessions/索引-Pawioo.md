@@ -17,6 +17,7 @@
 | 20260707 | 试点后流水线 6 项修复 | [[_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] |
 | 20260707 | 协议 MD → legal_bundled 同步 + audit-5b | [[2_领域/cursor-ios-batch-流水线/h5-legal-md-sync-20260707]] |
 | 20260707 | Overlay 遮罩不透明 · 路由栈 audit-5d | [[Pawioo/cursor-ios-batch-Pawioo-overlay遮罩与路由栈-20260707]] · [[2_领域/cursor-ios-batch-流水线/h5-overlay-router-stack-20260707]] |
+| 20260707 | 内购入口分层布局（场景化 store · 非全页 coin chip） | [[Pawioo/cursor-ios-batch-Pawioo-内购入口分层布局-20260707]] |
 
 ## 产出
 
