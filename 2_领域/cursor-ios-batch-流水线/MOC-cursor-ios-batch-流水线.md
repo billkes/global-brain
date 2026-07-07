@@ -37,7 +37,8 @@
 
 - [[cursor-ios-batch-h5-kit-deck-十一维-20260707]] — Kit 8 + H5 arch 3 抽卡规范摘要
 - [[h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]] — retry slot 空跑 · render monolith 退化
-- [[_sessions/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — 试点后修复（Auditor 跳过 / H5 Gate / sprite prompt）
+- [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil
+- [[_sessions/Pawioo/cursor-ios-batch-Pawioo-h5-home与启动闪屏-20260707]] — Pawioo Home + 启动闪屏根治
 - [[_sessions/_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]] — Kit 十一维全链路落地会话
 - [[_sessions/Pawioo/cursor-ios-batch-Pawioo-h5-shell-成品复盘-pr-ab-20260707]] — Pawioo 成品复盘 + PR-A/B
 
