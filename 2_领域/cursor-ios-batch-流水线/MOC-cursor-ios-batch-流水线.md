@@ -29,6 +29,13 @@
 - [[cursor-ios-batch-deck-combo-ledger-20260702]]
 - [[cursor-ios-batch-deck全维扩池-20260702]]
 - [[cursor-ios-batch-designer-deck-colorTemperature扩充-20260702]]
+- [[_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] — uupm MIT 拆借 ABC 三路（反模式 / 卡池 / Flutter §11）
+- [[_sessions/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — h5_shell 试点后 Auditor/Gate/H5 prompt 修复
+- [[_sessions/Pawioo/cursor-ios-batch-Pawioo-h5-shell-rerun-prep-20260707]] — Pawioo 首跑复盘与重跑准备
+
+## H5 Shell
+
+- [[_sessions/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — 试点后修复（Auditor 跳过 / H5 Gate / sprite prompt）
 
 ## 审计与日志
 
