@@ -32,11 +32,11 @@
 - 用 `onPageFinished` 当「首屏可见」
 - `AppDelegate` 在 `super.application` **之后**才设 `splashScreenView` 且无自定义 VC
 
-## 流水线待补（backlog）
+## 流水线（已并入 20260707）
 
-- `phase_h5_shell_block`：mandatory `PaaowFlutterViewController` 模板 / `shellReady` Bridge action
-- scaffold 生成：`LaunchVeil` + `vault_boot` 预热模式
-- gate：`entry.htm` 禁止 `setTimeout(boot,`；vault 含 splash 路由时必须调 `shellReady`
+- `docs/H5壳启动闪屏规范.md` + 三份静态模板（VC / AppDelegate / LaunchVeil）
+- `phase_h5_shell_*` / `phase_h5_implementer` / `phase_h5_kit_block`：启动硬约束与 `shellReady`
+- `h5_bundle_gate` soft：`setTimeout(boot,` · splash `shellReady` · Flutter LaunchVeil/VC 校验
 
 ## 导航
 
