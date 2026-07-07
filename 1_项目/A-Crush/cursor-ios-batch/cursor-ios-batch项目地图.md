@@ -203,17 +203,20 @@ A-Crush 主仓与各 Flutter 仓 **分开提交**；改 IAP/已产包时通常�
 
 ---
 
-## 15. task.csv 列结构（27 列）
+## 15. task.csv 列结构（38 列）
 
 | 分组 | 列 |
 |------|-----|
 | 基础 10 列 | 应用主名称、全称、状态管理、架构模式、命名混淆规则、协议风格、隐私文件、仓库地址、首个商品Code、编程风格 |
 | 应用类型 | `应用类型`（如 `tool_flutter`） |
 | 主题库 7 列 | `主题编号`、`中文主题`、`赛道分类`、`目标人群`、`核心场景`、`本地功能`、`productFlow` |
-| PM 五维 | `mainFeature`、`tab1Name`…`tab3Name`、`toolInputModality`、`toolListLayout`、`signatureFeature`、`monetizationHook`、`emptyStateTone` |
+| PM 六维 | `mainFeature`、`toolInputModality`、`toolListLayout`、`signatureFeature`、`monetizationHook`、`emptyStateTone` |
+| Designer 七维 | `colorTemperature` … `iconStyle` |
+| H5 Bridge 七维 | `webviewEngine` … `bridgeInjectTiming`（仅 `h5_shell` 行必填） |
 
+- Tab 名（`tab1Name`/`tab2Name`/`tab3Name`）**不在 CSV**；由 PM Phase 写入 `本包登记信息.json` → `contentpack-registry.json`。
 - 旧单列 `themeAngle` 已移除；运行时由 `theme_fields` 从平铺列拼英文 desc。
-- 一次性迁移：`python3 -m batch migrate-theme-columns`。
+- 一次性迁移：`python3 -m batch migrate-theme-columns`；移除历史 tab 列：`python3 -m batch migrate-drop-tab-columns`。
 
 ---
 

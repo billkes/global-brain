@@ -9,7 +9,6 @@
 _sessions/
 ├── README.md          # 本说明
 ├── _cross/            # 跨项目/批次会话（hukess-session、视觉蓝图 等）
-├── Paiooi/            # 当前活跃包（87-0703-0705）
 └── （归档包见 4_归档/会话沉淀-已完成/）
 ```
 
@@ -20,7 +19,7 @@ _sessions/
 | 活跃 | 在 `task.csv` 或 `output/` 中 | `1_项目/A-Crush/cursor-ios-batch/_sessions/<项目>/` |
 | 归档 | 不在上述两处 | `4_归档/会话沉淀-已完成/<项目>/` |
 
-当前活跃：Paiooi · Nailoo · Swaioo · Ordiio · Prepoo · Mockoo · Temioo · Teavoo（后四个待产，尚无会话）
+当前活跃：Nailoo · Swaioo · Ordiio · Prepoo · Mockoo · Temioo · Teavoo（后四个待产，尚无会话）
 
 ## 检索优先级
 
@@ -48,6 +47,5 @@ cursor-ios-batch-<项目名>-<主题>-<YYYYMMDD>.md
 
 ## 图谱导航
 
-- 活跃包索引：[[_sessions/索引-Paiooi]] — Paiooi 会话清单
 - 新会话文末须加 `## 导航`，链回对应包索引或 [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
 

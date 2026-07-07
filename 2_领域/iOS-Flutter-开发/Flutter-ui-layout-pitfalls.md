@@ -1499,7 +1499,7 @@
 | **修复** | ① **稳定 widget 树**（键盘态不 hide Hero/日期等）② **`showModalBottomSheet(isScrollControlled: true)`** builder 外层 **`Padding(bottom: viewInsets.bottom)`** ③ 内层 **`ConstrainedBox` + `SingleChildScrollView`** ④ `FocusNode` + 延迟 **`Scrollable.ensureVisible`** ⑤ 动态预览（badge）放**独立行** |
 | **勿** | 用 viewInsets 切换两套 UI；sheet 内外同时 AnimatedPadding |
 | **案例** | Paiooi `_PiaiiVaultSaveiiSheet` · `PiaiiSheetiiScrollBody`（2026-07-06） |
-| **索引** | [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-bandtree-vault-sheet-ui-20260706]] |
+| **索引** | [[4_归档/会话沉淀-已完成/Paiooi/cursor-ios-batch-Paiooi-bandtree-vault-sheet-ui-20260706]] |
 
 ---
 
@@ -1535,7 +1535,7 @@
 | **现象** | 分区标题、列表副标题、弹窗 hint 在 patterned 浅底上发灰难读；渐变 Hero 上 PPM 徽章绿字叠青底 |
 | **根因** | `colorScheme.outline`（~`#64748B`）对比不足；状态色半透明 badge 与渐变背景撞色 |
 | **修复** | ① 抽 `piaiiCaptioniiColor`（浅底 `#475569`）替换 `bodySmall`/`labelSmall` 的 outline；② 渐变头用 `piaiiOnGradientiiMuted`；③ 深色导出帧用固定 `piaiiDarkCardii*` 而非 Theme 字色；④ 渐变上 badge 加 `piaiiOnDarkii`（深底+白字） |
-| **案例** | Paiooi 全包扫 `outline` · [[1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-export-contrast-ui-20260706]] |
+| **案例** | Paiooi 全包扫 `outline` · [[4_归档/会话沉淀-已完成/Paiooi/cursor-ios-batch-Paiooi-export-contrast-ui-20260706]] |
 
 ---
 

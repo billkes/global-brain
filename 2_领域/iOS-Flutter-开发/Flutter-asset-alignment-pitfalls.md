@@ -226,7 +226,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 | layout slot 占位 | tab_scene/welcome/empty | **0** |
 | `audit_assets.py` | exit 1 | **exit 0** |
 
-索引：`1_项目/A-Crush/cursor-ios-batch/_sessions/Paiooi/cursor-ios-batch-Paiooi-assets-align-20260704.md` · `assets-verify-20260704.md`。
+索引：`4_归档/会话沉淀-已完成/Paiooi/cursor-ios-batch-Paiooi-assets-align-20260704.md` · `assets-verify-20260704.md`。
 
 ---
 

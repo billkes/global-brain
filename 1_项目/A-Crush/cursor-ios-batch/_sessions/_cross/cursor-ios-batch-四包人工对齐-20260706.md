@@ -76,4 +76,4 @@
 
 - 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
 - 规范：[[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-视觉蓝图深度模板-v2]]
-- 模板包：[[_sessions/索引-Paiooi]]
+- 模板包：[[4_归档/会话沉淀-已完成/索引-Paiooi]]
