@@ -45,11 +45,11 @@
 
 ## 关联会话
 
-- 同日另有 [[1_项目/A-Crush/cursor-ios-batch/_sessions/Ordiio/cursor-ios-batch-Ordiio-export-frame-regen-20260706|export-frame 程序化重生成]]（1080×1440 全出血卡）；若后续再改 export frame，以最新会话为准。
+- 同日另有 [[4_归档/会话沉淀-已完成/Ordiio/cursor-ios-batch-Ordiio-export-frame-regen-20260706|export-frame 程序化重生成]]（1080×1440 全出血卡）；若后续再改 export frame，以最新会话为准。
 
 ## 导航
 
-- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Ordiio]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-Ordiio]]
 - 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
 - 踩坑：[[2_领域/iOS-Flutter-开发/Flutter-asset-alignment-pitfalls]]
-- 历史归档：[[4_归档/会话沉淀-已完成/索引-Ordiio]]
+- 归档：[[4_归档/MOC-归档]]

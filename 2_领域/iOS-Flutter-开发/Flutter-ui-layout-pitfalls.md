@@ -1262,7 +1262,7 @@
 | **修复** | `Timer.periodic(Duration(seconds: 1))` 递增；`stop()` / `dispose()` **必须** `cancel()` |
 | **格式** | `分:秒`（`$min:${sec.padLeft(2,'0')}`），与视觉蓝图 tabular 计时一致 |
 | **文件** | `maora_before_after_layer.dart` |
-| **索引** | [[1_项目/A-Crush/cursor-ios-batch/_sessions/Ordiio/cursor-ios-batch-Ordiio-zoneatlas-ui-voice-fix-20260706]] |
+| **索引** | [[4_归档/会话沉淀-已完成/Ordiio/cursor-ios-batch-Ordiio-zoneatlas-ui-voice-fix-20260706]] |
 
 ## Inkloo 填表页附加照片比例展示（87-0702）
 

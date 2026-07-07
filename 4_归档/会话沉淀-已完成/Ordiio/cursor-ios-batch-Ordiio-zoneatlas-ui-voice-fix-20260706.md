@@ -50,6 +50,7 @@ flutter test test/flows/main_tool_flow_test.dart  # pass
 
 ## 导航
 
-- 包索引：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Ordiio]]
+- 包索引：[[4_归档/会话沉淀-已完成/索引-Ordiio]]
 - 批次 MOC：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
 - 归档 Phase 1–7：[[4_归档/会话沉淀-已完成/索引-Ordiio]]
+- 归档：[[4_归档/MOC-归档]]

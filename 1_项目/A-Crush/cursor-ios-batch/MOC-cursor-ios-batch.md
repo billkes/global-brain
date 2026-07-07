@@ -16,7 +16,7 @@
 - [[4_归档/会话沉淀-已完成/索引-Nailoo]] — Nailoo assets 全量重生成 + UI/IAP（20260706）
 - [[_sessions/索引-Swaioo]] — Swaioo assets manifest 对齐 + GenerateImage（20260706）
 - [[_sessions/索引-Swaioo]] — Swaioo Flair 美化 + 导出卡对比度（20260706）
-- [[_sessions/索引-Ordiio]] — Ordiio ZoneAtlas UI + Before-After 录音/相册（20260706）
+- [[4_归档/会话沉淀-已完成/索引-Ordiio(14篇)]] — Ordiio ZoneAtlas UI + Before-After 录音/相册（20260706）
 - [[_sessions/_cross/cursor-ios-batch-hukess-session-20260704]]
 - [[_sessions/_cross/cursor-ios-batch-视觉蓝图-v2-20260705]]
 - [[_sessions/_cross/cursor-ios-batch-四包B面checklist-20260706]] — 四包 B 面 #10/#12/#13 + Paiooi #1

@@ -21,8 +21,9 @@ Checklist Preview 导出卡背景 `maora_export_frame_ora.png` 为 1024×1024 AI
 
 ## 导航
 
-- 同批汇总：[[_sessions/Ordiio/cursor-ios-batch-Ordiio-ui-export-room-20260706]]
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Ordiio]]
+- 同批汇总：[[4_归档/会话沉淀-已完成/Ordiio/cursor-ios-batch-Ordiio-ui-export-room-20260706]]
+- [[4_归档/会话沉淀-已完成/索引-Ordiio]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
 - [[2_领域/iOS-Flutter-开发/Flutter-widget-rasterize-export]]
 - [[2_领域/iOS-Flutter-开发/Flutter-export-frame-aspect-ratio-pitfall]]
+- 归档：[[4_归档/MOC-归档]]

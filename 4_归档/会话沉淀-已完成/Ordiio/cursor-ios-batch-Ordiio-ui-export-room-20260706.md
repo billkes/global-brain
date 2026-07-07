@@ -58,7 +58,8 @@ python3 Ordiio/scripts/render_ordiio_export_frame.py
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Ordiio]]
+- [[4_归档/会话沉淀-已完成/索引-Ordiio]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
 - [[2_领域/iOS-Flutter-开发/Flutter-widget-rasterize-export]]
 - [[2_领域/iOS-Flutter-开发/Flutter-export-frame-aspect-ratio-pitfall]]
+- 归档：[[4_归档/MOC-归档]]

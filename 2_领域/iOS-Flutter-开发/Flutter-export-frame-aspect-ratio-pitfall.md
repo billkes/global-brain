@@ -28,7 +28,7 @@
 
 | 现象 | 1024×1024 AI 导出 frame 带外围方形白底 + 内层波浪/content mask，`BoxFit.fill` 进 3:4 卡后出现「画板」 |
 | 修复 | 程序化 **1080×1440** 全出血圆角卡（`render_ordiio_export_frame.py`）；Stack 首层 cream canvas；frame 仅装饰顶栏/底栏，**勿烘焙内容区白框** |
-| 案例 | Ordiio `maora_export_frame_ora.png` · [[1_项目/A-Crush/cursor-ios-batch/_sessions/Ordiio/cursor-ios-batch-Ordiio-ui-export-room-20260706]] |
+| 案例 | Ordiio `maora_export_frame_ora.png` · [[4_归档/会话沉淀-已完成/Ordiio/cursor-ios-batch-Ordiio-ui-export-room-20260706]] |
 
 ## 方形帧 + 非 1:1 预览出现黑色直角画板（Paiooi 2026-07-06）
 

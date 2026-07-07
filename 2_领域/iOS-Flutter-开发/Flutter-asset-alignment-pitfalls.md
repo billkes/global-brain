@@ -263,7 +263,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 **特有风险**：grain 别名 `maora_paper_grain_ora` 非 slot `root_grain_layer_no`；Tab/空态/Welcome hero 用 Material Icons，勿补 raster。
 
-索引：`1_项目/A-Crush/cursor-ios-batch/_sessions/Ordiio/cursor-ios-batch-Ordiio-assets-align-gen-20260706.md`。
+索引：`4_归档/会话沉淀-已完成/Ordiio/cursor-ios-batch-Ordiio-assets-align-gen-20260706.md`。
 
 ---
 
