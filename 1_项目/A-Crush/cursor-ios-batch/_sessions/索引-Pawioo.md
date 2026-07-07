@@ -13,6 +13,7 @@
 | 20260707 | Reference 视觉修复 + 深浅色全栈适配 | [[Pawioo/cursor-ios-batch-Pawioo-reference与深浅色适配-20260707]] |
 | 20260707 | 六层 Gate 视觉与流水线彻底验收 | [[Pawioo/cursor-ios-batch-Pawioo-视觉与流水线彻底验收-20260707]] |
 | 20260707 | Welcome 页优化 + Welcome Gate Canon 流水线落地 | [[Pawioo/cursor-ios-batch-Pawioo-Welcome页优化与Gate-Canon落地-20260707]] |
+| 20260707 | Index Grid Home hub 导航与视觉（无 tabBar + 入口卡片） | [[Pawioo/cursor-ios-batch-Pawioo-IndexGrid-Home-hub导航与视觉-20260707]] |
 | 20260707 | 试点后流水线 6 项修复 | [[_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] |
 | 20260707 | 协议 MD → legal_bundled 同步 + audit-5b | [[2_领域/cursor-ios-batch-流水线/h5-legal-md-sync-20260707]] |
 | 20260707 | Overlay 遮罩不透明 · 路由栈 audit-5d | [[Pawioo/cursor-ios-batch-Pawioo-overlay遮罩与路由栈-20260707]] · [[2_领域/cursor-ios-batch-流水线/h5-overlay-router-stack-20260707]] |
