@@ -19,7 +19,7 @@ _sessions/
 | 活跃 | 在 `task.csv` 或 `output/` 中 | `1_项目/A-Crush/cursor-ios-batch/_sessions/<项目>/` |
 | 归档 | 不在上述两处 | `4_归档/会话沉淀-已完成/<项目>/` |
 
-当前活跃：Nailoo · Swaioo · Ordiio · Prepoo · Mockoo · Temioo · Teavoo（后四个待产，尚无会话）
+当前活跃：Swaioo · Ordiio · Prepoo · Mockoo · Temioo · Teavoo（后四个待产，尚无会话）
 
 ## 检索优先级
 

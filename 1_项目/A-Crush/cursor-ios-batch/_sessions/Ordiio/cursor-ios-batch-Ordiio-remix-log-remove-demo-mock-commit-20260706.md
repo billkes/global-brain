@@ -63,7 +63,7 @@ python3 import_demo.py import --udid <UDID>
 ## 与前序会话关系
 
 - Quick Actions / Log 写回逻辑见 [[1_项目/A-Crush/cursor-ios-batch/_sessions/Ordiio/cursor-ios-batch-Ordiio-quickactions-log-checklist-ui-20260706]]（Remix Log 曾修复 draft 回写，本轮从产品层移除入口）
-- demo_mock 流程对齐 [[1_项目/A-Crush/cursor-ios-batch/_sessions/Nailoo/cursor-ios-batch-Nailoo-demo-mock-bloom-ui-20260706]]
+- demo_mock 流程对齐 [[4_归档/会话沉淀-已完成/Nailoo/cursor-ios-batch-Nailoo-demo-mock-bloom-ui-20260706]]
 
 ## 导航
 
