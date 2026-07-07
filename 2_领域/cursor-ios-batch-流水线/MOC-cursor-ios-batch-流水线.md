@@ -41,6 +41,7 @@
 - [[h5-hash-router-tab-nav-pitfalls-20260707]] — hash-router Tab 切换 replaceState · 禁 Tab 根 back
 - [[h5-legal-md-sync-20260707]] — h5_shell 协议 MD → `{prefix}_legal_bundled.js` + audit-5b/5c
 - [[h5-legal-modal-ui-kit-20260707]] — Legal Modal Interior kit · 禁 web 滚动条
+- [[h5-overlay-router-stack-20260707]] — hash overlay 必须叠加 base 页 · audit-5d · 禁 opaque scrim
 - [[welcome-gate-canon-20260707]] — Welcome 合规骨架 + 差异化表达 · audit gate
 - [[_sessions/Pawioo/cursor-ios-batch-Pawioo-h5-home与启动闪屏-20260707]] — Pawioo Home + 启动闪屏根治
 - [[_sessions/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]] — Pawioo Tab 历史栈 replace + Gate
