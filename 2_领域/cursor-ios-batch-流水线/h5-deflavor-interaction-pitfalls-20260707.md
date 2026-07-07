@@ -79,7 +79,7 @@
 | **修复** | `bindStoreProductTapGuard`：`pointerdown` 记起点 + 滚动容器 `scrollTop`/`scrollLeft`；位移 >12px 或容器滚动 >3px → 不购买；仅 `pointerup` 确认 tap 后 `handleProduct` |
 | **滚动容器** | 纵向 `#…-store-scroll`；横向 `.…-store-ticket-rail` |
 | **防双触发** | `pointerup` 已处理时 `click` 用 `__…ProductTapHandled(pointerId)` 跳过 |
-| **参照** | Pawioo `paaow_entry.htm`（20260707）· [[Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]] |
+| **参照** | Pawioo `paaow_entry.htm`（20260707）· [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]] |
 
 ## 8. 点击按压反馈（CSS + pointer 双轨）
 
@@ -102,7 +102,7 @@
 | **修复 B（pie）** | 非 donut 满圆改用 `<circle cx cy r fill/>` |
 | **修复 C（视觉）** | 多切片加 rad gap + 背景 track 环；颜色按 `CATEGORIES` 固定下标，勿用过滤后序号 |
 | **缩略图** | Household 入口用 `{ donut: true }` mini ring，禁纯色圆占位 |
-| **参照** | Pawioo `buildPieSvg` · `#/household/chart`（20260707）· [[Pawioo/cursor-ios-batch-Pawioo-CategoryChart页面与入口美化-20260707]] |
+| **参照** | Pawioo `buildPieSvg` · `#/household/chart`（20260707）· [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-CategoryChart页面与入口美化-20260707]] |
 
 ## 11. 表单附件按钮行小屏横向溢出
 
@@ -111,7 +111,7 @@
 | **现象** | New Entry 等表单页窄屏出现整页横向滚动 |
 | **根因** | `.{prefix}-form-media-row--attach` 三列 `grid` + secondary 按钮 `width: 100%` 与图标文案撑破列宽 |
 | **修复** | 改 `flex-wrap`：Camera/Gallery `flex: 1 1 calc(50% - gap/2)`；Record `flex: 1 1 100%`；子项 `width: auto; min-width: 0` |
-| **参照** | 同页 chip 行已用 `flex-wrap` · Pawioo `paaow_baseline.css`（20260707）· [[Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]] |
+| **参照** | 同页 chip 行已用 `flex-wrap` · Pawioo `paaow_baseline.css`（20260707）· [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]] |
 
 ## 自检追加（§12 去风味）
 
