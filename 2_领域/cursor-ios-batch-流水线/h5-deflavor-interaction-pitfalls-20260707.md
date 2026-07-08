@@ -18,6 +18,7 @@
 | **现象** | 弹窗内关闭 / Apply / chip 全部无响应 |
 | **根因** | panel `onclick="event.stopPropagation()"` 阻断 `#root` 点击委托 |
 | **修复** | 移除 stopPropagation；backdrop 误关用 `overlayDismissBlocked(ev, panelSel, closeSel)` |
+| **替代** | 须保留 panel stopPropagation 时：`#root` 点击委托改 **capture: true**（Stoioo Filter X/Reset 20260708） |
 | **参照** | Legal modal 无 stopPropagation，仅 outer veil 带 `data-action=legal-close` |
 
 ### §2 补充案例：portal 挂 body 时更不能依赖 root 委托
@@ -27,7 +28,7 @@
 | **现象** | 内购 Store 弹层出现右上角 X 与底部 Close，但两个关闭按钮都无响应，系统返回也不关闭 |
 | **根因** | Store 通过 `showPortal()` 挂到 `document.body`，点击委托最初只绑定 `#root`；二次修复又给 sheet 加 `onclick="event.stopPropagation()"`，导致 portal 级委托也收不到事件 |
 | **修复** | 给 portal 自身绑定 `store-close` / `purchase`；遮罩关闭用 `ev.target === scrim` 判定；删除 sheet inline stopPropagation 和重复 Close；打开时 `history.pushState`，`popstate` 关闭 portal |
-| **案例** | Naiioo `assets/zsnar_vault/zsnar_panels/zsnar_core.js` / `zsnar_baseline.css`（20260708）· [[1_项目/A-Crush/cursor-ios-batch/_sessions/Naiioo/cursor-ios-batch-Naiioo-内购弹层关闭与视觉重构-20260708]] |
+| **案例** | Naiioo `zsnar_core.js`（20260708）· [[cursor-ios-batch-Naiioo-内购弹层关闭与视觉重构-20260708]] · Stoioo Filter `#root` capture 委托 · [[1_项目/A-Crush/cursor-ios-batch/_sessions/Stoioo/cursor-ios-batch-Stoioo-Filter弹窗Gavel美化-20260708]] |
 
 ## 3. blockFastDoubleTap 不可绑 touchstart
 
@@ -44,8 +45,10 @@
 |----|------|
 | **现象** | 聚焦 input 底部出现 prev/next/done 原生灰条 |
 | **根因** | WKWebView 默认 form navigation accessory |
-| **修复** | 启动时 swizzle `WKContentView.inputAccessoryView` → `nil`（`PaaowWebViewDeflavor`） |
+| **修复** | 启动时 swizzle `WKContentView.inputAccessoryView` → `nil`（`{Prefix}WebViewDeflavor`） |
+| **兜底** | `WKWebView.init` swizzle 内再次 strip + 遍历子视图 patch 含 `ContentView` 的 WebKit 私有类（防 WebKit 晚加载） |
 | **注意** | 需 **rebuild iOS** |
+| **案例** | Naiioo `ZsnarWebViewDeflavor.swift`（20260708）· [[1_项目/A-Crush/cursor-ios-batch/_sessions/Naiioo/cursor-ios-batch-Naiioo-WKWebView键盘accessory去风味-20260708]] |
 
 **双击放大镜**（H5 CSS 仍出现时）：见 [[h5-wkwebview-双击放大镜-pitfalls-20260707]] — H5 CSS + entry 守卫 + 禁 double-tap 手势 + Flutter `enableZoom(false)`；**禁止**全局 `isTextInteractionEnabled=false`（阻断 input 键盘）。
 
@@ -68,6 +71,25 @@
 | **修复** | 回调内 DOM 局部更新预览（`bridge.mediaUrl(path)`）；`mediaPort` 未就绪时 `getDeviceInfo` 重试；snack 确认 |
 | **禁止** | 为刷新预览 full `router.dispatch()`（清空已填表单字段） |
 | **参照** | Pawioo `refreshComfortPhotoPreview` · `paaow_render.js`（20260707） |
+
+### §6 补充：has-photo 须保留换图入口
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 选图后预览显示，但无法更换或删除 |
+| **根因** | `.c-{prefix}-media-picker--has-photo .c-{prefix}-media-picker__trigger { display: none }` 隐藏唯一 `pick-photo` 入口；预览 `<img>` 无 `data-action` |
+| **修复** | 有图时 trigger 改紧凑样式（非隐藏）；文案 **Change Photo**；预览加 `data-action="pick-photo"`；`updatePhotoPreview` 同步 `_zsnarDefaultLabel` 防 loading 回退 |
+| **案例** | Naiioo S06（20260708）· [[1_项目/A-Crush/cursor-ios-batch/_sessions/Naiioo/cursor-ios-batch-Naiioo-S06-SaveReference草稿清理与换图-20260708]] |
+
+## 13. 表单草稿 saveDraft 须对称重置
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 表单提交成功或再次进入同页时，上次的 salon / photo / wheel 选择仍显示 |
+| **根因** | 模块级 `saveDraft` / `sessionDraft` 仅在部分流程重置（如 `submitCreateSession` 有、`submitSaveRef` 无）；进入页未 `reset*Draft()` |
+| **修复** | 提供 `resetSaveDraft()`（或等价）；**进入表单路由前** + **提交成功后** 各重置一次；勿用 full `router.dispatch()` 代替 |
+| **参照** | Naiioo `saveDraft`（20260708）· Pawioo / Stoioo 同类 session 草稿模式 |
+| **案例** | [[1_项目/A-Crush/cursor-ios-batch/_sessions/Naiioo/cursor-ios-batch-Naiioo-S06-SaveReference草稿清理与换图-20260708]] |
 
 ## 7. blockFastDoubleTap 须排除可交互节点
 
@@ -131,6 +153,30 @@
 - [ ] 主按钮 / Tab / 列表卡片 / Chip 按压有可见反馈（Simulator 验收）
 - [ ] 内购页滑动浏览不误触购买（`bindStoreProductTapGuard` / §10）
 - [ ] 表单附件按钮行窄屏无横向滚动（§11）
+- [ ] 表单提交 / 再进入后无 saveDraft 残留（§13）
+- [ ] media_picker 有图后仍可 Change Photo（§6 补充）
+- [ ] 语音 Play 走 Bridge 且有播放/失败 snack（§14）
+- [ ] 语音 Record 有 Stop 文案 + 计时递增 + 录完局部刷新（§15）
+
+## 14. h5_shell 语音 Play 须优先 Bridge（禁 WKWebView HTML5 Audio 做主路径）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 真机录完 voice memo，点 Play 无声音；无成功/失败反馈 |
+| **根因** | `playVoiceMemo` 优先 `new Audio()` + `mediaUrl`（localhost mediaServe）；iOS WKWebView 常 `play()` resolve 但路由无声且不 fallback `playAudio`；壳侧录音后 AVAudioSession 未切扬声器 |
+| **修复** | 有 `ZsnarBridge` 时直接 `bridgeCall('playAudio')`；Flutter 侧 `playAndRecord` + `defaultToSpeaker`、`DeviceFileSource(mimeType:'audio/mp4')`、停录校验 ≥512B；H5 catch 按 `err.code` snack |
+| **案例** | Naiioo `zsnar_core.js` + `zsnar_nova_unit_anchor.dart`（20260708）· [[1_项目/A-Crush/cursor-ios-batch/_sessions/Naiioo/cursor-ios-batch-Naiioo-Session详情Photo与真机语音播放-20260708]] |
+| **参照** | [[2_领域/App-Store-审核风控/a面研发checklist/08-Flutter录音回放/SKILL]] |
+
+## 15. h5_shell 语音 Record 须有录制态 UI（禁静默 toggle）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 点 Record 无反馈；文案仍「90s max」；用户不知在录；再点才停；计时假死 0:00（Ordiio 类坑） |
+| **根因** | `recording=true` 仅等 `startRecord` 回调；无 Stop 文案 / elapsed 定时器 / 局部 DOM |
+| **修复** | 点击即 `setVoiceRecordingUi(true)`；1s 更新 `M:SS / max`；按钮 primary + Stop；失败 rollback；录完 **局部** `refreshVoiceMemoSlot` 禁 full dispatch |
+| **差异化** | Stoioo：clue 卡 `--live` + 8 条竖条扫光；**非** Braoio 80px 红圆 / Naiioo 全屏 sheet |
+| **案例** | [[1_项目/A-Crush/cursor-ios-batch/_sessions/Stoioo/cursor-ios-batch-Stoioo-SessionDetail录音交互与底部padding-20260708]] |
 
 ## 导航
 
@@ -142,4 +188,6 @@
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-CategoryChart页面与入口美化-20260707]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Naiioo/cursor-ios-batch-Naiioo-S06-SaveReference草稿清理与换图-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Stoioo/cursor-ios-batch-Stoioo-SessionDetail录音交互与底部padding-20260708]]
 - [[h5-wkwebview-双击放大镜-pitfalls-20260707]]

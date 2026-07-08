@@ -24,6 +24,12 @@
 4. **Bridge**：`addJavaScriptChannel` 在 `loadFlutterAsset` **之前**；entry head 内联 `paaowNative`；禁止 `setTimeout(boot)`。
 5. **就绪信号**：H5 splash `双 requestAnimationFrame` 后 `bridge.call('shellReady')`；Flutter 收到后再撤 `LaunchVeil`。
 6. **WebView 挂载**：撤遮罩前至少等 `WebViewWidget` 挂载后一帧（`_allowReveal`）。
+7. **静态首屏（20260708 Naiioo）**：`entry.htm` 内联 splash；`onPageStarted` 即可撤 veil，不必等 `shellReady`。
+8. **wkwebview 版本（20260708）**：锁定 `3.17.0` + `dependency_overrides`；**禁止** 3.17 调 `setVerticalScrollBarEnabled`；**禁止**随意升到 3.22（`NSNull`/`AuthenticationChallengeResponse` 崩溃）。scrollbar 只靠 H5 baseline CSS。
+9. **LaunchVeil 同构 Splash（20260708 Stoioo）**：Veil 须渲染 mark + wordmark + 渐变，不能仅纯色块；否则与 H5 内联 splash 形成「换图」感。
+10. **跳过可见 splash 路由（20260708 Stoioo）**：`router.start()` 直跳 `#/welcome`/`#/scripts`；`shellReady` 从首业务页 `afterMount` 单次上报；禁 splash 500ms delay。
+11. **hash replaceState 必 dispatch（20260708 Stoioo）**：monolith router `navigate(_, true)` 在 `replaceState` 后必须 `dispatch()`，否则卡 splash。
+12. **Welcome 浅色 hero（Naiioo + Stoioo）**：深色烘焙 PNG 须配 `*_welcome_hero_light.png` + `<picture>`；Hero 加 `margin-top: var(--safe-top)` 防灵动岛裁切；**light 须为同构图真实 floral 图**，禁 PIL 几何占位上线（Stoioo 20260708 用户报「图不显示」实为占位图）。
 
 ## 反模式
 
@@ -31,6 +37,13 @@
 - 仅 `setBackgroundColor` 对齐品牌色但不改时序
 - 用 `onPageFinished` 当「首屏可见」
 - `AppDelegate` 在 `super.application` **之后**才设 `splashScreenView` 且无自定义 VC
+- Hot Restart 验收 pubspec / wkwebview  pin 变更（须 `flutter clean` 冷启动）
+- `^3.16.0` 放任解析到 3.22 后崩溃
+- LaunchVeil 纯色 ≠ H5 Splash 同构（Stoioo 三段式闪屏）
+- `replaceState` 后不 `dispatch()`（monolith hash 路由卡死）
+- splash 路由 + 固定 delay 与 inline splash / veil 叠加
+- 占位 PNG 脚本覆盖已产真实 hero（须 git 恢复）
+- light hero 用 PIL 几何占位充当生产素材（须 AI/设计同构图 floral）
 
 ## 流水线（已并入 20260707）
 
@@ -43,3 +56,6 @@
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-home与启动闪屏-20260707]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Naiioo/cursor-ios-batch-Naiioo-h5-shell启动优化与wkwebview兼容-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Stoioo/cursor-ios-batch-Stoioo-h5-shell启动体验与浅色Welcome-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Stoioo/cursor-ios-batch-Stoioo-welcome-hero-light素材-20260708]]

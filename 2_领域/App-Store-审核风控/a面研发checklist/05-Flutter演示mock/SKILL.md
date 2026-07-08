@@ -391,6 +391,23 @@ python3 import_demo.py import --udid <UDID>
 - import 写 WebKit SQLite `ItemTable`，value 编码 **UTF-16-LE**；bool/int 为 plain string（`"true"` / `"25"`），JSON vault 为 `JSON.stringify` 同形字符串
 - 参考实现：Pawioo-Flutter 远程仓库 `demo_mock/` · 会话 [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-demo-mock灌数-20260707]]
 
+**Stoioo 标准流程**（h5_shell · 20260708）：
+
+```bash
+cd Stoioo/demo_mock
+python3 generate_media.py
+python3 import_demo.py clear --udid <UDID>
+python3 import_demo.py import --udid <UDID>
+# 冷启动
+```
+
+- manifest：`storageBackend: "h5_webLocalStorage"`；键对齐 `rvszp_entry.htm` `loadKey`/`persistKey`
+- **3 adapted** · **4 sessions** · **3 archive** · **3 passcodes** · **4 timing_marks**
+- 占位图 **`photos/mock_*.png`**（`referencePath` · Bridge 存图目录 `Documents/photos/`）
+- 截图金额：`coin_balance_v1: 120` · `free_remaining_v1: 1` · `split_view_unlocked_v1: true`
+- 脚本：包内 `import_demo.py`（Naiioo h5 扩展版 copy）
+- 会话：[[1_项目/A-Crush/cursor-ios-batch/_sessions/Stoioo/cursor-ios-batch-Stoioo-demo-mock灌数-20260708]] · 邻包 [[1_项目/A-Crush/cursor-ios-batch/_sessions/Naiioo/cursor-ios-batch-Naiioo-demo-mock灌数-20260708]]
+
 **h5_shell vs tool_flutter 验收**（勿只查 plist）：
 
 ```bash
@@ -415,7 +432,8 @@ chore(demo): 添加/更新 demo_mock 演示数据包
 - 校验脚本：[scripts/audit_demo_mock.py](scripts/audit_demo_mock.py)
 - 参考 generate_media：[scripts/generate_media.py](scripts/generate_media.py)
 - 参考 import_demo：[scripts/import_demo.py](scripts/import_demo.py)
-- 批次参考实现：`cursor-ios-batch/output/.../{App}-Flutter/{App}/demo_mock/`
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Stoioo/cursor-ios-batch-Stoioo-demo-mock灌数-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Naiioo/cursor-ios-batch-Naiioo-demo-mock灌数-20260708]]
 
 ## 导航
 - 上级：[[2_领域/App-Store-审核风控/a面研发checklist/SKILL]]

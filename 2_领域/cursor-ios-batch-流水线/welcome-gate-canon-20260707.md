@@ -41,8 +41,18 @@
 - Phase 6：`audit_h5_welcome_canon.py` PASS
 - H5 Gate：welcome canon 软警告（不阻断）
 
+## 复盘 fix 勿照抄他包 layout（h5_shell · 20260708）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 防范他包踩坑时整段抄 Welcome/Store CSS（如 flex 底栏 CTA），与本包 `welcomeSpec.layoutVariant` / `ctaVariant` 冲突 |
+| **根因** | 混淆「机制可复用」与「表达层须差异化」；未先读 `本包视觉锁.json` |
+| **修复** | 只复用 Native inset 注入、boot 时序、Bridge 契约；布局/CTA/legal 形态按本包 `welcomeSpec` 实现（例：Stoioo `hero-hex-brand` + `bid-green-pinned` ≠ Naiioo Consent Pass） |
+| **案例** | Naiioo Consent Pass + flex CTA（0708）· Stoioo 纠正为 hex + fixed pinned（0708） |
+
 ## 导航
 
 - [[MOC-cursor-ios-batch-流水线]]
 - [[h5-hash-router-tab-nav-pitfalls-20260707]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Welcome页优化与Gate-Canon落地-20260707]] — Pawioo gold sample 会话
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Stoioo/cursor-ios-batch-Stoioo-复盘fix勿照抄他包-20260708]]

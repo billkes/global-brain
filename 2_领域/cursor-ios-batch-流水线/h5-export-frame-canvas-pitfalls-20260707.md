@@ -42,6 +42,8 @@ H5 exportToPhotos
 
 - 工作区：`output/Pawioo-Flutter/Pawioo/`
 - 会话：[[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Export导出相册与frame背景-20260707]]
+- **Stoioo 20260708**：`output/Stoioo-H5/Stoioo/` — [[1_项目/A-Crush/cursor-ios-batch/_sessions/Stoioo/cursor-ios-batch-Stoioo-ExportPreview分层导出与文案比例-20260708]]
+- **Naiioo 20260708**：`output/Naiioo-H5/Naiioo/` — [[1_项目/A-Crush/cursor-ios-batch/_sessions/Naiioo/cursor-ios-batch-Naiioo-Export分层canvas终态对齐-20260708]]
 
 ## 导航
 
