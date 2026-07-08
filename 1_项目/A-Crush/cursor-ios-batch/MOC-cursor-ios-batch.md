@@ -23,11 +23,15 @@
 - [[_sessions/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]] — A 面词批内去重根治（Calm/Warm 扎堆）
 - [[_sessions/_cross/cursor-ios-batch-component-kit-流水线-20260708]] — component_kit S0–S5.1（56 组件 + Gate + Prompt）
 - [[_sessions/_cross/cursor-ios-batch-selection-gate-20260708]] — Selection 三向对账 Plan Gate
+- [[_sessions/_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]] — Selection 字符串兼容 + h5_monolith 硬校验修复（0708）
 - [[_sessions/_cross/索引-component-kit]] — component_kit 专题索引
 - [[_sessions/_cross/cursor-ios-batch-包级规则升级-20260708]] — 包级 6/7 条 .mdc（iron-5/6/7）
 - [[_sessions/_cross/索引-包级规则]] — 包级规则专题索引
 - [[_sessions/_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]] — Stage00→Scene00 · 勿 rename-row 单改 Code
+- [[_sessions/_cross/cursor-ios-batch-详细日志可读性改良-20260708]] — 详细日志 PASS 折叠 · TOC · 耗时表
+- [[_sessions/_cross/索引-详细日志]] — 详细日志专题索引
 - [[_sessions/索引-Stoioo]] — Stoioo 会话索引
+- [[_sessions/索引-Naiioo]] — Naiioo 会话索引
 
 ## 活跃批次（task.csv 87-0703-0705，8 包）
 

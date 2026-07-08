@@ -5,6 +5,10 @@
 ## 核心规范
 
 - [[cursor-ios-batch-pipeline-v3-4agent]]
+- [[component-kit-流水线规范]] — 全局 component_kit + 双层蓝图（20260708）
+- [[selection-plan-gate-规范-20260708]] — Selection 三向对账 + 必选组件 Gate
+- [[component-kit-组件选型审计-20260708]] — 56 入库 / 27 不入库 / 6 合并
+- [[包级规则升级规范-20260708]] — 6/7 条 .cursor/rules + iron-5/6/7（20260708）
 - [[cursor-ios-batch-pipeline-v2-20260703]]
 - [[cursor-ios-batch-prompt-global-brain-20260703]]
 - [[cursor-ios-batch-视觉蓝图深度模板-v2]]
@@ -16,6 +20,10 @@
 - [[cursor-ios-batch-批次准备pick-theme-20260702]]
 - [[cursor-ios-batch-task.csv平铺重构-20260702]]
 - [[cursor-ios-batch-task-add-20260702]]
+- [[副标题A面词批内去重-pitfalls-20260708]] — A 面词 Calm/Warm 扎堆 · select_diverse · audit 拦截
+- [[商品Code撞车与rename-row误换整行-pitfalls-20260708]] — 产 A Code 撞车 · 仅改列勿 rename-row
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]] — 根治会话（2026-07-08）
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]] — Stoioo Stage00 案例（2026-07-08）
 
 ## Phase 演进
 
@@ -37,6 +45,7 @@
 
 - [[cursor-ios-batch-h5-kit-deck-十一维-20260707]] — Kit 8 + H5 arch 3 抽卡规范摘要
 - [[h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]] — retry slot 空跑 · render monolith 退化
+- [[h5-monolith-hard-verify-pitfalls-20260708]] — monolith entry 合格但 modular 硬校验误杀（Stoioo）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil
 - [[h5-hash-router-tab-nav-pitfalls-20260707]] — hash-router Tab 切换 replaceState · 禁 Tab 根 back
 - [[h5-index-grid-hub-导航与assets热更-pitfalls-20260707]] — Index grid home 页内入口 · home 禁 tabBar · vault full rebuild
@@ -68,6 +77,8 @@
 - [[cursor-ios-batch-a面审计语义等价-20260629]]
 - [[cursor-ios-batch-run-zero-audit-20260702]]
 - [[cursor-ios-batch-log-dual-layer-20260703]]
+- [[cursor-ios-batch-详细日志可读性-20260708]] — PASS 折叠 · TOC · 耗时表（20260708）
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/索引-详细日志]]
 - [[cursor-ios-batch-programmer-analyze-fix-20260703]]
 
 ## 历史会话

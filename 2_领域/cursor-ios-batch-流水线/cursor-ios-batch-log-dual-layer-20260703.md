@@ -9,5 +9,7 @@
 
 模块：`batch_run_log.py`；`batch_log.log_detail()` 写文件不刷屏。
 
+**后继（2026-07-08）**：[[cursor-ios-batch-详细日志可读性-20260708]] — 时间戳去重、Agent 提示去重、PASS `<details>` 折叠、TOC、阶段耗时表。
+
 ## 导航
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
