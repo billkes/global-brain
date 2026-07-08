@@ -2,6 +2,7 @@
 
 | 日期 | 主题 | 路径 |
 |------|------|------|
+| 2026-07-08 | Export Preview SVG 缩放 · 海报卡 · 滚动与 footer 留白 | [[Naiioo/cursor-ios-batch-Naiioo-ExportPreview缩放滚动与海报卡-20260708]] |
 | 2026-07-08 | Inspiration 三段式列表 · Pinned/Saved/Browse 分区美化 | [[Naiioo/cursor-ios-batch-Naiioo-Inspiration三段式列表美化-20260708]] |
 | 2026-07-08 | Ledger 双存储澄清 · New Session 美化 · 语音播放修复 | [[cursor-ios-batch-Naiioo-Ledger数据模型-NewSession与语音播放-20260708]] |
 | 2026-07-08 | Skeleton 骨架屏常驻 · 搜索框失焦 · 两阶段渲染 | [[cursor-ios-batch-Naiioo-Skeleton骨架屏与搜索框修复-20260708]] |
