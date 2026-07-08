@@ -16,6 +16,7 @@
 
 - [[提纯报告/purify-report-20260705]]
 - [[提纯报告/purify-report-20260705-round2]]
+- [[提纯报告/purify-report-h5_shell三包横向-20260708]] — Pawioo / Naiioo / Stoioo 路由与内购刷新横向
 
 ## 关联
 

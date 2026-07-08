@@ -48,7 +48,7 @@
 - [[h5-monolith-hard-verify-pitfalls-20260708]] — monolith entry 合格但 modular 硬校验误杀（Stoioo）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil 同构 · 跳过可见 splash · Welcome light hero
 - [[h5-vault-panels-pubspec-非递归-pitfalls-20260708]] — pubspec 不递归子目录 · panels JS/PNG 未进 bundle（Naiioo）
-- [[h5-hash-router-tab-nav-pitfalls-20260707]] — hash-router Tab 切换 replaceState · 禁 Tab 根 back
+- [[h5-hash-router-tab-nav-pitfalls-20260707]] — Tab replaceState · Create Session 回列表 · parseRoute 禁写 hash
 - [[h5-index-grid-hub-导航与assets热更-pitfalls-20260707]] — Index grid home 页内入口 · home 禁 tabBar · vault full rebuild
 - [[h5-legal-md-sync-20260707]] — h5_shell 协议 MD → `{prefix}_legal_bundled.js` + audit-5b/5c
 - [[h5-legal-modal-ui-kit-20260707]] — Legal Modal Interior kit · 禁 web 滚动条

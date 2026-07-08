@@ -37,9 +37,40 @@
 - `h5_bundle_gate._verify_tab_nav_replace` 软警告（不阻断）
 - 单测：`test_tab_nav_replace_warns_when_tabbar_uses_data_route` / `test_tab_nav_replace_passes_when_configured`
 
+## 8. Create Session 成功后须 replace 回列表/来源页（禁默认进详情）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 表单页 Create Session 成功后跳 `#/…/:id` 详情；用户期望回到 Ledger / Sessions 列表，且列表不显示新建项 |
+| **根因** | `doCreate()` 末尾硬编码 `router.navigate('#/ledger/' + id)` 或 `#/sessions/' + id`；或仅用 `history.back()` 时 WebView 不触发 `hashchange`，DOM 不重绘 |
+| **修复 A（回固定 Tab 列表）** | 成功回调 `router.navigate('#/sessions', true)`（Stoioo 模式）；`replace: true` → `dispatch()` → 重读 store |
+| **修复 B（回任意来源页）** | 进入 New Session 路由时记录 `_sessionNewReturn = location.hash`；成功后 `router.navigate(backHash, true)` 并清空（Naiioo 模式）；保留 query（`?status=`、`compare?ids=`） |
+| **禁止** | 创建成功默认进详情（除非产品明确要求）；仅 `history.back()` 而不 replace 导航 |
+
+**案例**：
+- Naiioo `_sessionNewReturn` · Ledger/Insights/Compare 来源 → [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-CreateSession返回来源页刷新-20260708]]
+- Stoioo New Game Night → `#/sessions` replace → [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-CreateSession后回列表刷新-20260708]]
+
+## 9. parseRoute 禁止临时写 location.hash（Legal/Filter 历史栈污染）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 子页连续返回时意外再弹 Privacy / Legal overlay；或 overlay 关闭后 `history.back()` 落到幽灵 `#/legal` |
+| **根因** | `parseRouteFromHash()` 为解析而 **临时** `location.hash = …` 再还原 → 每次 `navigate('#/legal')` push 1～2 条幽灵历史；overlay 关闭仍走 `history.back()` |
+| **修复** | `parseRoute(sourceHash)` **纯函数**，不写 `location.hash`；打开 overlay 时 `_overlayBase.hash = location.hash`；关闭用 `closeOverlay()` + `routeToHash(base, replace)`，禁依赖 back 清栈 |
+| **关联** | stacked overlay 渲染见 [[h5-overlay-router-stack-20260707]] |
+
+**案例**：
+- Naiioo 隐私弹窗历史栈 → [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]]
+- Pawioo overlay 叠加 + Tab replace → [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-overlay遮罩与路由栈-20260707]] · [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]]
+
 ## 导航
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Reference筛选双维度合并-20260707]]
+- [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-CreateSession返回来源页刷新-20260708]]
+- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-CreateSession后回列表刷新-20260708]]
+- [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]]
+- [[2_领域/cursor-ios-batch-流水线/h5-overlay-router-stack-20260707]]

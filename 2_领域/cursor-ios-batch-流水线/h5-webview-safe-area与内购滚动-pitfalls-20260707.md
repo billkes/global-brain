@@ -68,6 +68,13 @@ refreshView: function () {
 }
 ```
 
+**Portal 全屏内购关层**（与上表互补）：Coin Store 以 portal/overlay 打开时，购买成功须 `closePortal()` 后对**底层页** `router.dispatch()` 刷新余额 chip（Stoioo）；同类 `unlockSplit` 成功后亦须 dispatch。内联 Store 长页仍优先 `refreshView` 保 scrollTop（Pawioo §5）。
+
+**案例（三包）**：
+- Pawioo 内联 Store → `refreshView` → [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页自动回顶修复-20260707]]
+- Stoioo Portal 关层 + dispatch → [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-充值成功底层页金币刷新-20260708]]
+- Naiioo Store 视觉重构（机制同 §6–§7）→ [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-内购弹层关闭与视觉重构-20260708]]
+
 ## 6. 内购 catalog loading 须用真实 DOM 动画
 
 **现象**：进入 Coin Store 有遮罩但进度条/图标静止。
