@@ -81,7 +81,7 @@ rg 'as! \[String\]' <B面代码> --glob '*.swift'
 | Pureio | `PwkuJournalwkuPromptEntity.readscroTagwku` entity 包名 | 同上：`bundleId.isEmpty` 内又贴 `[TEST]/[PROD]` → 删内层（`670390f`） |
 | Nailoo | `KoRE06_2.swift` `bundleId.isEmpty` | 嵌套重复「包名」四行块 → 删内层（`63d82ea`） |
 | Ordiio | `KoRE06_2.swift` 同上 | 同上（`7707986`） |
-| Swaioo | `KoNetGate.m` | 重复「API: 获取应用配置」`[TEST]/[PROD]` 注释 → 删重复块（`efbe62c`） |
+| Swaioo | `KoNetGate.m` | 重复「API: 获取应用配置」`[TEST]/[PROD]` 注释 → 删重复块（`efbe62c`）**⚠️ 过度删除：整段四行块被删光，见 §6** |
 | Nibioy | 防截屏双 init | **保留两处 init 标记**；759160b 合并至 `qeBeginExportSession()` 为误修，545570f 已还原（见 `Nibioy-20260629-B面合包索引.md`） |
 
 ### 防截屏 ≠ 可合并的重复标记
@@ -165,6 +165,51 @@ ATT 门控带 `done` block → 在 ATT 完成回调（**主线程**）里再切 
 `Info.plist` 若含 `NSBonjourServices: _dartVmService._tcp` + `NSLocalNetworkUsageDescription`（Flutter attach 调试用）→ 提审前删除；编辑时勿误删/误改 `NSMicrophoneUsageDescription` 等正式权限键。
 
 **实案：** Paiooi `0850e8f`；会话 [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-四包B面checklist-20260706]]。
+
+---
+
+## 6. OC NetGate：config 响应 URL 检查的 `[TEST]/[PROD]` 被整段删除（Swaioo 2026-07-08）
+
+### 现象
+
+测试环境接口加密异常：「无法使用正常密钥解密」。oauth 请求 `encryptKey` 为空，密文用 32×`'0'` 可本地解密。
+
+### 根因
+
+`efbe62c fix(ios): 恢复环境切换标记` 在 `KoNetGate.m` 响应处理器里**删掉了 config URL 检查的四行 `[TEST]/[PROD]` 块**（本意删「重复」注释，实际只留 PROD 路径 `containsString`）。
+
+测试环境 config URL 为 `/config/getAppConfigPostV2`，PROD 为 `/setting/res/syncdata_min_table/get`。标记缺失 → `switch_env` 无法切换该检查 → `resolveConfigData` 不触发 → `ko_cipherKey` 空 → oauth 空 key 加密。
+
+**Step 6–9 无回归**；运行时 log 已验证修复后 oauth `key=75e2b9a2...`，`decrypt=OK`。
+
+### 修复
+
+补回四行块（TEST if 注释 + PROD if 生效 + 共用 `resolveConfigData` body），再 `switch_env test`。
+
+```objc
+// [TEST] API: 获取应用配置
+// if ([urlStr containsString:TEST_PATH]) {
+// [PROD] API: 获取应用配置
+if ([urlStr containsString:PROD_PATH]) {
+    [self ko_resolveConfigData:reply.ko_data];
+}
+```
+
+### 检测
+
+```bash
+rg "resolveConfigData|swuvaTrimuvCalendarGap" ios/Runner --glob '*.m' -A5
+# 确认 code==0 分支内存在 [TEST]/[PROD] 四行块，且 TEST/PROD 路径与 Step 4 api 映射一致
+rg -c '\[TEST\]' ios/Runner/Swaioo/Queue/*NetGate* ios/Runner/Swaioo/Queue/*StepuvCounter*
+```
+
+### 实案
+
+| 项目 | 文件 | Commit |
+|------|------|--------|
+| Swaioo | `SwuvaStepuvCounterView.m`（原 `KoNetGate.m`） | 误删 `efbe62c`；修复 `faf13c9` |
+
+会话：[[4_归档/会话沉淀-已完成/Swaioo/cursor-ios-batch-Swaioo-oauth-empty-key-fix-20260708]]。
 
 ## 导航
 - 上级：[[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]

@@ -1,6 +1,6 @@
 # Swaioo 归档会话索引
 
-> 已完成包 Swaioo，共 11 篇。
+> 已完成包 Swaioo，共 12 篇。
 
 
 - [[4_归档/会话沉淀-已完成/Swaioo/cursor-ios-batch-Swaioo-designer-visual-lock-20260703|cursor-ios-batch-Swaioo-designer-visual-lock-20260703]]
@@ -14,6 +14,7 @@
 - [[4_归档/会话沉淀-已完成/Swaioo/cursor-ios-batch-Swaioo-flair-feature-qa-20260706|cursor-ios-batch-Swaioo-flair-feature-qa-20260706]]
 - [[4_归档/会话沉淀-已完成/Swaioo/cursor-ios-batch-Swaioo-iap-polish-audit-20260706|cursor-ios-batch-Swaioo-iap-polish-audit-20260706]]
 - [[4_归档/会话沉淀-已完成/Swaioo/cursor-ios-batch-Swaioo-ui-modals-formation-20260706|cursor-ios-batch-Swaioo-ui-modals-formation-20260706]]
+- [[4_归档/会话沉淀-已完成/Swaioo/cursor-ios-batch-Swaioo-oauth-empty-key-fix-20260708|cursor-ios-batch-Swaioo-oauth-empty-key-fix-20260708]]
 
 ## 导航
 
