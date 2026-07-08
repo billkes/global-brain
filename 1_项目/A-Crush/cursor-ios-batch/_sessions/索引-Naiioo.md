@@ -2,6 +2,13 @@
 
 | 日期 | 主题 | 路径 |
 |------|------|------|
+| 2026-07-08 | Inspiration 三段式列表 · Pinned/Saved/Browse 分区美化 | [[Naiioo/cursor-ios-batch-Naiioo-Inspiration三段式列表美化-20260708]] |
+| 2026-07-08 | Ledger 双存储澄清 · New Session 美化 · 语音播放修复 | [[cursor-ios-batch-Naiioo-Ledger数据模型-NewSession与语音播放-20260708]] |
+| 2026-07-08 | Skeleton 骨架屏常驻 · 搜索框失焦 · 两阶段渲染 | [[cursor-ios-batch-Naiioo-Skeleton骨架屏与搜索框修复-20260708]] |
+| 2026-07-08 | S06 Save Reference 草稿清理 · 换图 · saveDraft 对称重置 | [[cursor-ios-batch-Naiioo-S06-SaveReference草稿清理与换图-20260708]] |
+| 2026-07-08 | Stats 导出卡片 WYSIWYG · 月详情丰富 · buildSummarySvg 单源 | [[cursor-ios-batch-Naiioo-Stats导出卡片与月详情美化-20260708]] |
+| 2026-07-08 | Compare 页美化 · A/B 槽位 · VS · Ledger 二选联动 | [[cursor-ios-batch-Naiioo-Compare页美化-20260708]] |
+| 2026-07-08 | S06 Save Reference 美化 · 选图预览 · pick-photo loading | [[cursor-ios-batch-Naiioo-S06-SaveReference美化与选图-20260708]] |
 | 2026-07-08 | Toast above-footer · `--zsnar-snack-anchor` 统一 bottom/隐藏位移 | [[cursor-ios-batch-Naiioo-Toast-above-footer隐藏位移-20260708]] |
 | 2026-07-08 | Toast 自动关闭 · snack 隐藏位移含 bottom 偏移 | [[cursor-ios-batch-Naiioo-Toast自动关闭修复-20260708]] |
 | 2026-07-08 | Settings 页 grouped 卡片美化 · settings_list kit | [[cursor-ios-batch-Naiioo-Settings页美化-20260708]] |
@@ -15,6 +22,7 @@
 | 2026-07-08 | H5 底部安全区 · Tab 内联 SVG 图标 | [[cursor-ios-batch-Naiioo-H5底部安全区与Tab图标-20260708]] |
 | 2026-07-08 | Inspiration 顶部安全区 · 种子配图 · S05 详情页丰富 | [[cursor-ios-batch-Naiioo-Inspiration安全区种子图与详情页-20260708]] |
 | 2026-07-08 | 隐私弹窗历史栈污染 · parseRouteFromHash 纯解析 | [[cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]] |
+| 2026-07-08 | H5 深色模式全局对比度 · token 层级与组件边线 | [[cursor-ios-batch-Naiioo-深色模式全局对比度-20260708]] |
 
 ## 台账快照（87-0703-0705）
 
