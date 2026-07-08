@@ -2,6 +2,7 @@
 
 | 日期 | 主题 | 路径 |
 |------|------|------|
+| 2026-07-08 | Welcome / Legal UI 差异化 · 去风味滚动 · 主题 token | [[cursor-ios-batch-Naiioo-welcome-legal-ui差异化-20260708]] |
 | 2026-07-08 | h5_shell 灰屏启动修复 · 系统主题 · Welcome 浅色 Hero | [[cursor-ios-batch-Naiioo-h5-shell启动与主题-20260708]] |
 | 2026-07-08 | Selection Gate 字符串 baseline 崩溃与续跑 | [[cursor-ios-batch-Naiioo-selection-gate续跑-20260708]] |
 
