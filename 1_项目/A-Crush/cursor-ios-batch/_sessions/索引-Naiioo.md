@@ -8,6 +8,8 @@
 | 2026-07-08 | h5_shell 灰屏启动修复 · 系统主题 · Welcome 浅色 Hero | [[cursor-ios-batch-Naiioo-h5-shell启动与主题-20260708]] |
 | 2026-07-08 | Selection Gate 字符串 baseline 崩溃与续跑 | [[cursor-ios-batch-Naiioo-selection-gate续跑-20260708]] |
 | 2026-07-08 | Filter 弹窗美化 · bottom sheet 对齐 Store | [[cursor-ios-batch-Naiioo-Filter弹窗美化-20260708]] |
+| 2026-07-08 | Inspiration 风味滚动条 · TabBar/AppBar 固定栏对比度 | [[cursor-ios-batch-Naiioo-h5滚动条与固定栏对比度-20260708]] |
+| 2026-07-08 | H5 底部安全区 · Tab 内联 SVG 图标 | [[cursor-ios-batch-Naiioo-H5底部安全区与Tab图标-20260708]] |
 
 ## 台账快照（87-0703-0705）
 
