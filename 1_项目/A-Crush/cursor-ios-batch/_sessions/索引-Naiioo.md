@@ -1,0 +1,17 @@
+# 索引-Naiioo
+
+| 日期 | 主题 | 路径 |
+|------|------|------|
+| 2026-07-08 | Selection Gate 字符串 baseline 崩溃与续跑 | [[cursor-ios-batch-Naiioo-selection-gate续跑-20260708]] |
+
+## 台账快照（87-0703-0705）
+
+- 主题：A00007 · 美甲款式灵感收藏与预约记录
+- 全称：`Naiioo - Glow & Lacquer`
+- 首个商品Code：`Manic00`
+- 类型：`h5_shell`
+
+## 导航
+
+- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+- [[_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]
