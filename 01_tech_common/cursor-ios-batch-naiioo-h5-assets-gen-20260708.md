@@ -20,4 +20,4 @@
 
 - 上级：[[2_领域/iOS-Flutter-开发/Flutter-asset-alignment-pitfalls]]
 - 前置：[[01_tech_common/cursor-ios-batch-Pawioo-h5-vault-assets-gen-20260707]]
-- 会话：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Naiioo]]
+- 会话：[[4_归档/会话沉淀-已完成/索引-Naiioo]]

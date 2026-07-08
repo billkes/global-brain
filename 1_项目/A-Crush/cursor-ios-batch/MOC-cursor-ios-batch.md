@@ -30,21 +30,22 @@
 - [[_sessions/_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]] — Stage00→Scene00 · 勿 rename-row 单改 Code
 - [[_sessions/_cross/cursor-ios-batch-详细日志可读性改良-20260708]] — 详细日志 PASS 折叠 · TOC · 耗时表
 - [[_sessions/_cross/索引-详细日志]] — 详细日志专题索引
-- [[_sessions/索引-Stoioo]] — Stoioo 会话索引
-- [[_sessions/索引-Naiioo]] — Naiioo 会话索引（含隐私弹窗历史栈修复 0708）
 
-## 活跃批次（task.csv 87-0703-0705，8 包）
+## 活跃批次（task.csv 87-0703-0705）
 
-Prepoo · Mockoo · Temioo · Teavoo · Naiioo · Stoioo · Hathoo · Quiloo
+Prepoo · Mockoo · Temioo · Teavoo · Hathoo · Quiloo
 
 ## 待产包（尚无 _sessions 单包会话）
 
-上述 8 包均待产
+上述 6 包待产（Naiioo · Stoioo 已开发完成并归档）
+
+- [[4_归档/会话沉淀-已完成/索引-Naiioo]] — Naiioo（37 篇，已归档）
+- [[4_归档/会话沉淀-已完成/索引-Stoioo]] — Stoioo（34 篇，已归档）
 
 ## 关联
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]
 - [[2_领域/UI-设计系统/MOC-UI-设计系统]] — uupm 拆借卡池与反模式
-- [[4_归档/会话沉淀-已完成/]] — Bakioo / Fanioo / Nailoo(12篇) / Ordiio(14篇) / Skinoo / Swaioo(12篇) / Paiooi(29篇) / Pawioo(33篇) / Wardio
+- [[4_归档/会话沉淀-已完成/]] — Bakioo / Fanioo / Nailoo(12篇) / Ordiio(14篇) / Skinoo / Swaioo(12篇) / Paiooi(29篇) / Pawioo(33篇) / Wardio / Naiioo(37篇) / Stoioo(34篇)
 - [[4_归档/会话沉淀-已完成/索引-Pawioo]] — Pawioo h5_shell 试点（已归档，34 篇）

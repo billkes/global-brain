@@ -29,5 +29,5 @@ entry 须 `<script src="rvszp_panels/rvszp_legal_bundled.js">` **在** app JS �
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Stoioo]]
+- [[4_归档/会话沉淀-已完成/索引-Stoioo]]
 - [[01_tech_common/cursor-ios-batch-stoioo-h5-shell-url-scheme-bridge-20260708]]

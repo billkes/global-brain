@@ -56,6 +56,6 @@
 ## 导航
 
 - 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
-- 包索引：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Stoioo]]
+- 包索引：[[4_归档/会话沉淀-已完成/索引-Stoioo]]
 - 共性 pitfall：[[2_领域/cursor-ios-batch-流水线/商品Code撞车与rename-row误换整行-pitfalls-20260708]]
 - 关联：[[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]]
