@@ -47,6 +47,7 @@
 - [[h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]] — retry slot 空跑 · render monolith 退化
 - [[h5-monolith-hard-verify-pitfalls-20260708]] — monolith entry 合格但 modular 硬校验误杀（Stoioo）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil
+- [[h5-vault-panels-pubspec-非递归-pitfalls-20260708]] — pubspec 不递归子目录 · panels JS/PNG 未进 bundle（Naiioo）
 - [[h5-hash-router-tab-nav-pitfalls-20260707]] — hash-router Tab 切换 replaceState · 禁 Tab 根 back
 - [[h5-index-grid-hub-导航与assets热更-pitfalls-20260707]] — Index grid home 页内入口 · home 禁 tabBar · vault full rebuild
 - [[h5-legal-md-sync-20260707]] — h5_shell 协议 MD → `{prefix}_legal_bundled.js` + audit-5b/5c
