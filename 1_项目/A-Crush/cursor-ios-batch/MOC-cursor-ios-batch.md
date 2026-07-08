@@ -31,7 +31,7 @@
 - [[_sessions/_cross/cursor-ios-batch-详细日志可读性改良-20260708]] — 详细日志 PASS 折叠 · TOC · 耗时表
 - [[_sessions/_cross/索引-详细日志]] — 详细日志专题索引
 - [[_sessions/索引-Stoioo]] — Stoioo 会话索引
-- [[_sessions/索引-Naiioo]] — Naiioo 会话索引
+- [[_sessions/索引-Naiioo]] — Naiioo 会话索引（含隐私弹窗历史栈修复 0708）
 
 ## 活跃批次（task.csv 87-0703-0705，8 包）
 

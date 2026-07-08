@@ -2,6 +2,7 @@
 
 | 日期 | 主题 | 路径 |
 |------|------|------|
+| 2026-07-08 | Settings 页 grouped 卡片美化 · settings_list kit | [[cursor-ios-batch-Naiioo-Settings页美化-20260708]] |
 | 2026-07-08 | 内购弹层关闭与返回 · Store 视觉重构 | [[cursor-ios-batch-Naiioo-内购弹层关闭与视觉重构-20260708]] |
 | 2026-07-08 | H5 Drawer 侧栏 Art Deco 精修 · active 路由 · scrim 修复 | [[cursor-ios-batch-Naiioo-h5-drawer侧栏美化-20260708]] |
 | 2026-07-08 | Welcome / Legal UI 差异化 · 去风味滚动 · 主题 token | [[cursor-ios-batch-Naiioo-welcome-legal-ui差异化-20260708]] |
@@ -10,6 +11,8 @@
 | 2026-07-08 | Filter 弹窗美化 · bottom sheet 对齐 Store | [[cursor-ios-batch-Naiioo-Filter弹窗美化-20260708]] |
 | 2026-07-08 | Inspiration 风味滚动条 · TabBar/AppBar 固定栏对比度 | [[cursor-ios-batch-Naiioo-h5滚动条与固定栏对比度-20260708]] |
 | 2026-07-08 | H5 底部安全区 · Tab 内联 SVG 图标 | [[cursor-ios-batch-Naiioo-H5底部安全区与Tab图标-20260708]] |
+| 2026-07-08 | Inspiration 顶部安全区 · 种子配图 · S05 详情页丰富 | [[cursor-ios-batch-Naiioo-Inspiration安全区种子图与详情页-20260708]] |
+| 2026-07-08 | 隐私弹窗历史栈污染 · parseRouteFromHash 纯解析 | [[cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]] |
 
 ## 台账快照（87-0703-0705）
 
