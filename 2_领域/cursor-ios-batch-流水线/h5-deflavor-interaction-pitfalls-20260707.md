@@ -81,6 +81,15 @@
 | **修复** | 有图时 trigger 改紧凑样式（非隐藏）；文案 **Change Photo**；预览加 `data-action="pick-photo"`；`updatePhotoPreview` 同步 `_zsnarDefaultLabel` 防 loading 回退 |
 | **案例** | Naiioo S06（20260708）· [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-S06-SaveReference草稿清理与换图-20260708]] |
 
+### §6 补充：pickImage busy 锁防连点 Bridge
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 连点 Scene snap / Library 触发多次 `bridgeCall('pickImage')`；或 picker 未关又开第二次 |
+| **根因** | 无布尔锁；Bridge 异步期间按钮仍可点 |
+| **修复** | 模块级 `refPickBusy` / `pickPhotoBusy`；`setBusy(on, label)` → `disabled` + `aria-busy` + `showBarrier`；`.finally()` 清锁；用户取消（`E101`）静默 |
+| **案例** | Stoioo `refPickBusy` · [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-ReferenceCard美化与拍照防二次点击-20260708]] · Naiioo `pickPhotoBusy` · Pawioo 选图回调刷新（§6 主条） |
+
 ## 13. 表单草稿 saveDraft 须对称重置
 
 | 项 | 说明 |

@@ -15,12 +15,12 @@
 
 - [[_sessions/_cross/cursor-ios-batch-hukess-session-20260704]]
 - [[_sessions/_cross/cursor-ios-batch-视觉蓝图-v2-20260705]]
-- [[_sessions/_cross/cursor-ios-batch-四包B面checklist-20260706]] — 四包 B 面 #10/#12/#13 + Paiooi #1
 - [[_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] — uupm ABC 拆借（反模式 / deck 卡池 / Flutter §11）
 
-## 已归档流水线（20260708）
+## 已归档（20260708）
 
-- [[4_归档/会话沉淀-已完成/索引-流水线]] — 10 篇 _cross 会话 + 3 子索引；规范见 [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
+- [[4_归档/会话沉淀-已完成/索引-流水线]] — 流水线 _cross（10 篇 + 3 子索引）
+- [[4_归档/会话沉淀-已完成/索引-四包B面批次]] — Nailoo/Ordiio/Paiooi/Swaioo B 面 + 横向回归（3 篇）
 
 ## 活跃批次（task.csv 87-0703-0705）
 

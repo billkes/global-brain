@@ -112,6 +112,19 @@ rg -n 'flutter_local_notifications|IOSFlutterLocalNotificationsPlugin|requestAle
 
 5. 扫描 `--glob '!Pods/**'`，只改 `<lib>` 内实际命中文件；匹配项目命名风格，不引入通用 helper 文件名。
 
+## 案例：87-0706 四包 audit permission_runtime 残留
+
+| 包 | 现象 | 修复 |
+|----|------|------|
+| Nailoo | `audit_permission_runtime.py` fail | Podfile 补 `PERMISSION_CAMERA=1` · `PERMISSION_MICROPHONE=1` · `PERMISSION_PHOTOS=1` → `pod install` |
+| Ordiio | 同上 | 同上 |
+| Swaioo | 同上 | 同上 |
+| Paiooi | audit 8/8 通过 | —（对照包） |
+
+**验收**：`python3 scripts/audit_permission_runtime.py <项目>` exit 0；真机相机/相册/麦克风各走一次 request。
+
+**来源**：[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包横向回归-20260706]] §Audit signals
+
 ## 提交信息
 
 ```

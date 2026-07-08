@@ -276,6 +276,20 @@ Adjust.requestTrackingAuthorization(completionHandler: { status in
 
 ---
 
+## 三栈门控模板（20260706 四包实案）
+
+| 栈 | 项目 | 模式 | Commit |
+|----|------|------|--------|
+| Pro Swift | Nailoo / Ordiio | `ko_ensureAttRequested` + `ko_whenAttFlowFinished`；策略成功即 ATT；**所有** `changeRoot` / 进 Web / 切 Flutter 包在 `ko_whenAttFlowFinished { … }` 内 | `e467320` / `ff1cf4a` |
+| Swift R | Paiooi | `KoAdjustService` 门控；策略成功即 ATT；登录 VC 等 ATT 再切页 | `b7cdb71` |
+| OC R | Swaioo | `KoPortalCtrl.m` `ko_initTrackingWithDone:`；Flutter/Web 路由在 ATT 回调内 `changeRoot`；`AppDelegate.m` 主线程 `endEditing` | `9081f1f` |
+
+**勿混用**：Pro Swift 与 Bakioo bootstrap 不同——勿在策略回调里**同步** `changeRoot`，统一走 `ko_whenAttFlowFinished`。
+
+**交叉**：[[2_领域/iOS-Flutter-开发/iOS-KoAst-Swift-pitfalls]] §4 · 会话 [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包B面checklist-20260706]]
+
+---
+
 ## 提交信息
 
 ```

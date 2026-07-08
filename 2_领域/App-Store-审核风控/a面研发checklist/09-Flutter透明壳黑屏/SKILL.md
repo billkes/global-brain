@@ -165,6 +165,18 @@ fix(ui): 修复主壳 Tab 透明 Scaffold 黑屏
 | **MaterialApp `onGenerateRoute` Boot/Welcome 裸跳** | ❌ Splash/Welcome/Legal/Store 须 `RouteMap.faponPageRoute`；勿假设只有 Tab 会黑屏（Runioy 2026-07-02） |
 | **push 仍用裸 `MaterialPageRoute`** | ❌ 统一改 `RouteMap.faponPageRoute(Child())`；home Tab Shell 若自含 `ColoredBox+grain` 可除外 |
 
+## 案例：87-0706 四包 Tab shell 缺 GlobalBackground
+
+| 包 | 文件 | audit |
+|----|------|-------|
+| Nailoo | `lib/.../nauji_tab_uj_shell.dart` | `audit_shell_background.py` fail · shell_background |
+| Swaioo | `lib/.../swuva_tab_uv_shell.dart` | 同上 |
+| Paiooi | — | audit 8/8（对照） |
+
+**修复**：Tab 主壳根 `GlobalBackground(child: Stack(...))` + 子 Tab `Scaffold(backgroundColor: Colors.transparent)`；勿在各 Tab 页重复铺 grain。
+
+**来源**：[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包横向回归-20260706]] · 范式见 `Flutter-ui-layout-pitfalls.md` §GlobalBackground
+
 ## 附加资源
 
 - 校验脚本：[scripts/audit_shell_background.py](scripts/audit_shell_background.py)

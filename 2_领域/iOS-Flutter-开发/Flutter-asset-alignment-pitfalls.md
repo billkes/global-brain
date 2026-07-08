@@ -267,6 +267,17 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 ---
 
+## 87-0706 四包：磁盘有 PNG 但 lib 未引用
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `audit_assets.py` 报 unused · 磁盘有 `placeholder` / `empty_state` / `grain` 等 PNG 无 Dart 引用 |
+| **根因** | Phase6 占位图未替换；Designer 产出 slot 图但 lib 改 Material Icons；manifest live 条数 > 实际引用 |
+| **修复** | `find assets -name '*.png'` 对照 lib + seed JSON；删孤儿或补引用；Ordiio 上架前替换 Phase6 placeholder（6/14 未引用） |
+| **案例** | Nailoo · Ordiio · Swaioo audit fail · Paiooi 对照 8/8 — [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包横向回归-20260706]] |
+
+---
+
 ## 清理 checklist（单包）
 
 - [ ] `find assets -name '*.png'` 与 lib + seed JSON 引用集对照（含 `*Asset*`、`thumbPath`、`steps[]` 等 tutorial manifest 字段）

@@ -276,6 +276,19 @@ fix(media): 修复录音后无法回放
   └─ 持久化是否绝对路径？ → 改相对路径 + trResolveFile
 ```
 
+## 案例：87-0706 四包 audit audio_playback 残留
+
+| 包 | 现象 | 修复 |
+|----|------|------|
+| Nailoo | 停录后 playback fail · audit fail | 停录校验 `await file.length()` ≥ 阈值；勿仅 `lengthSync()` 或空 temp 文件 |
+| Ordiio | 同上 | 同上 |
+| Swaioo | audit 无 audio_playback 项 | — |
+| Paiooi | audit 8/8 | — |
+
+**验收**：真机录 3–5s → 当场播放有声音 → 保存后详情再播。
+
+**来源**：[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包横向回归-20260706]] · 语义等价见 [[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-a面审计语义等价-20260629]]
+
 ## 附加资源
 
 - 校验脚本：[scripts/audit_audio_playback.py](scripts/audit_audio_playback.py)

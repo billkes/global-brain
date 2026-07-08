@@ -18,6 +18,7 @@
 - [[提纯报告/purify-report-20260705-round2]]
 - [[提纯报告/purify-report-h5_shell三包横向-20260708]] — Pawioo / Naiioo / Stoioo 路由与内购刷新横向
 - [[提纯报告/purify-report-cursor-ios-batch流水线-20260708]] — 流水线 _cross 归档 + 2 篇 canonical 补全
+- [[提纯报告/purify-report-四包B面与audit残留-20260708]] — 四包 B 面 + audit SKILL 案例补全
 
 ## 关联
 

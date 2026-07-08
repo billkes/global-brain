@@ -59,7 +59,7 @@
 2. **Nailoo** — 三件套 + V2 + 修 phase7 超时  
 3. **Ordiio** — 三件套 + V2 + placeholder 资产  
 4. **Swaioo** — 三件套 + V2 + Data Contract + flow test ✅  
-5. ✅ 四包横向回归（见 [[cursor-ios-batch-四包横向回归-20260706]]）
+5. ✅ 四包横向回归（见 [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包横向回归-20260706]]）
 
 ## 进度
 
@@ -70,10 +70,11 @@
 | Ordiio | ✅ | ✅ | ✅ | flow test ✅ | ✅ 文档对齐完成 |
 | Swaioo | ✅ | ✅ | ✅ | flow test ✅ ~4s；PM+UI+Plan ✅ | ✅ 文档对齐完成 |
 
-横向回归详见 [[cursor-ios-batch-四包横向回归-20260706]]。
+横向回归详见 [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包横向回归-20260706]]。
 
 ## 导航
 
-- 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-四包B面批次]]
 - 规范：[[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-视觉蓝图深度模板-v2]]
 - 模板包：[[4_归档/会话沉淀-已完成/索引-Paiooi]]
+- 归档：[[4_归档/MOC-归档]]
