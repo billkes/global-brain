@@ -20,6 +20,15 @@
 | **修复** | 移除 stopPropagation；backdrop 误关用 `overlayDismissBlocked(ev, panelSel, closeSel)` |
 | **参照** | Legal modal 无 stopPropagation，仅 outer veil 带 `data-action=legal-close` |
 
+### §2 补充案例：portal 挂 body 时更不能依赖 root 委托
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 内购 Store 弹层出现右上角 X 与底部 Close，但两个关闭按钮都无响应，系统返回也不关闭 |
+| **根因** | Store 通过 `showPortal()` 挂到 `document.body`，点击委托最初只绑定 `#root`；二次修复又给 sheet 加 `onclick="event.stopPropagation()"`，导致 portal 级委托也收不到事件 |
+| **修复** | 给 portal 自身绑定 `store-close` / `purchase`；遮罩关闭用 `ev.target === scrim` 判定；删除 sheet inline stopPropagation 和重复 Close；打开时 `history.pushState`，`popstate` 关闭 portal |
+| **案例** | Naiioo `assets/zsnar_vault/zsnar_panels/zsnar_core.js` / `zsnar_baseline.css`（20260708）· [[1_项目/A-Crush/cursor-ios-batch/_sessions/Naiioo/cursor-ios-batch-Naiioo-内购弹层关闭与视觉重构-20260708]] |
+
 ## 3. blockFastDoubleTap 不可绑 touchstart
 
 | 项 | 说明 |
