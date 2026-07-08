@@ -20,15 +20,27 @@
 - [[_sessions/_cross/cursor-ios-batch-eruda-h5-debug-20260707]] — H5 临时调试面板 eruda（`data/static/debug/`）
 - [[_sessions/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — h5_shell 试点后 Auditor/Gate/prompt 修复
 - [[_sessions/_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]] — H5 Kit 十一维 + h5VaultPattern 落地
+- [[_sessions/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]] — A 面词批内去重根治（Calm/Warm 扎堆）
+- [[_sessions/_cross/cursor-ios-batch-component-kit-流水线-20260708]] — component_kit S0–S5.1（56 组件 + Gate + Prompt）
+- [[_sessions/_cross/cursor-ios-batch-selection-gate-20260708]] — Selection 三向对账 Plan Gate
+- [[_sessions/_cross/索引-component-kit]] — component_kit 专题索引
+- [[_sessions/_cross/cursor-ios-batch-包级规则升级-20260708]] — 包级 6/7 条 .mdc（iron-5/6/7）
+- [[_sessions/_cross/索引-包级规则]] — 包级规则专题索引
+- [[_sessions/_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]] — Stage00→Scene00 · 勿 rename-row 单改 Code
+- [[_sessions/索引-Stoioo]] — Stoioo 会话索引
 
-## 待产包（task.csv 在列，尚无 _sessions 会话）
+## 活跃批次（task.csv 87-0703-0705，8 包）
 
-Prepoo · Mockoo · Temioo · Teavoo
+Prepoo · Mockoo · Temioo · Teavoo · Naiioo · Stoioo · Hathoo · Quiloo
+
+## 待产包（尚无 _sessions 单包会话）
+
+上述 8 包均待产
 
 ## 关联
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]
 - [[2_领域/UI-设计系统/MOC-UI-设计系统]] — uupm 拆借卡池与反模式
-- [[4_归档/会话沉淀-已完成/]] — Bakioo / Fanioo / Nailoo(12篇) / Ordiio(14篇) / Skinoo / Swaioo(11篇) / Paiooi(29篇) / Pawioo(33篇) / Wardio
-- [[4_归档/会话沉淀-已完成/索引-Pawioo]] — Pawioo h5_shell 试点（已归档）
+- [[4_归档/会话沉淀-已完成/]] — Bakioo / Fanioo / Nailoo(12篇) / Ordiio(14篇) / Skinoo / Swaioo(12篇) / Paiooi(29篇) / Pawioo(33篇) / Wardio
+- [[4_归档/会话沉淀-已完成/索引-Pawioo]] — Pawioo h5_shell 试点（已归档，34 篇）

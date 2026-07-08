@@ -1,11 +1,12 @@
 # Pawioo 会话索引
 
-> 已完成包 Pawioo，共 33 篇 · `h5_shell` 试点
+> 已完成包 Pawioo，共 34 篇 · `h5_shell` 试点
 
 ## 会话
 
 | 日期 | 主题 | 文件 |
 |------|------|------|
+| 20260708 | 上架前移除 eruda 资源与商店滚动 debug 诊断 | [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-上架移除debug控制台-20260708]] · [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-eruda-h5-debug-20260707]] |
 | 20260707 | Export 导出相册 + frame 背景 WYSIWYG（CORS / Canvas / writeFile 分片） | [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Export导出相册与frame背景-20260707]] · [[2_领域/cursor-ios-batch-流水线/h5-export-frame-canvas-pitfalls-20260707]] |
 | 20260707 | Export 预览放大 + 可滚动（全宽 2:3 + pan-y） | [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Export预览放大-20260707]] |
 | 20260707 | h5_shell 成品复盘 + PR-A/B 落地 | [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-shell-成品复盘-pr-ab-20260707]] |
