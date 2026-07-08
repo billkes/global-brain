@@ -2,6 +2,7 @@
 
 | 日期 | 主题 | 路径 |
 |------|------|------|
+| 2026-07-08 | Toast above-footer · `--zsnar-snack-anchor` 统一 bottom/隐藏位移 | [[cursor-ios-batch-Naiioo-Toast-above-footer隐藏位移-20260708]] |
 | 2026-07-08 | Toast 自动关闭 · snack 隐藏位移含 bottom 偏移 | [[cursor-ios-batch-Naiioo-Toast自动关闭修复-20260708]] |
 | 2026-07-08 | Settings 页 grouped 卡片美化 · settings_list kit | [[cursor-ios-batch-Naiioo-Settings页美化-20260708]] |
 | 2026-07-08 | 内购弹层关闭与返回 · Store 视觉重构 | [[cursor-ios-batch-Naiioo-内购弹层关闭与视觉重构-20260708]] |
