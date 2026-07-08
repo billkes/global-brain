@@ -43,4 +43,4 @@ commit `3b01791`（20260708）。
 - [[h5-overlay-router-stack-20260707]]
 - [[h5-legal-modal-ui-kit-20260707]]
 - [[h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]]
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]
+- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]

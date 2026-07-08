@@ -16,7 +16,7 @@
 - **Assets**：0/0 live slots（资源计划 Flutter slot 与 h5_shell 不符）
 - **Git push**：Codeup remote 404（需先建仓）
 
-## 流水线已修复（见 [[_sessions/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]]）
+## 流水线已修复（见 [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]]）
 
 1. h5_shell 跳过 audit-8/9/10 + form-typography extra
 2. H5 Gate 认 inline `<style>`；禁 iconfont 软警告
@@ -46,6 +46,6 @@ cd cursor-ios-batch
 
 - [[4_归档/会话沉淀-已完成/索引-Pawioo]]
 - [[MOC-cursor-ios-batch]]
-- [[_sessions/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]]
+- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]]
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - 归档：[[4_归档/MOC-归档]]

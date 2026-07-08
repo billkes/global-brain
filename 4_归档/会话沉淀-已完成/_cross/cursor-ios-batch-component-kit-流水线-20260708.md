@@ -29,7 +29,7 @@
 | S3 | ✅ | Prompt 全套（Designer/PM+UI/Programmer/H5） |
 | S4 | ✅ | `component_kit_index.py` + `pipeline_gates.py` + 夹具 |
 | S5.1 | ✅ | 56 组件 md + 6 合并 + README 不入库清单 |
-| 包级规则 | ✅ | 6/7 条 .mdc + iron-5/6/7（见 [[_sessions/_cross/cursor-ios-batch-包级规则升级-20260708]]） |
+| 包级规则 | ✅ | 6/7 条 .mdc + iron-5/6/7（见 [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-包级规则升级-20260708]]） |
 | S6 | 待办 | 现批次 8 包下一轮流水线启用 |
 
 ## 仓库路径
@@ -51,6 +51,7 @@ toast→snackbar · modal/alert→dialog · action_sheet→bottom_sheet · steps
 
 ## 导航
 
-- [[_sessions/_cross/索引-component-kit]]
+- [[4_归档/会话沉淀-已完成/索引-流水线]]
 - [[2_领域/cursor-ios-batch-流水线/component-kit-流水线规范]]
 - [[2_领域/cursor-ios-batch-流水线/component-kit-组件选型审计-20260708]]
+- 归档：[[4_归档/MOC-归档]]

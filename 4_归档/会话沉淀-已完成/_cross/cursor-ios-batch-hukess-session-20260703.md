@@ -253,7 +253,7 @@
 | Tab 竖屏背景 + 资源对齐 | ✅ | 10 PNG lib 全引用；删 icon slot |
 | Agent GenerateImage | ✅ | 10 张替换 Pillow 程序化；iOS xcassets 未动 |
 | 验收 | ✅ | `main_tool_flow_test` pass · 均 ≥5120B |
-| 第二大脑 | ✅ | `1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-Bakioo-hukess-session-20260703.md` |
+| 第二大脑 | ✅ | `4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-Bakioo-hukess-session-20260703.md` |
 
 **触发链**：Bakioo Tab/UI 迭代 → assets 审计 → 用户要求 Agent 直出图 → `/hukess-end`。
 

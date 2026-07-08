@@ -31,7 +31,7 @@ Git 历史：`c9b7a33 chore(h5): 添加 eruda 调试资源路径（未接入 ent
 
 ## 关联规范
 
-Eruda 仓库 canonical 源与插删流程见 [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-eruda-h5-debug-20260707]]。
+Eruda 仓库 canonical 源与插删流程见 [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-eruda-h5-debug-20260707]]。
 
 ## 导航
 

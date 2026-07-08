@@ -30,5 +30,6 @@
 ## 导航
 
 - [[2_领域/cursor-ios-batch-流水线/selection-plan-gate-规范-20260708]]
-- [[_sessions/_cross/索引-component-kit]]
+- [[4_归档/会话沉淀-已完成/索引-流水线]]
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
+- 归档：[[4_归档/MOC-归档]]

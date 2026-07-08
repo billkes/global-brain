@@ -32,7 +32,7 @@ dart analyze lib/rtfam_fanioo/rtfam_open_port/rtfam_mod_open_port/rtfam_prep_car
 
 - 同批 UI 美化：`cursor-ios-batch-Fanioo-iap-compose-ui-polish-20260703.md`（Coin Store · Compose Look）
 - 导出 WYSIWYG 通用模式：`Flutter-widget-rasterize-export.md`（Inkloo 900×1200 固定 canvas 先例）
-- 会话沉淀：`1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-hukess-session-20260703.md`
+- 会话沉淀：`4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-hukess-session-20260703.md`
 
 ## 导航
 - 上级：[[4_归档/会话沉淀-已完成/索引-Fanioo]]

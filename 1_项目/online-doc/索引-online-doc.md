@@ -4,7 +4,7 @@
 
 | 日期 | 主题 | 文件 |
 |------|------|------|
-| 2026-07-06 | OAuth refresh 失效与自动重授 | [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-online-doc-oauth-refresh-20260706]] |
+| 2026-07-06 | OAuth refresh 失效与自动重授 | [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-online-doc-oauth-refresh-20260706]] |
 
 ## 导航
 

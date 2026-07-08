@@ -70,9 +70,11 @@
 
 ## 导航
 
+- [[4_归档/会话沉淀-已完成/索引-流水线]]
 - [[2_领域/cursor-ios-batch-流水线/h5-monolith-hard-verify-pitfalls-20260708]]
 - [[2_领域/cursor-ios-batch-流水线/selection-plan-gate-规范-20260708]]
-- [[_sessions/_cross/cursor-ios-batch-selection-gate-20260708]]
+- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-selection-gate-20260708]]
 - [[4_归档/会话沉淀-已完成/索引-Stoioo]]
 - [[4_归档/会话沉淀-已完成/索引-Naiioo]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+- 归档：[[4_归档/MOC-归档]]

@@ -76,6 +76,6 @@
 ## 导航
 
 - 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
-- 关联：[[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-四包人工对齐-20260706]]
+- 关联：[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包人工对齐-20260706]]
 - Checklist：[[2_领域/App-Store-审核风控/b面合并checklist/SKILL]]
 - 踩坑：[[2_领域/iOS-Flutter-开发/iOS-KoAst-Swift-pitfalls]]

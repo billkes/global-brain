@@ -164,7 +164,7 @@ ATT 门控带 `done` block → 在 ATT 完成回调（**主线程**）里再切 
 
 `Info.plist` 若含 `NSBonjourServices: _dartVmService._tcp` + `NSLocalNetworkUsageDescription`（Flutter attach 调试用）→ 提审前删除；编辑时勿误删/误改 `NSMicrophoneUsageDescription` 等正式权限键。
 
-**实案：** Paiooi `0850e8f`；会话 [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-四包B面checklist-20260706]]。
+**实案：** Paiooi `0850e8f`；会话 [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包B面checklist-20260706]]。
 
 ---
 

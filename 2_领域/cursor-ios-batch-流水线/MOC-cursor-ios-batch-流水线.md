@@ -22,8 +22,8 @@
 - [[cursor-ios-batch-task-add-20260702]]
 - [[副标题A面词批内去重-pitfalls-20260708]] — A 面词 Calm/Warm 扎堆 · select_diverse · audit 拦截
 - [[商品Code撞车与rename-row误换整行-pitfalls-20260708]] — 产 A Code 撞车 · 仅改列勿 rename-row
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]] — 根治会话（2026-07-08）
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]] — Stoioo Stage00 案例（2026-07-08）
+- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]] — 根治会话（2026-07-08）
+- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]] — Stoioo Stage00 案例（2026-07-08）
 
 ## Phase 演进
 
@@ -38,12 +38,14 @@
 - [[cursor-ios-batch-deck全维扩池-20260702]]
 - [[cursor-ios-batch-designer-deck-colorTemperature扩充-20260702]]
 - [[_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] — uupm MIT 拆借 ABC 三路（反模式 / 卡池 / Flutter §11）
-- [[_sessions/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — h5_shell 试点后 Auditor/Gate/H5 prompt 修复
+- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — h5_shell 试点后 Auditor/Gate/H5 prompt 修复
+- [[h5-shell-试点后流水线修复-20260707]] — 规范摘要（canonical）
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-shell-rerun-prep-20260707]] — Pawioo 首跑复盘与重跑准备
 
 ## H5 Shell
 
 - [[cursor-ios-batch-h5-kit-deck-十一维-20260707]] — Kit 8 + H5 arch 3 抽卡规范摘要
+- [[h5-eruda-临时调试面板-20260707]] — eruda 临时真机调试（禁随提审发布）
 - [[h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]] — retry slot 空跑 · render monolith 退化
 - [[h5-monolith-hard-verify-pitfalls-20260708]] — monolith entry 合格但 modular 硬校验误杀（Stoioo）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil 同构 · 跳过可见 splash · Welcome light hero
@@ -61,7 +63,7 @@
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-home与启动闪屏-20260707]] — Pawioo Home + 启动闪屏根治
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]] — Pawioo Tab 历史栈 replace + Gate
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-IndexGrid-Home-hub导航与视觉-20260707]] — Pawioo hub 无 tabBar + 入口卡片视觉
-- [[_sessions/_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]] — Kit 十一维全链路落地会话
+- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]] — Kit 十一维全链路落地会话
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-shell-成品复盘-pr-ab-20260707]] — Pawioo 成品复盘 + PR-A/B
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-journal-detail与H5-UI修复-20260707]] — Journal/Household UI · 详情 Phase undefined · Legal 关闭
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Export导出相册与frame背景-20260707]] — Export 相册保存 + frame WYSIWYG（CORS / Canvas / 分片写文件）
@@ -79,7 +81,7 @@
 - [[cursor-ios-batch-run-zero-audit-20260702]]
 - [[cursor-ios-batch-log-dual-layer-20260703]]
 - [[cursor-ios-batch-详细日志可读性-20260708]] — PASS 折叠 · TOC · 耗时表（20260708）
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/索引-详细日志]]
+- [[4_归档/会话沉淀-已完成/索引-详细日志]]
 - [[cursor-ios-batch-programmer-analyze-fix-20260703]]
 
 ## 历史会话

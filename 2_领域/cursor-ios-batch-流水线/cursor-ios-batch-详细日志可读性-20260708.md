@@ -34,5 +34,5 @@ Agent 段（`>>> Agent 开始` … `>>> Agent 完成/失败` 之间）：
 
 ## 导航
 
-- 会话：[[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-详细日志可读性改良-20260708]]
+- 会话：[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-详细日志可读性改良-20260708]]
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

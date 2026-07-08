@@ -17,19 +17,10 @@
 - [[_sessions/_cross/cursor-ios-batch-视觉蓝图-v2-20260705]]
 - [[_sessions/_cross/cursor-ios-batch-四包B面checklist-20260706]] — 四包 B 面 #10/#12/#13 + Paiooi #1
 - [[_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] — uupm ABC 拆借（反模式 / deck 卡池 / Flutter §11）
-- [[_sessions/_cross/cursor-ios-batch-eruda-h5-debug-20260707]] — H5 临时调试面板 eruda（`data/static/debug/`）
-- [[_sessions/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — h5_shell 试点后 Auditor/Gate/prompt 修复
-- [[_sessions/_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]] — H5 Kit 十一维 + h5VaultPattern 落地
-- [[_sessions/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]] — A 面词批内去重根治（Calm/Warm 扎堆）
-- [[_sessions/_cross/cursor-ios-batch-component-kit-流水线-20260708]] — component_kit S0–S5.1（56 组件 + Gate + Prompt）
-- [[_sessions/_cross/cursor-ios-batch-selection-gate-20260708]] — Selection 三向对账 Plan Gate
-- [[_sessions/_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]] — Selection 字符串兼容 + h5_monolith 硬校验修复（0708）
-- [[_sessions/_cross/索引-component-kit]] — component_kit 专题索引
-- [[_sessions/_cross/cursor-ios-batch-包级规则升级-20260708]] — 包级 6/7 条 .mdc（iron-5/6/7）
-- [[_sessions/_cross/索引-包级规则]] — 包级规则专题索引
-- [[_sessions/_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]] — Stage00→Scene00 · 勿 rename-row 单改 Code
-- [[_sessions/_cross/cursor-ios-batch-详细日志可读性改良-20260708]] — 详细日志 PASS 折叠 · TOC · 耗时表
-- [[_sessions/_cross/索引-详细日志]] — 详细日志专题索引
+
+## 已归档流水线（20260708）
+
+- [[4_归档/会话沉淀-已完成/索引-流水线]] — 10 篇 _cross 会话 + 3 子索引；规范见 [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 
 ## 活跃批次（task.csv 87-0703-0705）
 

@@ -77,7 +77,7 @@
 ## 关联领域笔记
 
 - [[2_领域/cursor-ios-batch-流水线/h5-webview-safe-area与内购滚动-pitfalls-20260707]]
-- [[_sessions/_cross/cursor-ios-batch-eruda-h5-debug-20260707]]
+- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-eruda-h5-debug-20260707]]
 
 ## 导航
 

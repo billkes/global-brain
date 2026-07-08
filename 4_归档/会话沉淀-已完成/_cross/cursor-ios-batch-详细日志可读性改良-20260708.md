@@ -70,8 +70,9 @@ scripts/batch/
 
 ## 导航
 
-- [[_sessions/_cross/索引-详细日志]]
+- [[4_归档/会话沉淀-已完成/索引-详细日志]]
 - [[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-详细日志可读性-20260708]]
 - [[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-log-dual-layer-20260703]]
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+- 归档：[[4_归档/MOC-归档]]

@@ -74,7 +74,8 @@
 
 ## 导航
 
-- 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-流水线]]
 - 共性 pitfall：[[2_领域/cursor-ios-batch-流水线/副标题A面词批内去重-pitfalls-20260708]]
 - 关联规范：[[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-批次准备pick-theme-20260702]]
 - 前序手改：commit `418fdba`（Calm 扎堆）
+- 归档：[[4_归档/MOC-归档]]

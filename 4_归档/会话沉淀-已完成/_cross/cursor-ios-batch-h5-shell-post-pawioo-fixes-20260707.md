@@ -20,5 +20,6 @@ Pawioo 首包 h5_shell 全流程 49m 跑通；审计 65% 耗时、Assets 0/0、H
 - 下一包 H5 应自带 icon sprite + 少一轮 audit-extra 修复
 
 ## 导航
-- 上行：[[MOC-cursor-ios-batch]]
-- 相关：[[MOC-cursor-ios-batch-流水线]] · [[uupm-拆借索引]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-流水线]]
+- 相关：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]] · [[2_领域/cursor-ios-batch-流水线/h5-shell-试点后流水线修复-20260707]]
+- 归档：[[4_归档/MOC-归档]]

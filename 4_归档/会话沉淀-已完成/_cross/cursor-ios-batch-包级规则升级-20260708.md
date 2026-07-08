@@ -48,7 +48,8 @@ component_kit（知识库 + Gate + Prompt）
 
 ## 导航
 
-- [[_sessions/_cross/索引-包级规则]]
+- [[4_归档/会话沉淀-已完成/索引-包级规则]]
 - [[2_领域/cursor-ios-batch-流水线/包级规则升级规范-20260708]]
-- [[_sessions/_cross/索引-component-kit]]
-- [[_sessions/_cross/cursor-ios-batch-component-kit-流水线-20260708]]
+- [[4_归档/会话沉淀-已完成/索引-流水线]]
+- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-component-kit-流水线-20260708]]
+- 归档：[[4_归档/MOC-归档]]

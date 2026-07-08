@@ -1,7 +1,7 @@
 # 副标题 A 面词批内去重 — pitfalls
 
 > 全称格式 `Main - Word1 & Word2` 中 **Word1（A 面词）** 在单批次内不得扎堆。  
-> 会话来源：[[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]]
+> 会话来源：[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]]
 
 ## 副标题 A 面词批内扎堆
 
@@ -29,5 +29,5 @@ limit = diversity_cap(batch_size, len(SUBTITLE_A_FACE_WORDS))
 ## 导航
 
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- 会话：[[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]]
+- 会话：[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]]
 - 批次准备：[[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-批次准备pick-theme-20260702]]

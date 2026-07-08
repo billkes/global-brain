@@ -31,7 +31,7 @@
 - [[4_归档/会话沉淀-已完成/Paiooi/cursor-ios-batch-Paiooi-sliverappbar-80pt-20260704|cursor-ios-batch-Paiooi-sliverappbar-80pt-20260704]]
 - [[4_归档/会话沉淀-已完成/Paiooi/cursor-ios-batch-Paiooi-voice-recorder-overlay-20260704|cursor-ios-batch-Paiooi-voice-recorder-overlay-20260704]]
 - [[4_归档/会话沉淀-已完成/Paiooi/cursor-ios-batch-Paiooi-welcome-contrast-permission-gate-20260706|cursor-ios-batch-Paiooi-welcome-contrast-permission-gate-20260706]]
-[[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-四包B面checklist-20260706|cursor-ios-batch-四包B面checklist-20260706]]（跨包）
+[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包B面checklist-20260706|cursor-ios-batch-四包B面checklist-20260706]]（跨包）
 
 ## 导航
 
