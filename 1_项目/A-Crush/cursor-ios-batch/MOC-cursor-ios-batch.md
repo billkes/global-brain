@@ -15,7 +15,11 @@
 
 - [[_sessions/_cross/cursor-ios-batch-hukess-session-20260704]]
 - [[_sessions/_cross/cursor-ios-batch-视觉蓝图-v2-20260705]]
-- [[_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] — uupm ABC 拆借（反模式 / deck 卡池 / Flutter §11）
+- [[_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] — uupm ABC 拆借（**已 supersede**，见下）
+- [[_sessions/_cross/索引-V3-skill单Agent]] — V3 skill 运行时 + 单次 build.agent（20260709）
+- [[_sessions/_cross/cursor-ios-batch-h5-remote-url-plaza-20260709]] — H5 远程 URL + 广场页流水线改造（20260709）
+- [[_sessions/索引-Hathoo]] — Hathoo **h5_oc_shell** · `Hathoo-OC.git`（Flutter 产出已移除）
+- Hathoo · Quiloo — 待产（OC / Swift 壳，见 task.csv）
 
 ## 已归档（20260708）
 
@@ -24,7 +28,7 @@
 
 ## 活跃批次（task.csv 87-0703-0705）
 
-Prepoo · Mockoo · Temioo · Teavoo · Hathoo · Quiloo
+Prepoo · Mockoo · Temioo · Teavoo · Hathoo (h5_oc_shell) · Quiloo (h5_swift_shell)
 
 ## 待产包（尚无 _sessions 单包会话）
 

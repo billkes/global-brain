@@ -37,7 +37,14 @@
 - [[cursor-ios-batch-deck-combo-ledger-20260702]]
 - [[cursor-ios-batch-deck全维扩池-20260702]]
 - [[cursor-ios-batch-designer-deck-colorTemperature扩充-20260702]]
-- [[_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] — uupm MIT 拆借 ABC 三路（反模式 / 卡池 / Flutter §11）
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/索引-V3-skill单Agent]] — V3 skill 运行时 + 单次 build.agent（20260709）
+- [[2_领域/cursor-ios-batch-流水线/V3-build-agent-stream-json-pitfalls-20260709]] — stream-json 双日志 · phase_timeout · ToolCall 直显
+- [[2_领域/cursor-ios-batch-流水线/plan-gate-selection-sync-pitfalls-20260709]] — plan.gate SEL 三源不一致 · SDK 误判 · selection_sync
+- [[2_领域/cursor-ios-batch-流水线/cursor-login-check-defer-pitfalls-20260709]] — 非 Agent 步骤误触发 Cursor 登录检查 · 延后到 run_agent
+- [[2_领域/cursor-ios-batch-流水线/V3-skill准备阶段-pitfalls-20260709]] — TeeStream encoding · pages 路径 · 1-4 步验证
+- [[2_领域/cursor-ios-batch-流水线/V3-skill运行时集成-pitfalls-20260709]] — 单 Agent 调用 / 10+20 / 勿维护 uupm 快照
+- [[2_领域/cursor-ios-batch-流水线/V3-移除audit与prep相似度-pitfalls-20260709]] — 无 audit 阶段 / prep 相似度 / steps 迁移
+- [[_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] — uupm MIT 拆借 ABC（**已 supersede**）
 - [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — h5_shell 试点后 Auditor/Gate/H5 prompt 修复
 - [[h5-shell-试点后流水线修复-20260707]] — 规范摘要（canonical）
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-shell-rerun-prep-20260707]] — Pawioo 首跑复盘与重跑准备
@@ -49,6 +56,7 @@
 - [[h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]] — retry slot 空跑 · render monolith 退化
 - [[h5-monolith-hard-verify-pitfalls-20260708]] — monolith entry 合格但 modular 硬校验误杀（Stoioo）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil 同构 · 跳过可见 splash · Welcome light hero
+- [[h5-shell-remote-url-plaza-20260709]] — 远程 URL 首屏 · 广场页 · 壳内 raster · 占位 LaunchScreen
 - [[h5-vault-panels-pubspec-非递归-pitfalls-20260708]] — pubspec 不递归子目录 · panels JS/PNG 未进 bundle（Naiioo）
 - [[h5-hash-router-tab-nav-pitfalls-20260707]] — Tab replaceState · Create Session 回列表 · parseRoute 禁写 hash
 - [[h5-index-grid-hub-导航与assets热更-pitfalls-20260707]] — Index grid home 页内入口 · home 禁 tabBar · vault full rebuild
