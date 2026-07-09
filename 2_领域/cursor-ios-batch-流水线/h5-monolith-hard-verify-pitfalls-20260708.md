@@ -36,6 +36,18 @@ commit `3b01791`（20260708）。
 - [ ] `h5VaultPattern` 与产物结构一致（monolith → 业务 JS 在 entry；modular_full → render/core 分文件）
 - [ ] monolith 须在 entry 内联：`formatLegalBody` · `c-{prefix}-legal-*` · `OVERLAY_PATHS` · stacked dispatch
 - [ ] 勿为通过校验强行拆 `*_render.js` 又与 monolith 登记矛盾
+- [ ] **内联 JS 语法**：`node --check` 抽 `<script>` 块；引号混用（单引号串内 `class='…'`、双引号串尾多余 `'`）→ 整段 IIFE 不执行 → 仅 `.u-hrvo-root` 渐变空白屏（Hathoo 20260709）
+
+## 内联 JS 语法 → 空白屏（20260709 · Hathoo）
+
+| 项 | 说明 |
+|----|------|
+| **表现** | WebView / 浏览器直开 entry：无 UI，仅 `--color-bg` + radial-gradient |
+| **根因** | HTML 模板字符串拼接引号错误 → `Uncaught SyntaxError` → `boot()` 未跑 |
+| **自检** | DevTools Console 或 `node --check` 对 entry 内联 script |
+| **浏览器直开** | `parsePath` 需识别 `*.htm` 文件名 → `/splash`；vault 目录 HTTP serve，勿 `file://` |
+
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-h5-entry-js语法空白屏-20260709]]
 
 ## 导航
 
