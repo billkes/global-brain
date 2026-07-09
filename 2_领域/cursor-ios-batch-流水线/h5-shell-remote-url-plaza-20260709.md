@@ -10,7 +10,7 @@
 | 线上 URL | `https://test.darin.beauty/{appSlug}/` |
 | 业务 H5 | **不**打进 Flutter pubspec |
 | 壳资产 | Export frame / mediaServe raster **仍打进包** |
-| 广场页 | `#/plaza` · Settings **长按版本号 3s** · 提审包保留 |
+| 广场页 | `#/plaza` · Colophon **Ink bridge tools** 或版本号 2s/5×（真机推荐前者）· 提审包保留 |
 | LaunchScreen | **1125×2436 占位图**；真实启动页 out of scope |
 | 离线 | **不考虑**；无网 = Retry |
 
@@ -62,10 +62,41 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 
 线上 prod URL（`https://test.darin.beauty/{appSlug}/` 或完整 `{h5SiteEntry}`）由部署侧配置；**推荐登记完整 entry 路径**（如 `…/hathoo/hahv_entry.htm`）避免目录 index 缺失。案例：[[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-H5线上部署与入口切换-20260709]]
 
+## Pitfalls · 真机 Plaza 入口（20260709 · Quiloo + Hathoo）
+
+| 现象 | 根因 | 修复 |
+|------|------|------|
+| Settings 长按版本号 3s 真机难触发 | 触控区小；`touchend` 时长比较无 `setTimeout`；滚动/抬手中断 | Colophon 增 innocuous 行 `Ink bridge tools` → `#/plaza`；版本区改 `setTimeout` 2s 长按 + 5 连点；扩大 `min-height` 按钮 |
+| 自检清单写「隐藏 3s」与实现不一致 | 真机验 Bridge 优先可测性 | 文档可写「Colophon → Ink bridge tools **或** 版本号 2s/5×」；仍禁止 Tab/Hub 外露 |
+
+## Pitfalls · H5 多步 Wizard 校验（20260709 · Quiloo）
+
+| 现象 | 根因 | 修复 |
+|------|------|------|
+| 末步 Save 报「未填」但 UI 显示已填 | 仅渲染 `activePane`，末步 DOM 无前几步 input；Save 只读 DOM | Submit 与 Next 一致：**DOM 优先，回退 `store` 字段** |
+
+案例：[[1_项目/A-Crush/cursor-ios-batch/_sessions/Quiloo/cursor-ios-batch-Quiloo-资源清理表单与Plaza入口-20260709]]
+
+## Pitfalls · Plaza 测试后永久隐藏（20260709 · Quiloo）
+
+| 项 | 说明 |
+|----|------|
+| **时机** | Bridge / IAP 沙箱验通后，提审包须无用户可达入口 |
+| **做法** | 删 Settings Colophon 行；删版本号长按/连点绑定；`router.dispatch` 拦截 `#/plaza` → 重定向；`renderPlaza` 可留 monolith 备查 |
+| **勿** | 仅 CSS `display:none`（深链仍可进）；勿删 Bridge 实现本身 |
+| **案例** | [[1_项目/A-Crush/cursor-ios-batch/_sessions/Quiloo/cursor-ios-batch-Quiloo-H5UI收尾测试包Plaza下线-20260709]] |
+
+## Pitfalls · H5 多步向导底栏被 sticky 覆盖（20260709 · Quiloo）
+
+| 现象 | 根因 | 修复 |
+|------|------|------|
+| Compose Back/Next 浮在表单上、note 被挡 | 全局 `.c-pyquy-stickyFoot { position:sticky }` 写在 compose 专用 `--compose` 规则**之后**，覆盖 `position:relative` | compose 用独立 class（如 `composeFoot`）+ `position:fixed`；滚动区单独 `padding-bottom`；**勿复用**会被后段 CSS 盖掉的 modifier |
+
 ## 导航
 
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-h5-remote-url-plaza-20260709]]
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]]
 - [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-H5线上部署与入口切换-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Quiloo/cursor-ios-batch-Quiloo-H5UI收尾测试包Plaza下线-20260709]]
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]]
