@@ -2,7 +2,7 @@
 
 > 日期：2026-07-09  
 > 产出：`output/Hathoo-OC/Hathoo/`  
-> 批次：`task.csv` → Hathoo（活跃 · h5_oc_shell）
+> 批次：`task.csv` → Hathoo（已归档 · h5_oc_shell）
 
 ## 背景
 
@@ -50,8 +50,8 @@ LaunchScreen → UIWindow → LaunchVeil → H5 /splash
 
 ## 关联会话（同日前序）
 
-- [[Hathoo/cursor-ios-batch-Hathoo-OC-demo-mock灌数-20260709]] — mock clear/import
-- [[Hathoo/cursor-ios-batch-Hathoo-OC-H5精修与功能修复-20260709]] — Store/ambient/Neat & Hold 收敛
+- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-demo-mock灌数-20260709]] — mock clear/import
+- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-H5精修与功能修复-20260709]] — Store/ambient/Neat & Hold 收敛
 
 ## 未改
 
@@ -60,7 +60,8 @@ LaunchScreen → UIWindow → LaunchVeil → H5 /splash
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Hathoo]]
+- [[4_归档/会话沉淀-已完成/索引-Hathoo]]
+- [[4_归档/MOC-归档]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-remote-url-plaza-20260709]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

@@ -2,7 +2,7 @@
 
 > 日期：2026-07-09  
 > 产出：`output/Hathoo-OC/Hathoo/h5_site/hahv_entry.htm` · `Hathoo/HahvHostController.m` · `Hathoo/HahvLaneVault.m`  
-> 批次：`task.csv` → Hathoo（活跃 · h5_oc_shell）
+> 批次：`task.csv` → Hathoo（已归档 · h5_oc_shell）
 
 ## 背景
 
@@ -72,8 +72,9 @@ scroll.scrollIndicatorInsets = UIEdgeInsetsZero;
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Hathoo]]
+- [[4_归档/会话沉淀-已完成/索引-Hathoo]]
+- [[4_归档/MOC-归档]]
 - [[2_领域/cursor-ios-batch-流水线/h5-webview-safe-area与内购滚动-pitfalls-20260707]] §15
 - [[2_领域/cursor-ios-batch-流水线/h5-export-frame-canvas-pitfalls-20260707]]
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-demo-mock灌数-20260709]]
+- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-demo-mock灌数-20260709]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

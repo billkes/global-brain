@@ -26,9 +26,10 @@ step 6 `plan.gate` 秒失败 4 条：SDK 误判、蓝图缺 `shell/bridge_toast`
 - `verify_pm_ui_plan_outputs` → **通过**
 - 已补：`data_display/list_view`、`shell/bridge_toast`、`onMuted`
 - **不必重跑 step 5**；手动 `./run.sh` → Hathoo → `6-10`
-- 续跑结果见 [[Hathoo/cursor-ios-batch-Hathoo-6-10完成-20260709]]（11:53 全流程 ✅）
+- 续跑结果见 [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-6-10完成-20260709]]（11:53 全流程 ✅）
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Hathoo]]
+- [[4_归档/会话沉淀-已完成/索引-Hathoo]]
+- [[4_归档/MOC-归档]]
 - [[2_领域/cursor-ios-batch-流水线/V3-build-agent-stream-json-pitfalls-20260709]]

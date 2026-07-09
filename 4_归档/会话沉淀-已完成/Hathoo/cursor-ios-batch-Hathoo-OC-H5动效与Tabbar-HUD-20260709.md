@@ -41,10 +41,11 @@ cd Hathoo/h5_site && python3 -m http.server 8080
 
 ## 关联（同批次未验收）
 
-- IAP 测试包名：`test.duckegg.ios` · Plaza `311400` → [[Hathoo/cursor-ios-batch-Hathoo-OC-测试包名与Plaza内购-20260709]]
-- 本地蓝屏 / 双击去风味 → [[Hathoo/cursor-ios-batch-Hathoo-OC本地调试蓝屏与双击去风味-20260709]]
+- IAP 测试包名：`test.duckegg.ios` · Plaza `311400` → [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-测试包名与Plaza内购-20260709]]
+- 本地蓝屏 / 双击去风味 → [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC本地调试蓝屏与双击去风味-20260709]]
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Hathoo]]
+- [[4_归档/会话沉淀-已完成/索引-Hathoo]]
+- [[4_归档/MOC-归档]]
 - [[2_领域/cursor-ios-batch-流水线/h5-hash-router-tab-nav-pitfalls-20260707]] §10

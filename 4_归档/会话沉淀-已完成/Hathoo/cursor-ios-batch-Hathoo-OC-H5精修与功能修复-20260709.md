@@ -79,10 +79,11 @@ hahv_entry.htm
 
 ## 关联
 
-- [[Hathoo/cursor-ios-batch-Hathoo-OC-H5动效与Tabbar-HUD-20260709]] — Tab 闪屏 / Tabbar HUD 前置
+- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-H5动效与Tabbar-HUD-20260709]] — Tab 闪屏 / Tabbar HUD 前置
 - [[2_领域/cursor-ios-batch-流水线/h5-hash-router-tab-nav-pitfalls-20260707]] — Tab replaceState / Hub 一次性入口
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Hathoo]]
+- [[4_归档/会话沉淀-已完成/索引-Hathoo]]
+- [[4_归档/MOC-归档]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

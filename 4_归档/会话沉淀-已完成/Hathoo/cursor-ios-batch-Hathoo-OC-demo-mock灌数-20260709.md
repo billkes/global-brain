@@ -2,7 +2,7 @@
 
 > 日期：2026-07-09  
 > 产出：`output/Hathoo-OC/Hathoo/demo_mock/` · `Hathoo/HathooIAP.storekit`  
-> 批次：`task.csv` → Hathoo（活跃 · h5_oc_shell）
+> 批次：`task.csv` → Hathoo（已归档 · h5_oc_shell）
 
 ## 背景
 
@@ -62,6 +62,7 @@ python3 import_demo.py import --udid <UDID>
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Hathoo]]
+- [[4_归档/会话沉淀-已完成/索引-Hathoo]]
+- [[4_归档/MOC-归档]]
 - [[2_领域/App-Store-审核风控/a面研发checklist/05-Flutter演示mock/SKILL]] §Pawioo / h5_shell
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

@@ -2,7 +2,7 @@
 
 > 日期：2026-07-09  
 > 产出：`output/Hathoo-OC/Hathoo/` · `h5EntryUrl` 切 prod  
-> 批次：`task.csv` → Hathoo（活跃 · h5_oc_shell）
+> 批次：`task.csv` → Hathoo（已归档 · h5_oc_shell）
 
 ## 背景
 
@@ -34,6 +34,7 @@
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Hathoo]]
+- [[4_归档/会话沉淀-已完成/索引-Hathoo]]
+- [[4_归档/MOC-归档]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-remote-url-plaza-20260709]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

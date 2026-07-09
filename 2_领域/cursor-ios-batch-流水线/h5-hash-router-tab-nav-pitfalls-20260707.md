@@ -74,7 +74,7 @@
 | **动效** | 指示器弹性滑动 + 切换 pulse/pop；`prefers-reduced-motion` 关动画；**每屏 neon pulse 控制在 1–2 个** |
 | **禁止** | Tab 根切换用整页 opacity 路由过渡；Tabbar 与 `#root` innerHTML 同生命周期 |
 
-**案例**：Hathoo `hahv_entry.htm`（20260709）→ [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-H5动效与Tabbar-HUD-20260709]]
+**案例**：Hathoo `hahv_entry.htm`（20260709）→ [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-H5动效与Tabbar-HUD-20260709]]
 
 ## 导航
 

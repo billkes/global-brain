@@ -243,7 +243,7 @@ refreshView: function () {
 2. H5：`applySafeArea()` 写 `--safe-*`；boot + `shellReady` + native `didFinishNavigation` 注入
 3. Tab 自身 `padding-bottom: var(--safe-bottom)` 负责 home indicator，**勿**再叠 WebView 自动 inset
 
-**参考**：Quiloo `PyquyRootController` · 会话 [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]
+**参考**：Quiloo `PyquyRootController` · 会话 [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]
 
 ## Checklist（h5_shell 交付前）
 
@@ -281,4 +281,4 @@ refreshView: function () {
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-H5美化与安全区与内购滚动-20260707]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页自动回顶修复-20260707]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页点击加载与差异化重构-20260707]]
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]
+- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]

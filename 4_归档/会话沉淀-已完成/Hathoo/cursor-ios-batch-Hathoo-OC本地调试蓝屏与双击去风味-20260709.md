@@ -62,10 +62,11 @@
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-remote-url-plaza-20260709]] — 本地 dev URL 须含 entry 文件名（§本地调试）
 - [[2_领域/cursor-ios-batch-流水线/h5-wkwebview-双击放大镜-pitfalls-20260707]]
 - [[2_领域/cursor-ios-batch-流水线/h5-deflavor-interaction-pitfalls-20260707]] — blockFastDoubleTap 仅 touchend
-- [[Hathoo/cursor-ios-batch-Hathoo-h5-entry-js语法空白屏-20260709]] — 另一类空白屏（JS SyntaxError）
+- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-h5-entry-js语法空白屏-20260709]] — 另一类空白屏（JS SyntaxError）
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Hathoo]]
+- [[4_归档/会话沉淀-已完成/索引-Hathoo]]
+- [[4_归档/MOC-归档]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

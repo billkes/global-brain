@@ -4,7 +4,7 @@
 
 - 批次 `87-0703-0705` · `h5_flutter_shell`
 - step 1–5 已完成（含 build.agent stream-json 续跑）
-- [[Hathoo/cursor-ios-batch-Hathoo-plan-gate-根因修复-20260709]] 对齐产物后，用户手动 `./run.sh` → Hathoo → `6-10`
+- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-plan-gate-根因修复-20260709]] 对齐产物后，用户手动 `./run.sh` → Hathoo → `6-10`
 
 ## 两次 step 6 对比
 
@@ -36,6 +36,7 @@
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Hathoo]]
-- [[Hathoo/cursor-ios-batch-Hathoo-plan-gate-根因修复-20260709]]
+- [[4_归档/会话沉淀-已完成/索引-Hathoo]]
+- [[4_归档/MOC-归档]]
+- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-plan-gate-根因修复-20260709]]
 - [[2_领域/cursor-ios-batch-流水线/plan-gate-selection-sync-pitfalls-20260709]]

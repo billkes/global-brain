@@ -63,4 +63,4 @@
 - [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-h5-shell启动优化与wkwebview兼容-20260708]]
 - [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-h5-shell启动体验与浅色Welcome-20260708]]
 - [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-welcome-hero-light素材-20260708]]
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-logo启动图与启动色统一-20260709]]
+- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-logo启动图与启动色统一-20260709]]
