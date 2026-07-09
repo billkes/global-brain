@@ -5,7 +5,7 @@
 ## 状态（2026-07-09）
 
 - **壳类型**：`h5_oc_shell` · 仓库 `Hathoo-OC.git` · 产出 `output/Hathoo-OC/Hathoo/`
-- **Build Agent**：Part1–3 已落盘（OC WKWebView + monolith H5）；待人工部署 `h5_site/` → prod URL
+- **Build Agent**：Part1–3 已落盘（OC WKWebView + monolith H5）；**H5 已部署** `https://test.darin.beauty/hathoo/hahv_entry.htm` · 壳 `h5EntryUrl` 已切 prod
 - **精修**：Tab/Hub/Detail/Sketch UI + 品牌资产 + 启动色统一 + **真机首启网络/局域网调试**（见下表最新篇）
 - 历史 Flutter 代会话仅作参考（已 supersede）
 
@@ -27,6 +27,7 @@
 | 2026-07-09 | [[Hathoo/cursor-ios-batch-Hathoo-OC-logo启动图与启动色统一-20260709]] | App Icon 102KB · 启动图 · 启动四层去纯蓝 |
 | 2026-07-09 | [[Hathoo/cursor-ios-batch-Hathoo-OC-demo-mock灌数-20260709]] | demo_mock 脚手架 · clear/import · StoreKit Hatha00–18 |
 | 2026-07-09 | [[Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]] | Save loading · canvas/CORS 持久化 · 真机 Tab inset 修复 |
+| 2026-07-09 | [[Hathoo/cursor-ios-batch-Hathoo-OC-H5线上部署与入口切换-20260709]] | h5_site 部署 prod · h5EntryUrl 切换 |
 
 ## 交叉
 

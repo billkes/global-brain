@@ -60,11 +60,12 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 | **URL 策略** | 壳**只读** `h5EntryUrl`；**不做**真机/模拟器分支；发版前手动改 prod |
 | **案例** | [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]] |
 
-线上 prod URL（`https://test.darin.beauty/{appSlug}/`）由部署侧配置 index，不受此限。
+线上 prod URL（`https://test.darin.beauty/{appSlug}/` 或完整 `{h5SiteEntry}`）由部署侧配置；**推荐登记完整 entry 路径**（如 `…/hathoo/hahv_entry.htm`）避免目录 index 缺失。案例：[[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-H5线上部署与入口切换-20260709]]
 
 ## 导航
 
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-h5-remote-url-plaza-20260709]]
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-H5线上部署与入口切换-20260709]]
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]]
