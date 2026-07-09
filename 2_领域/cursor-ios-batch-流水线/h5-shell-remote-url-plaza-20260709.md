@@ -37,8 +37,34 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 2. 壳切 `h5EntryUrl`  
 3. 模拟器 plaza 验 Bridge  
 
+## 本地调试 pitfalls（20260709 · Hathoo OC）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | App 长期蓝屏（Launch Veil `#2563EB`）；浏览器 `localhost:8080/` 能打开 |
+| **根因** | `python3 -m http.server` 在 `/` 返回**目录列表**，非 `{h5SiteEntry}`；壳 `loadRequest(h5EntryUrl)` 未执行 H5 → 无 `shellReady` |
+| **自检** | 浏览器须打开 `http://127.0.0.1:8080/{h5SiteEntry}`（如 `hahv_entry.htm`），见 Splash → Welcome |
+| **修复** | dev 登记 `h5EntryUrl` / `h5EntryUrlDev` 写**完整 entry 路径**；或 `h5_site/` 加 `index.html` 跳转 entry |
+| **案例** | [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC本地调试蓝屏与双击去风味-20260709]] |
+
+## 真机首启网络 + 局域网 dev（20260709 · Hathoo OC）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 真机首启弹「允许使用无线数据」时 WebView 已 `loadRequest` 失败，只能手点 Retry |
+| **根因** | 授权弹窗期间 `NSURLErrorDataNotAllowed` / 路径未 satisfied；壳无自动重试 |
+| **修复** | `NWPathMonitor` + 瞬时错误重试 + `DidBecomeActive` 再拉；未就绪显示 `Waiting for network…` |
+| **真机 dev URL** | **禁止 `127.0.0.1`**（指向手机）；写 Mac 局域网 IP，如 `http://192.168.11.74:8080/{h5SiteEntry}` |
+| **静态服** | `python3 -m http.server 8080 --bind 0.0.0.0`（在 `h5_site/`） |
+| **ATS** | `NSAllowsLocalNetworking` + 可选 `NSExceptionDomains` 写当前 LAN IP |
+| **URL 策略** | 壳**只读** `h5EntryUrl`；**不做**真机/模拟器分支；发版前手动改 prod |
+| **案例** | [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]] |
+
+线上 prod URL（`https://test.darin.beauty/{appSlug}/`）由部署侧配置 index，不受此限。
+
 ## 导航
 
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-h5-remote-url-plaza-20260709]]
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]]
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]]

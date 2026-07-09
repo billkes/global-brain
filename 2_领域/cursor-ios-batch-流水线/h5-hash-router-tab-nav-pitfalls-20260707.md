@@ -64,6 +64,18 @@
 - Naiioo 隐私弹窗历史栈 → [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]]
 - Pawioo overlay 叠加 + Tab replace → [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-overlay遮罩与路由栈-20260707]] · [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]]
 
+## 10. Tab 切换视觉闪屏（Tabbar 外置 + 禁整页淡出）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Tab 切换时整页白闪 / 底栏跟着重绘消失一帧 |
+| **根因** | `dispatch()` 全量 `innerHTML` 替换 `#hahv-root`；整页 `is-route-out` opacity 过渡；Tabbar 写在 root 内随路由销毁 |
+| **修复** | Tabbar `ensureTabBar()` 挂 `document.body`，`syncTabBar()` 只更新 active + 滑动 indicator；Tab 间仅内容区 `u-hahv-tab-stage--fwd/back` 横滑；子页筛选（如 Paths chip）就地 patch 面板 DOM，勿全页 `dispatch` |
+| **动效** | 指示器弹性滑动 + 切换 pulse/pop；`prefers-reduced-motion` 关动画；**每屏 neon pulse 控制在 1–2 个** |
+| **禁止** | Tab 根切换用整页 opacity 路由过渡；Tabbar 与 `#root` innerHTML 同生命周期 |
+
+**案例**：Hathoo `hahv_entry.htm`（20260709）→ [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-H5动效与Tabbar-HUD-20260709]]
+
 ## 导航
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

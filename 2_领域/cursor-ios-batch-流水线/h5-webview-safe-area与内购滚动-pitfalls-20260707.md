@@ -229,11 +229,28 @@ refreshView: function () {
 
 **案例**：[[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-ReferenceCard美化与拍照防二次点击-20260708]] · Naiioo [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-Skeleton骨架屏与搜索框修复-20260708]]
 
+## 15. h5_oc_shell · WKWebView 自动 inset 导致 Tab 悬浮（20260709）
+
+**现象**：真机 H5 底部 Tab `position:fixed; bottom:0` 却距屏幕底 ~50–80px 空白；像「原生 TabBar 占位」，但壳层无 `UITabBar`。
+
+**根因**：
+- `UIScrollViewContentInsetAdjustmentAutomatic` 把 safe area 加进 `contentInset`
+- fixed 元素锚在「已上移」的 layout viewport，而非物理屏幕底
+- 仅依赖 `env(safe-area-inset-bottom)` 在 WKWebView 常不可靠；未 `getDeviceInfo` → `applySafeArea`
+
+**修复（Hathoo OC 验证）**：
+1. OC：`scroll.contentInsetAdjustmentBehavior = Never`；`contentInset` / `scrollIndicatorInsets` 归零
+2. H5：`applySafeArea()` 写 `--safe-*`；boot + `shellReady` + native `didFinishNavigation` 注入
+3. Tab 自身 `padding-bottom: var(--safe-bottom)` 负责 home indicator，**勿**再叠 WebView 自动 inset
+
+**参考**：Quiloo `PyquyRootController` · 会话 [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]
+
 ## Checklist（h5_shell 交付前）
 
 | 项 | 检查 |
 |----|------|
 | safe-bottom | 真机 footer/FAB/Tab 距 home indicator ≥ 系统 inset |
+| OC inset | `h5_oc_shell` 须 `contentInsetAdjustmentBehavior = Never`，禁 Automatic 双抬（§15） |
 | 长页滚动 | Store / Settings / 表单无 JS 定高 |
 | debug | 无默认开启的 scroll debug；eruda 已移除 |
 | touch | 滚动容器 `pan-y` 未被全局 manipulation 覆盖 |
@@ -264,3 +281,4 @@ refreshView: function () {
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-H5美化与安全区与内购滚动-20260707]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页自动回顶修复-20260707]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页点击加载与差异化重构-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]

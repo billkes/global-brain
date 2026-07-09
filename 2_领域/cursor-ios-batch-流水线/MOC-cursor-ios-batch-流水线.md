@@ -58,7 +58,7 @@
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil 同构 · 跳过可见 splash · Welcome light hero
 - [[h5-shell-remote-url-plaza-20260709]] — 远程 URL 首屏 · 广场页 · 壳内 raster · 占位 LaunchScreen
 - [[h5-vault-panels-pubspec-非递归-pitfalls-20260708]] — pubspec 不递归子目录 · panels JS/PNG 未进 bundle（Naiioo）
-- [[h5-hash-router-tab-nav-pitfalls-20260707]] — Tab replaceState · Create Session 回列表 · parseRoute 禁写 hash
+- [[h5-hash-router-tab-nav-pitfalls-20260707]] — Tab replaceState · Create Session 回列表 · parseRoute 禁写 hash · Tab 闪屏 Tabbar 外置
 - [[h5-index-grid-hub-导航与assets热更-pitfalls-20260707]] — Index grid home 页内入口 · home 禁 tabBar · vault full rebuild
 - [[h5-legal-md-sync-20260707]] — h5_shell 协议 MD → `{prefix}_legal_bundled.js` + audit-5b/5c
 - [[h5-legal-modal-ui-kit-20260707]] — Legal Modal Interior kit · 禁 web 滚动条
@@ -66,7 +66,7 @@
 - [[h5-deflavor-interaction-pitfalls-20260707]] — 列表 span 纵向 flex · 禁 panel stopPropagation · blockFastDoubleTap（仅 touchend）· WK accessory · pickImage 须刷新 UI · IAP scroll-aware tap guard · 表单附件行 flex-wrap · 禁 eruda
 - [[h5-wkwebview-双击放大镜-pitfalls-20260707]] — H5 + 禁 double-tap 手势 + `enableZoom(false)` · **禁** `isTextInteractionEnabled=false`（阻断输入）· Export SVG 分层栅格化（早期）
 - [[h5-export-frame-canvas-pitfalls-20260707]] — Export frame localhost+CORS · Canvas 分层 · writeFile 分片 · 禁 canvas taint
-- [[h5-webview-safe-area与内购滚动-pitfalls-20260707]] — safe area · skeleton · AppBar · pickImage busy · IAP §12
+- [[h5-webview-safe-area与内购滚动-pitfalls-20260707]] — safe area · h5_oc_shell inset §15 · skeleton · AppBar · pickImage busy · IAP §12
 - [[welcome-gate-canon-20260707]] — Welcome 合规骨架 + 差异化表达 · audit gate · 复盘 fix 勿照抄 layout
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-home与启动闪屏-20260707]] — Pawioo Home + 启动闪屏根治
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]] — Pawioo Tab 历史栈 replace + Gate

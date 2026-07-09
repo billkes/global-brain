@@ -30,6 +30,8 @@
 10. **跳过可见 splash 路由（20260708 Stoioo）**：`router.start()` 直跳 `#/welcome`/`#/scripts`；`shellReady` 从首业务页 `afterMount` 单次上报；禁 splash 500ms delay。
 11. **hash replaceState 必 dispatch（20260708 Stoioo）**：monolith router `navigate(_, true)` 在 `replaceState` 后必须 `dispatch()`，否则卡 splash。
 12. **Welcome 浅色 hero（Naiioo + Stoioo）**：深色烘焙 PNG 须配 `*_welcome_hero_light.png` + `<picture>`；Hero 加 `margin-top: var(--safe-top)` 防灵动岛裁切；**light 须为同构图真实 floral 图**，禁 PIL 几何占位上线（Stoioo 20260708 用户报「图不显示」实为占位图）。
+13. **h5_oc_shell 启动四层同色（20260709 Hathoo）**：`LaunchScreen` · `UIWindow.backgroundColor`（`AppDelegate`）· `LaunchVeil` 图/HUD · H5 `/splash` 背景须统一（如 `#FAF5FF`）；**勿只改 storyboard**——`AppDelegate` 若仍 `#2563EB` 会在首帧闪蓝；H5 splash 若仍 `linear-gradient(primary,secondary)` 撤 Veil 后二次换色。
+14. **h5_oc LaunchVeil + H5 splash 同构**：Veil 用 `launch_placeholder` 1125×2436；H5 splash 宜透明底 + ambient 氛围（与壳启动图布局一致），禁 splash 场景 `visibility:hidden` ambient 同时又铺满屏品牌渐变。
 
 ## 反模式
 
@@ -44,6 +46,8 @@
 - splash 路由 + 固定 delay 与 inline splash / veil 叠加
 - 占位 PNG 脚本覆盖已产真实 hero（须 git 恢复）
 - light hero 用 PIL 几何占位充当生产素材（须 AI/设计同构图 floral）
+- 仅改 LaunchScreen.storyboard 不改 `AppDelegate` window 色（h5_oc 首帧闪蓝）
+- H5 `/splash` 满屏 primary 渐变 + 隐藏 ambient（撤 Veil 后二次换色）
 
 ## 流水线（已并入 20260707）
 
@@ -59,3 +63,4 @@
 - [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-h5-shell启动优化与wkwebview兼容-20260708]]
 - [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-h5-shell启动体验与浅色Welcome-20260708]]
 - [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-welcome-hero-light素材-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC-logo启动图与启动色统一-20260709]]

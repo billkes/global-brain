@@ -30,6 +30,8 @@
   - 递归禁用 scrollView 内 `numberOfTapsRequired == 2` 手势
 - 可与现有 keyboard accessory strip（`WKContentView.inputAccessoryView`）同文件 `*WebViewDeflavor`
 
+**h5_oc_shell 最小实现（无 swizzle）**：`HostController` 内 `scrollView.minimumZoomScale`/`maximumZoomScale`=1、`bouncesZoom=NO`，`hahvStripDoubleTapGestures:` 递归禁双击手势，`didFinishNavigation` + `dispatch_async` 再 strip 一次。案例：Hathoo `HahvHostController.m`（20260709）· [[1_项目/A-Crush/cursor-ios-batch/_sessions/Hathoo/cursor-ios-batch-Hathoo-OC本地调试蓝屏与双击去风味-20260709]]
+
 ### Flutter 壳
 
 - `WebViewController` 创建后、**load 前**：`await controller.enableZoom(false)`
