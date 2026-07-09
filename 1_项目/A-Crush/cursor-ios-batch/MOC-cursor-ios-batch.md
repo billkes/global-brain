@@ -19,7 +19,7 @@
 - [[_sessions/_cross/索引-V3-skill单Agent]] — V3 skill 运行时 + 单次 build.agent（20260709）
 - [[_sessions/_cross/cursor-ios-batch-h5-remote-url-plaza-20260709]] — H5 远程 URL + 广场页流水线改造（20260709）
 - [[_sessions/_cross/cursor-ios-batch-流水线改进总结文档-20260709]] — Hathoo+Quiloo 通俗改进总结（临时 md）
-- [[_sessions/索引-Quiloo]] — Quiloo **h5_swift_shell** · `Quiloo-Swift.git`（Parts 1–3 build.agent ✅ 20260709）
+- [[_sessions/索引-Quiloo]] — Quiloo **h5_swift_shell** · `Quiloo-Swift.git`（Parts 1–3 ✅ · H5 P1–P5 ✅ · UI 收尾 · 测试包名 · Plaza 已隐藏 20260709）
 
 ## 已归档（20260708+）
 
