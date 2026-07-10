@@ -69,6 +69,14 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 | Settings 长按版本号 3s 真机难触发 | 触控区小；`touchend` 时长比较无 `setTimeout`；滚动/抬手中断 | Colophon 增 innocuous 行 `Ink bridge tools` → `#/plaza`；版本区改 `setTimeout` 2s 长按 + 5 连点；扩大 `min-height` 按钮 |
 | 自检清单写「隐藏 3s」与实现不一致 | 真机验 Bridge 优先可测性 | 文档可写「Colophon → Ink bridge tools **或** 版本号 2s/5×」；仍禁止 Tab/Hub 外露 |
 
+## Pitfalls · Swift IAPManager 未登记 Plaza SKU（20260710 · Prepoo）
+
+| 现象 | 根因 | 修复 |
+|------|------|------|
+| Plaza Test Purchase `Product not found`（已用 `test.duckegg.ios`） | `IAPManager.productIds` / StoreKit 查询白名单无 **`311400`**；误用商店首档 `Supply00` 测 Plaza | Plaza 固定 `311400`；Swift `productIds` 同时含 `311400` + `Supply*`；H5 `getIapProduct` 为 311400 配测试入账；**删 App 重装** 后复测 |
+
+案例：[[1_项目/A-Crush/cursor-ios-batch/_sessions/Prepoo/cursor-ios-batch-Prepoo-h5-swift-glass-plaza-iap-20260710]] · 先例 [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-测试包名与Plaza内购-20260709]]
+
 ## Pitfalls · H5 多步 Wizard 校验（20260709 · Quiloo）
 
 | 现象 | 根因 | 修复 |
@@ -99,4 +107,5 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 - [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]]
 - [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-H5线上部署与入口切换-20260709]]
 - [[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-Quiloo-H5UI收尾测试包Plaza下线-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Prepoo/cursor-ios-batch-Prepoo-h5-swift-glass-plaza-iap-20260710]] — Prepoo 本地 h5_swift_shell · Glass · IAP · 311400（20260710）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]]

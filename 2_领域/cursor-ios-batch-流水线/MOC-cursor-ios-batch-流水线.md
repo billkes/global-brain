@@ -56,7 +56,7 @@
 - [[h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]] — retry slot 空跑 · render monolith 退化
 - [[h5-monolith-hard-verify-pitfalls-20260708]] — monolith entry 合格但 modular 硬校验误杀（Stoioo）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil 同构 · 跳过可见 splash · Welcome light hero
-- [[h5-shell-remote-url-plaza-20260709]] — 远程 URL 首屏 · 广场页 · 壳内 raster · 占位 LaunchScreen
+- [[h5-shell-remote-url-plaza-20260709]] — 远程 URL 首屏 · 广场页 · 壳内 raster · 占位 LaunchScreen · Swift IAPManager 311400
 - [[h5-perf-aggressive-wkwebview-pitfalls-20260709]] — ambient/blur/backdrop · scrollBrush 泄漏 · perf 列表透明（Quiloo 首案）
 - [[h5-vault-panels-pubspec-非递归-pitfalls-20260708]] — pubspec 不递归子目录 · panels JS/PNG 未进 bundle（Naiioo）
 - [[h5-hash-router-tab-nav-pitfalls-20260707]] — Tab replaceState · Create Session 回列表 · parseRoute 禁写 hash · Tab 闪屏 Tabbar 外置
