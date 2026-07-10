@@ -26,24 +26,26 @@
 - [[4_归档/会话沉淀-已完成/索引-四包B面批次]] — Nailoo/Ordiio/Paiooi/Swaioo B 面 + 横向回归（3 篇）
 - [[4_归档/会话沉淀-已完成/索引-Hathoo]] — Hathoo **h5_oc_shell** · `Hathoo-OC.git`（15 篇 · 20260709 归档）
 - [[4_归档/会话沉淀-已完成/索引-Quiloo]] — Quiloo（7 篇 · h5_swift_shell · 20260710 归档）
+- [[4_归档/会话沉淀-已完成/索引-Prepoo]] — Prepoo（13 篇 · h5_swift_shell · 20260710 归档）
 
 ## 活跃批次（task.csv 87-0703-0705）
 
-Prepoo · Mockoo · Temioo · Teavoo (tool_flutter)
+Mockoo · Temioo · Teavoo (tool_flutter)
 
 ## 待产包（尚无 _sessions 单包会话）
 
-上述 4 包待产（Naiioo · Stoioo · Hathoo · Quiloo 已开发完成并归档）
+上述 3 包待产（Naiioo · Stoioo · Hathoo · Quiloo · Prepoo 已开发完成并归档）
 
 - [[4_归档/会话沉淀-已完成/索引-Naiioo]] — Naiioo（37 篇，已归档）
 - [[4_归档/会话沉淀-已完成/索引-Stoioo]] — Stoioo（34 篇，已归档）
 - [[4_归档/会话沉淀-已完成/索引-Hathoo]] — Hathoo（15 篇，已归档 · h5_oc_shell）
 - [[4_归档/会话沉淀-已完成/索引-Quiloo]] — Quiloo（7 篇，已归档 · h5_swift_shell）
+- [[4_归档/会话沉淀-已完成/索引-Prepoo]] — Prepoo（13 篇，已归档 · h5_swift_shell）
 
 ## 关联
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]
 - [[2_领域/UI-设计系统/MOC-UI-设计系统]] — uupm 拆借卡池与反模式
-- [[4_归档/会话沉淀-已完成/]] — Bakioo / Fanioo / Nailoo(12篇) / Ordiio(14篇) / Skinoo / Swaioo(12篇) / Paiooi(29篇) / Pawioo(33篇) / Wardio / Naiioo(37篇) / Stoioo(34篇) / Hathoo(15篇) / Quiloo(7篇)
+- [[4_归档/会话沉淀-已完成/]] — Bakioo / Fanioo / Nailoo(12篇) / Ordiio(14篇) / Skinoo / Swaioo(12篇) / Paiooi(29篇) / Pawioo(33篇) / Wardio / Naiioo(37篇) / Stoioo(34篇) / Hathoo(15篇) / Quiloo(7篇) / Prepoo(13篇)
 - [[4_归档/会话沉淀-已完成/索引-Pawioo]] — Pawioo h5_shell 试点（已归档，34 篇）

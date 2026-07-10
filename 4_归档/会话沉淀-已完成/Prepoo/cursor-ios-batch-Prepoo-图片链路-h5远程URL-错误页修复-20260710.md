@@ -111,5 +111,5 @@ cd Prepoo/h5 && npm run build:deploy
 
 ## 导航
 
-- 包索引：[[索引-Prepoo]]
-- 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+- 包索引：[[4_归档/会话沉淀-已完成/索引-Prepoo]]
+- 上级：[[4_归档/MOC-归档]]

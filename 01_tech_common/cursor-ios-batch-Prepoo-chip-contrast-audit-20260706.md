@@ -13,5 +13,5 @@
 Prepare 年级/分类 chip、Journal Grade/Trip 筛选 chip 及 modal 内 Wrap 均复用 `erbpv_whitelist_erp_kit_bv.dart` 同一实现。
 
 ## 导航
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
+- [[4_归档/会话沉淀-已完成/索引-Prepoo]]
 - [[01_tech_common/cursor-ios-batch-Temioo-chip-contrast-audit-20260706]]

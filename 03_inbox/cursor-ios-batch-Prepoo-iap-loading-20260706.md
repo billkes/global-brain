@@ -4,4 +4,4 @@ audit-7：Prepoo `ErbpvCrediterpCtrlbv` 已符合 A 面 #07 / `Flutter-iap-store
 
 ## 导航
 - [[2_领域/App-Store-审核风控/a面研发checklist/07-Flutter内购loading/SKILL]]
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
+- [[4_归档/会话沉淀-已完成/索引-Prepoo]]

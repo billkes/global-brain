@@ -20,5 +20,5 @@ Tab names stay deck-neutral English (Prepare / Journal / Streaks) while satisfyi
 Visual V2: single export flow → one `exportCards` entry; empty state story raster **without** companion icon (deck emptyStateTone).
 
 ## 导航
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
-- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+- [[4_归档/会话沉淀-已完成/索引-Prepoo]]
+- [[4_归档/MOC-归档]]

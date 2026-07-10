@@ -13,4 +13,4 @@
 **Ref**: Temioo `cursor-ios-batch-Temioo-voice-pulse-audit-20260706.md` · Prepoo `audit-10` audio length guard
 
 ## 导航
-- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-Prepoo]]

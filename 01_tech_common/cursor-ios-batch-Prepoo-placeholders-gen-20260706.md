@@ -17,4 +17,4 @@ GenerateImage ×4（prompt 取自 `image_prompts.json`）→ 直拷 `assets/bund
 - 上级：[[2_领域/iOS-Flutter-开发/Flutter-asset-alignment-pitfalls]]
 - 前置：[[01_tech_common/cursor-ios-batch-Prepoo-assets-align-20260706]]
 - 关联：[[01_tech_common/cursor-ios-batch-Mockoo-placeholders-gen-20260706]]
-- 会话：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
+- 会话：[[4_归档/会话沉淀-已完成/索引-Prepoo]]

@@ -30,4 +30,4 @@ Grep deliverables for any 4–6 letter prefix ≠ `erbpv` before Plan gate; `本
 ## 导航
 
 - 上级：[[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]
-- 会话：[[1_项目/A-Crush/cursor-ios-batch/_sessions/Prepoo/cursor-ios-batch-Prepoo-pm-ui-plan-20260706]]
+- 会话：[[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-pm-ui-plan-20260706]]

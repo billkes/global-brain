@@ -25,4 +25,4 @@ lib-first 4 live 槽已在 audit-12 GenerateImage 落地；本次复核无需重
 
 - 上级：[[2_领域/iOS-Flutter-开发/Flutter-asset-alignment-pitfalls]]
 - 前置：[[01_tech_common/cursor-ios-batch-Prepoo-placeholders-gen-20260706]]
-- 会话：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
+- 会话：[[4_归档/会话沉淀-已完成/索引-Prepoo]]

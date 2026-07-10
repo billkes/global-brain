@@ -25,4 +25,4 @@
 
 - 上级：[[2_领域/iOS-Flutter-开发/Flutter-asset-alignment-pitfalls]]
 - 前置：[[01_tech_common/cursor-ios-batch-Prepoo-iron4-asset-roots-20260706]]
-- 会话：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
+- 会话：[[4_归档/会话沉淀-已完成/索引-Prepoo]]

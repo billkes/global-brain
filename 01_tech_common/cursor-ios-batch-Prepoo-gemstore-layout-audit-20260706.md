@@ -23,4 +23,4 @@
 
 ## 导航
 
-- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-Prepoo]]

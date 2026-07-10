@@ -15,5 +15,5 @@ Prepoo 未抽共享 helper，但 inline 成对 bodyMedium 同样满足 grep 验�
 
 ## 导航
 
-- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-Prepoo]]
 - 相关：[[01_tech_common/cursor-ios-batch-Mockoo-form-typography-audit-20260706]]、[[01_tech_common/cursor-ios-batch-Teavoo-form-typography-audit-20260706]]

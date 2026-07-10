@@ -49,6 +49,31 @@
 - 仅改 LaunchScreen.storyboard 不改 `AppDelegate` window 色（h5_oc 首帧闪蓝）
 - H5 `/splash` 满屏 primary 渐变 + 隐藏 ambient（撤 Veil 后二次换色）
 
+## UILaunchScreen UIImageName 四边留白（h5_oc · Hathoo + Prepoo）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 冷启动品牌启动图四周露 `LaunchBackground` 色边（letterbox） |
+| **根因** | `Info.plist` `UILaunchScreen` 的 `UIImageName` 由系统**居中等比**展示，非 `scaleToFill`；与 LaunchVeil 的 `scaleAspectFill` 行为不一致 |
+| **修复** | 系统层仅保留 `UIColorName` 全屏底色；品牌图交给 **LaunchVeil** `scaleToFill`（或 `scaleAspectFill` + 满幅资产）；`UIWindow` / Veil / 底色与图顶色统一 |
+| **案例** | Prepoo 20260710 · [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-git保存启动图广场音频-20260710]] · Hathoo [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-logo启动图与启动色统一-20260709]] |
+
+## h5_swift_shell shellReady（UIKit WebViewController · Prepoo）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | Swift `WKWebView` 壳 `didFinish` 即撤 loading HUD，H5 `/splash` 未绘制 → 闪白/换图 |
+| **根因** | 与 Flutter/OC 壳相同：`onPageFinished` ≠ 首屏已合成 |
+| **修复** | `LaunchVeil` 用 `launch_placeholder` 同图续接；`WebBridgeHandler` 处理 `shellReady`；H5 双 rAF 上报；`didFinish` 仅注入 bridge + 4s fallback |
+| **案例** | Prepoo `WebViewController.swift` 20260710 · [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-iOS-logo启动图-shellReady-20260710]] |
+
+## Agent 品牌资产尺寸 canon（h5_shell 通用）
+
+| 资产 | 像素 | 体积目标 | 后处理 |
+|------|------|----------|--------|
+| App Icon | 1024×1024 | <300KB | `pngquant` · 去 alpha |
+| launch_placeholder | **1125×2436** | ~200KB | AI `9:16` 常为 1024×1536 → `cover crop` 至 1125×2436 · 禁拉伸 |
+
 ## 流水线（已并入 20260707）
 
 - `docs/H5壳启动闪屏规范.md` + 三份静态模板（VC / AppDelegate / LaunchVeil）
@@ -64,3 +89,5 @@
 - [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-h5-shell启动体验与浅色Welcome-20260708]]
 - [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-welcome-hero-light素材-20260708]]
 - [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-logo启动图与启动色统一-20260709]]
+- [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-git保存启动图广场音频-20260710]]
+- [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-iOS-logo启动图-shellReady-20260710]]

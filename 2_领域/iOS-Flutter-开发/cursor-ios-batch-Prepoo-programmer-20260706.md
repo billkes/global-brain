@@ -12,6 +12,6 @@
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
+- [[4_归档/会话沉淀-已完成/索引-Prepoo]]
 - [[2_领域/iOS-Flutter-开发/Flutter-iap-storekit-pitfalls]]
 - [[2_领域/iOS-Flutter-开发/Flutter-widget-rasterize-export]]

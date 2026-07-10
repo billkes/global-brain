@@ -12,5 +12,5 @@ Entry Detail 两 panel（`cap_overrun` / `duplicate_lines`）锁定态仅 lightb
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
+- [[4_归档/会话沉淀-已完成/索引-Prepoo]]
 - [[2_领域/iOS-Flutter-开发/cursor-ios-batch-watermark-export-gating-split-20260706]]

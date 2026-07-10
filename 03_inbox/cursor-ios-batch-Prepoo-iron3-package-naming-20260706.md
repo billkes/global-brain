@@ -15,5 +15,5 @@ grep `lib/` 路径：`_screen|_models|_service|_pages|_widgets|_utils|_common` �
 
 ## 导航
 
-- 上级：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Prepoo]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-Prepoo]]
 - 相关：[[03_inbox/cursor-ios-batch-Temioo-iron3-forbidden-filename-fragments-20260706]]
