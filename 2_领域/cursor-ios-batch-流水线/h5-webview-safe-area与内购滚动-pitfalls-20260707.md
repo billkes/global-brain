@@ -245,6 +245,24 @@ refreshView: function () {
 
 **参考**：Quiloo `PyquyRootController` · 会话 [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]
 
+## 16. h5_swift_shell · 曲线凹槽 TabBar 实现 pitfalls（20260710 · Mockoo）
+
+**现象**：
+- 底栏「未实现」：fixed Tab 在 `app-shell { overflow: hidden }` 内被裁切
+- 激活凸起「突兀」：白条 + 渐变圆垫片 + 强阴影 FAB 三层硬贴
+
+**根因**：
+- WKWebView / flex 壳内 fixed 锚点不可靠；应跟 Prepoo 一样 flex 末子项
+- 圆形 `div` 模拟凹槽无法与条体 G2 连续；视觉与 `VitrineBg` 色差层叠
+
+**修复（Mockoo 验证）**：
+1. TabBar **`flex-shrink: 0`**，`padding-top` 预留 FAB；`page-scroll` 用 `--tab-height`
+2. **动态 SVG path**：顶边 cubic 上拱（透明凹槽），`filter: drop-shadow` 仅挂 SVG
+3. **GSAP** 同步动画 Tab 中心 x → 更新 `path d` + FAB `left`（`power3.inOut` ~0.5s）
+4. 四 Tab 等宽；激活项 icon 在 FAB，条内仅 label；FAB 56px + 轻阴影 + 4px 白边
+
+**案例**：[[Mockoo/cursor-ios-batch-Mockoo-底栏凹槽滑动TabBar-20260710]]
+
 ## Checklist（h5_shell 交付前）
 
 | 项 | 检查 |
@@ -264,6 +282,7 @@ refreshView: function () {
 | pickImage | busy 锁 + barrier；camera/gallery sheet；E101 取消静默 |
 | 搜索 input | 勿每 keystroke full dispatch；debounce 或局部更新 + 焦点恢复 |
 | 滚动条 | body 禁滚；`.c-*-page` 内滚 + 隐藏 scrollbar；子页/Tab 页均查 |
+| 曲线 TabBar | flex 末子项；禁 fixed+overflow:hidden；凹槽用动态 SVG path + GSAP（§16） |
 | IAP Grant | Dart SKU 查表发币；禁 H5 `\|\| grant`；持久 `transactionId` dedupe |
 
 ## 导航
@@ -282,3 +301,4 @@ refreshView: function () {
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页自动回顶修复-20260707]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页点击加载与差异化重构-20260707]]
 - [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Mockoo/cursor-ios-batch-Mockoo-底栏凹槽滑动TabBar-20260710]]

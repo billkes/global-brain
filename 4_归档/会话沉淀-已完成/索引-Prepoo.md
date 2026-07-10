@@ -35,6 +35,7 @@
 | 2026-07-10 | 仓库根目录修正 · 拆分提交 · Settings 收敛 | [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-仓库结构调整-提交-Settings收敛-20260710]] |
 | 2026-07-10 | Prepoo-Swift 仓库根上移 · 叠卡清单 Logo · 启动图统一 | [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-Swift仓库结构-logo启动图统一-20260710]] |
 | 2026-07-10 | 图片链路 prepoo-asset · 远程 H5 URL · 错误页渐变卡片修复 | [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-图片链路-h5远程URL-错误页修复-20260710]] |
+| 2026-07-10 | H5 深色主题（useTheme · Settings Appearance · 3 提交） | [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-深色主题-20260710]] |
 
 ## 交叉
 
@@ -42,6 +43,7 @@
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]]
 - [[4_归档/会话沉淀-已完成/索引-Quiloo]] — 同型 h5_swift_shell 先例
 - [[4_归档/会话沉淀-已完成/索引-Hathoo]] — Plaza / 测试包名先例
+- [[2_领域/cursor-ios-batch-流水线/h5-dark-theme-pitfalls-20260710]] — H5 深色主题标准清单（Mockoo + Prepoo）
 
 ## 导航
 

@@ -76,6 +76,20 @@
 
 **案例**：Hathoo `hahv_entry.htm`（20260709）→ [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-H5动效与Tabbar-HUD-20260709]]
 
+## 11. Vue Router hash 模式 · Wizard 流程栈 + GSAP 列表透明（Mockoo 20260710）
+
+| 项 | 说明 |
+|----|------|
+| **现象 A** | 匹配结果页有标题无卡片；或卡片 DOM 存在但全透明 |
+| **根因 A** | `gsap.from(cards, { opacity: 0 })` 与路由 transition / 重复 `watch` 触发叠加， tween 中断后 inline `opacity:0` 残留 |
+| **修复 A** | `killTweensOf` + `fromTo(..., { opacity: 1 })`；动画前 `gsap.set(cards, { opacity: 1 })` |
+| **现象 B** | Wizard 四步 + Results + Gift + Shortlist 全程 push，返回需连按；Tab 切换继续堆栈 |
+| **根因 B** | `vue-router` `createWebHashHistory` 下 Tab `router-link` 与子页 `push` 均入栈；Wizard 仅最后一步 `replace` |
+| **修复 B** | Wizard 第 2–4 步及出结果 `replace`；流程内跳转（Gift→Shortlist、Save→Tab 根）`replace`；Tab 点击统一 `router.replace(tabRoot)`；跨页传 `history.state.session` 减 IDB 首屏等待 |
+| **禁止** | 流程结束仍 `push` 到 Tab 根；列表入场动画无 opacity 终态兜底 |
+
+**案例**：Mockoo Match Studio → [[1_项目/A-Crush/cursor-ios-batch/_sessions/Mockoo/cursor-ios-batch-Mockoo-匹配结果与导航栈-20260710]]
+
 ## 导航
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

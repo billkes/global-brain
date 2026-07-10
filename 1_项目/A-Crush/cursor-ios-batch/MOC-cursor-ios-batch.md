@@ -19,6 +19,7 @@
 - [[_sessions/_cross/索引-V3-skill单Agent]] — V3 skill 运行时 + 单次 build.agent（20260709）
 - [[_sessions/_cross/cursor-ios-batch-h5-remote-url-plaza-20260709]] — H5 远程 URL + 广场页流水线改造（20260709）
 - [[_sessions/_cross/cursor-ios-batch-流水线改进总结文档-20260709]] — Hathoo+Quiloo 通俗改进总结（临时 md）
+- [[_sessions/索引-Mockoo]] — Mockoo h5_swift_shell（活跃 · TabBar + 去风味/详情丰富 · 已 push）
 
 ## 已归档（20260708+）
 
@@ -32,9 +33,9 @@
 
 Mockoo · Temioo · Teavoo (tool_flutter)
 
-## 待产包（尚无 _sessions 单包会话）
+## 待产包
 
-上述 3 包待产（Naiioo · Stoioo · Hathoo · Quiloo · Prepoo 已开发完成并归档）
+Mockoo 活跃开发中（见 [[_sessions/索引-Mockoo]]）；Temioo · Teavoo 待产。
 
 - [[4_归档/会话沉淀-已完成/索引-Naiioo]] — Naiioo（37 篇，已归档）
 - [[4_归档/会话沉淀-已完成/索引-Stoioo]] — Stoioo（34 篇，已归档）
