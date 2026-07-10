@@ -1,6 +1,6 @@
 # Quiloo · Welcome 墨滴 / Legal 宣纸 / Overlay 无抖（20260709）
 
-> 活跃包 · `output/Quiloo-Swift/Quiloo/` · `h5_swift_shell` · 主文件 `h5_site/pyquy_entry.htm`
+> 已归档 · `output/Quiloo-Swift/Quiloo/` · `h5_swift_shell` · 主文件 `h5_site/pyquy_entry.htm`
 
 ## 背景
 
@@ -82,8 +82,8 @@ cd Quiloo/h5_site && python3 -m http.server 8080 --bind 0.0.0.0
 
 ## 导航
 
-- [[索引-Quiloo]]
+- [[4_归档/会话沉淀-已完成/索引-Quiloo]]
 - [[01_tech_common/cursor-ios-batch-quiloo-h5-swift-shell-20260709]]
 - [[2_领域/cursor-ios-batch-流水线/h5-overlay-router-stack-20260707]] §Welcome overlay 底层不重绘
 - [[2_领域/cursor-ios-batch-流水线/h5-legal-modal-ui-kit-20260707]]
-- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+- [[4_归档/MOC-归档]]

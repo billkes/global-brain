@@ -1,6 +1,6 @@
 # Quiloo · demo_mock 灌数 + 选中态对比度修复（20260709）
 
-> 活跃包 · `output/Quiloo-Swift/Quiloo/` · `h5_swift_shell` · 主文件 `h5_site/pyquy_entry.htm` · `bundleId: com.quiloo.pureink`
+> 已归档 · `output/Quiloo-Swift/Quiloo/` · `h5_swift_shell` · 主文件 `h5_site/pyquy_entry.htm` · `bundleId: com.quiloo.pureink`
 
 ## 背景
 
@@ -97,7 +97,7 @@ python3 import_demo.py import --udid 78E6A252-8692-423B-BFCC-FA9237C779CE
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Quiloo]]
+- [[4_归档/会话沉淀-已完成/索引-Quiloo]]
 - [[2_领域/App-Store-审核风控/a面研发checklist/05-Flutter演示mock/SKILL]] §Pawioo / h5_shell
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-demo-mock灌数-20260707]]
-- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+- [[4_归档/MOC-归档]]

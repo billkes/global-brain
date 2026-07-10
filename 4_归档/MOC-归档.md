@@ -14,6 +14,7 @@
 - [[4_归档/会话沉淀-已完成/索引-Skinoo]] — Skinoo（25 篇）
 - [[4_归档/会话沉淀-已完成/索引-Stoioo]] — Stoioo（34 篇）
 - [[4_归档/会话沉淀-已完成/索引-Hathoo]] — Hathoo（15 篇 · h5_oc_shell）
+- [[4_归档/会话沉淀-已完成/索引-Quiloo]] — Quiloo（7 篇 · h5_swift_shell）
 - [[4_归档/会话沉淀-已完成/索引-Swaioo]] — Swaioo（12 篇）
 - [[4_归档/会话沉淀-已完成/索引-Wardio]] — Wardio（21 篇）
 - [[4_归档/会话沉淀-已完成/索引-Paiooi]] — Paiooi（29 篇）

@@ -1,7 +1,7 @@
 # Quiloo · H5 UI 收尾 · 测试包名 · Plaza 下线（20260709）
 
 > 日期：2026-07-09  
-> 产出：`output/Quiloo-Swift/Quiloo/` · `h5_swift_shell` · 仍在 `task.csv` 活跃批次
+> 产出：`output/Quiloo-Swift/Quiloo/` · `h5_swift_shell` · 已归档（已从 task.csv 移除）
 
 ## 背景
 
@@ -71,4 +71,4 @@
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Quiloo]]
+- [[4_归档/会话沉淀-已完成/索引-Quiloo]]

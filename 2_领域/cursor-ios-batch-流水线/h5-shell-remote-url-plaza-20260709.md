@@ -75,7 +75,7 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 |------|------|------|
 | 末步 Save 报「未填」但 UI 显示已填 | 仅渲染 `activePane`，末步 DOM 无前几步 input；Save 只读 DOM | Submit 与 Next 一致：**DOM 优先，回退 `store` 字段** |
 
-案例：[[1_项目/A-Crush/cursor-ios-batch/_sessions/Quiloo/cursor-ios-batch-Quiloo-资源清理表单与Plaza入口-20260709]]
+案例：[[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-Quiloo-资源清理表单与Plaza入口-20260709]]
 
 ## Pitfalls · Plaza 测试后永久隐藏（20260709 · Quiloo）
 
@@ -84,7 +84,7 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 | **时机** | Bridge / IAP 沙箱验通后，提审包须无用户可达入口 |
 | **做法** | 删 Settings Colophon 行；删版本号长按/连点绑定；`router.dispatch` 拦截 `#/plaza` → 重定向；`renderPlaza` 可留 monolith 备查 |
 | **勿** | 仅 CSS `display:none`（深链仍可进）；勿删 Bridge 实现本身 |
-| **案例** | [[1_项目/A-Crush/cursor-ios-batch/_sessions/Quiloo/cursor-ios-batch-Quiloo-H5UI收尾测试包Plaza下线-20260709]] |
+| **案例** | [[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-Quiloo-H5UI收尾测试包Plaza下线-20260709]] |
 
 ## Pitfalls · H5 多步向导底栏被 sticky 覆盖（20260709 · Quiloo）
 
@@ -98,5 +98,5 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]]
 - [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-H5线上部署与入口切换-20260709]]
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Quiloo/cursor-ios-batch-Quiloo-H5UI收尾测试包Plaza下线-20260709]]
+- [[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-Quiloo-H5UI收尾测试包Plaza下线-20260709]]
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]]

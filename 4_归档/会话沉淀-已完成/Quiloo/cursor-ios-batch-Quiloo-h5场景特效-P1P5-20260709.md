@@ -2,7 +2,7 @@
 
 ## 背景
 
-Quiloo 仍在 `task.csv` 活跃批次；产出 `output/Quiloo-Swift/Quiloo/`。本会话在 **欢迎页 / 左侧研墨章轨已美化完成** 的前提下，按产品现有路由与功能（非独立 Hub）落实创意参考中的场景动效。
+Quiloo 已归档（已从 task.csv 移除）；产出 `output/Quiloo-Swift/Quiloo/`。本会话在 **欢迎页 / 左侧研墨章轨已美化完成** 的前提下，按产品现有路由与功能（非独立 Hub）落实创意参考中的场景动效。
 
 **冻结不改**：`#/welcome` 全套、左侧研墨章轨（滑动/研磨/切章 wash）。
 
@@ -72,6 +72,6 @@ output/Quiloo-Swift/Quiloo/Quiloo/Pyquy*.swift       # P0（前序）
 
 ## 导航
 
-- [[索引-Quiloo]]
-- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
-- [[Quiloo/cursor-ios-batch-Quiloo-build-agent-20260709]]
+- [[4_归档/会话沉淀-已完成/索引-Quiloo]]
+- [[4_归档/MOC-归档]]
+- [[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-Quiloo-build-agent-20260709]]

@@ -1,6 +1,6 @@
 # Quiloo · H5 交互收尾与激进性能（20260709）
 
-> 活跃包 · `output/Quiloo-Swift/Quiloo/` · `h5_swift_shell` · 主文件 `h5_site/pyquy_entry.htm`
+> 已归档 · `output/Quiloo-Swift/Quiloo/` · `h5_swift_shell` · 主文件 `h5_site/pyquy_entry.htm`
 
 ## 背景
 
@@ -82,7 +82,7 @@
 
 ### 注意（与上篇会话衔接）
 
-Perf 扁平化后须保留 **`.is-selected` / `.is-stamped`** 例外（见 [[Quiloo/cursor-ios-batch-Quiloo-demo-mock与选中态对比度-20260709]]）。
+Perf 扁平化后须保留 **`.is-selected` / `.is-stamped`** 例外（见 [[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-Quiloo-demo-mock与选中态对比度-20260709]]）。
 
 ## 验收点
 
@@ -107,5 +107,5 @@ Perf 扁平化后须保留 **`.is-selected` / `.is-stamped`** 例外（见 [[Qui
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Quiloo]]
-- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+- [[4_归档/会话沉淀-已完成/索引-Quiloo]]
+- [[4_归档/MOC-归档]]

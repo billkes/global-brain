@@ -2,7 +2,7 @@
 
 ## 背景
 
-Quiloo 仍在 `task.csv` 活跃批次；产出 `output/Quiloo-Swift/Quiloo/`。本会话承接 H5 美化与 P1–P5 动效后的收尾与真机验收问题。
+Quiloo 已归档（已从 task.csv 移除）；产出 `output/Quiloo-Swift/Quiloo/`。本会话承接 H5 美化与 P1–P5 动效后的收尾与真机验收问题。
 
 ## 交付摘要
 
@@ -87,7 +87,7 @@ output/Quiloo-Swift/Quiloo/资源计划.md
 
 ## 导航
 
-- [[索引-Quiloo]]
-- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
+- [[4_归档/会话沉淀-已完成/索引-Quiloo]]
+- [[4_归档/MOC-归档]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-remote-url-plaza-20260709]]
-- [[Quiloo/cursor-ios-batch-Quiloo-h5场景特效-P1P5-20260709]]
+- [[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-Quiloo-h5场景特效-P1P5-20260709]]
