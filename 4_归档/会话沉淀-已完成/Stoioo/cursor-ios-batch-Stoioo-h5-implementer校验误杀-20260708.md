@@ -25,7 +25,7 @@ H5 vault verify failed:
 
 ## 修复
 
-流水线侧方案 A：[[_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]。
+流水线侧方案 A：[[../_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]。
 
 修后本地复验 `verify_h5_legal_ui` / `verify_h5_overlay_stack` 均为空。
 
@@ -45,6 +45,6 @@ cd cursor-ios-batch && ./run.sh
 ## 导航
 
 - [[4_归档/会话沉淀-已完成/索引-Stoioo]]
-- [[_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]
+- [[../_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]
 - [[2_领域/cursor-ios-batch-流水线/h5-monolith-hard-verify-pitfalls-20260708]]
 - 归档：[[4_归档/MOC-归档]]

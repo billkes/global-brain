@@ -1,4 +1,4 @@
-# h5_shell hash-router 底部 Tab 历史栈 pitfalls（20260707）
+﻿# h5_shell hash-router 底部 Tab 历史栈 pitfalls（20260707）
 
 > 来源：Pawioo 纯血 H5 底部 Tab 反复切换导致 `history.back()` 逐 Tab 回退。
 
@@ -88,7 +88,7 @@
 | **修复 B** | Wizard 第 2–4 步及出结果 `replace`；流程内跳转（Gift→Shortlist、Save→Tab 根）`replace`；Tab 点击统一 `router.replace(tabRoot)`；跨页传 `history.state.session` 减 IDB 首屏等待 |
 | **禁止** | 流程结束仍 `push` 到 Tab 根；列表入场动画无 opacity 终态兜底 |
 
-**案例**：Mockoo Match Studio → [[1_项目/A-Crush/cursor-ios-batch/_sessions/Mockoo/cursor-ios-batch-Mockoo-匹配结果与导航栈-20260710]]
+**案例**：Mockoo Match Studio → [[4_归档/会话沉淀-已完成/Mockoo/cursor-ios-batch-Mockoo-匹配结果与导航栈-20260710]]
 
 ## 导航
 

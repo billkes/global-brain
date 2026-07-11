@@ -1,4 +1,4 @@
-# h5_shell Export frame · Canvas 导出踩坑
+﻿# h5_shell Export frame · Canvas 导出踩坑
 
 > 跨项目 · h5_shell 整卡导出至系统相册
 
@@ -49,4 +49,4 @@ H5 exportToPhotos
 
 - [[MOC-cursor-ios-batch-流水线]]
 - [[h5-wkwebview-双击放大镜-pitfalls-20260707]] — 同包 Export 早期分层栅格化
-- [[01_tech_common/cursor-ios-batch-h5-svg-export-frame-datauri-20260707]]
+- [[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-h5-svg-export-frame-datauri-20260707]]

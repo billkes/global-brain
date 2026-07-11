@@ -17,7 +17,7 @@ Plan 完成后 Gate / Programmer 重试阶段崩溃：
 
 ## 修复
 
-见跨包会话 [[_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]（commit `e5dc47d`）。
+见跨包会话 [[../_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]（commit `e5dc47d`）。
 
 修后 `verify_pm_ui_plan_outputs` → `ok: True`。
 
@@ -35,6 +35,6 @@ Plan 产物已在 `output/Naiioo-H5/Naiioo/`；若 Auditor 中断可 `./run.sh` 
 ## 导航
 
 - [[4_归档/会话沉淀-已完成/索引-Naiioo]]
-- [[_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]
+- [[../_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]
 - [[2_领域/cursor-ios-batch-流水线/selection-plan-gate-规范-20260708]]
 - 归档：[[4_归档/MOC-归档]]

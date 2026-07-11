@@ -1,1 +1,0 @@
-在 Flutter iOS 包里，若 `Info.plist` 已声明 `NSCameraUsageDescription`、`NSMicrophoneUsageDescription`、`NSPhotoLibraryUsageDescription`，`ios/Podfile` 必须同步加 `PERMISSION_CAMERA=1`、`PERMISSION_MICROPHONE=1`、`PERMISSION_PHOTOS=1`，否则 `permission_handler` 运行时请求可能不弹系统授权。

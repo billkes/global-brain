@@ -1,4 +1,4 @@
-# App-Store 审核风控 MOC
+﻿# App-Store 审核风控 MOC
 
 ## 核心笔记
 
@@ -41,4 +41,4 @@
 ## 关联
 
 - [[iOS-Flutter-开发/MOC-iOS-Flutter-开发]]
-- [[1_项目/online-doc/MOC-online-doc]]
+- [[4_归档/online-doc/MOC-online-doc]]

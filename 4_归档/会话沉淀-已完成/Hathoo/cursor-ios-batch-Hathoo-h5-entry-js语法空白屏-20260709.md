@@ -1,4 +1,4 @@
-# Hathoo H5 entry JS 语法错误致空白屏（20260709）
+﻿# Hathoo H5 entry JS 语法错误致空白屏（20260709）
 
 > 包：Hathoo · `h5_flutter_shell` · `assets/hrvo_vault/hrvo_entry.htm`
 
@@ -32,7 +32,7 @@
 
 ## 关联
 
-- [[01_tech_common/cursor-ios-batch-hathoo-h5-resume-audit-fixes-20260709]] — parsePath 勿白名单打回 drill-down
+- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-hathoo-h5-resume-audit-fixes-20260709]] — parsePath 勿白名单打回 drill-down
 - [[2_领域/cursor-ios-batch-流水线/h5-monolith-hard-verify-pitfalls-20260708]] — monolith 内联 JS 自检
 
 ## 导航

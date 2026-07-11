@@ -1,4 +1,4 @@
-# Temioo Programmer 实现沉淀
+﻿# Temioo Programmer 实现沉淀
 
 > 日期：2026-07-06 · 包：`Temioo-Flutter/Temioo`
 
@@ -12,6 +12,6 @@
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Temioo]]
+- [[4_归档/会话沉淀-已完成/索引-Temioo]]
 - [[2_领域/iOS-Flutter-开发/Flutter-widget-rasterize-export]]
 - [[2_领域/iOS-Flutter-开发/Flutter-iap-storekit-pitfalls]]

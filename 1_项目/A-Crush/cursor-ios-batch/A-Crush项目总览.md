@@ -1,4 +1,4 @@
-# A-Crush 项目总览（功能逻辑刻印）
+﻿# A-Crush 项目总览（功能逻辑刻印）
 
 > **仓库**：`/Users/ios-dev/Desktop/projects/A-Crush`（Codeup `A-Crush.git`，主开发分支如 `billkes/release/2.0.0`）  
 > **实质内容**：几乎全部为子目录 **`cursor-ios-batch/`** —— iOS 马甲包 **A 面** 的 Cursor Agent + Python 批量生产系统。  
@@ -128,7 +128,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | Git | **脚本 + 人工** | Phase 3–10 自动 commit；有「仓库地址」则 push；见 `docs/commands/Git仓库操作命令.md` |
 | 已产包修正 | Agent + 人工 | 重复名/IAP/改名不重跑全批 → `cursor-ios-batch已产包修正流程.md` |
 | IAP 调价 | A-Crush 真源 + 各 Flutter 仓 | `assets/iap-products.json`（12+8=20 档，**表格无标签则不写 tags**） |
-| 法律协议在线版 | **online-doc** | 与 `docs/法律协议规范.md` 配合；详见 `1_项目/online-doc/项目总览.md` |
+| 法律协议在线版 | **online-doc** | 与 `docs/法律协议规范.md` 配合；详见 `4_归档/online-doc/项目总览.md` |
 | B 面合包 | 外项目 | 全局 `2_领域/App-Store-审核风控/b面合并checklist/` + `2_领域/cursor-ios-batch-流水线/WanFaGuiYi-合包流水线与checklist分工.md` |
 | A 面复检 | checklist + `scripts/a_side/audit_*.py` | 全局已吸收 |
 
@@ -180,7 +180,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 |------|--------|
 | **global-brain** | 跨项目结论：本总览、IAP 维护、已产包修正、断点续跑、A/B 面 checklist、**App-Store-Guideline-4.3-Spam**、**Flutter-legal-webview-pitfalls** |
 | **A-Crush 本地** | 源码、登记表 JSON、prompt 模板、output 产出、config 密钥 |
-| **online-doc** | 协议在线文档生成（白名单另一项目）；主入口 `1_项目/online-doc/项目总览.md` |
+| **online-doc** | 协议在线文档生成（白名单另一项目）；主入口 `4_归档/online-doc/项目总览.md` |
 
 **Agent 铁则**：白名单任务开始前读 global-brain 全部 `.md`；任务结束检查是否需回写 inbox/tech_common。**Cursor 会话摘要不会自动入库。**
 

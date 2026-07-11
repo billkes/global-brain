@@ -1,4 +1,4 @@
-# Temioo Phase1 前缀对齐踩坑
+﻿# Temioo Phase1 前缀对齐踩坑
 
 > 日期：2026-07-06  
 > 包：Temioo (`output/Temioo-Flutter/Temioo/`)
@@ -22,5 +22,5 @@ Plan gate 前自检：`grep tfld\|fld_lane` 工作区应为 0；`本包登记信
 
 ## 导航
 
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Temioo]]
+- [[4_归档/会话沉淀-已完成/索引-Temioo]]
 - [[2_领域/iOS-Flutter-开发/Flutter-asset-alignment-pitfalls]]

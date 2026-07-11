@@ -1,4 +1,4 @@
-# cursor-ios-batch · online-doc OAuth 刷新失效与自动重授（2026-07-06）
+﻿# cursor-ios-batch · online-doc OAuth 刷新失效与自动重授（2026-07-06）
 
 > **触发**：Paiooi 批次发布隐私/用户协议到 Google Docs（`publish.sh`）。  
 > **仓库**：`/Users/ios-dev/Desktop/projects/online-doc`（白名单，与 A-Crush 流水线衔接）。
@@ -55,10 +55,10 @@ google.auth.exceptions.RefreshError
 
 ## 关联
 
-- [[1_项目/online-doc/项目总览]] §7 常见问题
+- [[4_归档/online-doc/项目总览]] §7 常见问题
 - A-Crush `docs/法律协议规范.md` → 协议 MD → `publish.sh` → App 填 link
 
 ## 导航
 
-- 上级：[[1_项目/online-doc/索引-online-doc]]
+- 上级：[[4_归档/online-doc/索引-online-doc]]
 - 批次：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

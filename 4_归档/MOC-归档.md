@@ -20,6 +20,9 @@
 - [[4_归档/会话沉淀-已完成/索引-Wardio]] — Wardio（21 篇）
 - [[4_归档/会话沉淀-已完成/索引-Paiooi]] — Paiooi（29 篇）
 - [[4_归档/会话沉淀-已完成/索引-Pawioo]] — Pawioo（34 篇）
+- [[4_归档/会话沉淀-已完成/索引-Mockoo]] — Mockoo（8 篇 · h5_swift_shell · 20260711 归档）
+- [[4_归档/会话沉淀-已完成/索引-Temioo]] — Temioo（1 篇 · h5_oc_shell · 20260711 归档）
+- [[4_归档/会话沉淀-已完成/索引-Teavoo]] — Teavoo（1 篇 · h5_oc_shell · 20260711 归档）
 - [[4_归档/会话沉淀-已完成/索引-git-auto-check]] — git-auto-check（2 篇）
 - [[4_归档/会话沉淀-已完成/索引-流水线]] — 流水线 _cross（10 篇 + 3 子索引）
 - [[4_归档/会话沉淀-已完成/索引-四包B面批次]] — 四包 B 面批次（3 篇）
@@ -31,6 +34,7 @@
 
 ### 其他
 
+- [[4_归档/online-doc/MOC-online-doc]] — 在线协议发布（20260711 归档）
 - [[4_归档/对话沉淀-流水/]] — cursor-ios-batch 对话沉淀
 - [[4_归档/旧规则与脚本/]] — 过期 SKILL
 
@@ -40,4 +44,4 @@
 
 ## 关联
 
-- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]] — 当前活跃批次
+- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]] — 持续活跃项目；当前批次 `87-0703-0705` 已全量归档

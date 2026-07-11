@@ -261,7 +261,7 @@ refreshView: function () {
 3. **GSAP** 同步动画 Tab 中心 x → 更新 `path d` + FAB `left`（`power3.inOut` ~0.5s）
 4. 四 Tab 等宽；激活项 icon 在 FAB，条内仅 label；FAB 56px + 轻阴影 + 4px 白边
 
-**案例**：[[Mockoo/cursor-ios-batch-Mockoo-底栏凹槽滑动TabBar-20260710]]
+**案例**：[[4_归档/会话沉淀-已完成/Mockoo/cursor-ios-batch-Mockoo-底栏凹槽滑动TabBar-20260710]]
 
 ## Checklist（h5_shell 交付前）
 
@@ -301,4 +301,4 @@ refreshView: function () {
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页自动回顶修复-20260707]]
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页点击加载与差异化重构-20260707]]
 - [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]
-- [[1_项目/A-Crush/cursor-ios-batch/_sessions/Mockoo/cursor-ios-batch-Mockoo-底栏凹槽滑动TabBar-20260710]]
+- [[4_归档/会话沉淀-已完成/Mockoo/cursor-ios-batch-Mockoo-底栏凹槽滑动TabBar-20260710]]

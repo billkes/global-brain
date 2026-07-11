@@ -1,4 +1,4 @@
-# Prepoo · H5 深色主题
+﻿# Prepoo · H5 深色主题
 
 > 日期：2026-07-10  
 > 工作区：`/Users/ios-dev/Desktop/Prepoo-Swift/Prepoo/h5`  
@@ -39,7 +39,7 @@ Prepoo H5 仅有浅色 `:root` CSS 变量，无 `prefers-color-scheme` / 手动�
 
 ## 跨包复用
 
-- 先例：[[1_项目/A-Crush/cursor-ios-batch/_sessions/索引-Mockoo]]（Mockoo `useTheme` + Settings Appearance）
+- 先例：[[4_归档/会话沉淀-已完成/索引-Mockoo]]（Mockoo `useTheme` + Settings Appearance）
 - 共性沉淀：[[2_领域/cursor-ios-batch-流水线/h5-dark-theme-pitfalls-20260710]]
 
 ## 导航

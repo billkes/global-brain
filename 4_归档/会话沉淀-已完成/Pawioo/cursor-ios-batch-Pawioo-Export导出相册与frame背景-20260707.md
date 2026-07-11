@@ -1,4 +1,4 @@
-# Pawioo · Export 导出相册 + frame 背景 WYSIWYG
+﻿# Pawioo · Export 导出相册 + frame 背景 WYSIWYG
 
 > 2026-07-07
 
@@ -71,7 +71,7 @@
 
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Export预览与去风味双击-20260707]] — 1080×1620 · SVG 分层栅格化初版
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Export预览放大-20260707]] — 预览全宽 2:3
-- [[01_tech_common/cursor-ios-batch-h5-svg-export-frame-datauri-20260707]] — frame dataURI 模式（已演进为 localhost+CORS）
+- [[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-h5-svg-export-frame-datauri-20260707]] — frame dataURI 模式（已演进为 localhost+CORS）
 
 ## 导航
 

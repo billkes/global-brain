@@ -1,8 +1,8 @@
-# Stoioo 归档会话索引
+﻿# Stoioo 归档会话索引
 
 | 日期 | 主题 | 路径 |
 |------|------|------|
-| 2026-07-08 | PM Plan 七件套产出 · deck 与剧本杀主题融合 | [[01_tech_common/cursor-ios-batch-stoioo-pm-deck-theme-reconcile-20260708]] |
+| 2026-07-08 | PM Plan 七件套产出 · deck 与剧本杀主题融合 | [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-stoioo-pm-deck-theme-reconcile-20260708]] |
 | 2026-07-08 | 商品 Code Stage00 撞产 A · 仅改 Scene00 | [[_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]] |
 | 2026-07-08 | H5 Implementer 硬校验误杀（h5_monolith 缺 render.js） | [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-h5-implementer校验误杀-20260708]] |
 | 2026-07-08 | h5_shell 启动体验合并 · 浅色 Welcome Hero · 路由 dispatch | [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-h5-shell启动体验与浅色Welcome-20260708]] |

@@ -31,10 +31,10 @@
 
 ## 交叉
 
-- [[_cross/cursor-ios-batch-流水线改进总结文档-20260709]] — 通俗版改进说明（临时 md，A-Crush 仓库）
-- [[_cross/cursor-ios-batch-h5-remote-url-plaza-20260709]] — 远程 URL + 广场页 + task 改 OC
-- [[_cross/cursor-ios-batch-stream-json-agent-日志-20260709]]
-- [[01_tech_common/cursor-ios-batch-hathoo-h5-resume-audit-fixes-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-流水线改进总结文档-20260709]] — 通俗版改进说明（临时 md，A-Crush 仓库）
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-h5-remote-url-plaza-20260709]] — 远程 URL + 广场页 + task 改 OC
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-stream-json-agent-日志-20260709]]
+- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-hathoo-h5-resume-audit-fixes-20260709]]
 
 ## 导航
 

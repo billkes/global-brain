@@ -42,7 +42,7 @@
 
 ### 3. eruda 临时调试
 
-按 [[调试工具-eruda使用规范]]：
+按 [[2_领域/cursor-ios-batch-流水线/h5-eruda-临时调试面板-20260707]]：
 - 拷贝 → `assets/paaow_vault/debug/eruda.js`
 - `paaow_entry.htm` 业务 script 前 `eruda.init()`
 - `pubspec.yaml` 增 `assets/paaow_vault/debug/`

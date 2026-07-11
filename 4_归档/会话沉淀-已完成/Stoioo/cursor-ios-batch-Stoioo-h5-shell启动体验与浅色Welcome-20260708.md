@@ -1,4 +1,4 @@
-# Stoioo：h5_shell 启动体验合并与浅色 Welcome Hero（20260708）
+﻿# Stoioo：h5_shell 启动体验合并与浅色 Welcome Hero（20260708）
 
 > 包路径：`output/Stoioo-H5/Stoioo/` · `h5_shell` · 德国人 persona · 剧本杀人数适配主题。
 
@@ -89,7 +89,7 @@
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]]
 - [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-h5-shell启动与主题-20260708]]
 - [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-h5-shell启动优化与wkwebview兼容-20260708]]
-- [[01_tech_common/cursor-ios-batch-stoioo-h5-shell-url-scheme-bridge-20260708]]
+- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-stoioo-h5-shell-url-scheme-bridge-20260708]]
 
 ## 导航
 

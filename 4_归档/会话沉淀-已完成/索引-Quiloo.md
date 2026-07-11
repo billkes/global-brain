@@ -1,4 +1,4 @@
-# 索引 · Quiloo
+﻿# 索引 · Quiloo
 
 > 批次 `87-0703-0705` · **`h5_swift_shell`** · 产出 `output/Quiloo-Swift/Quiloo/` · 仓库 `Quiloo-Swift.git`
 
@@ -30,7 +30,7 @@
 ## 交叉
 
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-流水线改进总结文档-20260709]] — 通俗版改进说明（临时 md，A-Crush 仓库）
-- [[01_tech_common/cursor-ios-batch-quiloo-h5-swift-shell-20260709]]
+- [[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-quiloo-h5-swift-shell-20260709]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-remote-url-plaza-20260709]]
 - [[2_领域/cursor-ios-batch-流水线/h5-perf-aggressive-wkwebview-pitfalls-20260709]]
 - [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]]

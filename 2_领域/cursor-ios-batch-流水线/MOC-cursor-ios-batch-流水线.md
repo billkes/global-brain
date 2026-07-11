@@ -1,4 +1,4 @@
-# cursor-ios-batch 流水线 MOC
+﻿# cursor-ios-batch 流水线 MOC
 
 > 跨批次、跨项目的流水线规范与演进记录。
 
@@ -20,6 +20,7 @@
 - [[cursor-ios-batch-批次准备pick-theme-20260702]]
 - [[cursor-ios-batch-task.csv平铺重构-20260702]]
 - [[cursor-ios-batch-task-add-20260702]]
+- [[cursor-ios-batch-pm-prefix-authority-20260708]] — PM Plan 须以维度锁为唯一前缀权威（Naiioo 案例）
 - [[副标题A面词批内去重-pitfalls-20260708]] — A 面词 Calm/Warm 扎堆 · select_diverse · audit 拦截
 - [[商品Code撞车与rename-row误换整行-pitfalls-20260708]] — 产 A Code 撞车 · 仅改列勿 rename-row
 - [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]] — 根治会话（2026-07-08）
@@ -44,7 +45,7 @@
 - [[2_领域/cursor-ios-batch-流水线/V3-skill准备阶段-pitfalls-20260709]] — TeeStream encoding · pages 路径 · 1-4 步验证
 - [[2_领域/cursor-ios-batch-流水线/V3-skill运行时集成-pitfalls-20260709]] — 单 Agent 调用 / 10+20 / 勿维护 uupm 快照
 - [[2_领域/cursor-ios-batch-流水线/V3-移除audit与prep相似度-pitfalls-20260709]] — 无 audit 阶段 / prep 相似度 / steps 迁移
-- [[_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] — uupm MIT 拆借 ABC（**已 supersede**）
+- [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] — uupm MIT 拆借 ABC（**已 supersede**）
 - [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — h5_shell 试点后 Auditor/Gate/H5 prompt 修复
 - [[h5-shell-试点后流水线修复-20260707]] — 规范摘要（canonical）
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-shell-rerun-prep-20260707]] — Pawioo 首跑复盘与重跑准备
@@ -70,6 +71,18 @@
 - [[h5-export-frame-canvas-pitfalls-20260707]] — Export frame localhost+CORS · Canvas 分层 · writeFile 分片 · 禁 canvas taint
 - [[h5-webview-safe-area与内购滚动-pitfalls-20260707]] — safe area · h5_oc_shell inset §15 · 曲线 TabBar §16 · skeleton · AppBar · pickImage busy · IAP §12
 - [[welcome-gate-canon-20260707]] — Welcome 合规骨架 + 差异化表达 · audit gate · 复盘 fix 勿照抄 layout
+- [[cursor-ios-batch-h5-welcome-canon-monolith-grep-20260708]] — Welcome canon 在 monolith entry 中的 grep 校验
+- [[cursor-ios-batch-h5-compare-dual-column-20260707]] — 双列对比页 H5 实现
+- [[cursor-ios-batch-h5-swipe-compare-offline-audit-20260707]] — 滑动对比离线审计
+- [[cursor-ios-batch-h5-voice-60s-limit-push-20260707]] — 60 秒语音限制与 push
+- [[cursor-ios-batch-h5-oc-shell-welcome-canon-20260709]] — h5_oc_shell Welcome hard audit + monolith 软警告
+- [[cursor-ios-batch-h5-svg-export-frame-datauri-20260707]] — SVG export frame dataURI 模式（已演进为 localhost+CORS）
+- [[cursor-ios-batch-h5-modular-svg-audit-render-shim-20260708]] — modular SVG 审计与 render shim
+- [[cursor-ios-batch-h5-style-pins-dual-store-20260708]] — 双 store style pins
+- [[cursor-ios-batch-h5-shell-shelf-version-20260707]] — H5 shell shelf 版本管理
+- [[cursor-ios-batch-h5-shell-doc-pack-20260707]] — H5 shell 文档包
+- [[cursor-ios-batch-shell-background-host-na-20260707]] — H5 shell background host N/A 判定
+- [[cursor-ios-batch-resumeapp-pager-tab-shell-20260709]] — Resume app pager tab shell
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-home与启动闪屏-20260707]] — Pawioo Home + 启动闪屏根治
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]] — Pawioo Tab 历史栈 replace + Gate
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-IndexGrid-Home-hub导航与视觉-20260707]] — Pawioo hub 无 tabBar + 入口卡片视觉
@@ -93,6 +106,7 @@
 - [[cursor-ios-batch-详细日志可读性-20260708]] — PASS 折叠 · TOC · 耗时表（20260708）
 - [[4_归档/会话沉淀-已完成/索引-详细日志]]
 - [[cursor-ios-batch-programmer-analyze-fix-20260703]]
+- [[cursor-ios-batch-permission-runtime-podfile-macros-20260707]] — Info.plist 权限与 Podfile macros 同步（20260711 从 03_inbox 归并）
 
 ## 历史会话
 
@@ -103,3 +117,7 @@
 ## 关联
 
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]] — 项目地图、断点续跑、内购档位
+
+
+## 导航
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

@@ -39,8 +39,8 @@
 
 ## 关联实现
 
-- stream-json 日志与 ToolCall 显示：[[_sessions/_cross/cursor-ios-batch-stream-json-agent-日志-20260709]]
-- H5 resume 审计修复清单：[[01_tech_common/cursor-ios-batch-hathoo-h5-resume-audit-fixes-20260709]]
+- stream-json 日志与 ToolCall 显示：[[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-stream-json-agent-日志-20260709]]
+- H5 resume 审计修复清单：[[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-hathoo-h5-resume-audit-fixes-20260709]]
 
 ## 导航
 

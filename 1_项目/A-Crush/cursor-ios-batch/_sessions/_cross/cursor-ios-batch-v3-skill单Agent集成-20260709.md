@@ -68,7 +68,7 @@ Legacy step id（`agent.plan` 等）在 CLI/续跑中映射到 `build.agent`；`
 
 已删除：`data/uupm-source/`、`uupm_deck_sync.py`、`uupm_anti_patterns.py`、`uupm-designer-ext.json`、`43-analysis/`、旧 V2 phase prompt、`deck_picker`/`ui_schemes` 等。
 
-**Supersede**：[[_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] 中路径 A/B 运行时注入与本地快照同步已废弃；设计 intelligence 改走 sibling skill 仓库运行时。
+**Supersede**：[[cursor-ios-batch-uupm-abc-integration-20260707]] 中路径 A/B 运行时注入与本地快照同步已废弃；设计 intelligence 改走 sibling skill 仓库运行时。
 
 ## 提交记录
 

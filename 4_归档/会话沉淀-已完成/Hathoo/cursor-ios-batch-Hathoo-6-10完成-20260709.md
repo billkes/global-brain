@@ -27,7 +27,7 @@
 
 ## 附带观察
 
-跑 `6-10` 时仍出现「正在检查 Cursor 登录状态（最多等 15 秒）…」——批次入口无条件检查，与本次步骤无关。已另篇修复：[[_cross/cursor-ios-batch-cursor-login延后检查-20260709]]。
+跑 `6-10` 时仍出现「正在检查 Cursor 登录状态（最多等 15 秒）…」——批次入口无条件检查，与本次步骤无关。已另篇修复：[[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-cursor-login延后检查-20260709]]。
 
 ## 相关提交
 
