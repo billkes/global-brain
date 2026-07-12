@@ -1,4 +1,4 @@
-﻿# cursor-ios-batch 流水线 MOC
+# cursor-ios-batch 流水线 MOC
 
 > 跨批次、跨项目的流水线规范与演进记录。
 
@@ -97,6 +97,11 @@
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]] — Coin Store scroll-aware tap guard · 禁无条件 touchend 购买
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]] — 表单附件 Camera/Gallery/Record flex-wrap
 - [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-输入框与选图修复-20260707]] — 移除 isTextInteractionEnabled=false · pickImage DOM 预览刷新
+
+## H5 Swift Shell 厂包夹板
+
+- [[h5-swift-shell-厂包夹板模板-20260713]] — 锁定 `wkwebview_swift` 技术站；`Mockoo-Swift` + `Prepoo-Swift` 抽象；占位符替换场包流程
+- 实现规范：`h5-shell-pipeline/docs/H5壳Swift实现规范.md` — WKWebView、Bridge 两种实现、WKURLSchemeHandler、启动闪屏、IAP、去风味、命名约定
 
 ## 审计与日志
 
