@@ -1,9 +1,9 @@
 ---
 name: check-h5-shell-boot-brand-bundle
 description: >-
-  带壳 H5 产包后加工 **编组 A（一体，禁止拆开）**：AppIcon 真图、Launch **Native 包内单份**、
+  带壳 H5 产包后加工 **编组 A（一体，禁止拆开）**：**AppIcon 真图 + Launch 启动图真图**（均须 Agent 按视觉锁生成）、
   启动 Veil 时序、shellReady 撤 Veil。Launch/Retry 须深浅主题兼容。流水线占位仅为产包兜底。
-  触发词：「AppIcon」「Launch Native」「启动闪屏」「shellReady」「Veil」「编组 A」。
+  触发词：「AppIcon」「Launch 真图」「启动闪屏」「shellReady」「Veil」「编组 A」。
 ---
 
 # 编组 A · 启动品牌闪屏一体
@@ -15,10 +15,12 @@ description: >-
 
 | 子项 | 产出 |
 |------|------|
-| AppIcon 真图 | `AppIcon.appiconset` 1024×1024，**非** PLACEHOLDER / 非厂包 104895B |
-| Launch Native 单份 | **仅** Native `*launch*.imageset` + `LaunchScreen.storyboard` 引用同 PNG **1125×2436**（打进 App 包） |
+| AppIcon 真图 | `AppIcon.appiconset` 1024×1024；**Agent 按视觉锁生成**；**非** PLACEHOLDER / 非厂包 104895B |
+| Launch 启动图真图 | **Agent 按视觉锁生成** 1125×2436 PNG；**仅** Native `*launch*.imageset` + `LaunchScreen` 引用同图；**非** PLACEHOLDER / 非厂包 192901B |
 | 启动加载时序 | LaunchScreen → Veil（同图续接）→ 透明 WebView → H5 双 rAF → **shellReady** → 撤 Veil |
 | Bridge shellReady | H5 调用 + Native 撤 Veil；**禁止** `onPageFinished` 当首屏信号 |
+
+> **铁律**：加工阶段 **AppIcon 与 Launch 启动图均须生成真图**（GenerateImage 或等价出图），禁止沿用流水线/厂包占位图提审。
 
 **默认深色主题**；Launch / Veil / offline **Retry** 须同时兼容 **浅色 + 深色**（见下方「深浅主题」专节）。
 
@@ -26,7 +28,7 @@ description: >-
 
 ## 图片尺寸（硬性，生成前必读）
 
-> 加工阶段 **必须** 按下列像素导出；流水线占位图尺寸不可直接提审。
+> 加工阶段 **AppIcon 与 Launch 启动图均须按视觉锁生成真图**；流水线占位图尺寸正确也不可直提。
 
 | 资源 | 像素（宽×高） | 格式 | 写入路径 |
 |------|---------------|------|----------|
@@ -43,6 +45,7 @@ launchPlaceholderAsset: native:Assets.xcassets/launch_placeholder.imageset/launc
 
 | 必须 | 禁止 |
 |------|------|
+| **AppIcon + Launch 均须生成真图**（同 motif、同视觉锁主色） | 沿用 PLACEHOLDER / 厂包直拷 / 仅改尺寸不重新出图 |
 | 导出前画布即为上表尺寸（勿靠 Xcode / 浏览器缩放凑数） | 任意非 1024 方图当 AppIcon |
 | Launch **只写 Native imageset**；`LaunchScreen` 引用同名资源 | 在 `h5/assets/{prefix}_launch/` 再留副本 |
 | 编组 H 压图后 **复测** 尺寸不变（仅体积变） | 为体积缩放 Launch 像素 |
@@ -63,8 +66,8 @@ jq -r '.launchPlaceholderAsset' <工作区>/本包登记信息.json   # 须 nati
 
 | 检查 | ❌ | ✅ |
 |------|----|----|
-| AppIcon | 非 1024×1024 / 缺 `AppIcon-1024.png` | 恰好 1024×1024 |
-| Launch Native | 非 1125×2436 / 缺 imageset | 恰好 1125×2436 |
+| AppIcon | 非 1024×1024 / 缺 `AppIcon-1024.png` / PLACEHOLDER / 厂包 104895B | 真图生成、恰好 1024×1024、视觉锁配色 |
+| Launch 启动图 | 非 1125×2436 / 缺 imageset / PLACEHOLDER / 厂包 192901B | 真图生成、恰好 1125×2436、深浅主题可读 |
 | 冗余 H5 副本 | `h5/assets/{prefix}_launch/` 仍存在 | 已删除；登记为 `native:` URI |
 
 ---
@@ -159,24 +162,24 @@ head -80 <工作区>/h5/src/styles/global.css   # :root + prefers-color-scheme: 
 
 ---
 
-## 阶段 1 · 生成真资源（替代 PLACEHOLDER）
+## 阶段 1 · 生成真图（AppIcon + Launch，替代 PLACEHOLDER）
 
-**原则**：同一套品牌视觉生成 **AppIcon + Launch**；Launch **一张 PNG 须深浅主题均可读**（见上节）。
+**原则**：同一套品牌视觉 **生成两张真图** — **AppIcon 1024×1024** + **Launch 启动图 1125×2436**；Launch 一张 PNG 须深浅主题均可读（见上节）。
 
-1. **AppIcon 1024×1024**
+1. **AppIcon 真图 1024×1024**
    - **画布硬性 1024×1024**（见上节「图片尺寸」）
-   - 依据视觉锁主色 + 产品名（lettermark 或简约 gauge 意象，与 H5 Splash 一致）
+   - **Agent GenerateImage**（或等价）按视觉锁主色 + 产品名生成（lettermark 或简约 gauge 意象，与 H5 Splash 一致）
    - iOS 18+ 可随系统 tint；仍保持品牌主色可辨
    - 写入 `<native>/Assets.xcassets/AppIcon.appiconset/` 全部 slot（至少 1024 universal）
    - **禁止**：厂包直拷（≈104895B）、水印 `PLACEHOLDER` 提交提审
 
-2. **Launch 1125×2436（深浅兼容）**
+2. **Launch 启动图真图 1125×2436（深浅兼容）**
    - **画布硬性 1125×2436**（见上节「图片尺寸」）
-   - 与 AppIcon **同 motif**；默认按 **dark 画布** 导出，并验证 light 下（Veil alpha≈0.46 + `LAUNCH_L_BG`）仍协调
+   - **Agent GenerateImage**（或等价）按视觉锁生成；与 AppIcon **同 motif**；默认按 **dark 画布** 导出，并验证 light 下（Veil alpha≈0.46 + `LAUNCH_L_BG`）仍协调
    - **仅写入** `<native>/Assets.xcassets/*launch*.imageset/launch_placeholder.png`
    - 同步 `launchPlaceholderAsset` 为 `native:Assets.xcassets/launch_placeholder.imageset/launch_placeholder.png`
    - 删除遗留 `h5/assets/{prefix}_launch/`（`h5-post --fix` 会自动清理）
-   - **禁止**：厂包直拷（≈192901B）；H5 目录留副本
+   - **禁止**：厂包直拷（≈192901B）、PLACEHOLDER、H5 目录留副本、仅缩放 AppIcon 凑 Launch
 
 3. **Native Veil / Retry token**
    - 跑 `lock.dimensions` 或 `sync_oc_host_launch_ui`，确保 `LAUNCH_D_*` / `LAUNCH_L_*` 来自 `global.css`
@@ -205,13 +208,13 @@ jq -r '.launchPlaceholderAsset' <工作区>/本包登记信息.json
 
 | 检查 | ❌ | ✅ |
 |------|----|----|
-| AppIcon | 缺 PNG / 非 **1024×1024** / 104895B / 含水印 PLACEHOLDER | 真图、**1024×1024**、视觉锁配色 |
-| Launch Native | 非 **1125×2436** / 缺 imageset | 恰好 1125×2436 |
+| AppIcon | 缺 PNG / 非 **1024×1024** / 104895B / 含水印 PLACEHOLDER | 真图生成、**1024×1024**、视觉锁配色 |
+| Launch 启动图 | 非 **1125×2436** / 缺 imageset / 192901B / PLACEHOLDER | 真图生成、**1125×2436**、深浅主题可读 |
 | 登记 URI | 仍为 `assets/{prefix}_launch/...` | `native:Assets.xcassets/...` |
 | 冗余 H5 副本 | `h5/assets/{prefix}_launch/` 存在 | 已删除 |
 | Launch 深浅主题 | 仅 Dark 能看 / Light 下脏边或不可读 | Dark + Light 冷启动均 ✅ |
 | LaunchScreen | 未引用 `launch_placeholder` | storyboard 已绑 |
-| 厂包 launch | 192901B | 已替换 |
+| 厂包占位 | AppIcon 104895B 或 Launch 192901B 未替换 | 两张均已换为视觉锁真图 |
 
 ---
 
@@ -236,7 +239,7 @@ rg 'Connection issue|VeilSpinner|BrandPink' <工作区> --glob '*HostController.
 
 ## 修复（编组 A 一次 commit）
 
-1. 按阶段 1 生成 AppIcon + **深浅兼容** Launch（**仅 Native**）+ 同步 Native D/L token
+1. 按阶段 1 **生成 AppIcon + Launch 两张真图**（深浅兼容 Launch，**仅 Native**）+ 同步 Native D/L token
 2. 必要时：`./run.sh h5-post <工作区> --fix --sync-dev-url`（仅补登记/StoreKit；**勿**用其 PLACEHOLDER 覆盖真图）
 3. OC/Swift：`sync_oc_host_launch_ui` / 模板 HostController（`ApplyLaunchTheme`）
 4. H5：确认 `SplashView.vue` 双 rAF + `shellReady`
@@ -246,9 +249,9 @@ rg 'Connection issue|VeilSpinner|BrandPink' <工作区> --glob '*HostController.
 ## 提交信息（整组一条）
 
 ```
-fix(boot): 启动品牌闪屏一体 — 真图 + 深浅主题 + shellReady
+fix(boot): 启动品牌闪屏一体 — AppIcon + Launch 真图 + 深浅主题 + shellReady
 
-- AppIcon 1024 + Launch 1125×2436 **Native 单份**（深浅均可读，非 PLACEHOLDER/厂包）
+- AppIcon 1024 + Launch 1125×2436 **均按视觉锁生成真图**（Native 单份，深浅均可读，非 PLACEHOLDER/厂包）
 - 删除 `h5/assets/{prefix}_launch/`；`launchPlaceholderAsset` = `native:...`
 - Native Veil/Retry 跟 LAUNCH_D/L token；Light/Dark 冷启动 + Retry 已验
 - shellReady 撤 Veil；禁 setTimeout(boot) 与通用抄版 Loading/Retry

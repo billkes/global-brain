@@ -41,8 +41,8 @@ description: >-
 
 | 编组 | 同批规则 |
 |------|----------|
-| **A** | AppIcon **真图** + Launch **Native 单份** + Veil 时序 + shellReady → **一条 commit** |
-| **B** | h5EntryUrl + bundleId 测试包名 + `build:deploy` → 建议一条 commit |
+| **A** | AppIcon **真图** + Launch **启动图真图** + Veil 时序 + shellReady → **一条 commit** |
+| **B** | h5EntryUrl **Native 硬编码** + bundleId 测试包名 + `build:deploy` → 建议一条 commit |
 | **C** | 清 StoreKit + catalog/loader + **Plaza 测购 311400** → 建议一条 commit |
 | **D** | Legal bundled + **全站禁 demo CTA**（含 Hub Import Demo）→ 建议一条 commit |
 | **I** | 默认首发数据 1–3 条 + vault 配图 → 建议一条 commit |
@@ -78,8 +78,8 @@ description: >-
 
 | 编组 | 类型 | 要点 |
 |------|------|------|
-| **A** | 增量 | AppIcon 真图 **1024×1024** · Launch Native **1125×2436** · Veil 时序 · shellReady |
-| **B** | 增量 | h5EntryUrl · `bundleId=test.duckegg.ios` · `npm run build:deploy` |
+| **A** | 增量 | AppIcon 真图 **1024×1024** · Launch 启动图真图 **1125×2436** · Veil 时序 · shellReady |
+| **B** | 增量 | h5EntryUrl **硬编码**（默认 LAN+Vite 开发 / 用户指定则部署 URL）· `bundleId=test.duckegg.ios` · `build:deploy` |
 | **C** | 增量 | 禁 StoreKit · catalog 对齐 · **Plaza 测购固定 311400** |
 | **D** | 复核/增量 | Legal bundled · 全站禁 demo CTA |
 | **E** | 增量 | deflavor gate |

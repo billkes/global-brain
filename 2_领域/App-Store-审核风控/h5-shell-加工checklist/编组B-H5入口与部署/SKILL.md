@@ -1,8 +1,8 @@
 ---
 name: check-h5-shell-deploy-bundle
 description: >-
-  带壳 H5 产包后加工 **编组 B（一体）**：h5EntryUrl 登记 + 测试包名 + h5_site 部署产物。
-  建议同轮检测、同条 commit。触发词：「h5EntryUrl」「h5_site」「编组 B」。
+  带壳 H5 产包后加工 **编组 B（一体）**：h5EntryUrl **Native 硬编码单条**（禁运行时环境切换）。
+  **默认开发**：探测用户 LAN IP + Vite 端口；**用户指定 URL** 时写部署地址。触发词：「h5EntryUrl」「硬编码 URL」「h5_site」「编组 B」「切 prod」。
 ---
 
 # 编组 B · H5 入口与部署
@@ -14,19 +14,119 @@ description: >-
 
 | 子项 | 产出 |
 |------|------|
-| h5EntryUrl 登记 | `本包登记信息.json` / `register.json` URL 对齐；`bundleId=test.duckegg.ios` |
+| h5EntryUrl 硬编码 | Native `*HostController.m` / `*ShellConfig.swift` **字面量单条 URL**；`bundleId=test.duckegg.ios`；登记 JSON 仅备忘 |
 | h5_site 已构建 | `h5_site/{slug}/index.html` 存在且与 `h5SiteRoot` 一致 |
+
+> **铁律**：壳加载 H5 的 URL **必须硬编码为单条字面量**，**禁止**在 Native 内按 DEBUG/Release、模拟器/真机、`h5EntryUrlDev`/`h5EntryUrlProd` 做**运行时**环境判断切换。  
+> **写哪条 URL** 由本次加工意图决定（见下「开发 vs 部署」），不是写两套再在壳里切换。
 
 ---
 
-## h5EntryUrl + 测试包名
+## 开发 vs 部署（Agent 默认约定）
 
-> 映射 B#4（**仅 H5 子域**）。勿把 `bundleId` 改成 `com.{app}`。
+| 用户怎么说 | 模式 | 硬编码写什么 |
+|------------|------|----------------|
+| **未提 URL** / 「跑编组 B」「同步 dev」「本地调试」 | **开发（默认）** | `http://{本机 LAN IP}:{Vite 端口}/` |
+| **明确给出 URL**（如 `https://test.darin.beauty/temioo/`、「切 prod」「部署好了」） | **部署** | 用户给的完整 HTTPS（或登记之 `h5EntryUrlProd`） |
+
+**开发模式（默认）须做：**
+
+1. **取本机局域网 IP**（真机/模拟器跨设备调试均用 LAN，**禁止**硬编码 `127.0.0.1` 当唯一地址）  
+2. **确认 Vite 监听端口**（默认 **5174**；若被占用，看实际监听端口）  
+3. 将 `http://{IP}:{port}/` **字面量写入** Native，并同步 `本包登记信息.json` / `register.json` 的 `h5EntryUrl`  
+4. 提醒用户：`cd <工作区>/h5 && npm run dev` 须已启动，壳才能加载
+
+**部署模式（用户指定 URL）须做：**
+
+1. 将用户给的 URL **字面量写入** Native（完整路径，含 entry 若需要）  
+2. 同步登记 JSON；`npm run build:deploy` 产出 `h5_site/`（用户自行上传 CDN 不在本步强制，但须提醒）
+
+---
+
+## h5EntryUrl 硬编码 + 测试包名
+
+> 映射 B#4（**仅 H5 子域**）。勿把 `bundleId` 改成 `com.{app}`。  
+> 深读：[[2_领域/cursor-ios-batch-流水线/h5-shell-remote-url-plaza-20260709]] · [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]]
+
+### URL 策略（硬性）
 
 | 必须 | 禁止 |
 |------|------|
-| 全阶段 `bundleId` = **`test.duckegg.ios`** | 按应用名写 `com.temioo.*` |
+| Native **单条字面量 URL**（OC `LoadRegister` / Swift `static let h5EntryUrl`） | `#if DEBUG` / `#else` 选不同 URL |
+| **默认开发**：LAN IP + 实际 Vite 端口（见下「探测命令」） | 开发期硬编码 `127.0.0.1`（真机指向手机本机） |
+| **用户指定**：按其给出的部署 URL 硬编码 | 运行时读 `h5EntryUrlDev` vs `h5EntryUrlProd` 分支 |
+| `本包登记信息.json` / `register.json` 的 `h5EntryUrl` 与源码字面量**一致** | `TARGET_OS_SIMULATOR` / 真机·模拟器分支 |
+| 全阶段 `bundleId` = **`test.duckegg.ios`** | plist `*WebURLDebug` / `*UseBundledH5` 等环境开关 |
 | pbxproj · register · 本包登记信息 三处 bundleId 一致 | 用 B 面「包信息替换」改 Bundle Identifier |
+
+### 开发 URL 探测（默认，用户未指定部署地址时）
+
+```bash
+# 1) 本机 LAN IP（macOS 常用 en0；流水线与 h5-post 同源逻辑）
+ipconfig getifaddr en0
+# 或流水线：
+cd h5-shell-pipeline
+PYTHONPATH=scripts python3 -c "from batch.h5_site_paths import detect_lan_ip, h5_dev_entry_url; print(detect_lan_ip()); print(h5_dev_entry_url())"
+
+# 2) Vite 端口：默认 5174；若 dev 已跑，看实际监听
+rg 'port:\s*\d+' <工作区>/h5/vite.config.ts
+lsof -iTCP -sTCP:LISTEN -P 2>/dev/null | rg 'node|vite|:517[0-9]' || true
+# npm run dev 启动后终端会打印 Network: http://192.168.x.x:5174/ — 以该行为准
+
+# 3) 一键同步登记 + Native 硬编码（开发 URL）
+./run.sh h5-post <工作区> --fix --sync-dev-url
+```
+
+| 项 | 默认 | 端口被占用时 |
+|----|------|----------------|
+| 端口 | `5174`（`vite.config.ts` / `H5_VITE_DEV_PORT`） | 以 `lsof` / `npm run dev` Network 行实际端口为准 |
+| URL 形态 | `http://{LAN_IP}:{port}/` | 同上，**勿**猜端口 |
+
+**OC 正例 · 开发（默认）**：
+
+```objc
+- (void)temLoadRegister {
+    self.temEntryUrl = @"http://192.168.11.74:5174/";
+}
+```
+
+**OC 正例 · 部署（用户指定）**：
+
+```objc
+- (void)temLoadRegister {
+    self.temEntryUrl = @"https://test.darin.beauty/temioo/";
+}
+```
+
+**Swift 正例 · 开发**：
+
+```swift
+static let h5EntryUrl = "http://192.168.11.74:5174/"
+```
+
+**Swift 正例 · 部署**：
+
+```swift
+static let h5EntryUrl = "https://test.darin.beauty/temioo/"
+```
+
+**反例**（一律 ❌）：
+
+```objc
+#if DEBUG
+    self.entryUrl = reg[@"h5EntryUrlDev"];
+#else
+    self.entryUrl = reg[@"h5EntryUrlProd"];
+#endif
+```
+
+```swift
+#if targetEnvironment(simulator)
+    return h5EntryUrlDev
+#else
+    return h5EntryUrlProd
+#endif
+```
 
 ### 检测
 
@@ -34,24 +134,46 @@ description: >-
 jq '{h5EntryUrl,h5EntryUrlProd,h5EntryUrlDev,h5SiteRoot,appSlug,bundleId}' <工作区>/本包登记信息.json
 jq '{h5EntryUrl,h5EntryUrlProd,h5EntryUrlDev,bundleId}' <工作区>/*/register.json 2>/dev/null
 rg 'PRODUCT_BUNDLE_IDENTIFIER' <工作区> --glob '**/project.pbxproj'
-rg 'h5EntryUrl|loadRequest' <工作区> --glob '*.{m,swift,dart,json}'
+
+# 硬编码 URL（须有字面量赋值）
+rg 'EntryUrl\s*=\s*@"https?://|static let h5EntryUrl\s*=\s*"https?://' <工作区> --glob '*.{m,swift}'
+
+# 环境判断（须无命中）
+rg '#if\s+DEBUG|#if\s+targetEnvironment\(simulator\)|TARGET_OS_SIMULATOR' <工作区> --glob '*.{m,swift}' | rg -i 'entry|h5|url|web' || true
+rg 'h5EntryUrlDev|h5EntryUrlProd|WebURLDebug|UseBundledH5' <工作区> --glob '*.{m,swift,plist}'
+rg 'isDebug|configuration.*debug|ProcessInfo.*environment' <工作区> --glob '*.{m,swift}' | rg -i 'entry|h5|url' || true
 ```
 
 | 检查 | ❌ | ✅ |
 |------|----|----|
-| h5 URL | 缺 Prod / register 不一致 | 与 task.csv slug 对齐 |
+| Native URL | 无字面量 / 运行时分支选 Dev·Prod | `LoadRegister` 或 `ShellConfig` 单条 `https?://…` |
+| 环境判断 | `#if DEBUG` / 模拟器分支 / 读 Dev·Prod 键切换 | 无 URL 相关环境分支 |
+| 登记对齐 | 源码 URL ≠ `本包登记信息.json` 的 `h5EntryUrl` | 两处一致 |
+| 开发默认 | 用户未指定部署 URL，却仍写 prod / 仅 `127.0.0.1` | LAN IP + 实际 Vite 端口（`npm run dev` 可达） |
+| 部署指定 | 用户给了 prod URL，Native 仍为 LAN dev | 字面量 = 用户给定 / `h5EntryUrlProd` |
 | bundleId | ≠ test.duckegg.ios | 三处均为测试包名 |
-| Release URL | 127.0.0.1 / 局域网 | 登记之生产 HTTPS |
 
 ### 修复
 
+**路径 A · 开发（默认，用户未指定 URL）**
+
 ```bash
 cd h5-shell-pipeline
-./run.sh h5-post <工作区> --fix --sync-dev-url
+./run.sh h5-post <工作区> --fix --sync-dev-url   # detect_lan_ip + 端口 5174 → 登记 + Native 硬编码
+cd <工作区>/h5 && npm run dev   # 须启动；端口冲突时以终端 Network URL 为准，再改 Native 字面量
 ```
 
-- URL：写 `h5EntryUrl*` / `h5SiteRoot`；**不同步 bundleId 为正式包名**
-- 包名：任一处非测试包名 → 改回 `test.duckegg.ios`
+**路径 B · 部署（用户明确给出 URL）**
+
+1. 删 Native 中所有 URL 环境分支（`#if DEBUG`、`h5EntryUrlDev`/`Prod` 选择、`TARGET_OS_SIMULATOR` 等）
+2. OC：`*LoadRegister` → `self.*EntryUrl = @"<用户给的 URL>"`
+3. Swift：`*ShellConfig.swift` → `static let h5EntryUrl = "<用户给的 URL>"`
+4. 同步 `本包登记信息.json` / `register.json` 的 `h5EntryUrl`（与字面量一致）；`h5EntryUrlProd` 写入同一 prod 备忘；`h5EntryUrlDev` **仅备忘，壳不读**
+5. `cd <工作区>/h5 && npm run build:deploy`（部署产物供上传）
+
+**共用**
+
+- **不同步** bundleId 为正式包名；任一处非测试包名 → 改回 `test.duckegg.ios`
 
 ---
 
@@ -91,9 +213,10 @@ npm run build:deploy
 ## 提交信息（整组一条）
 
 ```
-fix(deploy): H5 入口登记与 h5_site 部署对齐
+fix(deploy): H5 入口硬编码 URL 与 h5_site 部署对齐
 
-- h5EntryUrl* / h5SiteRoot 与 register 一致；bundleId=test.duckegg.ios
+- Native 单条硬编码 h5EntryUrl（开发：LAN IP + Vite 端口 / 部署：用户指定 prod URL）
+- 移除 DEBUG/Dev·Prod 运行时环境分支；登记与字面量一致；bundleId=test.duckegg.ios
 - npm run build:deploy → h5_site/{slug}/index.html
 ```
 
