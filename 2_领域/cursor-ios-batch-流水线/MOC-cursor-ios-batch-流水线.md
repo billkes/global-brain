@@ -56,6 +56,10 @@
 - [[h5-eruda-临时调试面板-20260707]] — eruda 临时真机调试（禁随提审发布）
 - [[h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]] — retry slot 空跑 · render monolith 退化
 - [[h5-shell-pipeline-壳配图与AppIcon-agent生成-pitfalls-20260713]] — 新仓壳配图占位 · AppIcon 由 Agent 生成 · 非 default-app-icon 拷贝
+- [[h5-design-anti-saas与ambient-canvas-pitfalls-20260713]] — uupm 场景化 query · 视觉指纹批内去重 · Ambient Canvas brief + Plan Gate（Buildioo/Prompio TEST-0714）
+- [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-设计去趋同与AmbientCanvas-20260713]] — 会话沉淀
+- [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-技能仓库全量接入-20260713]] — V3 skill.enrich/pages/tokens · dev.h5.gate · H5 图标桥接（20260713）
+- [[h5-icon-sprite与uupm-brief桥接-pitfalls-20260713]] — uupm icon-brief vs 内联 sprite kit · symbolId manifest
 - [[h5-monolith-hard-verify-pitfalls-20260708]] — monolith entry 合格但 modular 硬校验误杀（Stoioo）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil 同构 · 跳过可见 splash · Welcome light hero
 - [[h5-shell-remote-url-plaza-20260709]] — 远程 URL 首屏 · 广场页 · 壳内 raster · 占位 LaunchScreen · Swift IAPManager 311400
