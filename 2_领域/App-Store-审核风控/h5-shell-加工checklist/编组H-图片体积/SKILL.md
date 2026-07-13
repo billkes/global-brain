@@ -1,13 +1,13 @@
 ---
 name: check-h5-shell-image-size
 description: >-
-  带壳 H5 产包后加工 **编组 H（#19）**：扫描 Native imageset/appiconset 与 h5/assets 栅格图，
+  带壳 H5 产包后加工 **编组 H**：扫描 Native imageset/appiconset 与 h5/assets 栅格图，
   单张须 ≤300KB。**编组 A 真图写入后必跑**。检测后提示用户是否压缩。
 ---
 
-# 19 图片资源大小检测 · 编组 H
+# 编组 H · 图片体积
 
-> **编组 H**：须在 [[2_领域/App-Store-审核风控/h5-shell-加工checklist/01-编组A-启动品牌闪屏一体/SKILL|编组 A]] 真 AppIcon/Launch 写入后再跑；压图后复验编组 A Native 尺寸仍合规。
+> **编组 H**：须在 [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组A-启动品牌闪屏一体/SKILL|编组 A]] 真 AppIcon/Launch 写入后再跑；压图后复验编组 A Native 尺寸仍合规。
 
 > 映射 A 面 #3 体积约束 · 流水线 `scripts/batch/image_compress.py`（`MAX_IMAGE_BYTES = 300 * 1024`）。  
 > 对照：[[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]] App Icon / launch 体积 canon。
@@ -55,7 +55,7 @@ else:
 
 ## 阶段 B 提示（AI 必做）
 
-汇总 #19 为 ❌ 时，**除常规「请选编号修复」外**，追加一句：
+汇总编组 H 为 ❌ 时，**除常规「请选编组修复」外**，追加一句：
 
 > 「以下图片超过 300KB：[列表]。**一般由你本地压缩**（pngquant / ImageOptim / Squoosh 等）。需要我帮忙压缩吗？」
 
@@ -78,7 +78,7 @@ PYTHONPATH=scripts python3 -m batch.image_compress <工作区>
 - 每张压至 **≤300KB**（Pillow 质量迭代 + 必要时缩放；macOS 无 Pillow 时回退 `sips`）
 - 压完**必须**复跑本节「检测」；`still_over_limit` 非空 → 汇报路径，提示换更小源图或手动处理
 - 改动 `h5/assets` 后：`cd <工作区>/h5 && npm run build:deploy`
-- 改动 App Icon / Launch 后：确认编组 A（#1+#2）Native 真图尺寸仍合规且体积合规
+- 改动 App Icon / Launch 后：确认编组 A Native 真图尺寸仍合规且体积合规
 
 **禁止**：为压体积换用其他 App 图标；未经用户确认批量覆盖设计稿。
 

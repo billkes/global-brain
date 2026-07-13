@@ -36,8 +36,8 @@ Temioo（`h5_oc_shell`）编组 A 加工时发现 Launch 占位图在 **Native i
 |------|------|
 | `h5-shell-加工checklist/SKILL.md` | #2「Launch 三端」→「Launch Native」 |
 | `H5壳加工索引模版.md` | 登记 URI 行；删 Launch H5 行 |
-| `01-编组A-启动品牌闪屏一体/SKILL.md` | 检测脚本、验收、视觉说明 |
-| `19-编组H-图片体积/SKILL.md` | 压图后复验 Native 尺寸；h5/assets 不含 launch |
+| `编组A-启动品牌闪屏一体/SKILL.md` | 检测脚本、验收、视觉说明 |
+| `编组H-图片体积/SKILL.md` | 压图后复验 Native 尺寸；h5/assets 不含 launch |
 
 ## Temioo 即时状态
 
@@ -65,4 +65,4 @@ jq -r '.launchPlaceholderAsset' output/Temioo-OC/Temioo/本包登记信息.json
 - 上级：[[索引-流水线]]
 - 案例包：[[索引-Temioo]]
 - 提纯：[[2_领域/cursor-ios-batch-流水线/h5-shell-pipeline-壳配图与AppIcon-agent生成-pitfalls-20260713]]
-- Checklist：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/01-编组A-启动品牌闪屏一体/SKILL]]
+- Checklist：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组A-启动品牌闪屏一体/SKILL]]

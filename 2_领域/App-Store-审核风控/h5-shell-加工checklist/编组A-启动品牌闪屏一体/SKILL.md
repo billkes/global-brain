@@ -1,24 +1,24 @@
 ---
 name: check-h5-shell-boot-brand-bundle
 description: >-
-  带壳 H5 产包后加工 **编组 A（#1+#2+#3+#6 一体，禁止拆开）**：AppIcon 真图、Launch **Native 包内单份**、
+  带壳 H5 产包后加工 **编组 A（一体，禁止拆开）**：AppIcon 真图、Launch **Native 包内单份**、
   启动 Veil 时序、shellReady 撤 Veil。Launch/Retry 须深浅主题兼容。流水线占位仅为产包兜底。
   触发词：「AppIcon」「Launch Native」「启动闪屏」「shellReady」「Veil」「编组 A」。
 ---
 
-# 编组 A · 启动品牌闪屏一体（#1 #2 #3 #6）
+# 编组 A · 启动品牌闪屏一体
 
-> **#2 / #3 / #6 含在本编组内，禁止单独加工。**  
+> **本编组子项禁止拆开单独加工。**  
 > 路径约定见主 [[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL|SKILL]]。
 
 ## 编组目标（一次走完）
 
-| 子项 | 原 # | 产出 |
-|------|------|------|
-| AppIcon 真图 | 1 | `AppIcon.appiconset` 1024×1024，**非** PLACEHOLDER / 非厂包 104895B |
-| Launch Native 单份 | 2 | **仅** Native `*launch*.imageset` + `LaunchScreen.storyboard` 引用同 PNG **1125×2436**（打进 App 包） |
-| 启动加载时序 | 3 | LaunchScreen → Veil（同图续接）→ 透明 WebView → H5 双 rAF → **shellReady** → 撤 Veil |
-| Bridge shellReady | 6 | H5 调用 + Native 撤 Veil；**禁止** `onPageFinished` 当首屏信号 |
+| 子项 | 产出 |
+|------|------|
+| AppIcon 真图 | `AppIcon.appiconset` 1024×1024，**非** PLACEHOLDER / 非厂包 104895B |
+| Launch Native 单份 | **仅** Native `*launch*.imageset` + `LaunchScreen.storyboard` 引用同 PNG **1125×2436**（打进 App 包） |
+| 启动加载时序 | LaunchScreen → Veil（同图续接）→ 透明 WebView → H5 双 rAF → **shellReady** → 撤 Veil |
+| Bridge shellReady | H5 调用 + Native 撤 Veil；**禁止** `onPageFinished` 当首屏信号 |
 
 **默认深色主题**；Launch / Veil / offline **Retry** 须同时兼容 **浅色 + 深色**（见下方「深浅主题」专节）。
 
@@ -45,7 +45,7 @@ launchPlaceholderAsset: native:Assets.xcassets/launch_placeholder.imageset/launc
 |------|------|
 | 导出前画布即为上表尺寸（勿靠 Xcode / 浏览器缩放凑数） | 任意非 1024 方图当 AppIcon |
 | Launch **只写 Native imageset**；`LaunchScreen` 引用同名资源 | 在 `h5/assets/{prefix}_launch/` 再留副本 |
-| 编组 H #19 压图后 **复测** 尺寸不变（仅体积变） | 为体积缩放 Launch 像素 |
+| 编组 H 压图后 **复测** 尺寸不变（仅体积变） | 为体积缩放 Launch 像素 |
 
 **尺寸检测（macOS）**
 
@@ -183,7 +183,7 @@ head -80 <工作区>/h5/src/styles/global.css   # :root + prefers-color-scheme: 
    - Retry 禁止硬编码色；须走 `ApplyLaunchTheme`
 
 4. **体积**
-   - 生成后单张 ≤300KB（编组 H #19）；**AppIcon / Launch 禁止缩放像素**，须用 `pngquant` 或流水线 `image_compress` 的 dimension-locked 路径
+   - 生成后单张 ≤300KB（编组 H）；**AppIcon / Launch 禁止缩放像素**，须用 `pngquant` 或流水线 `image_compress` 的 dimension-locked 路径
    - 1125×2436 Launch 保尺寸压缩后仍可能略超 300KB（可接受；**禁止**为体积缩小到非 1125×2436）
 
 **流水线兜底**：`h5-post --fix` 仍可能写 PLACEHOLDER — 本编组 **加工时必须覆盖**。
@@ -241,7 +241,7 @@ rg 'Connection issue|VeilSpinner|BrandPink' <工作区> --glob '*HostController.
 3. OC/Swift：`sync_oc_host_launch_ui` / 模板 HostController（`ApplyLaunchTheme`）
 4. H5：确认 `SplashView.vue` 双 rAF + `shellReady`
 5. **Dark + Light 各冷启动一次**；断网验 Retry 两主题可读
-6. **跑编组 H #19** 确认 AppIcon/Launch ≤300KB
+6. **跑编组 H** 确认 AppIcon/Launch ≤300KB
 
 ## 提交信息（整组一条）
 
@@ -257,5 +257,5 @@ fix(boot): 启动品牌闪屏一体 — 真图 + 深浅主题 + shellReady
 ## 导航
 
 - 上级：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]]
-- 后续：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/19-编组H-图片体积/SKILL|19 图片体积]]（编组 A 真图后必跑）
+- 后续：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组H-图片体积/SKILL|编组 H 图片体积]]（编组 A 真图后必跑）
 - 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

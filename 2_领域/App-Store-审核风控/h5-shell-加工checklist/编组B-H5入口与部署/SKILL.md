@@ -1,25 +1,25 @@
 ---
 name: check-h5-shell-deploy-bundle
 description: >-
-  带壳 H5 产包后加工 **编组 B（#4+#5 一体）**：h5EntryUrl 登记 + 测试包名 + h5_site 部署产物。
+  带壳 H5 产包后加工 **编组 B（一体）**：h5EntryUrl 登记 + 测试包名 + h5_site 部署产物。
   建议同轮检测、同条 commit。触发词：「h5EntryUrl」「h5_site」「编组 B」。
 ---
 
-# 编组 B · H5 入口与部署（#4 #5）
+# 编组 B · H5 入口与部署
 
-> **#5 含在本编组内，禁止单独加工。**  
+> **本编组子项禁止拆开单独加工。**  
 > 路径约定见主 [[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL|SKILL]]。
 
 ## 编组目标（一次走完）
 
-| 子项 | 原 # | 产出 |
-|------|------|------|
-| h5EntryUrl 登记 | 4 | `本包登记信息.json` / `register.json` URL 对齐；`bundleId=test.duckegg.ios` |
-| h5_site 已构建 | 5 | `h5_site/{slug}/index.html` 存在且与 `h5SiteRoot` 一致 |
+| 子项 | 产出 |
+|------|------|
+| h5EntryUrl 登记 | `本包登记信息.json` / `register.json` URL 对齐；`bundleId=test.duckegg.ios` |
+| h5_site 已构建 | `h5_site/{slug}/index.html` 存在且与 `h5SiteRoot` 一致 |
 
 ---
 
-## #4 · h5EntryUrl + 测试包名
+## h5EntryUrl + 测试包名
 
 > 映射 B#4（**仅 H5 子域**）。勿把 `bundleId` 改成 `com.{app}`。
 
@@ -55,7 +55,7 @@ cd h5-shell-pipeline
 
 ---
 
-## #5 · h5_site 已构建
+## h5_site 已构建
 
 ### 检测
 

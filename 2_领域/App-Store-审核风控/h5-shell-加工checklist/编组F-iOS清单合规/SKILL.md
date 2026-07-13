@@ -1,59 +1,59 @@
 ---
 name: check-h5-shell-ios-compliance-bundle
 description: >-
-  带壳 H5 产包后加工 **编组 F（#10–15 一体）**：权限 · ATS · PrivacyInfo · 版本 · DEBUG · 敏感字符。
+  带壳 H5 产包后加工 **编组 F（一体）**：权限 · ATS · PrivacyInfo · 版本 · DEBUG · 敏感字符。
   建议一次扫完、可一条 commit。触发词：「Info.plist」「ATS」「PrivacyInfo」「编组 F」。
 ---
 
-# 编组 F · iOS 清单合规（#10–15）
+# 编组 F · iOS 清单合规
 
-> **#11–15 含在本编组内，禁止拆成多次 commit。**
+> **本编组子项禁止拆成多次 commit。**
 > 映射 A 面 / B 面同名项；无 B 面 diff 时查合并后 plist / pbxproj。
 
 ## 编组目标（一次扫完）
 
-| 子项 | 原 # | 要点 |
-|------|------|------|
-| 权限文案 | 10 | Bridge 能力 ↔ `NS*UsageDescription` |
-| ATS HTTPS | 11 | Release 可加载 `h5EntryUrlProd` |
-| PrivacyInfo | 12 | PrivacyInfo.xcprivacy 打入 target |
-| 版本号 | 13 | MARKETING_VERSION 与批次一致 |
-| DEBUG 角标 | 14 | 无 Flutter DEBUG 条 / 壳浮层 |
-| 敏感字符 | 15 | Release 无 `[TEST]` / 内网 IP 泄漏 |
+| 子项 | 要点 |
+|------|------|
+| 权限文案 | Bridge 能力 ↔ `NS*UsageDescription` |
+| ATS HTTPS | Release 可加载 `h5EntryUrlProd` |
+| PrivacyInfo | PrivacyInfo.xcprivacy 打入 target |
+| 版本号 | MARKETING_VERSION 与批次一致 |
+| DEBUG 角标 | 无 Flutter DEBUG 条 / 壳浮层 |
+| 敏感字符 | Release 无 `[TEST]` / 内网 IP 泄漏 |
 
 ---
 
 ## 一键检测
 
 ```bash
-# #10 权限
+# 权限
 rg 'NS\w+UsageDescription' <工作区> --glob '**/Info.plist'
 rg 'PERMISSION_' <工作区>/ios/Podfile 2>/dev/null
 rg 'NSBonjourServices|_dartobservatory' <工作区> --glob '**/Info.plist'
 
-# #11 ATS
+# ATS
 rg -A 5 'NSAppTransportSecurity' <工作区> --glob '**/Info.plist'
 jq -r '.h5EntryUrlProd' <工作区>/本包登记信息.json
 
-# #12 PrivacyInfo
+# PrivacyInfo
 find <工作区> -name 'PrivacyInfo.xcprivacy' ! -path '*/build/*'
 rg 'PrivacyInfo' <工作区> --glob '**/project.pbxproj'
 
-# #13 版本
+# 版本
 rg 'MARKETING_VERSION|CFBundleShortVersionString' <工作区> --glob '*.{pbxproj,plist,yml}'
 
-# #14 DEBUG
+# DEBUG
 rg 'debugShowCheckedModeBanner' <工作区>/lib 2>/dev/null
 rg 'DEBUG|debugBanner' <工作区> --glob '*.{dart,m,swift}'
 
-# #15 敏感字符
+# 敏感字符
 rg '\[TEST\]|127\.0\.0\.1|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.' <工作区> \
   --glob '*.{ts,vue,m,swift,plist,json}' --glob '!本包登记信息.json'
 ```
 
 ---
 
-## #10 · 权限文案
+## 权限文案
 
 | ❌ | ✅ |
 |----|-----|
@@ -65,7 +65,7 @@ rg '\[TEST\]|127\.0\.0\.1|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.' <工作区> \
 
 ---
 
-## #11 · ATS / 生产 HTTPS
+## ATS / 生产 HTTPS
 
 | ❌ | ✅ |
 |----|-----|
@@ -77,7 +77,7 @@ rg '\[TEST\]|127\.0\.0\.1|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.' <工作区> \
 
 ---
 
-## #12 · PrivacyInfo
+## PrivacyInfo
 
 | ❌ | ✅ |
 |----|-----|
@@ -88,7 +88,7 @@ rg '\[TEST\]|127\.0\.0\.1|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.' <工作区> \
 
 ---
 
-## #13 · 版本号
+## 版本号
 
 | ❌ | ✅ |
 |----|-----|
@@ -98,7 +98,7 @@ rg '\[TEST\]|127\.0\.0\.1|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.' <工作区> \
 
 ---
 
-## #14 · DEBUG 角标
+## DEBUG 角标
 
 | ❌ | ✅ |
 |----|-----|
@@ -109,7 +109,7 @@ rg '\[TEST\]|127\.0\.0\.1|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.' <工作区> \
 
 ---
 
-## #15 · 敏感字符 / 环境标记
+## 敏感字符 / 环境标记
 
 | ❌ | ✅ |
 |----|-----|
@@ -124,7 +124,7 @@ rg '\[TEST\]|127\.0\.0\.1|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.' <工作区> \
 ## 提交信息（整组一条）
 
 ```
-fix(ios): iOS 清单合规 (#10–15)
+fix(ios): iOS 清单合规
 
 权限文案 · ATS · PrivacyInfo · 版本号 · DEBUG 角标 · 敏感字符。
 ```

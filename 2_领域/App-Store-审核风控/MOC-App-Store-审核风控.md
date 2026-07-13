@@ -40,17 +40,17 @@
 
 ### 带壳 H5 产包后加工（h5-shell-pipeline）
 
-- [[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]] — 编排入口（20 步 · **9 编组** · 同组禁止拆开）
+- [[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]] — 编排入口（**9 编组** · 同组禁止拆开）
 - [[2_领域/App-Store-审核风控/h5-shell-加工checklist/H5壳加工索引模版]]
-  - **编组 A** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/01-编组A-启动品牌闪屏一体/SKILL|#1+#2+#3+#6 启动品牌闪屏]]
-  - **编组 B** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/04-编组B-H5入口与部署/SKILL|#4+#5 H5 入口与部署]]
-  - **编组 C** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/07-编组C-IAP壳侧/SKILL|#7+#8 IAP 壳侧]]
-  - **编组 D** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/09-编组D-H5首屏合规/SKILL|#9+#17 H5 首屏合规]]
-  - **编组 I** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/20-编组I-默认首发数据/SKILL|#20 默认首发数据]]
-  - **编组 E** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/18-编组E-H5去风味/SKILL|#18 H5 去风味]]
-  - **编组 F** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/10-编组F-iOS清单合规/SKILL|#10–15 iOS 清单]]
-  - **编组 G** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/16-编组G-xcodebuild编译/SKILL|#16 xcodebuild]]
-  - **编组 H** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/19-编组H-图片体积/SKILL|#19 图片体积（A 之后）]]
+  - **编组 A** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组A-启动品牌闪屏一体/SKILL|启动品牌闪屏]]
+  - **编组 B** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组B-H5入口与部署/SKILL|H5 入口与部署]]
+  - **编组 C** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组C-IAP壳侧/SKILL|IAP 壳侧]]
+  - **编组 D** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组D-H5首屏合规/SKILL|H5 首屏合规]]
+  - **编组 I** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组I-默认首发数据/SKILL|默认首发数据]]
+  - **编组 E** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组E-H5去风味/SKILL|H5 去风味]]
+  - **编组 F** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组F-iOS清单合规/SKILL|iOS 清单]]
+  - **编组 G** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组G-xcodebuild编译/SKILL|xcodebuild]]
+  - **编组 H** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组H-图片体积/SKILL|图片体积（A 之后）]]
 
 ## 关联
 

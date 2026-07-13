@@ -1,11 +1,11 @@
 ---
 name: check-h5-xcodebuild
 description: >-
-  带壳 H5 产包后加工 **编组 G（#16）**：macOS 上 xcodebuild 模拟器编译通过；与 native.check 一致。
+  带壳 H5 产包后加工 **编组 G**：macOS 上 xcodebuild 模拟器编译通过；与 native.check 一致。
   建议在编组 A–F 修复后再跑。
 ---
 
-# 16 xcodebuild 编译 · 编组 G
+# 编组 G · xcodebuild 编译
 
 > 映射 B#7 符号表旁 · 流水线 `native.check`。
 

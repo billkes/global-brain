@@ -1,14 +1,14 @@
 ---
 name: check-h5-shell-default-seed-data
 description: >-
-  带壳 H5 产包后加工 **编组 I（#20）**：iOS 用户首次打开后，主 Tab 列表页须有 1–3 条默认本地数据；
-  需配图的业务字段须预置 bundled 资源图（Agent GenerateImage）。禁 Welcome 灌数按钮（见编组 D #17）。
+  带壳 H5 产包后加工 **编组 I**：iOS 用户首次打开后，主 Tab 列表页须有 1–3 条默认本地数据；
+  需配图的业务字段须预置 bundled 资源图（Agent GenerateImage）。禁 Welcome 灌数按钮（见编组 D）。
   触发词：「默认数据」「首发数据」「空态」「seed」「bootstrap」。
 ---
 
-# 20 默认首发数据 · 编组 I
+# 编组 I · 默认首发数据
 
-> **与编组 D #17 分工**：#17 禁 Welcome 上 Load demo / Try sample 等**按钮**；本编组要求**静默预置** localStorage 种子，用户过 Welcome 进 Hub 即见内容。  
+> **与编组 D 分工**：编组 D 禁 Welcome 上 Load demo / Try sample 等**按钮**；本编组要求**静默预置** localStorage 种子，用户过 Welcome 进 Hub 即见内容。  
 > 对照 A 面：[[2_领域/App-Store-审核风控/a面研发checklist/05-Flutter演示mock/SKILL]]（Flutter 用 demo_mock 脚本灌模拟器；H5 用 **bundled seed + 首次 bootstrap**）。
 
 ## 编组目标
@@ -185,6 +185,6 @@ feat(h5): 首次打开预置默认本地数据与配图
 ## 导航
 
 - 上级：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]]
-- 编组 D：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/09-编组D-H5首屏合规/SKILL]]
-- 编组 H：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/19-编组H-图片体积/SKILL]]
+- 编组 D：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组D-H5首屏合规/SKILL]]
+- 编组 H：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组H-图片体积/SKILL]]
 - 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

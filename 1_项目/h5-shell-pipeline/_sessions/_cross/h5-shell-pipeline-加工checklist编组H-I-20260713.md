@@ -7,8 +7,8 @@
 
 | 编组 | # | 技能路径 | 要点 |
 |------|---|----------|------|
-| **H** | 19 | `20-编组H-图片体积/SKILL`（目录名 `19-编组H-图片体积`） | 单张 ≤300KB；编组 A 真图后必跑；超限询问用户是否代压 |
-| **I** | 20 | `20-编组I-默认首发数据/SKILL` | 首次打开静默 bootstrap；主 Tab 1–3 条；vault 配图 GenerateImage；禁 Welcome/Hub demo 按钮 |
+| **H** | 19 | `编组H-图片体积/SKILL` | 单张 ≤300KB；编组 A 真图后必跑；超限询问用户是否代压 |
+| **I** | 20 | `编组I-默认首发数据/SKILL` | 首次打开静默 bootstrap；主 Tab 1–3 条；vault 配图 GenerateImage；禁 Welcome/Hub demo 按钮 |
 
 ## 推荐顺序（更新）
 

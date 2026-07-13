@@ -1,24 +1,24 @@
 ---
 name: check-h5-shell-iap-bundle
 description: >-
-  带壳 H5 产包后加工 **编组 C（#7+#8 一体）**：禁本地 StoreKit + IAP catalog/loader；
+  带壳 H5 产包后加工 **编组 C（一体）**：禁本地 StoreKit + IAP catalog/loader；
   Bridge Plaza 测购固定 productId **311400**。建议同轮 commit。
 ---
 
-# 编组 C · IAP 壳侧（#7 #8）
+# 编组 C · IAP 壳侧
 
-> **#8 含在本编组内，禁止单独加工。**
+> **本编组子项禁止拆开单独加工。**
 
 ## 编组目标（一次走完）
 
-| 子项 | 原 # | 产出 |
-|------|------|------|
-| 禁本地 StoreKit | 7 | 无 `.storekit` / 无 Scheme 绑定 |
-| IAP 商品与 loading | 8 | `#/store` 对齐 catalog；**`#/plaza` 测购固定 311400** |
+| 子项 | 产出 |
+|------|------|
+| 禁本地 StoreKit | 无 `.storekit` / 无 Scheme 绑定 |
+| IAP 商品与 loading | `#/store` 对齐 catalog；**`#/plaza` 测购固定 311400** |
 
 ---
 
-## #7 · 禁本地 StoreKit
+## 禁本地 StoreKit
 
 ### 检测
 
@@ -41,7 +41,7 @@ rg 'StoreKitConfigurationFileReference|\.storekit' <工作区> --glob '*.{pbxpro
 
 ---
 
-## #8 · IAP 商品与 loading
+## IAP 商品与 loading
 
 > 映射 A#7 · 《H5壳IAP协议》 · 《H5壳广场页规范.md》Bridge Plaza 测购。
 

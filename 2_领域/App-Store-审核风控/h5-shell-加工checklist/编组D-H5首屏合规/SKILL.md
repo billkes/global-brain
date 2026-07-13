@@ -1,24 +1,24 @@
 ---
 name: check-h5-shell-first-screen-bundle
 description: >-
-  带壳 H5 产包后加工 **编组 D（#9+#17 一体）**：Legal bundled + **全站禁 demo 灌数 CTA**
+  带壳 H5 产包后加工 **编组 D（一体）**：Legal bundled + **全站禁 demo 灌数 CTA**
   （Welcome / Hub Import Demo 等）。建议同轮 commit。
 ---
 
-# 编组 D · H5 首屏合规（#9 #17）
+# 编组 D · H5 首屏合规
 
-> **#17 含在本编组内，禁止单独加工。**
+> **本编组子项禁止拆开单独加工。**
 
 ## 编组目标（一次走完）
 
-| 子项 | 原 # | 产出 |
-|------|------|------|
-| 协议 Legal | 9 | MD → bundled · LegalOverlay · formatLegalBody |
-| 全站禁 demo CTA | 17 | 无 Load demo / Import Demo / importDemo 等可见入口 |
+| 子项 | 产出 |
+|------|------|
+| 协议 Legal | MD → bundled · LegalOverlay · formatLegalBody |
+| 全站禁 demo CTA | 无 Load demo / Import Demo / importDemo 等可见入口 |
 
 ---
 
-## #9 · 协议 Legal
+## 协议 Legal
 
 > **能力边界**：H5 协议**仅 bundled 静态**；`openLegal` HTTPS WebView **暂未接入**。
 
@@ -60,7 +60,7 @@ for i in verify_h5_legal_ui(ws):
 
 ---
 
-## #17 · 全站禁 demo 灌数 CTA
+## 全站禁 demo 灌数 CTA
 
 > **范围**：`h5/src/views/**` 全部路由，不限 Welcome。  
 > 典型违规：**Hub「Import Demo Script」**、Welcome「Load demo plan」。

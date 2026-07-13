@@ -1,11 +1,11 @@
 ---
 name: check-h5-deflavor
 description: >-
-  带壳 H5 产包后加工 **编组 E（#18）**：H5 L0 去网页味 + Legal 滚动 + Native WKWebView 去风味 +
+  带壳 H5 产包后加工 **编组 E**：H5 L0 去网页味 + Legal 滚动 + Native WKWebView 去风味 +
   交互 pitfalls（stopPropagation / 双击 / accessory）。碰到违规即修。
 ---
 
-# 18 H5 去风味 · 编组 E
+# 编组 E · H5 去风味
 
 > 《H5去风味规范.md》· 流水线 `collect_h5_deflavor_violations` · brain `h5-deflavor-interaction-pitfalls-20260707`
 
