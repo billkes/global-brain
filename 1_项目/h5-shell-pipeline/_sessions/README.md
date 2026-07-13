@@ -36,3 +36,5 @@ h5-shell-pipeline-<项目名>-<主题>-<YYYYMMDD>.md
 - [[h5-shell-产品文档Mockoo格式-pitfalls-20260713]]
 - [[h5-skill-pages-canonical页面同质化-pitfalls-20260713]]
 - [[h5-fixed-topbar-page-shell-layout-pitfalls-20260713]]
+- [[h5-shell-pipeline-壳配图与AppIcon-agent生成-pitfalls-20260713]] — Launch Native 单份 · AppIcon Agent
+- [[_cross/h5-shell-pipeline-vite-bundled-vault配图dev服务-20260713]]
