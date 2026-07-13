@@ -33,3 +33,6 @@ h5-shell-pipeline-<项目名>-<主题>-<YYYYMMDD>.md
 - [[h5-shell-动态命名规则v2-pitfalls-20260713]]
 - [[h5-design-anti-saas与ambient-canvas-pitfalls-20260713]]
 - [[h5-icon-sprite与uupm-brief桥接-pitfalls-20260713]]
+- [[h5-shell-产品文档Mockoo格式-pitfalls-20260713]]
+- [[h5-skill-pages-canonical页面同质化-pitfalls-20260713]]
+- [[h5-fixed-topbar-page-shell-layout-pitfalls-20260713]]

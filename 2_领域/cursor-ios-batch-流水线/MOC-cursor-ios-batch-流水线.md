@@ -60,6 +60,11 @@
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-设计去趋同与AmbientCanvas-20260713]] — 会话沉淀
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-技能仓库全量接入-20260713]] — V3 skill.enrich/pages/tokens · dev.h5.gate · H5 图标桥接（20260713）
 - [[h5-icon-sprite与uupm-brief桥接-pitfalls-20260713]] — uupm icon-brief vs 内联 sprite kit · symbolId manifest
+- [[h5-skill-pages-canonical页面同质化-pitfalls-20260713]] — skill.pages 9 页本地语义模板 · 禁 uupm 通用 landing 同质化（20260713）
+- [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-skill-pages-H5页面差异化-20260713]] — 会话沉淀
+- [[h5-fixed-topbar-page-shell-layout-pitfalls-20260713]] — fixed 顶栏遮挡内容 · LAYOUT:pipeline 契约 · safe-top 缺失 + min-height 撑高（20260713）
+- [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] — 会话沉淀
+- [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-PM决定ScreenInventory与h5_vite-gate-20260713]] — PM 权威 Screen Inventory · h5_vite gate · Temioo 跑通（20260713）
 - [[h5-monolith-hard-verify-pitfalls-20260708]] — monolith entry 合格但 modular 硬校验误杀（Stoioo）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil 同构 · 跳过可见 splash · Welcome light hero
 - [[h5-shell-remote-url-plaza-20260709]] — 远程 URL 首屏 · 广场页 · 壳内 raster · 占位 LaunchScreen · Swift IAPManager 311400
@@ -105,6 +110,8 @@
 
 ## H5 Swift Shell 厂包夹板
 
+- [[h5-shell-产品文档Mockoo格式-pitfalls-20260713]] — `{全称}.md` 四节模板（Mockoo 样例）· 禁 Hathoo 简版 · 禁抽卡六行 · 审核演示路线必填（20260713）
+- [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-产品文档格式Mockoo版-20260713]] — 会话沉淀
 - [[h5-swift-shell-厂包夹板模板-20260713]] — 锁定 `wkwebview_swift` 技术站；`Mockoo-Swift` + `Prepoo-Swift` 抽象；占位符替换场包流程
 - [[h5-shell-动态命名规则v2-pitfalls-20260713]] — dynamic key 命名 v2 · 四缀位 · 变长缀 · 多 joinStyle（2026-07-13）
 - 实现规范：`h5-shell-pipeline/docs/H5壳Swift实现规范.md` — WKWebView、Bridge 两种实现、WKURLSchemeHandler、启动闪屏、IAP、去风味、命名约定
