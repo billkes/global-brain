@@ -55,6 +55,7 @@
 - [[cursor-ios-batch-h5-kit-deck-十一维-20260707]] — Kit 8 + H5 arch 3 抽卡规范摘要
 - [[h5-eruda-临时调试面板-20260707]] — eruda 临时真机调试（禁随提审发布）
 - [[h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]] — retry slot 空跑 · render monolith 退化
+- [[h5-shell-pipeline-壳配图与AppIcon-agent生成-pitfalls-20260713]] — 新仓壳配图占位 · AppIcon 由 Agent 生成 · 非 default-app-icon 拷贝
 - [[h5-monolith-hard-verify-pitfalls-20260708]] — monolith entry 合格但 modular 硬校验误杀（Stoioo）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil 同构 · 跳过可见 splash · Welcome light hero
 - [[h5-shell-remote-url-plaza-20260709]] — 远程 URL 首屏 · 广场页 · 壳内 raster · 占位 LaunchScreen · Swift IAPManager 311400
@@ -101,6 +102,7 @@
 ## H5 Swift Shell 厂包夹板
 
 - [[h5-swift-shell-厂包夹板模板-20260713]] — 锁定 `wkwebview_swift` 技术站；`Mockoo-Swift` + `Prepoo-Swift` 抽象；占位符替换场包流程
+- [[h5-shell-动态命名规则v2-pitfalls-20260713]] — dynamic key 命名 v2 · 四缀位 · 变长缀 · 多 joinStyle（2026-07-13）
 - 实现规范：`h5-shell-pipeline/docs/H5壳Swift实现规范.md` — WKWebView、Bridge 两种实现、WKURLSchemeHandler、启动闪屏、IAP、去风味、命名约定
 
 ## 审计与日志
