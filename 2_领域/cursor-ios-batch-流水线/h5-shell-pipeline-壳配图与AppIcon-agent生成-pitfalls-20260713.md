@@ -36,6 +36,23 @@
 - [ ] `build.agent` 或 `generate-assets` 后 `AppIcon.png` 已写入且非 PLACEHOLDER 水印
 - [ ] 勿为 Swift 壳补 `default-app-icon.png` 拷贝逻辑当作主路径
 
+## Launch 占位（Native 单份 · 20260713）
+
+| 误区 | 事实 |
+|------|------|
+| Launch 须 Native + H5 `assets/{prefix}_launch/` 三端同 hash | **否** — 冷启动只读 App 包内 imageset；H5 副本为历史冗余 |
+| `launchPlaceholderAsset` 写 `assets/..._launch/...` | **否** — canonical：`native:Assets.xcassets/launch_placeholder.imageset/launch_placeholder.png` |
+| `image_compress` 缩放 Launch 像素以减体积 | **否** — Launch **1125×2436** dimension-locked；仅 pngquant 等保尺寸压图 |
+
+### 自检
+
+- [ ] Native `launch_placeholder.imageset/launch_placeholder.png` 存在且 1125×2436
+- [ ] `test ! -f h5/assets/{prefix}_launch/launch_placeholder.png`
+- [ ] 登记 URI 以 `native:` 开头
+- [ ] `h5_shell_placeholders` Gate 无 legacy H5 launch 告警
+
+会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-Launch-Native单份真源-20260713]]
+
 ## 案例
 
 - Buildioo TEST-0714：[[1_项目/h5-shell-pipeline/_sessions/Buildioo/h5-shell-pipeline-Buildioo-壳资源与AppIcon-20260713]]

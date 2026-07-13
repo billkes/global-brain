@@ -23,7 +23,18 @@
 | 顶栏 | `position: fixed` + **固定 `height: var(--{prefix}-page-inset-top)`**，禁 `min-height` 撑高 |
 | 标题 | `line-height` + `ellipsis`，禁换行撑高 |
 | 内容区 | `.page-shell` 使用 `padding-top: var(--{prefix}-page-inset-top)`，禁硬编码 `56px` |
-| 底栏 | 对称使用 `--{prefix}-page-inset-bottom` |
+| 底栏 | Tab 页：对称 `--{prefix}-page-inset-bottom`；**无 Tab 栈页**（Wizard / Run Detail 等）用 `page-stack` + `calc(12px + var(--safe-bottom))`，禁把 Tab 高度叠进固定 footer |
+
+## 栈页固定底栏（2026-07-13 · Temioo Wizard 首案）
+
+无 TabBar 页面若 `page-shell` + `--page-inset-bottom` 与组件内 `padding-bottom` 叠加，底栏按钮下方会出现 **~56px 多余空白**（误预留 Tab 高度）。
+
+| 页面类型 | 内容区 class | 底栏 padding |
+|----------|--------------|--------------|
+| Tab 根页 | `page-shell` | — |
+| 栈页（Wizard 等） | `page-stack` | `calc(12px + var(--safe-bottom))` |
+| 内容区 clearance | — | `calc(72px + var(--safe-bottom))` |
+
 
 ## 流水线机制（勿手改）
 
@@ -47,4 +58,4 @@ PYTHONPATH=scripts python3 -m batch.h5_post_delivery output/<App>/<App> --fix
 ## 导航
 
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]]
+- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] · [[1_项目/h5-shell-pipeline/_sessions/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] §栈页底栏
