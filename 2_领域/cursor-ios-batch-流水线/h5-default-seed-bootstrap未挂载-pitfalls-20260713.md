@@ -31,8 +31,7 @@ for i in collect_h5_default_seed_violations(Path('<工作区>')): print(i)
 1. `WelcomeView.logic.ts` → `continueFlow()` 首行 `ensureBootstrapData()`
 2. `HubView.logic.ts` → `onMounted` 兜底（已走过 Welcome 的 dev 场景）
 3. `SettingsView.logic.ts` → `clearData` 写 `BOOTSTRAP_KEY`，清空后**不**再灌
-4. 配图放 `h5/assets/{prefix}_vault/`，seed 用 `vaultAssetPath()`，**禁止** base64 打进 `index.html`
-5. `npm run build:deploy` 复制 vault → `h5_site/{slug}/assets/`
+4. 配图放 **`{AppName}/assets/img/`**（OC/Swift 打进安装包），seed 用 `vaultAssetPath()` → `uhfnfasset://local/`；**禁止** `h5/assets/{prefix}_vault/` 与 `h5_site/**/assets/`
 
 ## 流水线防复发
 

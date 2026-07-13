@@ -40,7 +40,8 @@ else:
 
 | 路径 | 说明 |
 |------|------|
-| `<工作区>/h5/assets/**` | H5 业务栅格（vault / hero 等；**不含** launch 副本） |
+| `<工作区>/{AppName}/assets/img/**` | Native 安装包配图（OC/Swift mediaServe） |
+| `<工作区>/h5/assets/**` | **仅 Flutter**；OC/Swift **禁止** `{prefix}_vault/` |
 | `<工作区>/**/*.imageset/*` | Native Launch 等 |
 | `<工作区>/**/*.appiconset/*` | App Icon |
 | `<工作区>/**/assets/images/**` | Flutter 壳 raster（若有） |

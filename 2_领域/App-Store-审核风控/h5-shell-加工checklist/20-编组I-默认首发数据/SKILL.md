@@ -17,7 +17,8 @@ description: >-
 |------|------|
 | 首次 bootstrap | 仅安装后**第一次**写入；`Settings → Clear data` 后保持空态，**不**自动再灌 |
 | 主 Tab 列表 | Hub / Runs / Insights 等**有列表的 Tab**：首次进入各有 **1–3 条**可读英文记录 |
-| 配图字段 | seed 中 `cover` / `avatar` / `slideRef` / `hero` 等须指向 `h5/assets/{prefix}_vault/` 真图 |
+| 配图字段 | `h5_oc_shell` / `h5_swift_shell`：seed 指向 **`{AppName}/assets/img/`**（打进 Native 安装包 · `uhfnfasset://local/`）；**禁止** `h5/assets/{prefix}_vault/` |
+| 配图字段（Flutter） | `h5_shell`：可放 `h5/assets/{prefix}_vault/` 或 Flutter pubspec assets |
 | 人像偏好 | 需人物图时：**欧洲年轻女性**、自然光、偏学术/生活方式；禁水印 DEMO、禁占位灰块 |
 | 禁项 | Welcome 灌数 CTA · Hub「Import demo」类按钮 · 中文 seed 文案 |
 
@@ -52,7 +53,8 @@ for i in collect_h5_default_seed_violations(p):
 - 产品含 **演示数据 / 静默预置** 或路由为 Welcome + Hub/Runs 列表型，但 gate 报错 → ❌
 - 无 `defaultSeed.ts` 或 Welcome `continueFlow` 未调 `ensureBootstrapData()` → ❌
 - `Settings.clearData` 未写入 `BOOTSTRAP_KEY`（清空后会再灌数）→ ❌
-- seed 引用 `h5/assets/{prefix}_vault/` 但磁盘无图 → ❌
+- seed 引用 `h5/assets/{prefix}_vault/` 但磁盘无图 → ❌（**OC/Swift 壳**：该目录本身禁止存在）
+- `h5/assets/{prefix}_vault/` 或 `h5_site/**/assets/{prefix}_vault/` 有栅格图 → ❌（OC/Swift 须 Native bundle）
 - Hub 仍有 `Import Demo` / `importDemo` → ❌
 - Welcome 调 `seedDemoData` → ❌（归编组 D）
 
@@ -75,10 +77,12 @@ Agent 读 seed 模块，确认：
 ### 3. 配图资源
 
 ```bash
-jq -r '.dartCodePrefix // .codeAntiCorrelation.dartCodePrefix' <工作区>/本包代码组合.json 2>/dev/null
 PREFIX="{上一步前缀}"
-find <工作区>/h5/assets/${PREFIX}_vault -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.webp' \) 2>/dev/null
-rg 'slideRef|coverPath|avatarPath|heroPath|_vault/' <工作区>/h5/src/store/defaultSeed.ts <工作区>/h5/src/store/data.ts
+# OC/Swift：配图在 Native 安装包
+find <工作区>/{AppName}/assets/img -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.webp' \) 2>/dev/null
+# Flutter 遗留路径（OC/Swift 禁止）
+test ! -d <工作区>/h5/assets/${PREFIX}_vault
+rg 'vaultAssetPath|assets/img/' <工作区>/h5/src/store/defaultSeed.ts <工作区>/h5/src/store/data.ts
 ```
 
 判定：
@@ -140,8 +144,8 @@ export function ensureBootstrapData(): void {
 
 1. 读 `本包视觉锁.json` `colorTokens` / `assetBrief` 定风格
 2. **GenerateImage** 逐张生成（禁 Pillow 纯色占位、禁 `cp` 同图）
-3. 写入 `h5/assets/{prefix}_vault/seed_{slot}.jpg`
-4. 在 seed 用 `vaultAssetPath('seed_….jpg')` 绑定路径（**禁止** base64 打进 `index.html`）
+3. 写入 **`{AppName}/assets/img/seed_{slot}.jpg`**，并加入 Xcode **Copy Bundle Resources**
+4. 在 seed 用 `vaultAssetPath('seed_….jpg')`（**禁止** `h5/assets/{prefix}_vault/` · **禁止** base64 打进 `index.html`）
 5. 跑编组 H：`python3 -m batch.image_compress <工作区>`（≤300KB）
 
 **人像 prompt 要点（欧洲年轻女性）**：

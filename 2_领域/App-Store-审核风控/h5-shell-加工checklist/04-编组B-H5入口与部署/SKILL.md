@@ -60,13 +60,17 @@ cd h5-shell-pipeline
 ### 检测
 
 ```bash
-jq -r '.h5SiteRoot, .bundleEntryPath' <工作区>/本包登记信息.json
+jq -r '.h5SiteRoot, .bundleEntryPath, .appSlug' <工作区>/本包登记信息.json
 ls <工作区>/h5_site/**/index.html
+# monolith 单文件；OC/Swift 禁止 h5_site 携带 vault 栅格
+test ! -d <工作区>/h5_site/{slug}/assets
+wc -c <工作区>/h5_site/{slug}/index.html
 ```
 
 | 检查 | ❌ | ✅ |
 |------|----|----|
-| 部署产物 | 无 index.html | `h5_site/{slug}/index.html` 存在 |
+| 部署产物 | 无 index.html | `h5_site/{slug}/index.html` 存在（**仅 monolith**） |
+| h5_site 冗余栅格 | `h5_site/**/assets/{prefix}_vault/` 存在 | **禁止**；配图在 Native 包 |
 | 源码 only | 未 build:deploy | gate 已通过 |
 
 ### 修复
@@ -75,6 +79,11 @@ ls <工作区>/h5_site/**/index.html
 cd <工作区>/h5
 npm ci   # 或 npm install
 npm run build:deploy
+# 或流水线一步（含 legal/theme 同步）：
+# cd h5-shell-pipeline && PYTHONPATH=scripts python3 -c "
+# from pathlib import Path; from batch.h5_vite_build import run_h5_vite_build
+# ok, issues = run_h5_vite_build(Path('output/{App}-OC/{App}')); print(ok, issues)
+# "
 ```
 
 ---
