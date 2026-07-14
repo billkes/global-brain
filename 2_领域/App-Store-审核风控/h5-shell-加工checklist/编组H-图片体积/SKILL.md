@@ -40,7 +40,7 @@ else:
 
 | 路径 | 说明 |
 |------|------|
-| `<工作区>/{AppName}/assets/img/**` | Native 安装包配图（OC/Swift mediaServe） |
+| `<工作区>/ios/{AppName}/SeedBundle/**` | Native 安装包 seed 配图（OC/Swift mediaServe） |
 | `<工作区>/h5/assets/**` | **仅 Flutter**；OC/Swift **禁止** `{prefix}_vault/` |
 | `<工作区>/**/*.imageset/*` | Native Launch 等 |
 | `<工作区>/**/*.appiconset/*` | App Icon |

@@ -24,6 +24,69 @@ description: >-
 
 **默认深色主题**；Launch / Veil / offline **Retry** 须同时兼容 **浅色 + 深色**（见下方「深浅主题」专节）。
 
+**H5 游戏风（v2，2026-07-14 起）**：休闲益智 / 像素画 / 关卡包类包，AppIcon、Launch、H5 `SplashView` **须同 motif 同构图**，禁止「原生写实 Launch + H5 纯文字闪屏」两套皮。
+
+---
+
+## H5 游戏风品牌资产 v2（深浅主题 + Splash 同构）
+
+> 适用：`heroVisualMotif` 含像素画 / 星星评级 / 关卡包 / arcade lobby；`game-kit.css` 或 `Fredoka` display 字体；`SplashView` 已有 pixel board + loader。
+
+### 三件同构（一次编组 A 走完）
+
+| 层 | 产物 | 构图锚点 |
+|----|------|----------|
+| **AppIcon 1024** | 圆角方块内 **pixel board 卡** + 橙/珊瑚/薄荷三色像素块 + 金星徽章 | 深靛紫底 `#1E1B4B` 或视觉锁 `backgroundDark`；图标可略饱和 |
+| **Launch 1125×2436** | 与 Icon **同 board 卡** 居中偏上 + **同 wordmark**（`appName`）+ 同 tagline | 深靛底 + 点阵网格 + ambient 光晕（橙/珊瑚/薄荷）；四角渐隐 |
+| **H5 SplashView** | **透明底** + `u-bthfc-ambient` 氛围；DOM 复刻 Launch 中心栈（board → 标题 → tagline → loader） | 仅用 `var(--bthfc-*)` token；禁满屏硬编码渐变 |
+
+### 深浅主题构图铁律
+
+| 必须 | 禁止 |
+|------|------|
+| Launch 默认按 **dark 画布**（`--{prefix}-bg` dark = `#1E1B4B` 类）导出 | 纯黑满幅、硬裁切边 |
+| 中心 motif 带 **1–2px 浅描边/外发光**，浅底下 Veil α≈0.46 仍可读 | 仅深底可见的白字/黑线 |
+| 四角 **vignette 向 darkBg 与 lightBg 双侧收敛**（`#FFF7ED` 暖奶油 + `#1E1B4B`） | 边缘高饱和块；浅色 semi-transparent 时脏边 |
+| `LaunchBackground.colorset` **双 appearance**（light `#FFF7ED` / dark `#1E1B4B`） | 仅深色单色 LaunchBackground |
+| Native `TeavooLaunchStyle` / `LAUNCH_L_*` / `LAUNCH_D_*` 与 `global.css` **数值一致** | Swift 手填与 CSS 漂移 |
+
+### GenerateImage 提示词骨架（Agent 填空）
+
+```text
+AppIcon 1024×1024 · casual pixel puzzle game · {appName}
+Deep indigo #1E1B4B vignette · center rounded game card · 6×6 pixel mosaic
+orange #F59E0B · coral #FB7185 · mint #34D399 · gold star badge · no text
+
+Launch 1125×2436 · same motif centered upper-third · wordmark "{appName}"
+subtitle "{tagline from SplashView}" · dot grid · soft ambient orbs · edge vignette
+9:16 source → cover crop to 1125×2436 (禁止拉伸)
+```
+
+### H5 Splash 对齐检查
+
+```bash
+rg 'splash-board|splash-pixel|shellReady|data-bthfc-scene=\"splash\"' <工作区>/h5/src/views/SplashView.vue
+rg 'u-bthfc-ambient|setAmbientScene' <工作区>/h5/src/App.vue
+```
+
+| 检查 | ❌ | ✅ |
+|------|----|----|
+| Splash 背景 | 满屏 primary 渐变 / 与 `--bthfc-bg` 无关的硬编码色 | `background: transparent` + App 级 ambient |
+| 交接 | Veil 撤后 DOM 布局跳变（仅纯色→文字） | board + 标题 + tagline 与 Launch 图 **同序同文案** |
+| 主题 | 浅色系统下 Splash 字色发灰 | `var(--bthfc-fg)` / `var(--bthfc-card)` 随 `prefers-color-scheme` |
+
+### 后处理（尺寸锁定）
+
+```bash
+# 9:16 母图常为 1024×1536 → cover crop 至 1125×2436（PIL/sips，禁拉伸）
+python3 -c "from PIL import Image; ..."   # 见 Teavoo design_assets/boot-v2
+pngquant --quality=65-85 AppIcon.png      # 目标 ≤300KB
+pngquant --quality=40-68 launch_placeholder.png  # 1125×2436 可略超 300KB，禁缩像素
+sips -g pixelWidth -g pixelHeight launch_placeholder.png  # 须 1125 / 2436
+```
+
+**案例**：Teavoo v2 — `design_assets/boot-v2/` 母版；`SplashView` 透明 hero 卡；`LaunchBackground` light/dark。
+
 ---
 
 ## 图片尺寸（硬性，生成前必读）
@@ -173,9 +236,10 @@ head -80 <工作区>/h5/src/styles/global.css   # :root + prefers-color-scheme: 
    - 写入 `<native>/Assets.xcassets/AppIcon.appiconset/` 全部 slot（至少 1024 universal）
    - **禁止**：厂包直拷（≈104895B）、水印 `PLACEHOLDER` 提交提审
 
-2. **Launch 启动图真图 1125×2436（深浅兼容）**
+2. **Launch 启动图真图 1125×2436（深浅兼容 + H5 游戏风同构）**
    - **画布硬性 1125×2436**（见上节「图片尺寸」）
    - **Agent GenerateImage**（或等价）按视觉锁生成；与 AppIcon **同 motif**；默认按 **dark 画布** 导出，并验证 light 下（Veil alpha≈0.46 + `LAUNCH_L_BG`）仍协调
+   - **游戏风包**：Launch 中心栈须与 `SplashView`（board → wordmark → tagline）**同序同文案**；见「H5 游戏风品牌资产 v2」
    - **仅写入** `<native>/Assets.xcassets/*launch*.imageset/launch_placeholder.png`
    - 同步 `launchPlaceholderAsset` 为 `native:Assets.xcassets/launch_placeholder.imageset/launch_placeholder.png`
    - 删除遗留 `h5/assets/{prefix}_launch/`（`h5-post --fix` 会自动清理）
@@ -223,6 +287,8 @@ jq -r '.launchPlaceholderAsset' <工作区>/本包登记信息.json
 ```bash
 rg 'setTimeout\s*\(\s*boot' <工作区>/h5/src && echo FAIL
 rg 'shellReady' <工作区>/h5/src
+rg 'shellReady|scheduleShellReadyFallback|shellReady fallback' <工作区> --glob '*WebShellViewModel.swift'
+rg 'scaleAspectFill|scaleToFill' <工作区> --glob '*WebViewController.swift'
 rg 'shellReady|DropVeil|ApplyLaunchTheme|VeilCaption' <工作区> --glob '*HostController.m'
 rg 'Connection issue|VeilSpinner|BrandPink' <工作区> --glob '*HostController.m' && echo FAIL
 ```
@@ -231,18 +297,19 @@ rg 'Connection issue|VeilSpinner|BrandPink' <工作区> --glob '*HostController.
 |------|----|----|
 | H5 boot | `setTimeout(boot` | Splash 双 rAF → `bridgeCall('shellReady')` |
 | Native Veil | 通用 Loading 卡片 / 粉 Retry | gauge + D/L 主题 Retry；`shellReady` 撤 Veil |
-| 首屏信号 | 仅 `didFinishNavigation` 撤 Veil | Bridge `shellReady` → `DropVeil` |
+| 首屏信号 | 仅 `didFinishNavigation` 撤 Veil | Bridge `shellReady` → 撤 Veil；**Swift 另允 `didFinish` 后 4s fallback**（Vite 冷启动） |
+| Launch Veil 图 | `scaleToFill` 拉伸 Launch | **`scaleAspectFill`** + Launch **1125×2436** 原生出图 |
 
-深读：[[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]] · `docs/H5壳启动闪屏规范.md`
+深读：[[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]] · [[2_领域/cursor-ios-batch-流水线/h5-shell-Vite冷启动offline-pitfalls-20260714]] · `docs/H5壳启动闪屏规范.md`
 
 ---
 
 ## 修复（编组 A 一次 commit）
 
 1. 按阶段 1 **生成 AppIcon + Launch 两张真图**（深浅兼容 Launch，**仅 Native**）+ 同步 Native D/L token
-2. 必要时：`./run.sh h5-post <工作区> --fix --sync-dev-url`（仅补登记/StoreKit；**勿**用其 PLACEHOLDER 覆盖真图）
+2. 换网 / 同步 dev：`./run.sh h5-post <工作区> --sync-dev-url`（**勿** `--fix` 覆盖真图）
 3. OC/Swift：`sync_oc_host_launch_ui` / 模板 HostController（`ApplyLaunchTheme`）
-4. H5：确认 `SplashView.vue` 双 rAF + `shellReady`
+4. H5：确认 `SplashView.vue` **透明底 + ambient 同构** + 双 rAF + `shellReady`
 5. **Dark + Light 各冷启动一次**；断网验 Retry 两主题可读
 6. **跑编组 H** 确认 AppIcon/Launch ≤300KB
 
@@ -261,4 +328,5 @@ fix(boot): 启动品牌闪屏一体 — AppIcon + Launch 真图 + 深浅主题 +
 
 - 上级：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]]
 - 后续：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组H-图片体积/SKILL|编组 H 图片体积]]（编组 A 真图后必跑）
+- 案例：[[1_项目/h5-shell-pipeline/_sessions/Teavoo/编组A-启动品牌-v2-20260714]]
 - 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

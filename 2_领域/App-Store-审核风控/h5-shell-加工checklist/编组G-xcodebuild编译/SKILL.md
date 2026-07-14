@@ -34,6 +34,8 @@ cd <工作区> && flutter analyze && flutter build ios --simulator --no-codesign
 
 按 xcodebuild 报错修源码/pbxproj；缺文件从模板 re-apply。
 
+> **真机 Run / IAP 沙箱**：编组 G 仅验模拟器无签名编译；真机前须完成编组 F **Manual Signing**（**Automatic 关** · Bundle ID `test.duckegg.ios` · Profile `duckeggkaifaProfile` · Team **WanYing He**）。
+
 ## 提交信息
 
 ```

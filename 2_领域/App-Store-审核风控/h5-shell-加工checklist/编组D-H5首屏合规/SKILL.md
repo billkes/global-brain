@@ -32,9 +32,16 @@ description: >-
 ```bash
 ls <工作区>/*Privacy* <工作区>/*User*Agreement* 2>/dev/null
 ls <工作区>/h5/src/legal/*_legal_bundled.ts 2>/dev/null
-rg 'legal_bundled|LegalOverlay|/legal' <工作区>/h5/src
-rg 'openLegal|openLegalWebView' <工作区>/h5/src --glob '*.{ts,vue}'
+rg 'legal_bundled|LegalOverlay|openLegal' <工作区>/h5/src
+rg "path:\s*['\"]/legal|router\.push.*'/legal'" <工作区>/h5/src --glob '*.{ts,vue}'
 ```
+
+**Legal 展示方式（二选一，禁止混用）**
+
+| 模式 | 必须 | 禁止 |
+|------|------|------|
+| **弹窗（默认）** | `LegalOverlay` + `legalDoc` 本地状态；Welcome/Settings `@close` 清空 | `router.push('/legal')` · `path: '/legal'` |
+| **独立路由页** | 全页 Legal 视图，无 veil/dialog 弹层 markup | 同一文档既走路由又用 `LegalOverlay` 弹窗 |
 
 流水线 gate：
 
@@ -43,11 +50,13 @@ cd h5-shell-pipeline
 PYTHONPATH=scripts python3 -c "
 from pathlib import Path
 from batch.sync_h5_legal_bundled import sync_h5_legal_bundled
-from batch.h5_legal_ui import verify_h5_legal_ui
+from batch.h5_legal_ui import verify_h5_legal_ui, verify_h5_legal_view_mode
 ws = Path('<工作区>')
 sync_h5_legal_bundled(ws, write=False)
 for i in verify_h5_legal_ui(ws):
     print('legal-ui:', i)
+for i in verify_h5_legal_view_mode(ws):
+    print('legal-view-mode:', i)
 "
 ```
 
@@ -55,7 +64,7 @@ for i in verify_h5_legal_ui(ws):
 
 1. 补齐英文 Privacy / User Agreement md
 2. `sync_h5_legal_bundled.py` → `{prefix}_legal_bundled.ts`
-3. Welcome / Settings → `/legal` + LegalOverlay（非 Native HTTPS）
+3. Welcome / Settings → `LegalOverlay` 弹窗 + `legalDoc` ref（**默认，无 `/legal` 路由**）
 4. `npm run build:deploy`
 
 ---

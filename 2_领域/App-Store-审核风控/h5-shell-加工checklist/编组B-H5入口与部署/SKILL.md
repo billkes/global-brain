@@ -73,14 +73,20 @@ rg 'port:\s*\d+' <工作区>/h5/vite.config.ts
 lsof -iTCP -sTCP:LISTEN -P 2>/dev/null | rg 'node|vite|:517[0-9]' || true
 # npm run dev 启动后终端会打印 Network: http://192.168.x.x:5174/ — 以该行为准
 
-# 3) 一键同步登记 + Native 硬编码（开发 URL）
-./run.sh h5-post <工作区> --fix --sync-dev-url
+# 3) 一键同步登记 + Native 硬编码 + ATS（开发 URL）
+./run.sh h5-post <工作区> --sync-dev-url
+# ⚠️ 勿用 --fix 覆盖编组 A 真图；仅换 IP/ATS 时只用 --sync-dev-url
 ```
 
 | 项 | 默认 | 端口被占用时 |
 |----|------|----------------|
 | 端口 | `5174`（`vite.config.ts` / `H5_VITE_DEV_PORT`） | 以 `lsof` / `npm run dev` Network 行实际端口为准 |
 | URL 形态 | `http://{LAN_IP}:{port}/` | 同上，**勿**猜端口 |
+| LAN IP | **en0 Wi‑Fi**（`detect_lan_ip` 优先 `ipconfig getifaddr en0`） | 禁止 Docker `172.16–172.31` 误同步 |
+| ATS | `NSAllowsLocalNetworking` + 当前 LAN IP exception | `./run.sh h5-post … --sync-dev-url` 自动写 Info.plist |
+| Associated Domains | **不能写 LAN IP**；见编组 F | prod 域 + `webcredentials:localhost` |
+
+> 冷启动 **Load timeout / 热更新就好**：[[2_领域/cursor-ios-batch-流水线/h5-shell-Vite冷启动offline-pitfalls-20260714]]
 
 **OC 正例 · 开发（默认）**：
 
@@ -159,8 +165,8 @@ rg 'isDebug|configuration.*debug|ProcessInfo.*environment' <工作区> --glob '*
 
 ```bash
 cd h5-shell-pipeline
-./run.sh h5-post <工作区> --fix --sync-dev-url   # detect_lan_ip + 端口 5174 → 登记 + Native 硬编码
-cd <工作区>/h5 && npm run dev   # 须启动；端口冲突时以终端 Network URL 为准，再改 Native 字面量
+./run.sh h5-post <工作区> --sync-dev-url   # LAN IP + ATS + ShellConfig；勿 --fix 覆盖编组 A 真图
+cd <工作区>/h5 && npm run dev   # 须启动；端口冲突时以终端 Network URL 为准，再 --sync-dev-url
 ```
 
 **路径 B · 部署（用户明确给出 URL）**
