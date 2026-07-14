@@ -28,7 +28,8 @@
 
 - 新文档：`h5-shell-pipeline/docs/H5壳WKWebView性能与层叠规范.md`
 - Gate：`h5_deflavor_audit` 禁 `<audio controls>`；`h5_perf_audit` 软警告
-- Checklist：编组 E（风味+音频）、编组 G（真机 Tab/子页/层叠）
+- Checklist：**编组 K** · 编组 E/G · 主 SKILL · 索引模版
+- **事故报告**：[[2_领域/App-Store-审核风控/h5-shell-事故报告-Rolioo-WKWebView性能-20260714]]
 
 ## 产物
 

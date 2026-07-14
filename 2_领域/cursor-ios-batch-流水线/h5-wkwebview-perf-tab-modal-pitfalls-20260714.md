@@ -59,14 +59,12 @@
 
 ## 加工自检（真机）
 
-1. Home ↔ Compare ↔ More  
-2. Home → Setup → 返回  
-3. Live 挑战 → Snap photo 层级  
-4. 录音播放条非系统 UI  
+→ 完整勾选表见 **[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组K-WKWebView真机性能/SKILL]]**（K1–K8）
 
 ## 导航
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
+- **事故报告**：[[2_领域/App-Store-审核风控/h5-shell-事故报告-Rolioo-WKWebView性能-20260714]]
 - [[2_领域/cursor-ios-batch-流水线/h5-perf-aggressive-wkwebview-pitfalls-20260709]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-CDN真机Load-timeout-pitfalls-20260714]]
 - [[1_项目/h5-shell-pipeline/_sessions/Rolioo/会话-Rolioo-WKWebView性能与风味-20260714]]

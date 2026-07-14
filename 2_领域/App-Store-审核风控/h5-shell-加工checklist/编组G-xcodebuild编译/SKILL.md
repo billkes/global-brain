@@ -54,29 +54,12 @@ curl -sI "https://test.darin.beauty/{slug}/" | head -5
 rg 'mainFrameDidFinish|loadTimeout: TimeInterval = 30' <工作区> --glob '*WebShellViewModel.swift'
 ```
 
-### 真机 Tab / 子页 / 层叠（编组 G 建议与 B 一并做）
+### 真机 Tab / 子页 / 层叠 → **见编组 K**
 
-> 模拟器通过 ≠ Tab/子页流畅。深读：[[2_领域/cursor-ios-batch-流水线/h5-wkwebview-perf-tab-modal-pitfalls-20260714]]
+> ⚠️ 完整真机路径、静态检测、修复包：**[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组K-WKWebView真机性能/SKILL]]**  
+> 事故报告：**[[2_领域/App-Store-审核风控/h5-shell-事故报告-Rolioo-WKWebView性能-20260714]]**
 
-| 检查 | ❌ | ✅ |
-|------|----|----|
-| Tab Compare | 切 Tab 2s+ 无响应 | 第二次起近即时 |
-| Setup 返回 | Hub 点不动 | 返回即可点 |
-| 挑战选图 | Take Photo 在卡片下 | 菜单在最上层 |
-| 音频 | 系统 `<audio controls>` | 自定义 `AudioPlayer` |
-| ambient | 功能页仍 infinite blur 动画 | splash/welcome 外静化 |
-| keep-alive | 无 App 级 TabLayout 缓存 | `App.vue` include TabLayout |
-
-```bash
-rg 'keep-alive|defineOptions.*TabLayout' <工作区>/h5/src
-rg 'mode="out-in"' <工作区>/h5/src/layouts
-rg '--dnmrl-z-media' <工作区>/h5/src/styles/global.css
-PYTHONPATH=scripts python3 -c "
-from pathlib import Path
-from batch.h5_perf_audit import collect_h5_perf_warnings
-for w in collect_h5_perf_warnings(Path('<工作区>')): print(w)
-"
-```
+编组 G 仅保留 xcodebuild；真机性能 **不可** 用模拟器 Tab 流畅代替编组 K 勾选。
 
 
 ## 提交信息

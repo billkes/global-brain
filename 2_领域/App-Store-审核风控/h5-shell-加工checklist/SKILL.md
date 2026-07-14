@@ -1,12 +1,12 @@
 ---
 name: h5-shell-post-build-checklist
 description: >-
-  带壳 H5（h5_shell / h5_swift_shell / h5_oc_shell）**产包后**加工用的 10 编组 check 流程编排技能。
+  带壳 H5（h5_shell / h5_swift_shell / h5_oc_shell）**产包后**加工用的 **11 编组** check 流程编排技能。
   **同批加工**（编组 A 禁止拆开）。流水线占位仅为兜底；加工阶段 AppIcon/Launch 须换视觉锁真图。
   触发词：「H5 壳加工 check」「产包后加工」「带壳 H5 checklist」「h5-post」「编组 A」「默认数据」。
 ---
 
-# 带壳 H5 产包后加工 Checklist（10 编组）
+# 带壳 H5 产包后加工 Checklist（11 编组）
 
 > **定位**：产包后的**加工 / 收尾**清单。按 **编组** 检测与修复，**禁止拆散同组子项**。  
 > 适用：`h5-shell-pipeline` · `pack_type` ∈ `h5_shell` / `h5_flutter_shell` / `h5_swift_shell` / `h5_oc_shell`
@@ -21,7 +21,7 @@ description: >-
 
 ---
 
-## 目录结构（10 个技能文件）
+## 目录结构（11 个技能文件）
 
 | 编组 | 技能 |
 |------|------|
@@ -35,6 +35,7 @@ description: >-
 | **G** xcodebuild 编译 | [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组G-xcodebuild编译/SKILL]] |
 | **H** 图片体积 | [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组H-图片体积/SKILL]] |
 | **J** 命名规则合规 | [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组J-命名规则合规/SKILL]] |
+| **K** ⚠️ WKWebView 真机性能 | [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组K-WKWebView真机性能/SKILL]] · 事故：[[h5-shell-事故报告-Rolioo-WKWebView性能-20260714]] |
 
 ---
 
@@ -52,14 +53,17 @@ description: >-
 | **G** | xcodebuild（A–F 后） |
 | **H** | 图片 ≤300KB（**编组 A 真图后必跑**） |
 | **J** | Native `Bridge/` → `{prefix}_shell/` + 编程风格台账 + architectureFolders 对齐 → 建议一条 commit |
+| **K** | ⚠️ **WKWebView 真机性能**（Tab/子页/层叠/发烫）→ **真机 K1–K6 必勾选** · 见事故报告 |
 
 ---
 
 ## 推荐执行顺序
 
 ```
-产包兜底（h5-post --fix）→ A → H → B → C → D → I → J → E → F → G → 写索引模版
+产包兜底（h5-post --fix）→ A → H → B → C → D → I → J → K → E → F → G → 写索引模版
 ```
+
+> **编组 K**：编组 B CDN 真机可进 Hub 后跑；**模拟器 Tab 流畅不算过关**。
 
 **`h5-post --fix` 只作兜底**：PLACEHOLDER 水印由编组 A 真资源覆盖。
 
@@ -90,6 +94,7 @@ description: >-
 | **H** | 增量 | 图片 ≤300KB；编组 A 之后 |
 | **I** | 增量 | 主 Tab 1–3 条静默 bootstrap · SeedBundle 配图 · **`photos/seed` + resolvePhotoDisplayUrl(data URL)** · 详情 memory 大图 |
 | **J** | 复核/增量 | Native `Bridge/` → `{prefix}_shell/` · 编程风格台账 · architectureFolders 锁定目录 |
+| **K** | ⚠️ **真机必做** | Tab keep-alive · App 缓存 TabLayout · ambient 静化 · z-index · **K1–K6 路径** · 事故报告 |
 
 ---
 
