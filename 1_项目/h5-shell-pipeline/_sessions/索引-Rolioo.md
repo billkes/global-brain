@@ -4,6 +4,8 @@
 
 | 日期 | 主题 | 笔记 |
 |------|------|------|
+| 2026-07-14 | WKWebView Tab/子页卡顿 · z-index · AudioPlayer · 流水线 gate | [[Rolioo/会话-Rolioo-WKWebView性能与风味-20260714]] |
+| 2026-07-14 | CDN 真机 Load timeout · -999 误报 · 流水线模板+gate | [[Rolioo/会话-Rolioo-CDN真机Load-timeout-20260714]] |
 | 2026-07-14 | 导出卡字号间距 · AppIcon 1024 · Compare/Export | [[Rolioo/h5-shell-pipeline-Rolioo-导出卡排版与AppIcon-20260714]] |
 | 2026-07-14 | preview.tabs 步骤 · 预览与真机 UI 差异根除 · fidelity gate | [[Rolioo/h5-shell-pipeline-Rolioo-预览抄版根除-20260714]] |
 | 2026-07-14 | 流水线 preview.tabs + fidelity gate 架构 | [[_cross/h5-shell-pipeline-preview-tabs与fidelity-gate-20260714]] |
@@ -12,3 +14,4 @@
 
 - [[1_项目/h5-shell-pipeline/_sessions/索引-流水线]]
 - [[1_项目/h5-shell-pipeline/_sessions/README]]
+- pitfalls：[[2_领域/cursor-ios-batch-流水线/h5-wkwebview-perf-tab-modal-pitfalls-20260714]] · [[2_领域/cursor-ios-batch-流水线/h5-shell-CDN真机Load-timeout-pitfalls-20260714]]

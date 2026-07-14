@@ -39,7 +39,9 @@ description: >-
 **部署模式（用户指定 URL）须做：**
 
 1. 将用户给的 URL **字面量写入** Native（完整路径，含 entry 若需要）  
-2. 同步登记 JSON；`npm run build:deploy` 产出 `h5_site/`（用户自行上传 CDN 不在本步强制，但须提醒）
+2. 同步登记 JSON；`npm run build:deploy` 产出 `h5_site/`（用户自行上传 CDN 不在本步强制，但须提醒）  
+3. **上传后真机冷启动验证**（编组 G · 非仅模拟器）：CDN monolith ~450KB 真机蜂窝常慢于 12s  
+4. 确认 `WebShellViewModel` 含 **CDN-safe 加载**（`mainFrameDidFinish` · 30s/8s · 忽略 -999）— 见 [[2_领域/cursor-ios-batch-流水线/h5-shell-CDN真机Load-timeout-pitfalls-20260714]]
 
 ---
 
@@ -86,7 +88,8 @@ lsof -iTCP -sTCP:LISTEN -P 2>/dev/null | rg 'node|vite|:517[0-9]' || true
 | ATS | `NSAllowsLocalNetworking` + 当前 LAN IP exception | `./run.sh h5-post … --sync-dev-url` 自动写 Info.plist |
 | Associated Domains | **不能写 LAN IP**；见编组 F | prod 域 + `webcredentials:localhost` |
 
-> 冷启动 **Load timeout / 热更新就好**：[[2_领域/cursor-ios-batch-流水线/h5-shell-Vite冷启动offline-pitfalls-20260714]]
+> 冷启动 **Load timeout / 热更新就好**：[[2_领域/cursor-ios-batch-流水线/h5-shell-Vite冷启动offline-pitfalls-20260714]]（Vite dev）  
+> **CDN prod 真机 timeout / -999**：[[2_领域/cursor-ios-batch-流水线/h5-shell-CDN真机Load-timeout-pitfalls-20260714]]
 
 **OC 正例 · 开发（默认）**：
 

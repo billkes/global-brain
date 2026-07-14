@@ -2,7 +2,8 @@
 name: check-h5-deflavor
 description: >-
   带壳 H5 产包后加工 **编组 E**：H5 L0 去网页味 + **全站滚动区禁可见滚动条** + Native WKWebView 去风味 +
-  交互 pitfalls（stopPropagation / 双击 / accessory）。碰到违规即修。
+  交互 pitfalls（stopPropagation / 双击 / accessory）+ **自定义音频 / 弹层层叠**。
+  碰到违规即修。
 ---
 
 # 编组 E · H5 去风味
@@ -10,6 +11,8 @@ description: >-
 > 《H5去风味规范.md》§4 · 流水线 `collect_h5_deflavor_violations` · brain `h5-deflavor-interaction-pitfalls-20260707`
 
 > **滚动条范围**：**凡出现滚动的区域**（列表、表单、Modal/Sheet、Legal、Store、Settings、Hub 等）均须去网页味 — **禁止可见系统滚动条**；不只 Legal 一页。
+
+> **性能/层叠（20260714 Rolioo）**：另见 [[2_领域/cursor-ios-batch-流水线/h5-wkwebview-perf-tab-modal-pitfalls-20260714]] · 流水线《H5壳WKWebView性能与层叠规范》— 编组 E 负责 **音频去风味**；层叠 z-index 与编组 G 真机复测联动。
 
 ## 检测
 
@@ -32,6 +35,14 @@ rg 'overflow-y:\s*(auto|scroll)|overflow:\s*auto' <工作区>/h5/src --glob '*.{
 rg 'WebViewDeflavor|inputAccessoryView|StripDoubleTap' <工作区> --glob '*.{m,swift}'
 rg 'overflow-x:\s*hidden' <工作区>/h5/src/styles/global.css
 rg 'showsVerticalScrollIndicator\s*=\s*false|showsHorizontalScrollIndicator\s*=\s*false' <工作区> --glob '*.{m,swift}'
+rg '<audio[^>]*controls' <工作区>/h5/src --glob '*.vue'          # 须 0 命中 → 用 AudioPlayer
+rg 'backdrop-filter' <工作区>/h5/src --glob '*.{vue,css}'        # Dock/TopBar 宜 0；遮罩改实色 rgba
+rg 'z-index:\s*1[34]0' <工作区>/h5/src                           # 须有 --dnmrl-z-media 且 media>event
+PYTHONPATH=scripts python3 -c "
+from pathlib import Path
+from batch.h5_perf_audit import collect_h5_perf_warnings
+for w in collect_h5_perf_warnings(Path('<工作区>')): print(w)
+"
 ```
 
 判定：
@@ -40,6 +51,8 @@ rg 'showsVerticalScrollIndicator\s*=\s*false|showsHorizontalScrollIndicator\s*=\
 |----|------|
 | H5 L0 | tap-highlight 透明 · **全局** `::-webkit-scrollbar { display: none }` · user-select（input 除外）· safe-area · viewport-fit=cover |
 | H5 源码 | `html/body { overflow-x: hidden }` · `-webkit-text-size-adjust: 100%` |
+| **音频** | **禁** `<audio controls>` · 自定义 `AudioPlayer`（隐藏原生 + 品牌播放条） |
+| **层叠** | `--dnmrl-z-media`(200) **>** `--dnmrl-z-event`(140) · MediaSourceSheet 在 challenge 之上 |
 | **全站滚动区** | 任意 `overflow-y: auto/scroll` 容器（Legal / 列表 / Modal / Store 等）**禁** `scrollbar-thumb`、**禁** `::-webkit-scrollbar { display: block }`；可滚动但**不可见**系统滚动条 |
 | Legal（子集） | `verify_h5_legal_ui` PASS — 长文滚动仅 mask 渐变，不单独开网页滚动条样式 |
 | Native | `WebViewDeflavor` + `install()` · `scrollView.showsVerticalScrollIndicator = false` · strip 双击缩放 · **禁** `isTextInteractionEnabled=false` |
@@ -56,7 +69,9 @@ rg 'showsVerticalScrollIndicator\s*=\s*false|showsHorizontalScrollIndicator\s*=\
 3. **Legal 长文**（若有）：保留 `mask-image` 底部渐变暗示可滚；勿为 Legal 单独「开」网页滚动条。
 4. **Native**：确认 `{Prefix}WebViewDeflavor` 在 `AppDelegate` `install`；`HostController` 调 `patchWebView` + strip double-tap；`WKScrollView` 关 `showsVerticalScrollIndicator` / `showsHorizontalScrollIndicator`。
 5. **交互**：删 veil/panel `stopPropagation`；`blockFastDoubleTap` 仅 `touchend`。
-6. **OC/Swift 改动后** `xcodebuild` 模拟器复编；复测上述各滚动屏。
+6. **音频**：`<audio>` 改 `AudioPlayer.vue`；`audioPlayerSession` 互斥播放。
+7. **层叠**：`global.css` 定义 `--dnmrl-z-*`；`media-sheet` 高于 `event-veil`。
+8. **OC/Swift 改动后** `xcodebuild` 模拟器复编；复测各滚动屏 + 挑战内选图层级。
 
 ## 提交信息
 
@@ -70,4 +85,6 @@ tap-highlight/全局 scrollbar/safe-area/overflow-x；全站滚动区禁可见�
 
 - 上级：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]]
 - 规范：[[h5-shell-pipeline/docs/H5去风味规范]]（业务仓路径）
+- 性能/层叠：[[h5-shell-pipeline/docs/H5壳WKWebView性能与层叠规范]]
+- pitfalls：[[2_领域/cursor-ios-batch-流水线/h5-wkwebview-perf-tab-modal-pitfalls-20260714]]
 - 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

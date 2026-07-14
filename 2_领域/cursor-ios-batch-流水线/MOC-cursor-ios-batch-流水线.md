@@ -73,6 +73,9 @@
 - [[h5-monolith-hard-verify-pitfalls-20260708]] — monolith entry 合格但 modular 硬校验误杀（Stoioo）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil 同构 · 跳过可见 splash · Welcome light hero
 - [[h5-shell-remote-url-plaza-20260709]] — 远程 URL 首屏 · 广场页 · 壳内 raster · 占位 LaunchScreen · Swift IAPManager 311400
+- [[h5-shell-Vite冷启动offline-pitfalls-20260714]] — Vite LAN dev · ATS · shellReady fallback
+- [[h5-shell-CDN真机Load-timeout-pitfalls-20260714]] — CDN prod monolith · 真机 12s 误报 · -999 · mainFrameDidFinish
+- [[h5-wkwebview-perf-tab-modal-pitfalls-20260714]] — Tab keep-alive · 子页返回卡死 · ambient/backdrop · z-index · AudioPlayer（Rolioo 20260714）
 - [[h5-perf-aggressive-wkwebview-pitfalls-20260709]] — ambient/blur/backdrop · scrollBrush 泄漏 · perf 列表透明（Quiloo 首案）
 - [[h5-dark-theme-pitfalls-20260710]] — `data-theme` + useTheme · 首屏防闪 · Settings Appearance（Mockoo + Prepoo）
 - [[h5-vault-panels-pubspec-非递归-pitfalls-20260708]] — pubspec 不递归子目录 · panels JS/PNG 未进 bundle（Naiioo）

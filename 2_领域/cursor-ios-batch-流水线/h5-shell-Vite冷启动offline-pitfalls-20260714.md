@@ -36,6 +36,7 @@ WebKit 噪音（可忽略）：`Failed to resolve host network app id…` · `Un
 | 项 | 路径 |
 |----|------|
 | `shellReady` fallback + 25s timeout | `swift_shell` → `*WebShellViewModel.swift` |
+| **CDN-safe 加载**（`mainFrameDidFinish` · 30s/8s · 忽略 -999 · HTTP 缓存） | 同上 + `*WebViewController.swift` · gate `native_dev_network.py` |
 | Veil `scaleAspectFill` | `*WebViewController.swift` |
 | ATS + entitlements 模板 | `swift_shell` → `Info.plist` · `{AppName}.entitlements` · `project.yml` |
 | `detect_lan_ip` 优先 en0 | `scripts/batch/h5_site_paths.py` |
@@ -59,6 +60,13 @@ rg 'scaleAspectFill|scaleToFill' <工作区> --glob '*WebViewController.swift'
 3. `{App}.entitlements`：`webcredentials/applinks:{prod}` + `webcredentials:localhost`  
 4. `./run.sh h5-post <工作区> --sync-dev-url`  
 5. `cd h5 && npm run dev` → Clean Build 冷启动验证
+
+## 与 CDN prod timeout 的区别
+
+| 场景 | 见 |
+|------|-----|
+| **本文** · LAN `5174` 冷启动 / ATS | Vite dev |
+| CDN prod 真机 · monolith 慢 · -999 误报 | [[h5-shell-CDN真机Load-timeout-pitfalls-20260714]] |
 
 ## 导航
 

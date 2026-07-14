@@ -43,11 +43,11 @@ description: >-
 | 编组 | 同批规则 |
 |------|----------|
 | **A** | AppIcon **真图** + Launch **启动图真图** + Veil 时序 + shellReady → **一条 commit** |
-| **B** | h5EntryUrl **Native 硬编码** + bundleId 测试包名 + `build:deploy` + **LAN ATS / dev URL 同步** → 建议一条 commit |
+| **B** | h5EntryUrl **Native 硬编码** + bundleId 测试包名 + `build:deploy` + **LAN ATS / dev URL 同步** + **CDN prod 真机冷启动** → 建议一条 commit |
 | **C** | 清 StoreKit + catalog/loader + **Plaza 测购 311400** → 建议一条 commit |
 | **D** | Legal bundled + **Legal 弹窗/路由二选一** + **全站禁 demo CTA**（含 Hub Import Demo）→ 建议一条 commit |
 | **I** | 默认首发数据 1–3 条 + SeedBundle 配图 + **`photos/seed` / data URL 展示链** → 建议一条 commit |
-| **E** | H5 去风味（独立） |
+| **E** | H5 去风味 + **自定义音频 / z-index 层叠**（独立） |
 | **F** | 六项子项 + **ATS 局域网 + Associated Domains entitlements** + **Manual Signing**（禁 Automatic）一次扫完 → 建议一条 commit |
 | **G** | xcodebuild（A–F 后） |
 | **H** | 图片 ≤300KB（**编组 A 真图后必跑**） |
@@ -81,12 +81,12 @@ description: >-
 | 编组 | 类型 | 要点 |
 |------|------|------|
 | **A** | 增量 | AppIcon 真图 **1024×1024** · Launch 启动图真图 **1125×2436** · Veil 时序 · shellReady |
-| **B** | 增量 | h5EntryUrl **硬编码** · **`--sync-dev-url`（LAN+ATS，勿 --fix 盖真图）** · `bundleId=test.duckegg.ios` · `build:deploy` |
+| **B** | 增量 | h5EntryUrl **硬编码** · **`--sync-dev-url`（LAN+ATS，勿 --fix 盖真图）** · `bundleId=test.duckegg.ios` · `build:deploy` · **CDN prod 真机冷启动** |
 | **C** | 增量 | 禁 StoreKit · catalog 对齐 · **Plaza 测购固定 311400** |
 | **D** | 复核/增量 | Legal bundled · Legal 弹窗/路由互斥 · 全站禁 demo CTA |
-| **E** | 增量 | deflavor gate · **全站滚动区禁可见滚动条** |
+| **E** | 增量 | deflavor gate · **全站滚动区禁可见滚动条** · **禁 audio controls · media z-index** |
 | **F** | 复核/增量 | 权限 · **ATS 局域网 + Associated Domains** · PrivacyInfo · 版本 · DEBUG · 敏感字符 · **Manual Signing** |
-| **G** | 复核 | 模拟器 xcodebuild |
+| **G** | 复核 | 模拟器 xcodebuild · **真机 Tab/子页/选图层叠** |
 | **H** | 增量 | 图片 ≤300KB；编组 A 之后 |
 | **I** | 增量 | 主 Tab 1–3 条静默 bootstrap · SeedBundle 配图 · **`photos/seed` + resolvePhotoDisplayUrl(data URL)** · 详情 memory 大图 |
 | **J** | 复核/增量 | Native `Bridge/` → `{prefix}_shell/` · 编程风格台账 · architectureFolders 锁定目录 |
