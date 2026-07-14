@@ -328,5 +328,5 @@ fix(boot): 启动品牌闪屏一体 — AppIcon + Launch 真图 + 深浅主题 +
 
 - 上级：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]]
 - 后续：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组H-图片体积/SKILL|编组 H 图片体积]]（编组 A 真图后必跑）
-- 案例：[[1_项目/h5-shell-pipeline/_sessions/Teavoo/编组A-启动品牌-v2-20260714]]
+- 案例：[[4_归档/会话沉淀-已完成/Teavoo/h5-shell-pipeline-Teavoo-编组A-启动品牌-v2-20260714]]
 - 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

@@ -2,13 +2,13 @@
 
 > 工作区：`h5-shell-pipeline/output/Teavoo-Swift/Teavoo/`  
 > pack_type：`h5_swift_shell`  
-> **阶段**：产包后加工 · **按编组同批，禁止拆散**
+> **阶段**：产包后加工 · **按编组同批，禁止拆散** · **20260714 归档**
 
 ## 编组加工结果（2026-07-14）
 
 | 编组 | 结论 | 备注 |
 |------|------|------|
-| **A 启动品牌闪屏** | ✅ v2 | **游戏风三件同构**（Icon + Launch + Splash）；深浅主题；见 [[编组A-启动品牌-v2-20260714]] |
+| **A 启动品牌闪屏** | ✅ v2 | **游戏风三件同构**（Icon + Launch + Splash）；深浅主题；见 [[h5-shell-pipeline-Teavoo-编组A-启动品牌-v2-20260714]] |
 | B H5 入口部署 | ✅ | `h5EntryUrl` `http://192.168.11.74:5174/` · ATS · `--sync-dev-url` |
 | C IAP 壳侧 | ✅ | 无 StoreKit；Plaza 测购 `311400`；catalog `Paint00`–`Paint18` |
 | D H5 首屏合规 | ✅ | Legal bundled + Welcome 像素画文案；无 demo CTA |
@@ -55,8 +55,9 @@
 
 ## 导航
 
+- 上级：[[4_归档/会话沉淀-已完成/索引-Teavoo]]
 - 编排：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]]
-- 会话：[[1_项目/h5-shell-pipeline/_sessions/Teavoo/编组A-启动品牌-v2-20260714]]
+- 会话：[[4_归档/会话沉淀-已完成/Teavoo/h5-shell-pipeline-Teavoo-编组A-启动品牌-v2-20260714]]
 - 离线 pitfall：[[2_领域/cursor-ios-batch-流水线/h5-shell-Vite冷启动offline-pitfalls-20260714]]
 - 编组 A：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组A-启动品牌闪屏一体/SKILL]]
-- 主题：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]
+- 归档：[[4_归档/MOC-归档]]

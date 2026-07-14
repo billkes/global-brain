@@ -42,7 +42,7 @@
 - [[4_归档/会话沉淀-已完成/索引-Prepoo]] — Prepoo h5_swift_shell（13 篇 · 20260710 归档）
 - [[4_归档/会话沉淀-已完成/索引-Mockoo]] — Mockoo h5_swift_shell（8 篇 · 20260711 归档）
 - [[4_归档/会话沉淀-已完成/索引-Temioo]] — Temioo h5_oc_shell（21 篇 · 20260714 归档）
-- [[4_归档/会话沉淀-已完成/索引-Teavoo]] — Teavoo h5_oc_shell（1 篇 · 20260711 归档）
+- [[4_归档/会话沉淀-已完成/索引-Teavoo]] — Teavoo h5_swift_shell + Flutter（20260714 归档）
 
 > 更早批次见 `4_归档/会话沉淀-已完成/` 目录或 [[4_归档/MOC-归档]]。
 

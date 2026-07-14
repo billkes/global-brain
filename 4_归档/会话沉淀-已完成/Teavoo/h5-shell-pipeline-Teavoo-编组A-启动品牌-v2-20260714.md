@@ -1,6 +1,6 @@
 # Teavoo · 编组 A 启动品牌 v2（游戏风 · 深浅主题）
 
-> 日期：2026-07-14 · 工作区：`output/Teavoo-Swift/Teavoo`
+> 日期：2026-07-14 · 工作区：`h5-shell-pipeline/output/Teavoo-Swift/Teavoo` · **20260714 归档**
 
 ## 目标
 
@@ -43,5 +43,7 @@
 
 ## 导航
 
-- 上级：[[1_项目/h5-shell-pipeline/_sessions/Teavoo/索引-Teavoo]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-Teavoo]]
+- 加工索引：[[4_归档/会话沉淀-已完成/Teavoo/h5-shell-pipeline-加工索引-20260714]]
 - 规范：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组A-启动品牌闪屏一体/SKILL]]
+- 归档：[[4_归档/MOC-归档]]
