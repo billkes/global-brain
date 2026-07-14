@@ -40,7 +40,7 @@
 
 ### 带壳 H5 产包后加工（h5-shell-pipeline）
 
-- [[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]] — 编排入口（**9 编组** · 同组禁止拆开）
+- [[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]] — 编排入口（**10 编组** · 同组禁止拆开）
 - [[2_领域/App-Store-审核风控/h5-shell-加工checklist/H5壳加工索引模版]]
   - **编组 A** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组A-启动品牌闪屏一体/SKILL|启动品牌闪屏]]
   - **编组 B** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组B-H5入口与部署/SKILL|H5 入口与部署]]
@@ -51,6 +51,7 @@
   - **编组 F** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组F-iOS清单合规/SKILL|iOS 清单]]
   - **编组 G** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组G-xcodebuild编译/SKILL|xcodebuild]]
   - **编组 H** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组H-图片体积/SKILL|图片体积（A 之后）]]
+  - **编组 J** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组J-命名规则合规/SKILL|命名规则合规]]
 
 ## 关联
 
