@@ -1,12 +1,12 @@
 ---
 name: h5-shell-post-build-checklist
 description: >-
-  带壳 H5（h5_shell / h5_swift_shell / h5_oc_shell）**产包后**加工用的 9 编组 check 流程编排技能。
+  带壳 H5（h5_shell / h5_swift_shell / h5_oc_shell）**产包后**加工用的 10 编组 check 流程编排技能。
   **同批加工**（编组 A 禁止拆开）。流水线占位仅为兜底；加工阶段 AppIcon/Launch 须换视觉锁真图。
   触发词：「H5 壳加工 check」「产包后加工」「带壳 H5 checklist」「h5-post」「编组 A」「默认数据」。
 ---
 
-# 带壳 H5 产包后加工 Checklist（9 编组）
+# 带壳 H5 产包后加工 Checklist（10 编组）
 
 > **定位**：产包后的**加工 / 收尾**清单。按 **编组** 检测与修复，**禁止拆散同组子项**。  
 > 适用：`h5-shell-pipeline` · `pack_type` ∈ `h5_shell` / `h5_flutter_shell` / `h5_swift_shell` / `h5_oc_shell`
@@ -21,7 +21,7 @@ description: >-
 
 ---
 
-## 目录结构（9 个技能文件）
+## 目录结构（10 个技能文件）
 
 | 编组 | 技能 |
 |------|------|
@@ -34,6 +34,7 @@ description: >-
 | **F** iOS 清单合规 | [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组F-iOS清单合规/SKILL]] |
 | **G** xcodebuild 编译 | [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组G-xcodebuild编译/SKILL]] |
 | **H** 图片体积 | [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组H-图片体积/SKILL]] |
+| **J** 命名规则合规 | [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组J-命名规则合规/SKILL]] |
 
 ---
 
@@ -42,21 +43,22 @@ description: >-
 | 编组 | 同批规则 |
 |------|----------|
 | **A** | AppIcon **真图** + Launch **启动图真图** + Veil 时序 + shellReady → **一条 commit** |
-| **B** | h5EntryUrl **Native 硬编码** + bundleId 测试包名 + `build:deploy` → 建议一条 commit |
+| **B** | h5EntryUrl **Native 硬编码** + bundleId 测试包名 + `build:deploy` + **LAN ATS / dev URL 同步** → 建议一条 commit |
 | **C** | 清 StoreKit + catalog/loader + **Plaza 测购 311400** → 建议一条 commit |
-| **D** | Legal bundled + **全站禁 demo CTA**（含 Hub Import Demo）→ 建议一条 commit |
-| **I** | 默认首发数据 1–3 条 + vault 配图 → 建议一条 commit |
+| **D** | Legal bundled + **Legal 弹窗/路由二选一** + **全站禁 demo CTA**（含 Hub Import Demo）→ 建议一条 commit |
+| **I** | 默认首发数据 1–3 条 + SeedBundle 配图 + **`photos/seed` / data URL 展示链** → 建议一条 commit |
 | **E** | H5 去风味（独立） |
-| **F** | 六项子项一次扫完 → 建议一条 commit |
+| **F** | 六项子项 + **ATS 局域网 + Associated Domains entitlements** + **Manual Signing**（禁 Automatic）一次扫完 → 建议一条 commit |
 | **G** | xcodebuild（A–F 后） |
 | **H** | 图片 ≤300KB（**编组 A 真图后必跑**） |
+| **J** | Native `Bridge/` → `{prefix}_shell/` + 编程风格台账 + architectureFolders 对齐 → 建议一条 commit |
 
 ---
 
 ## 推荐执行顺序
 
 ```
-产包兜底（h5-post --fix）→ A → H → B → C → D → I → E → F → G → 写索引模版
+产包兜底（h5-post --fix）→ A → H → B → C → D → I → J → E → F → G → 写索引模版
 ```
 
 **`h5-post --fix` 只作兜底**：PLACEHOLDER 水印由编组 A 真资源覆盖。
@@ -79,14 +81,15 @@ description: >-
 | 编组 | 类型 | 要点 |
 |------|------|------|
 | **A** | 增量 | AppIcon 真图 **1024×1024** · Launch 启动图真图 **1125×2436** · Veil 时序 · shellReady |
-| **B** | 增量 | h5EntryUrl **硬编码**（默认 LAN+Vite 开发 / 用户指定则部署 URL）· `bundleId=test.duckegg.ios` · `build:deploy` |
+| **B** | 增量 | h5EntryUrl **硬编码** · **`--sync-dev-url`（LAN+ATS，勿 --fix 盖真图）** · `bundleId=test.duckegg.ios` · `build:deploy` |
 | **C** | 增量 | 禁 StoreKit · catalog 对齐 · **Plaza 测购固定 311400** |
-| **D** | 复核/增量 | Legal bundled · 全站禁 demo CTA |
+| **D** | 复核/增量 | Legal bundled · Legal 弹窗/路由互斥 · 全站禁 demo CTA |
 | **E** | 增量 | deflavor gate · **全站滚动区禁可见滚动条** |
-| **F** | 复核/增量 | 权限 · ATS · PrivacyInfo · 版本 · DEBUG · 敏感字符 |
+| **F** | 复核/增量 | 权限 · **ATS 局域网 + Associated Domains** · PrivacyInfo · 版本 · DEBUG · 敏感字符 · **Manual Signing** |
 | **G** | 复核 | 模拟器 xcodebuild |
 | **H** | 增量 | 图片 ≤300KB；编组 A 之后 |
-| **I** | 增量 | 主 Tab 1–3 条静默 bootstrap · vault 配图 |
+| **I** | 增量 | 主 Tab 1–3 条静默 bootstrap · SeedBundle 配图 · **`photos/seed` + resolvePhotoDisplayUrl(data URL)** · 详情 memory 大图 |
+| **J** | 复核/增量 | Native `Bridge/` → `{prefix}_shell/` · 编程风格台账 · architectureFolders 锁定目录 |
 
 ---
 
@@ -94,7 +97,8 @@ description: >-
 
 ```bash
 cd h5-shell-pipeline
-./run.sh h5-post output/{AppName}-OC/{AppName} --fix --sync-dev-url
+./run.sh h5-post output/{AppName}-OC/{AppName} --fix          # 产包兜底占位（编组 A 后慎用 --fix）
+./run.sh h5-post output/{AppName}-Swift/{AppName} --sync-dev-url  # 仅 LAN IP + ATS
 cd output/.../h5 && npm run build:deploy
 # 按编组 A–I 加工（见各主编 SKILL）
 
