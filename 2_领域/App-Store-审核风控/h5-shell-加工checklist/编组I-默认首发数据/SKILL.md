@@ -17,7 +17,7 @@ description: >-
 |------|------|
 | 首次 bootstrap | 仅安装后**第一次**写入；`Settings → Clear data` 后保持空态，**不**自动再灌 |
 | 主 Tab 列表 | Hub / Runs / Insights 等**有列表的 Tab**：首次进入各有 **1–3 条**可读英文记录 |
-| 配图字段 | `h5_oc_shell` / `h5_swift_shell`：磁盘真源 **`ios/{AppName}/SeedBundle/`**（Xcode Copy Bundle Resources）；gate 仍用 `vaultAssetPath('seed_….jpg')` 校验 SeedBundle 有文件；**运行时展示路径**须为 **`photos/seed/{filename}`**（与用户 pickImage/takePhoto 同 Documents 布局，启动时 Native `ensureCopied()`）；H5 预览 **`resolvePhotoDisplayUrl` → readFile → `data:` URL** · **禁止** `<img src>` 回退 `{assetScheme}://` · **禁止** workspace 根 `assets/img/` 双份 · **禁止** `h5/assets/{prefix}_vault/` |
+| 配图字段 | `h5_oc_shell` / `h5_swift_shell`：磁盘真源 **`ios/{AppName}/SeedBundle/`**（Xcode Copy Bundle Resources；**固定目录名，非编组 J 动态混淆**，见 [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组J-命名规则合规/SKILL]]）；gate 仍用 `vaultAssetPath('seed_….jpg')` 校验 SeedBundle 有文件；**运行时展示路径**须为 **`photos/seed/{filename}`**（与用户 pickImage/takePhoto 同 Documents 布局，启动时 Native `ensureCopied()`）；H5 预览 **`resolvePhotoDisplayUrl` → readFile → `data:` URL** · **禁止** `<img src>` 回退 `{assetScheme}://` · **禁止** workspace 根 `assets/img/` 双份 · **禁止** `h5/assets/{prefix}_vault/` |
 | 配图字段（Flutter） | `h5_shell`：可放 `h5/assets/{prefix}_vault/` 或 Flutter pubspec assets |
 | 人像偏好 | 需人物图时：**欧洲年轻女性**、自然光、偏学术/生活方式；禁水印 DEMO、禁占位灰块 |
 | 禁项 | Welcome 灌数 CTA · Hub「Import demo」类按钮 · 中文 seed 文案 |

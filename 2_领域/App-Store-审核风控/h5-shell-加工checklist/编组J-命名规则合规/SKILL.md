@@ -19,23 +19,51 @@ description: >-
 | **dim-6 libLayout** | 与 CSV 编程风格人设矩阵一致（见下表） |
 | **dim-7 assetLayout** | `h5VaultLayout` / `assetLayout` 与编程风格一致 |
 | **h5VaultPattern** | 由 assetLayout 推导（如 `assets_prefix_surfaces_glyphs` → `h5_modular_svg`） |
-| **Bridge 目录** | 非标准 persona **禁止** `Bridge/`；须为 `{prefix}_shell/` |
+| **Bridge 目录** | **禁止** `Bridge/`；须为 `transform_identifier(entity=folder, semantic=bridge_shell)` |
+| **Seed 目录** | **禁止** `SeedBundle/`；须为 `transform_identifier(entity=folder, semantic=seed_bundle)` |
+| **Swift 文件/符号** | 壳内所有可命名标识符须 `transform_identifier()`（无 `{AppName}FileVault` 等品牌/语义名） |
 | **架构 role 目录** | 仅用 `architectureFolders.*.folderBasename` 锁定名 |
 | **禁语义路径** | 无 `Modules/`、`WebContent/`、`{prefix}_models/` 等 |
+| **namingRuleMeta v2** | combo / 维度锁 / 登记三处均含 `ruleKey`·`affix`·`lengthRange`·`joinStyles` |
+
+## 动态命名范围（Native Swift 壳）
+
+| 对象 | semantic 示例 | 说明 |
+|------|---------------|------|
+| Shell 目录 | `bridge_shell` | 取代 `Bridge/`、`{prefix}_shell/` |
+| Seed 栅格目录 | `seed_bundle` | 取代 `SeedBundle/`；`project.yml` resources 同步 |
+| Documents seed 路径 | `photos_seed` | 取代 `photos/seed/`（Swift + H5 `vaultAsset.ts`） |
+| 桥接 Handler / Vault / IAP 等 | 见 `native_shell_obfuscation.py` | 文件 stem + class + method 全量混淆 |
 
 ## 编程风格矩阵（7 人设）
 
 | 编程风格 | libLayout (dim-6) | assetLayout (dim-7) | Bridge 目录 |
 |----------|-------------------|---------------------|-------------|
-| 美国人 | `flat_skin_role` | `assets_images_flat` | `Bridge/` |
-| 英国人 | `flat_skin_role_helper` | `assets_media_split` | `Bridge/` |
-| 德国人 | `nested_role_leaf` | `assets_prefix_bundled` | `{prefix}_shell/` |
-| 法国人 | `dual_hub` | `assets_prefix_surfaces_glyphs` | `{prefix}_shell/` |
-| 俄罗斯人 | `single_lane` | `assets_img_flat` | `{prefix}_shell/` |
-| 日本人 | `shell_bay` | `assets_prefix_panels_icons` | `{prefix}_shell/` |
-| 中国人 | `feature_mod_wrap` | `assets_bundle_prefix` | `Bridge/` |
+| 美国人 | `flat_skin_role` | `assets_images_flat` | `transform_identifier(bridge_shell)` |
+| 英国人 | `flat_skin_role_helper` | `assets_media_split` | `transform_identifier(bridge_shell)` |
+| 德国人 | `nested_role_leaf` | `assets_prefix_bundled` | `transform_identifier(bridge_shell)` |
+| 法国人 | `dual_hub` | `assets_prefix_surfaces_glyphs` | `transform_identifier(bridge_shell)` |
+| 俄罗斯人 | `single_lane` | `assets_img_flat` | `transform_identifier(bridge_shell)` |
+| 日本人 | `shell_bay` | `assets_prefix_panels_icons` | `transform_identifier(bridge_shell)` |
+| 中国人 | `feature_mod_wrap` | `assets_bundle_prefix` | `transform_identifier(bridge_shell)` |
 
 `dartCodePrefix` → `本包登记信息.json` → `codeAntiCorrelation.dartCodePrefix`。
+
+### namingRuleMeta v2 检测 / 补全
+
+```bash
+cd h5-shell-pipeline
+PYTHONPATH=scripts python3 -c "
+from pathlib import Path
+from batch.csv_naming import collect_naming_rule_meta_violations, repair_naming_rule_meta_ledgers
+ws = Path('output/{AppName}-Swift/{AppName}')
+for i in collect_naming_rule_meta_violations(ws):
+    print('meta:', i)
+print('repair:', repair_naming_rule_meta_ledgers(ws))
+"
+```
+
+`./run.sh h5-post output/{AppName}-Swift/{AppName} --fix` 会调用 `repair_naming_rule_meta_ledgers` 与 **`apply_native_shell_obfuscation`**（Bridge/SeedBundle/符号全量混淆）。
 
 ---
 
@@ -75,10 +103,10 @@ cd h5-shell-pipeline
 ./run.sh h5-post output/{AppName}-Swift/{AppName} --fix
 ```
 
-`--fix` 仅自动处理 **Bridge → `{prefix}_shell/`** 重命名。  
+`--fix` 仅自动处理 **Bridge/SeedBundle/符号混淆 + xcodegen regenerate**。  
 编程风格台账、architectureFolders 目录名须 Agent/人工按锁定名修正。
 
-`native.check` / `h5-post` 已内置 gate；新包 `ensure_native_shell_scaffold` 会在模板合并后自动重命名 Bridge。
+`native.check` / `h5-post` 已内置 gate；混淆后 **必须** 让 `project.pbxproj` 与磁盘一致（gate 会校验 `afp_bridge_shell_fq` 等路径已编入工程）。
 
 ---
 
