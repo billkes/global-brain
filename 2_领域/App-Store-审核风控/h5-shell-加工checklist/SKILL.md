@@ -82,7 +82,7 @@ description: >-
 | **B** | 增量 | h5EntryUrl **硬编码**（默认 LAN+Vite 开发 / 用户指定则部署 URL）· `bundleId=test.duckegg.ios` · `build:deploy` |
 | **C** | 增量 | 禁 StoreKit · catalog 对齐 · **Plaza 测购固定 311400** |
 | **D** | 复核/增量 | Legal bundled · 全站禁 demo CTA |
-| **E** | 增量 | deflavor gate |
+| **E** | 增量 | deflavor gate · **全站滚动区禁可见滚动条** |
 | **F** | 复核/增量 | 权限 · ATS · PrivacyInfo · 版本 · DEBUG · 敏感字符 |
 | **G** | 复核 | 模拟器 xcodebuild |
 | **H** | 增量 | 图片 ≤300KB；编组 A 之后 |
