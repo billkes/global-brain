@@ -64,8 +64,8 @@
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-skill-pages-H5页面差异化-20260713]] — 会话沉淀
 - [[h5-fixed-topbar-page-shell-layout-pitfalls-20260713]] — fixed 顶栏遮挡内容 · LAYOUT:pipeline 契约 · safe-top 缺失 + min-height 撑高（20260713）
 - [[h5-default-seed-bootstrap未挂载-pitfalls-20260713]] — defaultSeed 写了但未调 ensureBootstrapData · dev.h5.gate 硬拦截（Temioo 20260713）
-- [[1_项目/h5-shell-pipeline/_sessions/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] — Temioo UI 打磨（深色/Plaza/Tab/动效）
-- [[1_项目/h5-shell-pipeline/_sessions/Temioo/h5-shell-pipeline-Temioo-H5间距与单页美化-20260713]] — Temioo 间距 · Export/Live · Hub 去滚动条（20260713）
+- [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] — Temioo UI 打磨（深色/Plaza/Tab/动效）
+- [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5间距与单页美化-20260713]] — Temioo 间距 · Export/Live · Hub 去滚动条（20260713）
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] — 会话沉淀
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-加工checklist编组H-I-20260713]] — 编组 H/I checklist 增补（20260713）
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-vite-bundled-vault配图dev服务-20260713]] — vault 配图 dev 服务（20260713）

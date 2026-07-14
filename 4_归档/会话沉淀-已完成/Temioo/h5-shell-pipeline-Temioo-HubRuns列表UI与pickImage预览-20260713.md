@@ -55,7 +55,9 @@
 
 ## 导航
 
-- 上级：[[1_项目/h5-shell-pipeline/_sessions/索引-Temioo]]
-- 加工索引：[[Temioo/H5壳加工索引-20260713]]
-- vault dev：[[_cross/h5-shell-pipeline-vite-bundled-vault配图dev服务-20260713]]
-- 编组 H/I：[[_cross/h5-shell-pipeline-加工checklist编组H-I-20260713]]
+- 归档：[[4_归档/MOC-归档]]
+
+- 上级：[[4_归档/会话沉淀-已完成/索引-Temioo]]
+- 加工索引：[[4_归档/会话沉淀-已完成/Temioo/H5壳加工索引-20260713]]
+- vault dev：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-vite-bundled-vault配图dev服务-20260713]]
+- 编组 H/I：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-加工checklist编组H-I-20260713]]

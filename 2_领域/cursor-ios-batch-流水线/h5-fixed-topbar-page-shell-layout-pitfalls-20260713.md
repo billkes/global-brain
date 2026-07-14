@@ -58,4 +58,4 @@ PYTHONPATH=scripts python3 -m batch.h5_post_delivery output/<App>/<App> --fix
 ## 导航
 
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] · [[1_项目/h5-shell-pipeline/_sessions/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] §栈页底栏
+- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] · [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] §栈页底栏

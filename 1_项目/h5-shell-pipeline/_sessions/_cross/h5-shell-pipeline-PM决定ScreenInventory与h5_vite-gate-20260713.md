@@ -85,5 +85,5 @@ Temioo（`h5_oc_shell`）产包卡在 `plan.gate` / `dev.h5.gate` / `native.chec
 ## 导航
 
 - 上级：[[索引-流水线]]
-- 包索引：[[索引-Temioo]]
+- 包索引：[[4_归档/会话沉淀-已完成/索引-Temioo]]
 - 关联：[[h5-skill-pages-canonical页面同质化-pitfalls-20260713]] · [[V3-skill准备阶段-pitfalls-20260709]] · [[selection-plan-gate-规范-20260708]]

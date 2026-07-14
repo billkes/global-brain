@@ -63,6 +63,6 @@ jq -r '.launchPlaceholderAsset' output/Temioo-OC/Temioo/本包登记信息.json
 ## 导航
 
 - 上级：[[索引-流水线]]
-- 案例包：[[索引-Temioo]]
+- 案例包：[[4_归档/会话沉淀-已完成/索引-Temioo]]
 - 提纯：[[2_领域/cursor-ios-batch-流水线/h5-shell-pipeline-壳配图与AppIcon-agent生成-pitfalls-20260713]]
 - Checklist：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组A-启动品牌闪屏一体/SKILL]]

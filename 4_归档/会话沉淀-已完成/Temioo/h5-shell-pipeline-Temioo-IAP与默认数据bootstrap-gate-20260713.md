@@ -94,8 +94,10 @@ Temioo 修复后：**PASS**。
 
 ## 导航
 
-- 包索引：[[1_项目/h5-shell-pipeline/_sessions/索引-Temioo]]
-- 加工索引：[[1_项目/h5-shell-pipeline/_sessions/Temioo/H5壳加工索引-20260713]]
+- 归档：[[4_归档/MOC-归档]]
+
+- 包索引：[[4_归档/会话沉淀-已完成/索引-Temioo]]
+- 加工索引：[[4_归档/会话沉淀-已完成/Temioo/H5壳加工索引-20260713]]
 - 共性 pitfall：[[2_领域/cursor-ios-batch-流水线/h5-default-seed-bootstrap未挂载-pitfalls-20260713]]
 - 编组 C：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组C-IAP壳侧/SKILL]]
 - 编组 I：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组I-默认首发数据/SKILL]]

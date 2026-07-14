@@ -24,7 +24,7 @@
 
 - H5：`safeArea.ts` + bridge 启动 `getDeviceInfo` / `applySafeArea`
 - Native：`UhfnfHostController.m` · `viewDidLayoutSubviews` 推送 insets
-- 流水线：`h5_layout_contract.py` — `constant()` 回退、顶栏 `align-items: end`（与 [[_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] 同批契约）
+- 流水线：`h5_layout_contract.py` — `constant()` 回退、顶栏 `align-items: end`（与 [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] 同批契约）
 
 ### 3. H5 UI 美化
 
@@ -36,7 +36,7 @@
 
 ### 4. 流水线级（见 cross 会话）
 
-Launch Native 单份真源、Gate、checklist 全仓同步 → [[_cross/h5-shell-pipeline-Launch-Native单份真源-20260713]]
+Launch Native 单份真源、Gate、checklist 全仓同步 → [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-Launch-Native单份真源-20260713]]
 
 ## 验收命令
 
@@ -61,6 +61,8 @@ cd output/Temioo-OC/Temioo/h5 && npm run dev  # :5174
 
 ## 导航
 
-- 上级：[[索引-Temioo]]
-- 流水线：[[_cross/h5-shell-pipeline-Launch-Native单份真源-20260713]]
-- 顶栏契约：[[_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]]
+- 归档：[[4_归档/MOC-归档]]
+
+- 上级：[[4_归档/会话沉淀-已完成/索引-Temioo]]
+- 流水线：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-Launch-Native单份真源-20260713]]
+- 顶栏契约：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]]

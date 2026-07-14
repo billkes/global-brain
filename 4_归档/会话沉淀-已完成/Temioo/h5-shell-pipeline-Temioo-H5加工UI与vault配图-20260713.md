@@ -70,9 +70,11 @@ curl -sI http://localhost:5174/assets/uhfnf_vault/seed_slide_bio105.jpg # 200
 
 ## 关联加工索引
 
-- [[Temioo/H5壳加工索引-20260713]] — 18 步 checklist + 编组 I/E
-- [[_cross/h5-shell-pipeline-vite-bundled-vault配图dev服务-20260713]] — 流水线模板级 fix
+- [[4_归档/会话沉淀-已完成/Temioo/H5壳加工索引-20260713]] — 18 步 checklist + 编组 I/E
+- [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-vite-bundled-vault配图dev服务-20260713]] — 流水线模板级 fix
 
 ## 导航
 
-- 上级：[[1_项目/h5-shell-pipeline/_sessions/索引-Temioo]]
+- 归档：[[4_归档/MOC-归档]]
+
+- 上级：[[4_归档/会话沉淀-已完成/索引-Temioo]]

@@ -111,7 +111,9 @@ npm run build:deploy # 生产 h5_site
 
 ## 导航
 
-- 上级：[[1_项目/h5-shell-pipeline/_sessions/索引-Temioo]]
-- 加工台账：[[Temioo/H5壳加工索引-20260713]]
+- 归档：[[4_归档/MOC-归档]]
+
+- 上级：[[4_归档/会话沉淀-已完成/索引-Temioo]]
+- 加工台账：[[4_归档/会话沉淀-已完成/Temioo/H5壳加工索引-20260713]]
 - 布局相关：[[2_领域/cursor-ios-batch-流水线/h5-fixed-topbar-page-shell-layout-pitfalls-20260713]]
 - 续篇：[[h5-shell-pipeline-Temioo-H5间距与单页美化-20260713]]

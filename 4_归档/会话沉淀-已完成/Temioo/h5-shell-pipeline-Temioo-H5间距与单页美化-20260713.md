@@ -108,7 +108,9 @@ cd output/Temioo-OC/Temioo/h5 && npm run dev
 
 ## 导航
 
-- 上级：[[1_项目/h5-shell-pipeline/_sessions/索引-Temioo]]
+- 归档：[[4_归档/MOC-归档]]
+
+- 上级：[[4_归档/会话沉淀-已完成/索引-Temioo]]
 - 前序：[[h5-shell-pipeline-Temioo-H5-UI打磨-20260713]]
 - 布局契约：[[2_领域/cursor-ios-batch-流水线/h5-fixed-topbar-page-shell-layout-pitfalls-20260713]]
 - 滚动条去风味：[[2_领域/cursor-ios-batch-流水线/h5-webview-safe-area与内购滚动-pitfalls-20260707]]
