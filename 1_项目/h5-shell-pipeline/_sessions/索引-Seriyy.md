@@ -6,6 +6,7 @@
 | 日期 | 主题 | 笔记 |
 |------|------|------|
 | 2026-07-15 | TEST-0714 批前命名 · Bridge fill · Stash00 | [[_cross/h5-shell-pipeline-TEST0714批次命名DawniiSeriyy-20260715]] |
+| 2026-07-15 | preview.tabs ✅ · 与 Dawnii 并发写日志撞车 | [[_cross/h5-shell-pipeline-并发批次日志戳与单步跑语义-20260715]] |
 
 ## 台账
 
