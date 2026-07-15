@@ -40,11 +40,12 @@
 
 ### 带壳 H5 产包后加工（h5-shell-pipeline）
 
-- [[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]] — 编排入口（**11 编组** · 同组禁止拆开）
+- [[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]] — 编排入口（**12 编组** · 同组禁止拆开）
 - [[2_领域/App-Store-审核风控/h5-shell-加工checklist/H5壳加工索引模版]]
 - ⚠️ [[2_领域/App-Store-审核风控/h5-shell-事故报告-Rolioo-WKWebView性能-20260714]] — Rolioo 真机点不动/发烫事故
   - **编组 A** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组A-启动品牌闪屏一体/SKILL|启动品牌闪屏]]
   - **编组 B** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组B-H5入口与部署/SKILL|H5 入口与部署]]
+  - **编组 L** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组L-视觉锁合规/SKILL|视觉锁合规]]
   - **编组 C** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组C-IAP壳侧/SKILL|IAP 壳侧]]
   - **编组 D** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组D-H5首屏合规/SKILL|H5 首屏合规]]
   - **编组 I** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组I-默认首发数据/SKILL|默认首发数据]]
