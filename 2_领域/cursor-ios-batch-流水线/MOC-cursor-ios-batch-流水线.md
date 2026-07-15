@@ -75,7 +75,7 @@
 - [[h5-shell-remote-url-plaza-20260709]] — 远程 URL 首屏 · 广场页 · 壳内 raster · 占位 LaunchScreen · Swift IAPManager 311400
 - [[h5-shell-Vite冷启动offline-pitfalls-20260714]] — Vite LAN dev · ATS · shellReady fallback
 - [[h5-shell-CDN真机Load-timeout-pitfalls-20260714]] — CDN prod monolith · 真机 12s 误报 · -999 · mainFrameDidFinish
-- [[h5-wkwebview-perf-tab-modal-pitfalls-20260714]] — Tab keep-alive · 子页返回卡死 · ambient/backdrop · z-index · AudioPlayer（Rolioo 20260714）
+- [[h5-wkwebview-perf-tab-modal-pitfalls-20260714]] — Tab keep-alive · 子页返回卡死 · ambient/backdrop · z-index · AudioPlayer（Rolioo 20260714）→ ⚠️ [[2_领域/App-Store-审核风控/h5-shell-事故报告-Rolioo-WKWebView性能-20260714]] · 编组 K [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组K-WKWebView真机性能/SKILL]]
 - [[h5-perf-aggressive-wkwebview-pitfalls-20260709]] — ambient/blur/backdrop · scrollBrush 泄漏 · perf 列表透明（Quiloo 首案）
 - [[h5-dark-theme-pitfalls-20260710]] — `data-theme` + useTheme · 首屏防闪 · Settings Appearance（Mockoo + Prepoo）
 - [[h5-vault-panels-pubspec-非递归-pitfalls-20260708]] — pubspec 不递归子目录 · panels JS/PNG 未进 bundle（Naiioo）
@@ -122,6 +122,7 @@
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-产品文档格式Mockoo版-20260713]] — 会话沉淀
 - [[h5-swift-shell-厂包夹板模板-20260713]] — 锁定 `wkwebview_swift` 技术站；`Mockoo-Swift` + `Prepoo-Swift` 抽象；占位符替换场包流程
 - [[h5-shell-动态命名规则v2-pitfalls-20260713]] — dynamic key 命名 v2 · 四缀位 · 变长缀 · 多 joinStyle（2026-07-13）
+- [[1_项目/h5-shell-pipeline/_sessions/Rolioo/会话-Rolioo-WKWebView性能与风味-20260714]] — Rolioo 首案会话
 - 实现规范：`h5-shell-pipeline/docs/H5壳Swift实现规范.md` — WKWebView、Bridge 两种实现、WKURLSchemeHandler、启动闪屏、IAP、去风味、命名约定
 
 ## 审计与日志

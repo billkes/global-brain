@@ -35,8 +35,26 @@
 
 - `h5_site/rolioo/index.html` 多轮重打包（须上传 CDN）
 
+## hukess-end 收尾（2026-07-14）
+
+| 仓 | 提交 | 说明 |
+|----|------|------|
+| Rolioo-Swift | `c48182e` `d5997e0` `97e191d` | H5 perf · AudioPlayer · iOS CDN |
+| h5-shell-pipeline | `4ae9987` `f404bcf` | perf gate · Swift 模板 |
+| global-brain | `ddb4778` `8dcce4d` | 事故报告 · 编组 K · checklist 联动 |
+
+**第二大脑落点**：
+
+- 事故报告：[[2_领域/App-Store-审核风控/h5-shell-事故报告-Rolioo-WKWebView性能-20260714]]
+- 编组 K：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组K-WKWebView真机性能/SKILL]]
+- pitfalls：[[2_领域/cursor-ios-batch-流水线/h5-wkwebview-perf-tab-modal-pitfalls-20260714]]
+
+**待运营**：上传 CDN → 真机跑编组 K **K1–K6** → 填 [[2_领域/App-Store-审核风控/h5-shell-加工checklist/H5壳加工索引模版]]
+
 ## 导航
 
+- 包索引：[[1_项目/h5-shell-pipeline/_sessions/索引-Rolioo]]
 - pitfalls：[[2_领域/cursor-ios-batch-流水线/h5-wkwebview-perf-tab-modal-pitfalls-20260714]]
 - CDN：[[1_项目/h5-shell-pipeline/_sessions/Rolioo/会话-Rolioo-CDN真机Load-timeout-20260714]]
-- 上级：[[1_项目/h5-shell-pipeline/MOC-h5-shell-pipeline]]
+- 事故报告：[[2_领域/App-Store-审核风控/h5-shell-事故报告-Rolioo-WKWebView性能-20260714]]
+- 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
