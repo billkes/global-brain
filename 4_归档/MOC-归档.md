@@ -23,6 +23,7 @@
 - [[4_归档/会话沉淀-已完成/索引-Mockoo]] — Mockoo（8 篇 · h5_swift_shell · 20260711 归档）
 - [[4_归档/会话沉淀-已完成/索引-Temioo]] — Temioo（21 篇 · h5_oc_shell · 20260714 归档）
 - [[4_归档/会话沉淀-已完成/索引-Teavoo]] — Teavoo（24 篇 · h5_swift_shell + Flutter · 20260714 归档）
+- [[4_归档/会话沉淀-已完成/索引-Rolioo]] — Rolioo（7 篇 · h5_swift_shell · 20260715 归档）
 - [[4_归档/会话沉淀-已完成/索引-git-auto-check]] — git-auto-check（2 篇）
 - [[4_归档/会话沉淀-已完成/索引-流水线]] — 流水线 _cross（10 篇 + 3 子索引）
 - [[4_归档/会话沉淀-已完成/索引-四包B面批次]] — 四包 B 面批次（3 篇）

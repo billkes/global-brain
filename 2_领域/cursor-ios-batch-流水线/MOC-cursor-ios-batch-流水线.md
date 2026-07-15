@@ -122,7 +122,7 @@
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-产品文档格式Mockoo版-20260713]] — 会话沉淀
 - [[h5-swift-shell-厂包夹板模板-20260713]] — 锁定 `wkwebview_swift` 技术站；`Mockoo-Swift` + `Prepoo-Swift` 抽象；占位符替换场包流程
 - [[h5-shell-动态命名规则v2-pitfalls-20260713]] — dynamic key 命名 v2 · 四缀位 · 变长缀 · 多 joinStyle（2026-07-13）
-- [[1_项目/h5-shell-pipeline/_sessions/Rolioo/会话-Rolioo-WKWebView性能与风味-20260714]] — Rolioo 首案会话
+- [[4_归档/会话沉淀-已完成/Rolioo/会话-Rolioo-WKWebView性能与风味-20260714]] — Rolioo 首案会话
 - 实现规范：`h5-shell-pipeline/docs/H5壳Swift实现规范.md` — WKWebView、Bridge 两种实现、WKURLSchemeHandler、启动闪屏、IAP、去风味、命名约定
 
 ## 审计与日志

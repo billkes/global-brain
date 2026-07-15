@@ -73,4 +73,4 @@ wc -c <工作区>/h5_site/{slug}/index.html               # 关注 monolith 体�
 
 - 编组 B：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组B-H5入口与部署/SKILL]]
 - 编组 G 真机：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组G-xcodebuild编译/SKILL]]
-- Rolioo 案例：[[1_项目/h5-shell-pipeline/_sessions/Rolioo/会话-Rolioo-CDN真机Load-timeout-20260714]]
+- Rolioo 案例：[[4_归档/会话沉淀-已完成/Rolioo/会话-Rolioo-CDN真机Load-timeout-20260714]]

@@ -63,4 +63,6 @@ cd output/Rolioo-Swift/Rolioo/h5 && npm run build   # TS/transform ✓（public/
 
 ## 导航
 
-- 上级：[[1_项目/h5-shell-pipeline/_sessions/索引-Rolioo]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-Rolioo]]
+
+- 归档：[[4_归档/MOC-归档]]

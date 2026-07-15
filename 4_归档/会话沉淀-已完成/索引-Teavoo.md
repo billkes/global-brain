@@ -1,5 +1,8 @@
 ﻿# 索引 — Teavoo
 
+> **Teavoo - Pixel & Steep** · 已归档（2026-07-15 台账确认完成）  
+> batch B0714-02 · `h5_swift_shell` · `h5-shell-pipeline/output/Teavoo-Swift/Teavoo`
+
 ## h5_swift_shell（h5-shell-pipeline · 20260714 归档）
 
 产出：`h5-shell-pipeline/output/Teavoo-Swift/Teavoo/`

@@ -53,8 +53,10 @@
 
 ## 导航
 
-- 包索引：[[1_项目/h5-shell-pipeline/_sessions/索引-Rolioo]]
+- 包索引：[[4_归档/会话沉淀-已完成/索引-Rolioo]]
 - pitfalls：[[2_领域/cursor-ios-batch-流水线/h5-wkwebview-perf-tab-modal-pitfalls-20260714]]
-- CDN：[[1_项目/h5-shell-pipeline/_sessions/Rolioo/会话-Rolioo-CDN真机Load-timeout-20260714]]
+- CDN：[[4_归档/会话沉淀-已完成/Rolioo/会话-Rolioo-CDN真机Load-timeout-20260714]]
 - 事故报告：[[2_领域/App-Store-审核风控/h5-shell-事故报告-Rolioo-WKWebView性能-20260714]]
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
+
+- 归档：[[4_归档/MOC-归档]]

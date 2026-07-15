@@ -57,5 +57,7 @@ cd output/Rolioo-Swift/Rolioo/h5 && npm run build  # ✓
 
 ## 导航
 
-- 上级：[[1_项目/h5-shell-pipeline/_sessions/索引-Rolioo]]
+- 上级：[[4_归档/会话沉淀-已完成/索引-Rolioo]]
 - 流水线：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-preview-tabs与fidelity-gate-20260714]]
+
+- 归档：[[4_归档/MOC-归档]]
