@@ -53,6 +53,28 @@
 
 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-Launch-Native单份真源-20260713]]
 
+## 氛围壁纸（Ambient raster · Native 单份 · 20260715）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | CDN H5 已更新但真机背景空白；或删 `.source.jpg` 后 Xcode 报 `No such file or directory` |
+| **根因** | 大图仅应随 **Native 安装包** 分发，CDN 包故意不含；旧壳未 rebuild；手动删资源后 **pbxproj 仍引用旧文件名** |
+| **修复** | `assets/{混淆 raster 目录}/ambient-wallpaper.jpg` 纳入 `project.yml` → **`xcodegen generate`**；H5 用 Bridge **`fetch`/`readFile` → blob/data URL**，禁 CSS `url({assetScheme}://…)` 作背景 |
+| **体积** | 1125×2436 JPEG **< 300KB**；勿保留 `.source.jpg` 进 Copy Bundle Resources |
+| **CDN** | `copy-to-h5-site` / `h5_site` **不上传** wallpaper 目录 |
+
+### 自检
+
+- [ ] Native 目录有且仅有一张 runtime JPEG（无 `.source` 副本进 bundle）
+- [ ] pbxproj 无已删文件名引用（改资源后跑 xcodegen）
+- [ ] H5 `ambientWallpaper`（或等价）在 `shellReady` 后带重试加载
+- [ ] 真机 CDN 入口：须 **重装含新资源的 iOS 包**，非仅更 H5
+
+### 案例
+
+- Temioo：Launch Native 单份（[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-Launch-Native单份真源-20260713]]）
+- Dawnii：氛围壁纸 Native + Bridge（[[1_项目/h5-shell-pipeline/_sessions/Dawnii/h5-shell-pipeline-Dawnii-Native氛围壁纸与CDN-20260715]]）
+
 ## 案例
 
 - Buildioo TEST-0714：[[1_项目/h5-shell-pipeline/_sessions/Buildioo/h5-shell-pipeline-Buildioo-壳资源与AppIcon-20260713]]

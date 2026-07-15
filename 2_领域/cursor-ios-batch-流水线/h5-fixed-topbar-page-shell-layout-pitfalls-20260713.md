@@ -35,6 +35,42 @@
 | 栈页（Wizard 等） | `page-stack` | `calc(12px + var(--safe-bottom))` |
 | 内容区 clearance | — | `calc(72px + var(--safe-bottom))` |
 
+## Tab 根页 flex 压缩导致无法滚动（2026-07-15 · Dawnii + Temioo 类案）
+
+**现象**：Insights / Settings 等 Tab 子页内容叠压、无法滚到底；末按钮被 TabBar 遮挡。
+
+**根因**：
+
+1. `.tab-layout > :first-child { display: flex; flex-direction: column }` 使 `.scroll-tab-page` 成为 flex 列容器，子块默认 `flex-shrink: 1` 被压扁而非溢出滚动
+2. `h5-app-shell { overflow-y: auto }` 与内层 `scroll-tab-page` 双层滚动竞争（WKWebView 手势失效）
+
+**修复**：
+
+| 项 | 规则 |
+|----|------|
+| first-child | 仅 `flex:1; min-height:0; width:100%`，**禁**对 scroll-tab-page 强加 flex 列 |
+| scroll-tab-page | `display:block; flex:1; min-height:0; height:100%; overflow-y:auto` |
+| 外壳 | `.h5-app-shell { overflow: hidden }`，滚动只在内层 |
+| 底栏留白 | `padding-bottom: calc(--page-inset-bottom + content-gap + 8px)` |
+
+**会话**：[[1_项目/h5-shell-pipeline/_sessions/Dawnii/h5-shell-pipeline-Dawnii-H5美化与Tab滚动修复-20260715]] · [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5间距与单页美化-20260713]] §Tab 根页
+
+### router-view / keep-alive 导致 Tab 滚动选择器失效（2026-07-16 · Seriyy）
+
+**现象**：已给 `.tab-layout > .settings-page { overflow-y: auto }` 仍无法滚动。
+
+**根因**：`TabLayout` 内 `router-view` + `keep-alive` 渲染，Tab 子页**不是** `.tab-layout` 的直接子节点，子选择器不命中。
+
+**修复**：
+
+| 项 | 规则 |
+|----|------|
+| 结构 | `tab-layout` → **`tab-layout__main`**（flex:1; min-height:0; height:0）→ router outlet → 页面根 |
+| Tab 页 | `.tab-layout__main .settings-page` 等：`height:100%; overflow-y:auto; touch-action:pan-y` |
+| Gallery | Hub 内 `.gallery-stage` 单独 `height:0 + flex:1` 内滚 |
+| 栈页 | Export / Plaza：根 `overflow:hidden` + `__body` 内滚 |
+
+**会话**：[[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-H5对比度与滚动收尾-20260716]]
 
 ## 流水线机制（勿手改）
 
@@ -55,7 +91,15 @@ PYTHONPATH=scripts python3 -m batch.h5_post_delivery output/<App>/<App> --fix
 - 《H5去风味规范.md》§4 AppBar fixed + 内容区 padding-top
 - `data/static/templates/h5_vite` · `TopBar.vue` / `TabBar.vue`
 
+## 复发案例 · Seriyy Vault Usage（2026-07-16）
+
+美化详情页时把 `.vault-usage-page.page-stack` 写成 `padding: 0 14px …`，覆盖 LAYOUT 契约的 `page-inset-top` → Hero 被 fixed TopBar 盖住。
+
+**教训**：任意页面级 `page-stack` 覆盖只能改左右/底边距；**顶边必须**继续用 `calc(var(--{prefix}-page-inset-top) + …)`。
+
+会话：[[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-VaultUsage美化与顶栏遮挡-20260716]]
+
 ## 导航
 
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] · [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] §栈页底栏
+- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] · [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] §栈页底栏 · [[1_项目/h5-shell-pipeline/_sessions/Dawnii/h5-shell-pipeline-Dawnii-H5美化与Tab滚动修复-20260715]] §Tab flex 压缩 · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-H5对比度与滚动收尾-20260716]] §tab-layout__main · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-VaultUsage美化与顶栏遮挡-20260716]]
