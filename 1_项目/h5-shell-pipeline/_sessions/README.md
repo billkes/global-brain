@@ -19,7 +19,7 @@ _sessions/
 | 活跃 | 在 `h5-shell-pipeline/task.csv` 或 `output/` 中 | `1_项目/h5-shell-pipeline/_sessions/<项目>/` |
 | 归档 | 不在上述两处 | `4_归档/会话沉淀-已完成/<项目>/` |
 
-当前活跃：Buildioo · Prompio · Dawnii · Seriyy（batch TEST-0714）
+当前活跃：Buildioo · Prompio · Dawnii · Seriyy · Letioo · Meowio（batch TEST-0714）
 
 ## 命名规范
 

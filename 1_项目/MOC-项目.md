@@ -7,7 +7,7 @@
 - [[A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]] — iOS 马甲包 A 面批量生产（**持续活跃**）
   - 当前批次与活跃包见该项目 MOC「当前批次」节
   - 单包完成即归档至 `4_归档/会话沉淀-已完成/`
-- [[h5-shell-pipeline/_sessions/索引-流水线]] — H5 壳包独立流水线（**持续活跃**，batch TEST-0714 / Dawnii · Seriyy · Buildioo · Prompio）
+- [[h5-shell-pipeline/_sessions/索引-流水线]] — H5 壳包独立流水线（**持续活跃**，batch TEST-0714 / Letioo · Meowio · Dawnii · Seriyy · Buildioo · Prompio）
 
 ## 关联领域
 
