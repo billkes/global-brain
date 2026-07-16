@@ -75,6 +75,7 @@
 - [[h5-monolith-hard-verify-pitfalls-20260708]] — monolith entry 合格但 modular 硬校验误杀（Stoioo）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]] — LaunchScreen 交接 · shellReady · LaunchVeil 同构 · 跳过可见 splash · Welcome light hero
 - [[h5-shell-remote-url-plaza-20260709]] — 远程 URL 首屏 · 广场页 · 壳内 raster · 占位 LaunchScreen · Swift IAPManager 311400
+- [[h5-swift-bridge协议与广场页对齐-pitfalls-20260716]] — H5 handler 名/消息体与原生不一致 · Plaza 矩阵 · xcodegen 冲 Info.plist（Letioo/Meowio）
 - [[h5-shell-Vite冷启动offline-pitfalls-20260714]] — Vite LAN dev · ATS · shellReady fallback
 - [[h5-shell-CDN真机Load-timeout-pitfalls-20260714]] — CDN prod monolith · 真机 12s 误报 · -999 · mainFrameDidFinish
 - [[h5-wkwebview-perf-tab-modal-pitfalls-20260714]] — Tab keep-alive · 子页返回卡死 · ambient/backdrop · z-index · AudioPlayer（Rolioo 20260714）→ ⚠️ [[2_领域/App-Store-审核风控/h5-shell-事故报告-Rolioo-WKWebView性能-20260714]] · 编组 K [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组K-WKWebView真机性能/SKILL]]

@@ -7,6 +7,7 @@
 |------|------|------|
 | 2026-07-16 | preview.tabs 游戏风改造 · 暖橘粘土 UI · p8 三件套 + token 同步 | [[Meowio/h5-shell-pipeline-Meowio-preview.tabs游戏风与p8同步-20260716]] |
 | 2026-07-16 | build.agent VIPER 对齐 · dev.h5.gate TopBar + buildDefaultPlans | [[_cross/h5-shell-pipeline-TEST0714-LetiooMeowio产包收尾与门禁-20260716]] |
+| 2026-07-16 | Bridge 壳侧补齐 · **H5 bridge 协议重写** · 广场页对齐 | [[_cross/h5-shell-pipeline-LetiooMeowio-Bridge广场页对齐-20260716]] |
 
 ## 台账
 

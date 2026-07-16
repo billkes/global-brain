@@ -7,6 +7,7 @@
 |------|------|------|
 | 2026-07-16 | preview.tabs 游戏风 · 商品 Code Letio00 · 与 Meowio 同批台账 | [[Meowio/h5-shell-pipeline-Meowio-preview.tabs游戏风与p8同步-20260716]]（§同会话关联） |
 | 2026-07-16 | 产包 15/15 完成 · native 混淆 · dev.h5.gate · 签名 sync | [[_cross/h5-shell-pipeline-TEST0714-LetiooMeowio产包收尾与门禁-20260716]] |
+| 2026-07-16 | Bridge 壳侧补齐 · 广场页矩阵/结构化日志 · Info/entitlements | [[_cross/h5-shell-pipeline-LetiooMeowio-Bridge广场页对齐-20260716]] |
 
 ## 台账
 
