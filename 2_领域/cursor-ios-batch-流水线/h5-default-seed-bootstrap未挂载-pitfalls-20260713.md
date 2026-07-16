@@ -39,6 +39,17 @@ for i in collect_h5_default_seed_violations(Path('<工作区>')): print(i)
 - 模板：`welcome.logic.ts.tpl` / `defaultSeed.ts.tpl` / `settings.logic.ts.tpl`
 - `phase_h5_implementer.txt` §13
 
+## 复发案例 · buildDefaultPlans 被 Agent 删掉（2026-07-16）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `功能文档.md` 含 `ensureBootstrapData()` / first launch 描述，但 `defaultSeed.ts` 仅有 `ensureBootstrapData` 无 `buildDefaultPlans()` → dev.h5.gate 硬拦 |
+| **根因** | `requires_default_seed()` 由产品文档 bootstrap 标记触发；Agent 按猫咪玩法重写 seed 时丢弃模板中的 `buildDefaultPlans` |
+| **修复** | 保留 `buildDefaultPlans(): [{ title: '…' }]` 至少 1 条；与业务数据可解耦，仅满足 gate |
+| **案例** | Meowio `defaultSeed.ts`（20260716）；Letioo 同期同类修复 |
+
+会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-TEST0714-LetiooMeowio产包收尾与门禁-20260716]]
+
 ## 导航
 
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

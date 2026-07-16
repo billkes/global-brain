@@ -99,7 +99,18 @@ PYTHONPATH=scripts python3 -m batch.h5_post_delivery output/<App>/<App> --fix
 
 会话：[[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-VaultUsage美化与顶栏遮挡-20260716]]
 
+## 复发案例 · TabLayout 自定义 header 未用 TopBar（2026-07-16）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `dev.h5.gate` 报「H5 stack 页须复用 TopBar 组件」；Letioo/Meowio 多 Tab 页用 `c-{prefix}-topbar__back` 自定义齿轮栏 |
+| **根因** | `collect_h5_stack_layout_violations` 检测文件内同时存在 `topbar__back` 子串且无 `<TopBar`；TabLayout `#header` 槽位绕过了共享 TopBar |
+| **修复** | Tab 根页改用 `<TopBar title="…" />` + `TabLayout class="page-stack"`；设置入口改用非 `topbar__back` 类名（如 `appbar-action`） |
+| **案例** | Meowio `SanctuaryView.vue` 等 5 页（20260716） |
+
+会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-TEST0714-LetiooMeowio产包收尾与门禁-20260716]]
+
 ## 导航
 
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] · [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] §栈页底栏 · [[1_项目/h5-shell-pipeline/_sessions/Dawnii/h5-shell-pipeline-Dawnii-H5美化与Tab滚动修复-20260715]] §Tab flex 压缩 · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-H5对比度与滚动收尾-20260716]] §tab-layout__main · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-VaultUsage美化与顶栏遮挡-20260716]]
+- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] · [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] §栈页底栏 · [[1_项目/h5-shell-pipeline/_sessions/Dawnii/h5-shell-pipeline-Dawnii-H5美化与Tab滚动修复-20260715]] §Tab flex 压缩 · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-H5对比度与滚动收尾-20260716]] §tab-layout__main · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-VaultUsage美化与顶栏遮挡-20260716]] · [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-TEST0714-LetiooMeowio产包收尾与门禁-20260716]] §TabLayout TopBar
