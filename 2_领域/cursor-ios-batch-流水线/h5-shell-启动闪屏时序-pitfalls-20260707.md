@@ -67,6 +67,19 @@
 | **修复** | `LaunchVeil` 用 `launch_placeholder` 同图续接；`WebBridgeHandler` 处理 `shellReady`；H5 双 rAF 上报；`didFinish` 仅注入 bridge + 4s fallback |
 | **案例** | Prepoo `WebViewController.swift` 20260710 · [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-iOS-logo启动图-shellReady-20260710]] |
 
+## h5_swift_shell LaunchVeil 与 UILaunchScreen 缩放一致（Meowio · 20260717）
+
+| 项 | 说明 |
+|----|------|
+| **现象 A** | 冷启动 Logo **先大后小**（两帧不同尺寸） |
+| **根因 A** | 系统 `UILaunchScreen` `UIImageName` 居中等比 + Veil `scaleAspectFill` 裁切放大；或 imageset 误标 `1x`（1125×2436 像素） |
+| **修复 A** | Veil 改 **`scaleAspectFit`** · imageset **`@3x`** · `LaunchBackground` / Window 底色与图一致 · 两层同缩放 |
+| **现象 B** | 修 A 后 Logo **仍偏小**、上下大留白 |
+| **根因 B** | **非设备比例问题**（如 16 Plus 与 1125×2436 比 ~1.147× 可铺满）；是 PNG **画布内** Logo 仅占 ~25% 高度 |
+| **修复 B** | 重制/裁切放大内容区至 1125×2436；prompt 要求 hero ~70% 宽、minimal margin；禁仅改 Veil 为 fill（会复现 A） |
+| **boot-brand** | `design_assets/boot-brand/` **不进 Xcode**；须 cp 至 `Assets.xcassets` + `ios/{App}/assets/kr_raster_vault_mv/` |
+| **案例** | [[1_项目/h5-shell-pipeline/_sessions/Meowio/h5-shell-pipeline-Meowio-H5商店Native启动资源-20260717]] |
+
 ## Agent 品牌资产尺寸 canon（h5_shell 通用）
 
 | 资产 | 像素 | 体积目标 | 后处理 |

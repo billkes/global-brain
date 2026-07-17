@@ -47,11 +47,23 @@
 ### 自检
 
 - [ ] Native `launch_placeholder.imageset/launch_placeholder.png` 存在且 1125×2436
+- [ ] imageset 标注 **`@3x`**（勿把 1125×2436 标成 `1x`）
+- [ ] Launch Veil 与 `UILaunchScreen` **同缩放**（推荐 `scaleAspectFit` + 满幅构图 PNG）
+- [ ] PNG 内 Logo 占画布足够高度（勿仅上下留空却指望 fill 放大）
 - [ ] `test ! -f h5/assets/{prefix}_launch/launch_placeholder.png`
 - [ ] 登记 URI 以 `native:` 开头
 - [ ] `h5_shell_placeholders` Gate 无 legacy H5 launch 告警
 
-会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-Launch-Native单份真源-20260713]]
+会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-Launch-Native单份真源-20260713]] · Meowio Launch 缩放：[[1_项目/h5-shell-pipeline/_sessions/Meowio/h5-shell-pipeline-Meowio-H5商店Native启动资源-20260717]]
+
+### retry_illustration · boot-brand 同步（Swift 壳）
+
+| 项 | 说明 |
+|----|------|
+| **登记路径** | `assets/kr_raster_vault_mv/{prefix}_panel_retry_offline.png` |
+| **Bundle 真源** | `ios/{App}/assets/kr_raster_vault_mv/`（`project.yml` resources） |
+| **易错** | 根目录 `assets/` 副本仍是 PLACEHOLDER；`KtvBundleMediaMk` 未搜 `kr_raster_vault_mv`；Swift 错误态未 `UIImage` 加载 |
+| **boot-brand** | Agent 暂存 `design_assets/boot-brand/`，须手动 cp 至上述 canonical 路径后 Clean Build |
 
 ## 氛围壁纸（Ambient raster · Native 单份 · 20260715）
 
