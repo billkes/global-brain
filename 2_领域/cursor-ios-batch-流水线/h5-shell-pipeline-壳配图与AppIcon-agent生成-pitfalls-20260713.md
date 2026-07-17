@@ -43,6 +43,16 @@
 | Launch 须 Native + H5 `assets/{prefix}_launch/` 三端同 hash | **否** — 冷启动只读 App 包内 imageset；H5 副本为历史冗余 |
 | `launchPlaceholderAsset` 写 `assets/..._launch/...` | **否** — canonical：`native:Assets.xcassets/launch_placeholder.imageset/launch_placeholder.png` |
 | `image_compress` 缩放 Launch 像素以减体积 | **否** — Launch **1125×2436** dimension-locked；仅 pngquant 等保尺寸压图 |
+| 仅锁 `AppIcon-1024.png` 文件名 | **否** — xcodegen 常用 `AppIcon.png`；`LaunchPlaceholder.imageset` 大小写须匹配 |
+
+### image_compress 锁尺寸（20260717）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | 编组 H 后 AppIcon/Launch 像素变小（如 1024→628、1125×2436→812×1760），Veil/LaunchScreen 糊或裁切 |
+| **根因** | `is_dimension_locked_asset` 只认 `AppIcon-1024.png` + 小写 `launch_placeholder.imageset` |
+| **修复** | 增锁 `AppIcon.png` + `LaunchPlaceholder.imageset`；超 300KB 用 **pngquant 保尺寸**，禁 Pillow/sips 缩放 |
+| **案例** | Yeario · Peopio TEST-0717 [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-Yeario-Peopio-编组AHB-20260717]] |
 
 ### 自检
 
@@ -90,6 +100,16 @@
 ## 案例
 
 - Buildioo TEST-0714：[[1_项目/h5-shell-pipeline/_sessions/Buildioo/h5-shell-pipeline-Buildioo-壳资源与AppIcon-20260713]]
+- Peopio TEST-0717 Agent 全链路：[[1_项目/h5-shell-pipeline/_sessions/Peopio/h5-shell-pipeline-Peopio-Agent生图与Native配图-20260717]]
+- Yeario TEST-0717 Agent 全链路：[[1_项目/h5-shell-pipeline/_sessions/Yeario/h5-shell-pipeline-Yeario-Agent壳配图与Native壁纸Seed-20260717]]
+
+## 生图路径选择（Agent vs 脚本 · 20260717）
+
+| 误区 | 事实 |
+|------|------|
+| 占位替换默认用 Pillow 程序化绘制即可 | 用户若要求 **Agent 生图**，须用 Cursor `GenerateImage`（或 design skill Gemini），**勿**用 `render_*_assets.py` 渐变/几何代替 |
+| Agent 母版可直接 pngquant 到 Canonical 无备份 | 批量压图可能覆盖 AppIcon 为错误衍生图；**保留** `design_assets/boot-brand/` 与 `.cursor/.../assets/*-agent.png`，Canonical 仅从母版 `sips`+压图 |
+| 氛围壁纸必须是 PNG | 1125×2436 **JPEG <300KB** 可接受（Peopio/Meowio 实践）；登记路径与 `ambientWallpaper.ts` mime 须一致 |
 
 ## 导航
 

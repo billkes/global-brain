@@ -110,7 +110,18 @@ PYTHONPATH=scripts python3 -m batch.h5_post_delivery output/<App>/<App> --fix
 
 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-TEST0714-LetiooMeowio产包收尾与门禁-20260716]]
 
+## 复发案例 · modal 写在 `.page-shell` 内被 TopBar 盖住（2026-07-17 · Peopio Runs）
+
+| 项 | 说明 |
+|----|------|
+| **现象** | `c-beydd-dialog-veil`（z-index 120）仍被 fixed `.c-beydd-topbar`（z-index 40）压住顶缘 |
+| **根因** | 页面根下 **TopBar 与 `.page-shell` 为兄弟**；shell 无 z-index（auto/0），其整棵子树低于 TopBar；子元素 z-index 只在 shell 内比较 |
+| **修复** | ① Sheet 渲染为 **TopBar 同级**（shell 外）；② **`Teleport to="body"`**；③ `.c-beydd-dialog-veil--top` 的 `padding-top` 用 **`--{prefix}-page-inset-top`** 而非仅 `--safe-top` |
+| **案例** | Peopio `NewRehearsalSheet` · `DateRangeSheet`（20260717） |
+
+会话：[[1_项目/h5-shell-pipeline/_sessions/Peopio/h5-shell-pipeline-Peopio-Runs与Hub交互打磨-20260717]] §Runs 卡片与弹窗
+
 ## 导航
 
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] · [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] §栈页底栏 · [[1_项目/h5-shell-pipeline/_sessions/Dawnii/h5-shell-pipeline-Dawnii-H5美化与Tab滚动修复-20260715]] §Tab flex 压缩 · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-H5对比度与滚动收尾-20260716]] §tab-layout__main · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-VaultUsage美化与顶栏遮挡-20260716]] · [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-TEST0714-LetiooMeowio产包收尾与门禁-20260716]] §TabLayout TopBar
+- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] · [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] §栈页底栏 · [[1_项目/h5-shell-pipeline/_sessions/Dawnii/h5-shell-pipeline-Dawnii-H5美化与Tab滚动修复-20260715]] §Tab flex 压缩 · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-H5对比度与滚动收尾-20260716]] §tab-layout__main · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-VaultUsage美化与顶栏遮挡-20260716]] · [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-TEST0714-LetiooMeowio产包收尾与门禁-20260716]] §TabLayout TopBar · [[1_项目/h5-shell-pipeline/_sessions/Peopio/h5-shell-pipeline-Peopio-Runs与Hub交互打磨-20260717]] §modal 层级

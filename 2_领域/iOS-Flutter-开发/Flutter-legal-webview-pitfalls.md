@@ -79,7 +79,8 @@ grep -n 'setOnSSlAuthError\|setOnHttpAuthRequest\|addPostFrameCallback' lib/**/*
 
 | 步骤 | 负责 |
 |------|------|
-| 04 协议链接 | HTTPS URL 常量 + 产品 MD 回填 + 禁止 `assets/legal` |
+| 04 协议链接 | HTTPS URL 常量 + 产品 MD 回填 + 禁止 `assets/legal`（批次 / 单分支，**无** LanLin merge） |
+| 事后传播 | 独立仓换链 + 多 release 线 merge → `2_领域/iOS-Flutter-开发/Flutter-内购独立仓-协议链接事后传播.md` |
 | 本文 | URL 已填仍闪退 → 按上表改 WebView 层 + 锁 wkwebview 3.17 |
 
 回填 OneDrive / docs.qq 后**务必真机点一次** Terms 与 Privacy，不要只跑 VM smoke test。

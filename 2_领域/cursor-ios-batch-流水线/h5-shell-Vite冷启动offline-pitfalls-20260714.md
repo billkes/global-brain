@@ -31,6 +31,9 @@ WebKit 噪音（可忽略）：`Failed to resolve host network app id…` · `Un
 5. **Vite 未跑 / IP 过期**  
    `npm run dev` 须常驻；换网后 `./run.sh h5-post <工作区> --sync-dev-url`（**勿加 `--fix`**，避免覆盖编组 A 真图）。
 
+6. **Agent / sandbox 内 `--sync-dev-url` 落到 `127.0.0.1`**（20260717）  
+   沙箱无法读 en0 → `detect_lan_ip()` 为 `None` → 回退 localhost；**真机调试无效**。须 **全网络/非 sandbox** 重跑 `--sync-dev-url`，确认 Native 与登记 JSON 为 `http://192.168.x.x:5174/`。
+
 ## 流水线修复（20260714 起）
 
 | 项 | 路径 |

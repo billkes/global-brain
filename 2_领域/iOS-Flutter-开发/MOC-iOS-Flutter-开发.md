@@ -15,6 +15,7 @@
 - [[Flutter-widget-rasterize-export]]
 - [[Flutter-export-frame-aspect-ratio-pitfall]]
 - [[Flutter-legal-webview-pitfalls]]
+- [[Flutter-内购独立仓-协议链接事后传播]] — 独立仓已有 ios/LanLin 多分支后的换链传播（**非** 04 正常提花）
 - [[Flutter-pub-mirror-advisories-pitfall]]
 - [[iOS-KoAst-Swift-pitfalls]]
 

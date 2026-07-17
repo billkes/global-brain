@@ -53,9 +53,14 @@
 ## H5 Shell
 
 - [[cursor-ios-batch-h5-kit-deck-十一维-20260707]] — Kit 8 + H5 arch 3 抽卡规范摘要
+- [[h5-swift-bridge七维单卡池-pitfalls-20260717]] — Swift Bridge 每维仅 1 卡 · 批内七维同值属预期 · 差异落 Kit/架构/topology（Peopio/Yeario TEST-0717）
+- [[h5-native-shell-obfuscation-prefix-shell-pitfalls-20260717]] — lock `{prefix}_shell` 与 obfuscation 只认 `Bridge/` · build.agent native 预检缺目录（Peopio/Letioo/Meowio）
+- [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-TEST0717-选题与Bridge单卡台账-20260717]] — TEST-0717 选题漏斗 · 双包台账
 - [[h5-eruda-临时调试面板-20260707]] — eruda 临时真机调试（禁随提审发布）
 - [[h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]] — retry slot 空跑 · render monolith 退化
-- [[h5-shell-pipeline-壳配图与AppIcon-agent生成-pitfalls-20260713]] — 新仓壳配图占位 · AppIcon 由 Agent 生成 · Launch/氛围壁纸 Native 单份 · xcodegen 清 pbxproj（Dawnii 20260715）
+- [[h5-shell-pipeline-壳配图与AppIcon-agent生成-pitfalls-20260713]] — 新仓壳配图占位 · AppIcon 由 Agent 生成 · Launch/氛围壁纸 Native 单份 · xcodegen 清 pbxproj（Dawnii 20260715）· **image_compress 锁 AppIcon.png**（20260717）
+- [[h5-visual-lock-typographyTokens-gate-pitfalls-20260717]] — 编组 L · typographyTokens 字面量须写入 global.css/index.html（Yeario/Peopio TEST-0717）
+- [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-Yeario-Peopio-产包后加工DIEL-AHB-20260717]] — TEST-0717 双包产包后加工 D/I/E/L + A/H/B 完结
 - [[h5-design-anti-saas与ambient-canvas-pitfalls-20260713]] — uupm 场景化 query · 视觉指纹批内去重 · Ambient Canvas brief + Plan Gate（Buildioo/Prompio TEST-0714）
 - [[h5-preview-tabs游戏风pivot-pitfalls-20260716]] — preview.tabs 步骤 8 游戏风 pivot · 抄玩法预览 HTML · brief/token 同步（Letioo/Meowio）
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-TEST0714-LetiooMeowio产包收尾与门禁-20260716]] — Letioo 15/15 · Meowio dev.h5.gate · build.agent native 钩子（20260716）
