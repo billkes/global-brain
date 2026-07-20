@@ -5,6 +5,7 @@
 
 | 日期 | 主题 | 笔记 |
 |------|------|------|
+| 2026-07-17 | 排练闭环 · Live/Export slides · New rehearsal · Seed v3 · isNativeShell | [[Peopio/h5-shell-pipeline-Peopio-排练闭环Export与Seed-20260717]] |
 | 2026-07-17 | Runs Tab2 · Drafts 迁统计下 · 8 项 KPI · Contact 删除 | [[Peopio/h5-shell-pipeline-Peopio-RunsDrafts与Contact删除-20260717]] |
 | 2026-07-17 | Harbor Trust 全项目配色 + TabBar 毛玻璃/胶囊 | [[Peopio/h5-shell-pipeline-Peopio-HarborTrust配色与TabBar-20260717]] |
 | 2026-07-17 | Tab1 关系星域 · 打字机/轨道/褪色/倒计时完整落地 | [[Peopio/h5-shell-pipeline-Peopio-Tab1关系星域-20260717]] |
@@ -21,6 +22,7 @@
 | 2026-07-17 | 选题漏斗 · 双包台账 · Kit 拉开策略 | [[_cross/h5-shell-pipeline-TEST0717-选题与Bridge单卡台账-20260717]] |
 | 2026-07-17 | Runs/Hub 交互 · KPI/麦克风/排练分步/草稿删除/弹窗层级 | [[Peopio/h5-shell-pipeline-Peopio-Runs与Hub交互打磨-20260717]] |
 | 2026-07-17 | Export 节奏卡 · shareImage · 分享成功后扣费 | [[Peopio/h5-shell-pipeline-Peopio-Export节奏卡分享-20260717]] |
+| 2026-07-18 | H5 打包 · WebView prod/LAN 切换 · 广场入口移除/恢复 | [[Peopio/h5-shell-pipeline-Peopio-H5打包与WebView-URL切换-20260718]] |
 
 ## 台账
 

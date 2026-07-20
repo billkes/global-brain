@@ -22,3 +22,4 @@ Agent 拿到矛盾指令，跟了具体 token → 丑。
 ## 导航
 
 - 上级：[[1_项目/h5-shell-pipeline/_sessions/索引-Monthio]]
+- 续篇：[[Monthio/h5-shell-pipeline-Monthio-视觉落地与MASTER-token桥接-20260720]]

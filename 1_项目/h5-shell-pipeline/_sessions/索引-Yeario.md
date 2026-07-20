@@ -5,6 +5,7 @@
 
 | 日期 | 主题 | 笔记 |
 |------|------|------|
+| 2026-07-20 | 协议外链 · openExternalUrl 系统浏览器 | [[Yeario/h5-shell-pipeline-Yeario-协议外链系统浏览器-20260720]] |
 | 2026-07-17 | 欢迎页对话式打字机引导（非 carousel） | [[Yeario/h5-shell-pipeline-Yeario-欢迎页对话式打字机-20260717]] |
 | 2026-07-17 | Launch 浅/深双主题 · LaunchBackground 命名色 | [[Yeario/h5-shell-pipeline-Yeario-Launch浅深双主题-20260717]] |
 | 2026-07-17 | Launch 缩小 · logo 对齐 AppIcon（单橙点） | [[Yeario/h5-shell-pipeline-Yeario-Launch缩小与logo对齐-20260717]] |
