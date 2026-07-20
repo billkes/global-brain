@@ -166,6 +166,7 @@
 
 ## 关联
 
+- **h5_shell 内购（币在 H5、finish 在壳）**：[[2_领域/cursor-ios-batch-流水线/h5-shell-iap-grant-then-finish-pitfalls-20260720]] — grant-then-finish 握手 + txnId 幂等（本页是 Flutter 单栈页面态；h5_shell 跨端边界另见此篇）
 - A 面 #07：`2_领域/App-Store-审核风控/a面研发checklist/07-Flutter内购loading/SKILL.md`
 - B 面内购监听：`2_领域/App-Store-审核风控/b面合并checklist/11-内购监听/SKILL.md`
 
