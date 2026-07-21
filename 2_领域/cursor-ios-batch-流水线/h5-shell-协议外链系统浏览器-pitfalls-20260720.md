@@ -10,11 +10,12 @@
 
 | 模式 | 行为 | 规范来源 |
 |------|------|----------|
-| **默认（编组 D）** | MD → `*_legal_bundled` + `LegalOverlay` 弹窗 | `H5-Bridge协议` · 编组 D checklist |
-| **产品覆盖** | Bridge 外开 URL；禁主 WebView 裸跳 | 产品交付要求 |
+| **A 弹层**（流水线默认 / 无在线链） | MD → `*_legal_bundled` + `LegalOverlay` | `H5壳Legal弹层规范` 模式 A · 编组 D |
+| **B 外开**（**产包后有 HTTPS 时现行 · 20260721**） | Bridge `openExternalUrl`；禁主 WebView 裸跳 | `H5壳Legal弹层规范` 模式 B · Pack 共性 #2 |
 
-两种模式**勿混用同一入口**：要么弹层看全文，要么外开在线文档。
+两种模式**勿混用同一入口**：要么弹层看全文，要么外开在线文档（可「说明卡 + Open online」两步）。
 
+Palioy / Somaoo / Yeario / Reviio：加工阶段有在线链 → **主路径 = B**。
 ## 实现要点（Swift 壳）
 
 1. Bridge action：`openExternalUrl { url }` **或** 复用 `openLegal { doc, url }` 后原生 `UIApplication.shared.open`

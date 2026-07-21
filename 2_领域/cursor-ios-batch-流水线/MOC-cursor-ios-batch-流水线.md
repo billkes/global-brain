@@ -52,8 +52,10 @@
 
 ## H5 Shell
 
+- [[h5-shell-启动图首次冷启动缩放-pitfalls-20260721]] — **首次冷启动 Launch 缩小弹回**（Palioy/Somaoo）→ `H5壳启动闪屏规范` · 编组 A
 - [[h5-shell-iap-grant-then-finish-pitfalls-20260720]] — **h5_shell 内购丢币防护**：grant-then-finish 握手 + txnId 幂等 + 启动监听 + pending 非失败 + bridge 禁前端超时（Reviio-Swift 审计 → 回写 `H5壳IAP协议.md §5`）
-- [[h5-shell-协议外链系统浏览器-pitfalls-20260720]] — Legal 默认弹层 vs 产品外开 Google Docs · Bridge `openExternalUrl`（Letioo/Meowio/Yeario）
+- [[h5-shell-协议外链系统浏览器-pitfalls-20260720]] — Legal **双模式**：弹层 vs 外开 Google Docs · Bridge `openExternalUrl`（Letioo/Meowio/Yeario/Palioy/Somaoo）
+- [[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]] — 产包后加工 12 编组 + **Palioy/Somaoo 共性复核**
 - [[cursor-ios-batch-h5-kit-deck-十一维-20260707]] — Kit 8 + H5 arch 3 抽卡规范摘要
 - [[h5-swift-bridge七维单卡池-pitfalls-20260717]] — Swift Bridge 每维仅 1 卡 · 批内七维同值属预期 · 差异落 Kit/架构/topology（Peopio/Yeario TEST-0717）
 - [[h5-native-shell-obfuscation-prefix-shell-pitfalls-20260717]] — lock `{prefix}_shell` 与 obfuscation 只认 `Bridge/` · build.agent native 预检缺目录（Peopio/Letioo/Meowio）
