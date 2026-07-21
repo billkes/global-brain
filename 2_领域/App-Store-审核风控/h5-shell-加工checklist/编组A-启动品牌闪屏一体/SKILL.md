@@ -299,6 +299,23 @@ rg 'Connection issue|VeilSpinner|BrandPink' <工作区> --glob '*HostController.
 | Native Veil | 通用 Loading 卡片 / 粉 Retry | gauge + D/L 主题 Retry；`shellReady` 撤 Veil |
 | 首屏信号 | 仅 `didFinishNavigation` 撤 Veil | Bridge `shellReady` → 撤 Veil；**Swift 另允 `didFinish` 后 4s fallback**（Vite 冷启动） |
 | Launch Veil 图 | `scaleToFill` 拉伸 Launch | **`scaleAspectFill`** + Launch **1125×2436** 原生出图 |
+| **冷启动缩放** | 首次启动图缩小一截再弹回正常；二次启动才正常 | **删 App 重装**冷启动：LaunchScreen→Veil 全程满屏、无缩小弹回 |
+
+### 启动图缩放（Palioy / Somaoo · 20260721）
+
+> 双包均现：首次冷启动 Launch 被缩小，随后又「正常」。编组 A 验收必须覆盖。
+
+| 必须 | 禁止 |
+|------|------|
+| Launch imageset 为 **3x** 真图，且 **1125×2436** | 用 1x/错误 slot；靠运行时缩放凑满屏 |
+| Veil / Launch UIImageView **`scaleAspectFill`** + clipsToBounds | `scaleToFill` / `scaleAspectFit` 留边或先缩小再撑开 |
+| 删 App → 重装 → **首次**冷启动目测满屏 | 只验第二次启动（缓存已热） |
+
+```bash
+# 尺寸 + 填充模式
+sips -g pixelWidth -g pixelHeight "$(find <工作区> -path '*launch*imageset/*.png' ! -path '*/build/*' | head -1)"
+rg 'scaleAspectFill|scaleToFill|scaleAspectFit|contentMode' <工作区> --glob '*{HostController,WebViewController,Launch}*.{swift,m}'
+```
 
 深读：[[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]] · [[2_领域/cursor-ios-batch-流水线/h5-shell-Vite冷启动offline-pitfalls-20260714]] · `docs/H5壳启动闪屏规范.md`
 

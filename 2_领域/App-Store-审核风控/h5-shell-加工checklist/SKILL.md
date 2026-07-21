@@ -48,7 +48,7 @@ description: >-
 | **B** | h5EntryUrl **Native 硬编码** + bundleId 测试包名 + `build:deploy` + **LAN ATS / dev URL 同步** + **CDN prod 真机冷启动** → 建议一条 commit |
 | **L** | **视觉锁 token / ambient / 预览结构** 与 `本包视觉锁.json` 一致 → `./run.sh h5-post` 无 `visual:` → 建议一条 commit |
 | **C** | 清 StoreKit + catalog/loader + **Plaza 测购 311400** → 建议一条 commit |
-| **D** | Legal bundled + **Legal 弹窗/路由二选一** + **全站禁 demo CTA**（含 Hub Import Demo）→ 建议一条 commit |
+| **D** | Legal **在线 URL 外跳浏览器** + **Legal 旧 Overlay 勿挡主路径** + **全站禁 demo CTA** + **Welcome 非模板** → 建议一条 commit |
 | **I** | 默认首发数据 1–3 条 + SeedBundle 配图 + **`photos/seed` / data URL 展示链** → 建议一条 commit |
 | **E** | H5 去风味 + **自定义音频 / z-index 层叠**（独立） |
 | **F** | 六项子项 + **ATS 局域网 + Associated Domains entitlements** + **Manual Signing**（禁 Automatic）一次扫完 → 建议一条 commit |
@@ -87,18 +87,41 @@ description: >-
 
 | 编组 | 类型 | 要点 |
 |------|------|------|
-| **A** | 增量 | AppIcon 真图 **1024×1024** · Launch 启动图真图 **1125×2436** · Veil 时序 · shellReady |
+| **A** | 增量 | AppIcon 真图 **1024×1024** · Launch 启动图真图 **1125×2436** · Veil 时序 · shellReady · **冷启动无缩放** |
 | **B** | 增量 | h5EntryUrl **硬编码** · **`--sync-dev-url`（LAN+ATS，勿 --fix 盖真图）** · `bundleId=test.duckegg.ios` · `build:deploy` · **CDN prod 真机冷启动** |
-| **L** | 复核/增量 | **视觉锁** · CSS `--{prefix}-primary/bg` · ambientCanvas · 字体 · preview 保真 · **`h5-post` → `visual:`** |
+| **L** | 复核/增量 | **视觉锁** · CSS `--{prefix}-primary/bg` · ambientCanvas · 字体 · preview 保真 · **主题贴合 / Tab 收敛 / 导出=预览** · **`h5-post` → `visual:`** |
 | **C** | 增量 | 禁 StoreKit · catalog 对齐 · **Plaza 测购固定 311400** |
-| **D** | 复核/增量 | Legal bundled · Legal 弹窗/路由互斥 · 全站禁 demo CTA |
-| **E** | 增量 | deflavor gate · **全站滚动区禁可见滚动条** · **禁 audio controls · media z-index** |
-| **F** | 复核/增量 | 权限 · **ATS 局域网 + Associated Domains** · PrivacyInfo · 版本 · DEBUG · 敏感字符 · **Manual Signing** |
+| **D** | 复核/增量 | Legal **HTTPS 外跳浏览器** · Welcome 可用性 · 全站禁 demo CTA |
+| **I** | 增量 | 主 Tab 1–3 条静默 bootstrap · SeedBundle 配图 · **iOS 侧真图齐全** · **`photos/seed` + resolvePhotoDisplayUrl(data URL)** · 详情 memory 大图 |
+| **E** | 增量 | deflavor gate · **全站滚动区禁可见滚动条** · **禁 audio controls · 录音可回放 · 底栏 safe-area · media z-index** |
+| **F** | 复核/增量 | 权限 **key↔功能入口** · **ATS 局域网 + Associated Domains** · PrivacyInfo · 版本 · DEBUG · 敏感字符 · **Manual Signing** |
 | **G** | 复核 | 模拟器 xcodebuild · **真机 Tab/子页/选图层叠** |
 | **H** | 增量 | 图片 ≤300KB；编组 A 之后 |
-| **I** | 增量 | 主 Tab 1–3 条静默 bootstrap · SeedBundle 配图 · **`photos/seed` + resolvePhotoDisplayUrl(data URL)** · 详情 memory 大图 |
 | **J** | 复核/增量 | Native `Bridge/` → `{prefix}_shell/` · 编程风格台账 · architectureFolders 锁定目录 |
 | **K** | ⚠️ **真机必做** | Tab keep-alive · App 缓存 TabLayout · ambient 静化 · z-index · **K1–K6 路径** · 事故报告 |
+
+---
+
+## 产包后共性复核（Palioy / Somaoo · 20260721）
+
+> 来源：双包产包后调整对话提炼。加工收尾时 **按编组落点复核**，禁止当成旁路 checklist 另开一轮。
+
+| # | 公共问题 | 落点编组 | 验收要点 |
+|---|----------|----------|----------|
+| 1 | 启动图被缩放（首次启动尤甚） | **A** | 冷启动 LaunchScreen/Veil 无缩小弹回；`scaleAspectFill`；删 App 重装验首次 |
+| 2 | 协议链接替换 + 外跳浏览器 | **D** | 在线 Privacy/Terms URL；点击走系统浏览器，禁 App 内 WebView 塞协议 |
+| 3 | iOS 侧缺图 / seed 默认图 | **I**（联动 **A/H**） | SeedBundle + `photos/seed` 真图齐全；禁占位；启动图非 PLACEHOLDER |
+| 4 | 录音录完播不了 / 权限异常 | **E** + **F** | 录完可回放；麦克风权限弹窗正常；优先原生录音链路 |
+| 5 | 底部贴导航 / 安全区不够 | **E** | 列表/弹窗留 `safe-area` + Dock 间距；Sheet 有左右边距 |
+| 6 | 产包后视觉主题贴合不够 | **L** | 主题 motif 一眼可读；Tab1 有亮点；禁灰土默认底 / 乱配色 |
+| 7 | 欢迎页不够用 | **D** | 三屏非模板；关键交互可见；色与主题不突兀 |
+| 8 | 导出预览 ≠ 实际导出 | **L** | 预览与导出同构图同比例；勿二次改尺寸导致文案变形 |
+| 9 | 权限未接到功能 | **F** | plist 有 key 且 H5/Bridge 有对应相机/相册/麦克风入口 |
+| 10 | 页面内容过多 / 布局乱 | **L** | 主 Tab 收敛重点；合并展示；间距有章法 |
+
+- 源笔记：对话目录 `2026-07-21-Palioy-Somaoo-产包后双包公共调整.md`
+- 流水线总表：`h5-shell-pipeline/docs/H5壳Pack约束.md`「产包后共性」
+- pitfalls：[[2_领域/cursor-ios-batch-流水线/h5-shell-启动图首次冷启动缩放-pitfalls-20260721]] · [[2_领域/cursor-ios-batch-流水线/h5-shell-协议外链系统浏览器-pitfalls-20260720]]
 
 ---
 

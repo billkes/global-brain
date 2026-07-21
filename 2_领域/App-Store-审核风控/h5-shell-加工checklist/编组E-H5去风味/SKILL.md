@@ -60,6 +60,22 @@ for w in collect_h5_perf_warnings(Path('<工作区>')): print(w)
 
 **滚动条自检（逐屏）**：Settings / Hub 列表 / Legal / Store ticket rail / 表单 Sheet — 冷启动后纵向滑动，**不得**露出 iOS 网页式滚动条或 `scrollbar-thumb` 色块。
 
+### 录音可回放 + 底栏安全区（Palioy / Somaoo · 20260721）
+
+| 检查 | ❌ | ✅ |
+|------|----|----|
+| 录音回放 | 录完无法播放 / err -50 / 仅有录无听 | 录完可点播；优先 **原生录音** 链路；AudioPlayer 可听 |
+| 麦克风权限 | 触发 Xcode 断点 / 无 UsageDescription / 有 key 无入口 | 权限文案齐 + 入口能走完授权→录音→回放 |
+| 底栏贴边 | 列表滚到底贴死 Dock；Sheet 无左右边距、无底部 safe-area | `padding-bottom: calc(dock + safe-area)`；弹窗有水平 margin + 底 inset |
+
+```bash
+rg 'AudioPlayer|MediaRecorder|AVAudioRecorder|startRecord|playRecord' <工作区>/h5/src --glob '*.{vue,ts}'
+rg 'NSMicrophoneUsageDescription' <工作区> --glob '**/Info.plist'
+rg 'safe-area-inset-bottom|padding-bottom.*dock|--.*-dock|pb-safe' <工作区>/h5/src --glob '*.{vue,css}'
+```
+
+对照：[[2_领域/App-Store-审核风控/a面研发checklist/08-Flutter录音回放/SKILL]]
+
 深读：[[2_领域/cursor-ios-batch-流水线/h5-deflavor-interaction-pitfalls-20260707]] · [[2_领域/cursor-ios-batch-流水线/h5-wkwebview-双击放大镜-pitfalls-20260707]]
 
 ## 修复
@@ -69,9 +85,10 @@ for w in collect_h5_perf_warnings(Path('<工作区>')): print(w)
 3. **Legal 长文**（若有）：保留 `mask-image` 底部渐变暗示可滚；勿为 Legal 单独「开」网页滚动条。
 4. **Native**：确认 `{Prefix}WebViewDeflavor` 在 `AppDelegate` `install`；`HostController` 调 `patchWebView` + strip double-tap；`WKScrollView` 关 `showsVerticalScrollIndicator` / `showsHorizontalScrollIndicator`。
 5. **交互**：删 veil/panel `stopPropagation`；`blockFastDoubleTap` 仅 `touchend`。
-6. **音频**：`<audio>` 改 `AudioPlayer.vue`；`audioPlayerSession` 互斥播放。
+6. **音频**：`<audio>` 改 `AudioPlayer.vue`；`audioPlayerSession` 互斥播放；**录完必须可回放**（真机验一遍）。
 7. **层叠**：`global.css` 定义 `--dnmrl-z-*`；`media-sheet` 高于 `event-veil`。
-8. **OC/Swift 改动后** `xcodebuild` 模拟器复编；复测各滚动屏 + 挑战内选图层级。
+8. **安全区**：主列表 / Modal / Sheet 补齐底栏与 `safe-area-inset-*`，禁止贴死 Dock。
+9. **OC/Swift 改动后** `xcodebuild` 模拟器复编；复测各滚动屏 + 挑战内选图层级。
 
 ## 提交信息
 

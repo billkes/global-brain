@@ -69,8 +69,24 @@ jq -r '.bundleId, .teamId, .provisioningProfile' <工作区>/本包登记信息.
 |----|-----|
 | Bridge 用相机/相册/麦克风但 plist 缺 key | 用途字符串含正确 App 名 |
 | Flutter Debug Bonjour 残留 | 已移除 |
+| **仅有 plist key、H5 无对应功能入口（20260721）** | **权限 ↔ Bridge ↔ UI 入口一一打通**（拍照/相册/麦克风能走完） |
 
-修复：补 `NS*UsageDescription`；Flutter 补 Podfile 宏 + `pod install`。  
+### 权限必须接到功能（Palioy / Somaoo）
+
+> 双包踩坑：声明了麦克风/拍照，但入口缺失、断点报错、或录完播不了。
+
+| 必须 | 禁止 |
+|------|------|
+| Info.plist `NS*UsageDescription` 与 Bridge 能力一致 | 只补文案不接 UI |
+| H5 有真实触发点（选图 / 拍照 / 录音）且能完成授权流 | 「三大权限」只写在文档 |
+| 录音类：授权 → 录制 → **回放可听**（联编组 E） | 有录无播 / err -50 未修 |
+
+```bash
+rg 'NSCamera|NSPhoto|NSMicrophone|NSSpeech' <工作区> --glob '**/Info.plist'
+rg 'pickImage|takePhoto|startRecord|requestPermission|PERMISSION_' <工作区>/h5/src --glob '*.{ts,vue}'
+```
+
+修复：补 `NS*UsageDescription`；Flutter 补 Podfile 宏 + `pod install`；H5 补齐对应入口并真机走通。  
 深读：[[2_领域/App-Store-审核风控/a面研发checklist/02-Flutter权限运行时/SKILL]] · [[2_领域/App-Store-审核风控/b面合并checklist/01-权限配置/SKILL]]
 
 ---

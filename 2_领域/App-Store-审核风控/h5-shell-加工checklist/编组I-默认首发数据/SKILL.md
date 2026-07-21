@@ -21,6 +21,19 @@ description: >-
 | 配图字段（Flutter） | `h5_shell`：可放 `h5/assets/{prefix}_vault/` 或 Flutter pubspec assets |
 | 人像偏好 | 需人物图时：**欧洲年轻女性**、自然光、偏学术/生活方式；禁水印 DEMO、禁占位灰块 |
 | 禁项 | Welcome 灌数 CTA · Hub「Import demo」类按钮 · 中文 seed 文案 |
+| **iOS 侧真图齐全（20260721）** | 凡 seed / 品牌 / 氛围引用到的图，**必须在 `ios/{AppName}/`（SeedBundle / Assets）看得见**；禁止只放对话目录或 workspace 根 |
+
+---
+
+## iOS 工程缺图复核（Palioy / Somaoo）
+
+| ❌ | ✅ |
+|----|----|
+| `SeedBundle/` 空或仍蓝底问号 / PLACEHOLDER | Agent 真出图写入 SeedBundle + Copy Bundle Resources |
+| 图只在 `Desktop/对话` 或 workspace 外，工程内看不见 | 全部落 `ios/{AppName}/SeedBundle/` 或 Assets |
+| 启动后列表有数据但无图 / 白图 | `photos/seed` 拷贝链 + `resolvePhotoDisplayUrl` 可出 data URL |
+
+验收：Xcode 工程树能展开看到 seed 文件；冷启动主 Tab 图文齐全。
 
 ---
 

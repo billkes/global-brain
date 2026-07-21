@@ -42,6 +42,7 @@
 
 - [[2_领域/App-Store-审核风控/h5-shell-加工checklist/SKILL]] — 编排入口（**12 编组** · 同组禁止拆开）
 - [[2_领域/App-Store-审核风控/h5-shell-加工checklist/H5壳加工索引模版]]
+- **产包后共性复核（20260721）**：主 SKILL「Palioy / Somaoo」10 项 → 编组 A/D/I/E/F/L；源笔记对话目录 `2026-07-21-Palioy-Somaoo-产包后双包公共调整.md`
 - ⚠️ [[2_领域/App-Store-审核风控/h5-shell-事故报告-Rolioo-WKWebView性能-20260714]] — Rolioo 真机点不动/发烫事故
   - **编组 A** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组A-启动品牌闪屏一体/SKILL|启动品牌闪屏]]
   - **编组 B** [[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组B-H5入口与部署/SKILL|H5 入口与部署]]
