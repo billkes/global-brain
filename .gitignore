@@ -9,3 +9,5 @@
 
 # Obsidian — 第三方插件目录（体积大、本机安装；仅 community-plugins.json 可入库）
 .obsidian/plugins/
+
+.idea
