@@ -11,7 +11,7 @@
 
 - 发明「每包默认必有」路由清单覆盖 PM Inventory。
 - Inventory 未列却实现大段 Legal/Plaza 抛光，或漏做已列路由。
-- 用兄弟包页面表当本包 Inventory。
+- 用本包 `功能文档.md` Screen Inventory 以外的清单覆盖路由交付范围。
 
 ## Check
 
