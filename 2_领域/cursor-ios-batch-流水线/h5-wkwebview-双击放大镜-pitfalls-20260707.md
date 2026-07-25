@@ -30,7 +30,7 @@
   - 递归禁用 scrollView 内 `numberOfTapsRequired == 2` 手势
 - 可与现有 keyboard accessory strip（`WKContentView.inputAccessoryView`）同文件 `*WebViewDeflavor`
 
-**h5_oc_shell 最小实现（无 swizzle）**：`HostController` 内 `scrollView.minimumZoomScale`/`maximumZoomScale`=1、`bouncesZoom=NO`，`hahvStripDoubleTapGestures:` 递归禁双击手势，`didFinishNavigation` + `dispatch_async` 再 strip 一次。案例：Hathoo `HahvHostController.m`（20260709）· [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC本地调试蓝屏与双击去风味-20260709]]
+**h5_oc_shell 最小实现（无 swizzle）**：`HostController` 内 `scrollView.minimumZoomScale`/`maximumZoomScale`=1、`bouncesZoom=NO`，`hahvStripDoubleTapGestures:` 递归禁双击手势，`didFinishNavigation` + `dispatch_async` 再 strip 一次。案例：Hathoo `HahvHostController.m`（20260709）· [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC本地调试蓝屏与双击去风味-20260709]]
 
 ### Flutter 壳
 
@@ -39,7 +39,7 @@
 ## 实施陷阱
 
 - **Swift 访问级**：swizzle `UIView.addGestureRecognizer` 的 extension 若调用 `*WebViewDeflavor` 内 helper，该 helper 不可标 `private`（仅 enum/extension 内可见）→ 用 **`fileprivate`** 或 `internal`；否则 `'xxx' is inaccessible due to 'private' protection level`（Pawioo 20260707）
-- **互斥**：`isTextInteractionEnabled = false` 与 H5 表单输入 **不可兼得**；设 false 后须接受输入不可用，或改回 false 并依赖 H5 CSS + 禁 double-tap（见 [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-输入框与选图修复-20260707]]）
+- **互斥**：`isTextInteractionEnabled = false` 与 H5 表单输入 **不可兼得**；设 false 后须接受输入不可用，或改回 false 并依赖 H5 CSS + 禁 double-tap（见 [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-输入框与选图修复-20260707]]）
 - `*WebViewDeflavor` 只做了 accessory strip、未禁 double-tap 手势 → 放大镜仍可能出现；补手势 strip + H5 entry 守卫
 - WebKit 可能在首帧后才挂载 double-tap 手势 → `apply(to:)` 建议 `DispatchQueue.main.async` 再 strip 一次
 
@@ -59,7 +59,7 @@
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[2_领域/cursor-ios-batch-流水线/h5-deflavor-interaction-pitfalls-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Export预览与去风味双击-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-双击放大镜native补齐-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-输入框与选图修复-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Swift-deflavor编译修复-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-Export预览与去风味双击-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-双击放大镜native补齐-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-输入框与选图修复-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-Swift-deflavor编译修复-20260707]]

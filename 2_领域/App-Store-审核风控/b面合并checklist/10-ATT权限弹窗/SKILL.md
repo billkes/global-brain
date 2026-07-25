@@ -286,7 +286,7 @@ Adjust.requestTrackingAuthorization(completionHandler: { status in
 
 **勿混用**：Pro Swift 与 Bakioo bootstrap 不同——勿在策略回调里**同步** `changeRoot`，统一走 `ko_whenAttFlowFinished`。
 
-**交叉**：[[2_领域/iOS-Flutter-开发/iOS-KoAst-Swift-pitfalls]] §4 · 会话 [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包B面checklist-20260706]]
+**交叉**：[[2_领域/iOS-Flutter-开发/iOS-KoAst-Swift-pitfalls]] §4 · 会话 [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-四包B面checklist-20260706]]
 
 ---
 

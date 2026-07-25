@@ -48,8 +48,8 @@
 | **禁止** | 创建成功默认进详情（除非产品明确要求）；仅 `history.back()` 而不 replace 导航 |
 
 **案例**：
-- Naiioo `_sessionNewReturn` · Ledger/Insights/Compare 来源 → [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-CreateSession返回来源页刷新-20260708]]
-- Stoioo New Game Night → `#/sessions` replace → [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-CreateSession后回列表刷新-20260708]]
+- Naiioo `_sessionNewReturn` · Ledger/Insights/Compare 来源 → [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-CreateSession返回来源页刷新-20260708]]
+- Stoioo New Game Night → `#/sessions` replace → [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-CreateSession后回列表刷新-20260708]]
 
 ## 9. parseRoute 禁止临时写 location.hash（Legal/Filter 历史栈污染）
 
@@ -61,8 +61,8 @@
 | **关联** | stacked overlay 渲染见 [[h5-overlay-router-stack-20260707]] |
 
 **案例**：
-- Naiioo 隐私弹窗历史栈 → [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]]
-- Pawioo overlay 叠加 + Tab replace → [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-overlay遮罩与路由栈-20260707]] · [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]]
+- Naiioo 隐私弹窗历史栈 → [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]]
+- Pawioo overlay 叠加 + Tab replace → [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-overlay遮罩与路由栈-20260707]] · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]]
 
 ## 10. Tab 切换视觉闪屏（Tabbar 外置 + 禁整页淡出）
 
@@ -74,7 +74,7 @@
 | **动效** | 指示器弹性滑动 + 切换 pulse/pop；`prefers-reduced-motion` 关动画；**每屏 neon pulse 控制在 1–2 个** |
 | **禁止** | Tab 根切换用整页 opacity 路由过渡；Tabbar 与 `#root` innerHTML 同生命周期 |
 
-**案例**：Hathoo `hahv_entry.htm`（20260709）→ [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-H5动效与Tabbar-HUD-20260709]]
+**案例**：Hathoo `hahv_entry.htm`（20260709）→ [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC-H5动效与Tabbar-HUD-20260709]]
 
 ## 11. Vue Router hash 模式 · Wizard 流程栈 + GSAP 列表透明（Mockoo 20260710）
 
@@ -88,15 +88,15 @@
 | **修复 B** | Wizard 第 2–4 步及出结果 `replace`；流程内跳转（Gift→Shortlist、Save→Tab 根）`replace`；Tab 点击统一 `router.replace(tabRoot)`；跨页传 `history.state.session` 减 IDB 首屏等待 |
 | **禁止** | 流程结束仍 `push` 到 Tab 根；列表入场动画无 opacity 终态兜底 |
 
-**案例**：Mockoo Match Studio → [[4_归档/会话沉淀-已完成/Mockoo/cursor-ios-batch-Mockoo-匹配结果与导航栈-20260710]]
+**案例**：Mockoo Match Studio → [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Mockoo/cursor-ios-batch-Mockoo-匹配结果与导航栈-20260710]]
 
 ## 导航
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Reference筛选双维度合并-20260707]]
-- [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-CreateSession返回来源页刷新-20260708]]
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-CreateSession后回列表刷新-20260708]]
-- [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-Reference筛选双维度合并-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-CreateSession返回来源页刷新-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-CreateSession后回列表刷新-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-启动闪屏时序-pitfalls-20260707]]
 - [[2_领域/cursor-ios-batch-流水线/h5-overlay-router-stack-20260707]]

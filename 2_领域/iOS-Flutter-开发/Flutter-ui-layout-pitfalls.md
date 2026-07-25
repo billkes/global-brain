@@ -301,7 +301,7 @@
 | **保留** | surface `ColoredBox` + paper grain @ 7%（dark 仍可见 faint 纹理） |
 | **勿** | dark 下用更低 opacity 凑合；勿删 Promo 卡内 blob 除非产品明确要求 |
 | **案例** | Inkloo `uy_ui_helpers_pj.dart` · `uy_coin_store_view_pj.dart`（2026-07-02 对话续） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-深色模式修复.md` §② |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-深色模式修复.md` §② |
 
 ## Tab 页 hero 图溢出到屏幕角（Positioned 负偏移）
 
@@ -801,7 +801,7 @@
 | Summary Preview Card | `fapon_quell_summary_preview_layer.dart` |
 | Weekly Goal Sheet | `fapon_drift_goal_sheet_layer.dart` |
 
-| **索引** | `4_归档/合包索引-已完成/Runioy-20260702-UI精修.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Runioy-20260702-UI精修.md` |
 
 ## KeyboardVeil 内再套 ListView
 
@@ -999,7 +999,7 @@
 | **修复** | Boot → Home：**`pushNamedAndRemoveUntil(..., (_) => false)`**<br>Home 根：**`PopScope(canPop: false)`**<br>流程结束回主页：同上或 **`popUntil(name == /home)`**，**禁止 `isFirst`**<br>Splash：**`activate` 兜底重路由** |
 | **自检** | 搜 `popUntil` + `isFirst`；Forge Lane 侧滑是否仍回 Splash |
 | **案例** | Runioy `fapon_quell_save_confirm_layer.dart` · `fapon_quell_splash_layer.dart` · `fapon_crest_route_map.dart`（2026-07-02） |
-| **索引** | `4_归档/合包索引-已完成/Runioy-20260702-导航与Draft状态.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Runioy-20260702-导航与Draft状态.md` |
 
 ## Bottom Tab pill：切换时取消激活项也有动画 / 水波纹（旧 per-item pill）
 
@@ -1024,7 +1024,7 @@
 | **勿** | ① 全宽 `border-top` 扁条（与视觉锁 floating 导航脱节）② 每项独立 pill 背景 AnimatedContainer（见上节双向 lerp）③ 未选字用 `primary`（对比不足） |
 | **测试** | AppBar 与子页同 label 时 **`find.text('Shelf').last`** tap 底栏 |
 | **文件** | `uy_tab_shell_view_pj.dart` `_UyFloatingTabBarPj` / `_UyTabItemPj` |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-UI精修.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-UI精修.md` |
 
 ---
 
@@ -1037,7 +1037,7 @@
 | **动画** | **`AnimatedContainer` 180ms** 仅改 decoration，勿双向 lerp 整页 |
 | **适用** | 同一视觉锁内所有 multi-select 筛选、书体切换 chip |
 | **案例** | `uy_modals_pj.dart` Shelf Filter · `uy_script_tab_view_pj.dart` Script Style |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-UI精修.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-UI精修.md` |
 
 ---
 
@@ -1059,9 +1059,9 @@
 | **勿** | ① 裸 `Chip` / 默认 `IconButton.filled` 无阴影 ② sheet 无 `backgroundColor` 导致半透明洗底 ③ 改 Cancel 为仅 xmark 却不改 test ④ Save/Cancel 直接 pop 不收键盘 |
 | **测试** | `stroke_habit_log_sheet_test.dart` · `dialog_textfield_test.dart`（Cancel + 输入后关闭无红屏） |
 | **案例** | Inkloo `uy_modals_pj.dart` `_UyHabitLogSheetPj` / `uyShowHabitLogSheetPj`（2026-07-02 对话批次） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-A面索引.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-A面索引.md` |
 
-**复用原则**：Inkloo 其余 bottom sheet 精修时优先 **handle + icon 标题行 + 卡片分区 + pill 主 CTA**，与 Shelf Filter / Stroke Log 对齐。**已落地**：Photo Attach · Voice Recorder（2026-07-02 对话续跑，见 `4_归档/合包索引-已完成/Inkloo-20260702-填表页Modal与录音回放.md`）。
+**复用原则**：Inkloo 其余 bottom sheet 精修时优先 **handle + icon 标题行 + 卡片分区 + pill 主 CTA**，与 Shelf Filter / Stroke Log 对齐。**已落地**：Photo Attach · Voice Recorder（2026-07-02 对话续跑，见 `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-填表页Modal与录音回放.md`）。
 
 ---
 
@@ -1075,7 +1075,7 @@
 | **根因 B** | **`CustomScrollView` viewport 懒构建**：屏外 sliver（Export 卡）未 mount；页面总高 > 一屏 |
 | **修复 B** | ① Quick Actions 改 **单列表卡**（三行 `_UyQuickActionRowPj` + Divider）② **`CustomScrollView(cacheExtent: 1200)`** ③ 书体 tag 对齐 Filter 自订样式 |
 | **案例** | Inkloo `uy_script_tab_view_pj.dart`（2026-07-02 对话批次） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-UI精修.md` · widget test §Tab 页 cacheExtent |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-UI精修.md` · widget test §Tab 页 cacheExtent |
 
 ---
 
@@ -1121,7 +1121,7 @@
 | **适用** | `PageView` / `IndexedStack` + 多 Tab 一级页；外层 Shell **未**包 `SafeArea(top: true)` |
 | **勿** | ① 只给首 sliver 手算 `MediaQuery.padding.top` 而另一 Tab 仍用 AppBar（后续难维护）<br>② 在外层 PageView 统一 `SafeArea` 却保留内层重复 title band<br>③ 误以为底栏 `SafeArea(top: false)` 会帮 body 顶距 |
 | **案例** | Inkloo Tab1 `uy_script_tab_view_pj.dart` 对齐 Tab2 `uy_shelf_tab_view_pj.dart`（2026-07-02 对话批次） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-A面索引.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-A面索引.md` |
 
 ## Skinoo GemStore 内购双区 + 溢出（ocean blob · 2026-07-03）
 
@@ -1133,7 +1133,7 @@
 | **差异化** | Regular 白 blob 网格 + `FilledButton`；Promo 渐变横滑 + 左色条 + `Save %` + `Get deal ·` |
 | **测试** | `test/flows/gem_store_test.dart` — 320/375/390 无 overflow |
 | **文件** | `ikbsy_gem_iks_store_kp.dart` · `ikbsy_shared_iks_widgets_me.dart` |
-| **详录** | `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-gemstore-ui-polish-20260703.md` |
+| **详录** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-gemstore-ui-polish-20260703.md` |
 
 ---
 
@@ -1152,7 +1152,7 @@
 | **空态** | 圆形容器 bookOpen + 居中说明；**header 与 center 勿重复同一句 empty copy**（见 widget test 条） |
 | **文件** | `uy_modals_pj.dart` · `uyShowDrillPickerPj` · `_UyDrillPickerBodyPj` |
 | **案例** | Inkloo（2026-07-02 对话批次） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-DrillPicker与填表页精修.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-DrillPicker与填表页精修.md` |
 
 ---
 
@@ -1166,7 +1166,7 @@
 | **勿** | 只加 hint 不改 `mainAxisExtent`（仍显空）；Reflection 仍 `minLines: 3` 撑高 |
 | **文件** | `uy_template_fill_view_pj.dart` |
 | **案例** | Inkloo Archive Review / Horizontal Sweep 等 drill 填表（2026-07-02 对话批次） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-DrillPicker与填表页精修.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-DrillPicker与填表页精修.md` |
 
 ## Inkloo corner blob 右上角顺时针 90°（dusty rose · 87-0702）
 
@@ -1182,7 +1182,7 @@
 | **勿** | 各页手写 `Transform.rotate` 散落；**勿**改 PNG 源文件（保持 lib-first 单 asset） |
 | **测试** | `shell_background_test.dart` · `splash_screen_test.dart` · `coin_store_test.dart` 无需改断言（仅视觉层） |
 | **案例** | Inkloo（2026-07-02 对话批次 · corner blob 朝向精修） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-UI精修.md` §corner blob |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-UI精修.md` §corner blob |
 
 **复用原则**：工具包 dusty-rose / corner accent 类视觉锁，若 **同 blob 贴两对角**，右上角统一 **`quarterTurns: 1`**，左下角保持原图；Promo 卡内 `Positioned(top/right 负值)` 的 blob 亦算右上角变体。
 
@@ -1201,7 +1201,7 @@
 | **CTA** | 底部 **`Export Summary`** `FilledButton.icon`（与 AppBar share 同 gate） |
 | **动效** | 各区块 **`UyDriftFadePj`** 80ms 递增 delay |
 | **案例** | Inkloo `uy_sheet_detail_view_pj.dart`（2026-07-02 对话续跑） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-UI精修.md` §Sheet Detail · **`4_归档/合包索引-已完成/Inkloo-20260702-详情页字格网格与移除Share.md`**
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-UI精修.md` §Sheet Detail · **`1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-详情页字格网格与移除Share.md`**
 
 ## Inkloo Sheet Detail 字格网格对齐（编辑页 ↔ 详情页 · 87-0702）
 
@@ -1212,7 +1212,7 @@
 | **cell** | Stack：左上序号 + 居中字；`shrinkWrap` + `NeverScrollableScrollPhysics` 嵌在 `SingleChildScrollView` |
 | **slot 数** | 不必等于 `density²`；按列表长度铺格，末行可空 |
 | **案例** | Inkloo `uy_sheet_detail_view_pj.dart`（2026-07-02 对话续跑） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-详情页字格网格与移除Share.md` §1 |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-详情页字格网格与移除Share.md` §1 |
 
 ## Inkloo Shelf 列表 Hero + Stack（dusty rose · 87-0702）
 
@@ -1224,7 +1224,7 @@
 | **筛选空态** | `uyFilterStyles/Stages` 非空且列表空 → **独立 copy**（勿「shelf is empty」） |
 | **底距** | `ListView` **`padding bottom: 96`** 避浮动底栏挡末项 |
 | **案例** | Inkloo `uy_shelf_tab_view_pj.dart`（2026-07-02 对话续跑） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-UI精修.md` §Shelf 列表 |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-UI精修.md` §Shelf 列表 |
 
 ## Inkloo Photo Attach Sheet（dusty rose · 87-0702）
 
@@ -1238,7 +1238,7 @@
 | **预览** | 4:3 `AspectRatio` + Confirm pill + Retake |
 | **文件** | `uy_modals_pj.dart` · `_UyPhotoAttachSheetPj` |
 | **测试** | `practice_photo_attach_flow_test.dart` |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-填表页Modal与录音回放.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-填表页Modal与录音回放.md` |
 
 ## Inkloo Voice Recorder Sheet（dusty rose · 87-0702）
 
@@ -1251,7 +1251,7 @@
 | **录音** | mono AAC · 直写目标路径 · 停录 **≥512B**（见 #08） |
 | **文件** | `uy_modals_pj.dart` · `_UyVoiceRecorderPj` |
 | **测试** | `voice_memo_recorder_panel_test.dart` |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-填表页Modal与录音回放.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-填表页Modal与录音回放.md` |
 
 ## 录音计时 UI 显示 0:00 不递增（Ordiio · 87-0706）
 
@@ -1262,7 +1262,7 @@
 | **修复** | `Timer.periodic(Duration(seconds: 1))` 递增；`stop()` / `dispose()` **必须** `cancel()` |
 | **格式** | `分:秒`（`$min:${sec.padLeft(2,'0')}`），与视觉蓝图 tabular 计时一致 |
 | **文件** | `maora_before_after_layer.dart` |
-| **索引** | [[4_归档/会话沉淀-已完成/Ordiio/cursor-ios-batch-Ordiio-zoneatlas-ui-voice-fix-20260706]] |
+| **索引** | [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Ordiio/cursor-ios-batch-Ordiio-zoneatlas-ui-voice-fix-20260706]] |
 
 ## Inkloo 填表页附加照片比例展示（87-0702）
 
@@ -1272,7 +1272,7 @@
 | **修复** | 全宽 **`BoxFit.contain`** + **`surfaceVariant` 底**（对齐 §附件截图 pillarbox） |
 | **勿** | 固定高度裁切；仅 `contain` 无底色（易黑边） |
 | **文件** | `uy_template_fill_view_pj.dart` · `_UyAttachedPhotoPreviewPj` |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-填表页Modal与录音回放.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-填表页Modal与录音回放.md` |
 
 ## Inkloo Customize Layout 选中态 + 面板（87-0702）
 
@@ -1286,7 +1286,7 @@
 | **测试文案** | 保留 `Grid density` / `Header label` / `Footer note` / `Slot count` / bounds |
 | **文件** | `uy_template_fill_view_pj.dart` |
 | **测试** | `template_customize_panel_test.dart` |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-填表页Modal与录音回放.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-填表页Modal与录音回放.md` |
 
 ## Fanioo 浮动底栏 + 侧 hex 小屏重叠（87-0703）
 
@@ -1297,7 +1297,7 @@
 | **修复** | `LayoutBuilder` + **`Row` 分槽**（Tab0: hex+bar；Tab1: bar+hex；Profile: 仅 bar）；bar 宽 `(maxW - sideReserve).clamp(200,280)`；标签 `FittedBox(scaleDown)` |
 | **勿** | 侧 icon 与 segment 用 Stack z-index 叠放 |
 | **案例** | Fanioo `rtfam_tab_shell.dart`（2026-07-03） |
-| **索引** | `4_归档/会话沉淀-已完成/Fanioo/cursor-ios-batch-Fanioo-tab-nav-small-screen-20260703.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Fanioo/cursor-ios-batch-Fanioo-tab-nav-small-screen-20260703.md` |
 
 ## Fanioo Look Detail 详情图全宽自适应（87-0703）
 
@@ -1308,7 +1308,7 @@
 | **修复** | 不传 `rtfamHeight` → `Image.file(width: infinity, fit: BoxFit.fitWidth)`；ListView 内高度随比例；固定预览区（Lane Tone）仍传 height |
 | **详情壳** | Hero 卡 + gold bar 分节 + `_RtfamDetailCard` slab |
 | **案例** | Fanioo `rtfam_look_detail_layer.dart` · `rtfam_shared_widgets.dart` |
-| **索引** | `4_归档/会话沉淀-已完成/Fanioo/cursor-ios-batch-Fanioo-look-detail-adaptive-photo-20260703.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Fanioo/cursor-ios-batch-Fanioo-look-detail-adaptive-photo-20260703.md` |
 
 ## Skinoo Glowplan 首页 + Shell FAB 精修（ocean+slate · 87-0703）
 
@@ -1332,7 +1332,7 @@
 | **修复** | ① header **`Padding(top:6, right:6)`** + 季节 icon 槽 + 双 stat tile ② Actions 进 blob 卡 list row ③ 空态 **`ConstrainedBox(minHeight: screen×0.32)`** 包 `IkbsyEmptyIksZenby` |
 | **勿** | 空 routine 页继续用 Wrap `OutlinedButton`；header 仅 M3 `Chip` |
 | **案例** | `ikbsy_folder_iks_detail_kp.dart`（2026-07-03 hukess） |
-| **索引** | `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-folder-detail-ui-20260703.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-hukess-folder-detail-ui-20260703.md` |
 
 ## Skinoo FollowShelf 筛选 bottom sheet（ocean+slate · 87-0703）
 
@@ -1342,7 +1342,7 @@
 | **修复** | **`IkbsyFilterIksChipby`** blob 选中态；**`showGeneralDialog`** bottom + **scale 0.9→1 fade**；handle + icon 标题 + 选中计数；maxH **48%** + scroll |
 | **勿** | 纯 `showModalBottomSheet` slide-only（与 visual lock 冲突） |
 | **案例** | `ikbsy_modals_iks_sheets_kp.dart` `_iksFilterSheetKp`（2026-07-03 hukess） |
-| **索引** | `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-filter-glowplan-ui-20260703.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-hukess-filter-glowplan-ui-20260703.md` |
 
 ## Skinoo Create Folder bottom sheet（ocean+slate · 87-0703）
 
@@ -1352,7 +1352,7 @@
 | **修复** | **`showGeneralDialog`** bottom + **scale 0.9→1 fade**；handle + blob 头 + 副标题；**`IkbsySeasonIksChipby`**；全宽 **`SizedBox(width: MediaQuery.width)`** |
 | **测试** | Key **`iks_create_folder_name_me`** / **`iks_create_folder_submit_me`**（勿 `find.text('Spring').first` 误点首页 chip） |
 | **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowCreateFolderSheetMe`（2026-07-03 hukess） |
-| **索引** | `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
 
 ## Skinoo Check-in bottom sheet（ocean+slate · 87-0703）
 
@@ -1363,7 +1363,7 @@
 | **测试** | Key **`iks_checkin_note_me`** / **`iks_checkin_submit_me`** |
 | **勿** | 全页 `SingleChildScrollView` 包按钮；多 Scrollable 上 `scrollUntilVisible` |
 | **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowCheckinSheetMe`（2026-07-03 hukess） |
-| **索引** | `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
 
 ## Skinoo Build routine bottom sheet（ocean+slate · 87-0703）
 
@@ -1374,7 +1374,7 @@
 | **测试** | Key **`iks_routine_title_me`** / **`iks_routine_notes_kp`** / **`iks_routine_save_me`**；Save 前 **`ensureVisible`** |
 | **勿** | 弹窗未关就 `pageBack` → 首页 `scrollUntilVisible` **Bad state: No element** |
 | **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowRoutineBuilderSheetMe`（2026-07-03 hukess） |
-| **索引** | `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
 
 ## Skinoo Log product combo bottom sheet（ocean+slate · 87-0703）
 
@@ -1385,7 +1385,7 @@
 | **测试** | Key **`iks_combo_name_me`** / **`iks_combo_note_kp`** / **`iks_combo_save_me`**；pinned 按钮须 **`ensureVisible`** 再 tap |
 | **勿** | 仍用 **`SwitchListTile`** finder（已改卡片 + `Switch.adaptive`） |
 | **案例** | `ikbsy_modals_iks_sheets_kp.dart` `iksShowComboJournalSheetKp`（2026-07-03 hukess） |
-| **索引** | `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-hukess-modals-sheet-polish-20260703.md` |
 
 ## Welcome 页固定 top padding 未计 Safe Area（Skinoo · 87-0703）
 
@@ -1426,7 +1426,7 @@
 | **修复** | Hero blob：季节 icon + folder pill + 类型 tag pill + quote 气泡 + 4:3 `ClipRRect cover` 产品图；**Active products / Skin concerns** 分区；export 预览仅 `iksShowExportMe` 时显示；export 卡 **`IkbsyBlobIksCardby` + 底部 gradient scrim 白字** |
 | **demo 图** | `demo_mock` 的 ERROR BUILD 水印占位保留；勿换真图，仅改善 frame/cover |
 | **案例** | `ikbsy_detail_iks_pages_me.dart` · `ikbsy_export_iks_preview_me.dart`（2026-07-03 hukess） |
-| **索引** | `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-combo-detail-ui-20260703.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-hukess-combo-detail-ui-20260703.md` |
 
 ## Skinoo Follow Pin Detail AM/PM 列表（ocean+slate · 87-0703）
 
@@ -1436,7 +1436,7 @@
 | **根因** | 早期 `IkbsyFollowIksDetailby` 未对齐 Folder/Combo Detail 的 blob + section 体系 |
 | **修复** | Hero blob（bookmark icon + season/pinned pill）；**Morning/Evening ritual** 双 section + 逐步 icon 行（序号 + 步骤关键词 icon）；builder note 独立 section + lightbulb 气泡 |
 | **案例** | `ikbsy_detail_iks_pages_me.dart` `IkbsyFollowIksDetailby`（2026-07-03 hukess） |
-| **索引** | `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-follow-pin-detail-ui-20260703.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-hukess-follow-pin-detail-ui-20260703.md` |
 
 ## Skinoo Season goal progress 弹窗（ocean+slate · 87-0703）
 
@@ -1445,7 +1445,7 @@
 | **现象** | 点 Glowplan 进度环 → 裸 bottom sheet：纯文本 Completed/Remaining/Target + `TextButton` Close |
 | **修复** | 对齐 Create Folder：**`showGeneralDialog` scale-in** + 全宽壳；season icon 头 + **`IkbsyProgressIksDonutby`**；三列 stat tile；完成 banner；**FilledButton Close**（Key `iks_goal_breakdown_close_me`） |
 | **案例** | `ikbsy_dialog_iks_gate_me.dart` `iksShowGoalBreakdownSheetKp`（2026-07-03 hukess） |
-| **索引** | `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-hukess-goal-breakdown-sheet-20260703.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-hukess-goal-breakdown-sheet-20260703.md` |
 
 ---
 
@@ -1499,7 +1499,7 @@
 | **修复** | ① **稳定 widget 树**（键盘态不 hide Hero/日期等）② **`showModalBottomSheet(isScrollControlled: true)`** builder 外层 **`Padding(bottom: viewInsets.bottom)`** ③ 内层 **`ConstrainedBox` + `SingleChildScrollView`** ④ `FocusNode` + 延迟 **`Scrollable.ensureVisible`** ⑤ 动态预览（badge）放**独立行** |
 | **勿** | 用 viewInsets 切换两套 UI；sheet 内外同时 AnimatedPadding |
 | **案例** | Paiooi `_PiaiiVaultSaveiiSheet` · `PiaiiSheetiiScrollBody`（2026-07-06） |
-| **索引** | [[4_归档/会话沉淀-已完成/Paiooi/cursor-ios-batch-Paiooi-bandtree-vault-sheet-ui-20260706]] |
+| **索引** | [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Paiooi/cursor-ios-batch-Paiooi-bandtree-vault-sheet-ui-20260706]] |
 
 ---
 
@@ -1535,7 +1535,7 @@
 | **现象** | 分区标题、列表副标题、弹窗 hint 在 patterned 浅底上发灰难读；渐变 Hero 上 PPM 徽章绿字叠青底 |
 | **根因** | `colorScheme.outline`（~`#64748B`）对比不足；状态色半透明 badge 与渐变背景撞色 |
 | **修复** | ① 抽 `piaiiCaptioniiColor`（浅底 `#475569`）替换 `bodySmall`/`labelSmall` 的 outline；② 渐变头用 `piaiiOnGradientiiMuted`；③ 深色导出帧用固定 `piaiiDarkCardii*` 而非 Theme 字色；④ 渐变上 badge 加 `piaiiOnDarkii`（深底+白字） |
-| **案例** | Paiooi 全包扫 `outline` · [[4_归档/会话沉淀-已完成/Paiooi/cursor-ios-batch-Paiooi-export-contrast-ui-20260706]] |
+| **案例** | Paiooi 全包扫 `outline` · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Paiooi/cursor-ios-batch-Paiooi-export-contrast-ui-20260706]] |
 
 ---
 

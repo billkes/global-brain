@@ -1,6 +1,6 @@
 # 产包流水线：新旧对照（精简）
 
-> **仅第二大脑保留**（2026-07-09 仓库 `docs/流水线新旧对照-精简.md` 已删）。见 [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-移除流水线新旧对照文档-20260709]]。
+> **仅第二大脑保留**（2026-07-09 仓库 `docs/流水线新旧对照-精简.md` 已删）。见 [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-移除流水线新旧对照文档-20260709]]。
 
 **一句话**：新流水线 = 脚本打底 + **一次 Agent 写包** + 脚本验收；**不再跑审计阶段**。
 
@@ -42,4 +42,4 @@ H5 另有 `native.check`，无 `audit.*`。
 
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/索引-V3-skill单Agent]]
 - [[2_领域/cursor-ios-batch-流水线/V3-移除audit与prep相似度-pitfalls-20260709]]
-- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-移除流水线新旧对照文档-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-移除流水线新旧对照文档-20260709]]

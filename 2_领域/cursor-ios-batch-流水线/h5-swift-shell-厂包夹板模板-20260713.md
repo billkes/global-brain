@@ -92,7 +92,7 @@ swift_shell/
 - Swift 实现规范：`h5-shell-pipeline/docs/H5壳Swift实现规范.md`（2026-07-13 新增；含 WKWebView 配置、Bridge 两种实现、WKURLSchemeHandler、启动闪屏、IAP、去风味、命名约定）
 - Prompt：`h5-shell-pipeline/prompts/flutter/phase_h5_shell_swift_programmer.txt`
 - Pack 类型：`h5-shell-pipeline/scripts/batch/pack_type.py`
-- 先例：[[4_归档/会话沉淀-已完成/索引-Prepoo]]、[[4_归档/会话沉淀-已完成/索引-Mockoo]]
+- 先例：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Prepoo]]、[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Mockoo]]
 
 ## 导航
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

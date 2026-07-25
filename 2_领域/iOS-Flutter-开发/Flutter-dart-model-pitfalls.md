@@ -47,7 +47,7 @@ factory GatherEpyEntry.fromTutorial(TutorialEpyRecord t) => GatherEpyEntry(
 | **修复** | `props` 纳入全部可变字段；子页 push 前 **flush 本地 draft 到 Bloc**；返回后 sync；builder 增加 attachments 摘要区 |
 | **自检** | 搜 `extends Equatable` + `props => [` 是否漏业务字段；改 slider 后 `bloc.state.workingDraft` 是否同步 |
 | **案例** | Runioy `fapon_merk_drill_record.dart` + `fapon_merk_draft_builder_layer.dart`（2026-07-02） |
-| **索引** | `4_归档/合包索引-已完成/Runioy-20260702-导航与Draft状态.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Runioy-20260702-导航与Draft状态.md` |
 
 ---
 
@@ -92,8 +92,8 @@ await sessionEpyNode.persistGatherEntryepy(entry);
 
 ## 关联
 
-- Runioy Draft working draft：`4_归档/合包索引-已完成/Runioy-20260702-导航与Draft状态.md` §3
-- Braoio 修复索引：`4_归档/合包索引-已完成/Braoio-20260701-A面索引.md` §Attach Step Shot Attach failed · §Gather upsert 同教程一条记录
+- Runioy Draft working draft：`1_项目/A-Crush/cursor-ios-batch/合包索引/Runioy-20260702-导航与Draft状态.md` §3
+- Braoio 修复索引：`1_项目/A-Crush/cursor-ios-batch/合包索引/Braoio-20260701-A面索引.md` §Attach Step Shot Attach failed · §Gather upsert 同教程一条记录
 - UI SnackBar 泛化错误文案：`2_领域/iOS-Flutter-开发/Flutter-ui-layout-pitfalls.md`
 - Widget test（本 bug 现有用例仅测页面渲染，未覆盖 attach 写入）：`2_领域/iOS-Flutter-开发/Flutter-widget-test-pitfalls.md`
 

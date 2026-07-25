@@ -41,7 +41,7 @@ python3 -m batch task rename-row --name <App>
 
 ## 导航
 
-- 会话：[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]]
+- 会话：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]]
 - [[cursor-ios-batch-批次准备pick-theme-20260702]]
 - [[副标题A面词批内去重-pitfalls-20260708]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

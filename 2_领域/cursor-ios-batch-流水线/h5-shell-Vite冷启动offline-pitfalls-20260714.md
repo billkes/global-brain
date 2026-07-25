@@ -76,4 +76,4 @@ rg 'scaleAspectFill|scaleToFill' <工作区> --glob '*WebViewController.swift'
 - 编组 B：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组B-H5入口与部署/SKILL]]
 - 编组 F：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组F-iOS清单合规/SKILL]]
 - 编组 A：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组A-启动品牌闪屏一体/SKILL]]
-- 案例：[[4_归档/会话沉淀-已完成/Teavoo/h5-shell-pipeline-加工索引-20260714]]
+- 案例：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Teavoo/h5-shell-pipeline-加工索引-20260714]]

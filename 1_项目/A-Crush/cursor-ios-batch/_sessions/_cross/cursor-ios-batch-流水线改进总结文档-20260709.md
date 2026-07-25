@@ -37,8 +37,8 @@ Hathoo（`h5_oc_shell`）与 Quiloo（`h5_swift_shell`）自动产包均已跑�
 
 ## 导航
 
-- [[4_归档/会话沉淀-已完成/索引-Hathoo]]
-- [[4_归档/会话沉淀-已完成/索引-Quiloo]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Hathoo]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Quiloo]]
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-h5-remote-url-plaza-20260709]]
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/索引-V3-skill单Agent]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

@@ -22,5 +22,5 @@ Plan gate 前自检：`grep tfld\|fld_lane` 工作区应为 0；`本包登记信
 
 ## 导航
 
-- [[4_归档/会话沉淀-已完成/索引-Temioo]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Temioo]]
 - [[2_领域/iOS-Flutter-开发/Flutter-asset-alignment-pitfalls]]

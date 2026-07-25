@@ -41,14 +41,14 @@ scrim 只能叠在 `body` 背景上，视觉上等同不透明。
 
 Pawioo：`paaow_core.js` router · `paaow_render.js` renderLegal/renderFilter
 
-Naiioo 20260708：`parseRoute(sourceHash)` 纯解析 + `closeOverlay()` 替代 Legal/Filter 的 `history.back()` → [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]]
+Naiioo 20260708：`parseRoute(sourceHash)` 纯解析 + `closeOverlay()` 替代 Legal/Filter 的 `history.back()` → [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]]
 
-Quiloo 20260709：**Welcome 开 Legal 时底层仍抖** — stacked 模式虽 `render(base)+render(overlay)`，但 `innerHTML` 仍销毁重建 welcome → `u-pyquy-enter` + scroll/墨滴 remount。**修复**：base 为 `/welcome` 且 `#pyquy-welcome-scroll` 仍在时，仅 mount `[data-pyquy-overlay]`；关闭 `#/welcome` 时只 remove overlay。`.is-overlay-open` 锁 scroll。→ [[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-Quiloo-welcome-ink-legal-overlay-20260709]]
+Quiloo 20260709：**Welcome 开 Legal 时底层仍抖** — stacked 模式虽 `render(base)+render(overlay)`，但 `innerHTML` 仍销毁重建 welcome → `u-pyquy-enter` + scroll/墨滴 remount。**修复**：base 为 `/welcome` 且 `#pyquy-welcome-scroll` 仍在时，仅 mount `[data-pyquy-overlay]`；关闭 `#/welcome` 时只 remove overlay。`.is-overlay-open` 锁 scroll。→ [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Quiloo/cursor-ios-batch-Quiloo-welcome-ink-legal-overlay-20260709]]
 
 ## 导航
 
-- [[4_归档/会话沉淀-已完成/索引-Pawioo]]
-- [[4_归档/会话沉淀-已完成/索引-Naiioo]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Pawioo]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Naiioo]]
 - [[2_领域/cursor-ios-batch-流水线/h5-hash-router-tab-nav-pitfalls-20260707]] §9
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

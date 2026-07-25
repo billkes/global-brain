@@ -54,4 +54,4 @@ for i in collect_h5_default_seed_violations(Path('<工作区>')): print(i)
 
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - 编组 I checklist：[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组I-默认首发数据/SKILL]]
-- Temioo 会话：[[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-IAP与默认数据bootstrap-gate-20260713]]
+- Temioo 会话：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Temioo/h5-shell-pipeline-Temioo-IAP与默认数据bootstrap-gate-20260713]]

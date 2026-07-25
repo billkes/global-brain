@@ -120,5 +120,5 @@
 ## 导航
 
 - checklist：**[[2_领域/App-Store-审核风控/h5-shell-加工checklist/编组K-WKWebView真机性能/SKILL]]**
-- 会话：[[4_归档/会话沉淀-已完成/Rolioo/会话-Rolioo-WKWebView性能与风味-20260714]]
+- 会话：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Rolioo/会话-Rolioo-WKWebView性能与风味-20260714]]
 - 上级：[[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

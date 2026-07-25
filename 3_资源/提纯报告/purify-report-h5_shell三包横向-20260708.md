@@ -1,14 +1,14 @@
 # 提纯报告 · h5_shell 三包横向（Pawioo / Naiioo / Stoioo）
 
-> 2026-07-08 · `/hukess-purify` · 扫描 `4_归档/会话沉淀-已完成/{Pawioo,Naiioo,Stoioo}/` 共 **105** 篇会话
+> 2026-07-08 · `/hukess-purify` · 扫描 `1_项目/A-Crush/cursor-ios-batch/会话沉淀/{Pawioo,Naiioo,Stoioo}/` 共 **105** 篇会话
 
 ## 扫描范围
 
 | 包 | 会话数 | 类型 | 归档索引 |
 |----|--------|------|----------|
-| Pawioo | 34 | h5_shell 试点 | [[4_归档/会话沉淀-已完成/索引-Pawioo]] |
-| Naiioo | 37 | h5_shell | [[4_归档/会话沉淀-已完成/索引-Naiioo]] |
-| Stoioo | 34 | h5_shell | [[4_归档/会话沉淀-已完成/索引-Stoioo]] |
+| Pawioo | 34 | h5_shell 试点 | [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Pawioo]] |
+| Naiioo | 37 | h5_shell | [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Naiioo]] |
+| Stoioo | 34 | h5_shell | [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Stoioo]] |
 
 ## 判断说明
 
@@ -42,7 +42,7 @@
 | **现象** | Create 后进详情或列表不刷新 |
 | **根因** | `doCreate` 硬编码 detail 路由；或仅 `history.back()` |
 | **修复** | Stoioo：`navigate('#/sessions', true)`；Naiioo：`_sessionNewReturn` + replace 回来源 hash |
-| **案例** | Naiioo [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-CreateSession返回来源页刷新-20260708]] · Stoioo [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-CreateSession后回列表刷新-20260708]] |
+| **案例** | Naiioo [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-CreateSession返回来源页刷新-20260708]] · Stoioo [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-CreateSession后回列表刷新-20260708]] |
 
 ## 主题 2 摘要（§9 历史栈污染）
 
@@ -51,7 +51,7 @@
 | **现象** | 返回时 Legal/Privacy 弹层复现 |
 | **根因** | `parseRouteFromHash` 临时改 `location.hash` |
 | **修复** | 纯解析 + `closeOverlay()` + `routeToHash(replace)` |
-| **案例** | Naiioo [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]] · Pawioo overlay 栈 [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-overlay遮罩与路由栈-20260707]] |
+| **案例** | Naiioo [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-隐私弹窗历史栈修复-20260708]] · Pawioo overlay 栈 [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-overlay遮罩与路由栈-20260707]] |
 
 ## 主题 3 摘要（§5 内购刷新）
 

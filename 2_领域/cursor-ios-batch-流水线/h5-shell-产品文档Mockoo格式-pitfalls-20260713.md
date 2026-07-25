@@ -27,7 +27,7 @@
 | **现象** | 缺 Step 表 / 固定数据 / FAQ，真机验收与 App Review 演示无脚本 |
 | **根因** | 把 `{全称}.md` 当纯营销文案 |
 | **修复** | 第四节 **审核 / 演示路线（点击版）** 必填：导入/清空表、分阶段 Step、ASCII 总览、覆盖说明、被问到时怎么答 |
-| **先例** | Mockoo QA 按 `Mockoo - Steady & Revise.md` Step 10–14 走匹配闭环（[[4_归档/会话沉淀-已完成/Mockoo/cursor-ios-batch-Mockoo-匹配结果与导航栈-20260710]]） |
+| **先例** | Mockoo QA 按 `Mockoo - Steady & Revise.md` Step 10–14 走匹配闭环（[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Mockoo/cursor-ios-batch-Mockoo-匹配结果与导航栈-20260710]]） |
 
 ---
 

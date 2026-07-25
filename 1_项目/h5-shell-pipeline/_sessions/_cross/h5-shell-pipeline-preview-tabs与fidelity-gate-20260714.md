@@ -69,5 +69,5 @@ preview.tabs → build.agent → dev.h5.build → dev.h5.gate
 ## 导航
 
 - 上级：[[1_项目/h5-shell-pipeline/_sessions/索引-流水线]]
-- 案例：[[4_归档/会话沉淀-已完成/Rolioo/h5-shell-pipeline-Rolioo-预览抄版根除-20260714]]
+- 案例：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Rolioo/h5-shell-pipeline-Rolioo-预览抄版根除-20260714]]
 - 领域：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

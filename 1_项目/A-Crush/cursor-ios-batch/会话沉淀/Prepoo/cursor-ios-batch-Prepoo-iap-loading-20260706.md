@@ -1,0 +1,7 @@
+无新增结论
+
+audit-7：Prepoo `ErbpvCrediterpCtrlbv` 已符合 A 面 #07 / `Flutter-iap-storekit-pitfalls.md`（query finally、GetX Obx、Stack ModalBarrier、storekit2 cancel catch、query 错误条仅 store 不可用）。
+
+## 导航
+- [[2_领域/App-Store-审核风控/a面研发checklist/07-Flutter内购loading/SKILL]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Prepoo]]

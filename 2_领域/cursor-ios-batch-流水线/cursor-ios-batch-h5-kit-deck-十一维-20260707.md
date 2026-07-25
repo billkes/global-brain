@@ -22,4 +22,4 @@
 ## 导航
 
 - [[MOC-cursor-ios-batch-流水线]]
-- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]]

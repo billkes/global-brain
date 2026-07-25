@@ -1,25 +1,32 @@
 # 单项目会话沉淀（`_sessions/`）
 
 > **2026-07-05 起**：`cursor-ios-batch-<项目>-<主题>-<日期>.md` 类单次迭代记录统一落此目录。  
-> **2026-07-05 PARA 改造**：路径迁至 `1_项目/A-Crush/cursor-ios-batch/_sessions/`。
+> **2026-07-05 PARA 改造**：路径迁至 `1_项目/A-Crush/cursor-ios-batch/_sessions/`。  
+> **2026-07-25**：已完成包会话库迁回本项目树 `会话沉淀/`（不再进 `4_归档/`）。
 
 ## 目录约定
 
 ```
-_sessions/
-├── README.md          # 本说明
-├── _cross/            # 跨项目/批次会话（hukess-session、视觉蓝图 等）
-└── （归档包见 4_归档/会话沉淀-已完成/）
+1_项目/A-Crush/cursor-ios-batch/
+├── _sessions/           # 进行中的单包 / _cross
+│   ├── README.md
+│   └── _cross/
+├── 会话沉淀/            # 已完成包会话（活库，可继续查/补索引）
+├── 合包索引/            # 合包 / 批次索引（活库）
+└── 对话沉淀-流水/       # 对话流水（活库）
 ```
 
-## 活跃 vs 归档
+## 进行中 vs 已完成包
 
 | 判定 | 来源 | 落点 |
 |------|------|------|
-| 活跃 | 在 `task.csv` 或 `output/` 中 | `1_项目/A-Crush/cursor-ios-batch/_sessions/<项目>/` |
-| 归档 | 不在上述两处 | `4_归档/会话沉淀-已完成/<项目>/` |
+| 进行中 | 在 `task.csv` 或 `output/` 中 | `_sessions/<项目>/` |
+| 已完成包 | 不在上述两处，或用户 `/hukess-end` | `会话沉淀/<项目>/` |
 
-当前活跃：无（Prepoo / Mockoo / Temioo / Teavoo 均已归档，见 4_归档/会话沉淀-已完成/）
+当前进行中：无（近期完成包见 `会话沉淀/`）
+
+> **注意**：`会话沉淀/` / `合包索引/` / `对话沉淀-流水/` 是项目 **活库**，不是 PARA 的 `4_归档/`。  
+> `4_归档/` 仅放真失效项目与过期规则（如 `online-doc/`、`旧规则与脚本/`）。
 
 ## 检索优先级
 
@@ -28,8 +35,9 @@ _sessions/
 | 高 | `00_meta/MOC-全局大脑` → `1_项目/.../MOC-<项目>` | 入口导航 |
 | 高 | `2_领域/iOS-Flutter-开发/` | 跨项目踩坑 |
 | 高 | `2_领域/App-Store-审核风控/` | 审核 checklist |
-| 低 | `_sessions/<项目>/` | 单包单次会话；**仅当前任务命中该项目时深读** |
-| 最低 | `4_归档/` | 过期归档 |
+| 中 | `会话沉淀/` · `合包索引/` · `对话沉淀-流水/` | 已完成包案例与索引（命中主题时深读） |
+| 低 | `_sessions/<项目>/` | 进行中单包会话；**仅当前任务命中该项目时深读** |
+| 最低 | `4_归档/` | 真失效项目 / 过期规则 |
 
 ## 命名规范
 
@@ -37,15 +45,15 @@ _sessions/
 cursor-ios-batch-<项目名>-<主题>-<YYYYMMDD>.md
 ```
 
-示例：`cursor-ios-batch-Prepoo-iap-loading-20260707.md` → `_sessions/Prepoo/`（归档包见 `4_归档/会话沉淀-已完成/`）
+示例：`cursor-ios-batch-Prepoo-iap-loading-20260707.md` → `_sessions/Prepoo/`（完成后移至 `会话沉淀/Prepoo/`）
 
 ## 关联
 
 - [[MOC-全局大脑]] — 顶层入口
 - [[提纯节奏]] — 跨项目共性提纯规则
 - [[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]] — 提纯目标
+- [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]] — 项目入口
 
 ## 图谱导航
 
 - 新会话文末须加 `## 导航`，链回对应包索引或 [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
-

@@ -44,7 +44,7 @@ h5_shell 包在 scaffold 阶段由 `cursor_rules.py` 写入 `.cursor/rules/h5-va
 - 深浅主题各一套 `--{prefix}-legal-*` token，遮罩用 `--{prefix}-scrim`
 - Welcome legal 区与 Legal overlay **可不同范式**（如 Stoioo：glass-hud-card + dossier modal）
 
-案例：[[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-welcome-legal-ui差异化-20260708]] · [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-Legal弹窗CaseFileDossier差异化-20260708]]
+案例：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-welcome-legal-ui差异化-20260708]] · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-Legal弹窗CaseFileDossier差异化-20260708]]
 
 ## 导航
 

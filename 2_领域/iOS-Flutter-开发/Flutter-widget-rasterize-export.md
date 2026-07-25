@@ -100,7 +100,7 @@
 | **入口** | Script Tab `_uyExportFromTabPj` · Template Fill `_uyExportPj` · Sheet Detail AppBar + 底部 CTA |
 | **验收** | `flutter test` 41/41；手动：0 free 预览不扣 → Save 确认后才扣 |
 | **案例** | `uy_export_preview_view_pj.dart` · `uy_modals_pj.dart` · `uy_app_bloc_pj.dart` |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-导出门禁与导出卡.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-导出门禁与导出卡.md` |
 
 ## 导出模板 PNG 分工：装饰归图 / 线框归代码
 
@@ -189,8 +189,8 @@
 ## 关联
 
 - A 面 checklist #03 占位图替换：`2_领域/App-Store-审核风控/a面研发checklist/03-Flutter图片资源对齐/SKILL.md`
-- 批次索引：`4_归档/合包索引-已完成/Nibioy-20260626批次修复索引.md`
-- Passoo 全量修复：`4_归档/合包索引-已完成/Passoo-20260630-A面修复索引.md`
+- 批次索引：`1_项目/A-Crush/cursor-ios-batch/合包索引/Nibioy-20260626批次修复索引.md`
+- Passoo 全量修复：`1_项目/A-Crush/cursor-ios-batch/合包索引/Passoo-20260630-A面修复索引.md`
 - UI 布局踩坑：`Flutter-ui-layout-pitfalls.md` §Braoio moss+cream 一级 Tab 页美化范式
 
 ## 导航

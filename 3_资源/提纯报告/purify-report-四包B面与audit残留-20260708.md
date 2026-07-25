@@ -6,10 +6,10 @@
 
 | 会话 | 包 |
 |------|-----|
-| [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包B面checklist-20260706]] | Nailoo / Ordiio / Paiooi / Swaioo |
-| [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包横向回归-20260706]] | 同上 |
-| [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包人工对齐-20260706]] | 同上 |
-| [[4_归档/会话沉淀-已完成/Swaioo/cursor-ios-batch-Swaioo-oauth-empty-key-fix-20260708]] | Swaioo #12 误删 |
+| [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-四包B面checklist-20260706]] | Nailoo / Ordiio / Paiooi / Swaioo |
+| [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-四包横向回归-20260706]] | 同上 |
+| [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-四包人工对齐-20260706]] | 同上 |
+| [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Swaioo/cursor-ios-batch-Swaioo-oauth-empty-key-fix-20260708]] | Swaioo #12 误删 |
 
 ## 写入结果
 
@@ -33,11 +33,11 @@
 
 ## 归档
 
-- 三篇 `_cross` 四包会话 → `4_归档/会话沉淀-已完成/_cross/`
+- 三篇 `_cross` 四包会话 → `1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/`
 - 新建 `索引-四包B面批次.md`
 
 ## 导航
 
 - [[3_资源/MOC-资源]]
-- [[4_归档/会话沉淀-已完成/索引-四包B面批次]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-四包B面批次]]
 - [[2_领域/App-Store-审核风控/MOC-App-Store-审核风控]]

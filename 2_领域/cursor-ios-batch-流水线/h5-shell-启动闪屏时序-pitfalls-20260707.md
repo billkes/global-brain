@@ -56,7 +56,7 @@
 | **现象** | 冷启动品牌启动图四周露 `LaunchBackground` 色边（letterbox） |
 | **根因** | `Info.plist` `UILaunchScreen` 的 `UIImageName` 由系统**居中等比**展示，非 `scaleToFill`；与 LaunchVeil 的 `scaleAspectFill` 行为不一致 |
 | **修复** | 系统层仅保留 `UIColorName` 全屏底色；品牌图交给 **LaunchVeil** `scaleToFill`（或 `scaleAspectFill` + 满幅资产）；`UIWindow` / Veil / 底色与图顶色统一 |
-| **案例** | Prepoo 20260710 · [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-git保存启动图广场音频-20260710]] · Hathoo [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-logo启动图与启动色统一-20260709]] |
+| **案例** | Prepoo 20260710 · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Prepoo/cursor-ios-batch-Prepoo-git保存启动图广场音频-20260710]] · Hathoo [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC-logo启动图与启动色统一-20260709]] |
 
 ## h5_swift_shell shellReady（UIKit WebViewController · Prepoo）
 
@@ -65,7 +65,7 @@
 | **现象** | Swift `WKWebView` 壳 `didFinish` 即撤 loading HUD，H5 `/splash` 未绘制 → 闪白/换图 |
 | **根因** | 与 Flutter/OC 壳相同：`onPageFinished` ≠ 首屏已合成 |
 | **修复** | `LaunchVeil` 用 `launch_placeholder` 同图续接；`WebBridgeHandler` 处理 `shellReady`；H5 双 rAF 上报；`didFinish` 仅注入 bridge + 4s fallback |
-| **案例** | Prepoo `WebViewController.swift` 20260710 · [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-iOS-logo启动图-shellReady-20260710]] |
+| **案例** | Prepoo `WebViewController.swift` 20260710 · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Prepoo/cursor-ios-batch-Prepoo-iOS-logo启动图-shellReady-20260710]] |
 
 ## h5_swift_shell LaunchVeil 与 UILaunchScreen 缩放一致（Meowio · 20260717）
 
@@ -96,11 +96,11 @@
 ## 导航
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-home与启动闪屏-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-h5-home与启动闪屏-20260707]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]]
-- [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-h5-shell启动优化与wkwebview兼容-20260708]]
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-h5-shell启动体验与浅色Welcome-20260708]]
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-welcome-hero-light素材-20260708]]
-- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-logo启动图与启动色统一-20260709]]
-- [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-git保存启动图广场音频-20260710]]
-- [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-iOS-logo启动图-shellReady-20260710]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-h5-shell启动优化与wkwebview兼容-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-h5-shell启动体验与浅色Welcome-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-welcome-hero-light素材-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC-logo启动图与启动色统一-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Prepoo/cursor-ios-batch-Prepoo-git保存启动图广场音频-20260710]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Prepoo/cursor-ios-batch-Prepoo-iOS-logo启动图-shellReady-20260710]]

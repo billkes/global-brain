@@ -57,7 +57,7 @@ OneLink：`{前缀}.onelink.me`
 | 主题 | 位置 |
 |------|------|
 | checklist 主索引 | `2_领域/App-Store-审核风控/b面合并checklist/SKILL.md` |
-| A 面修复（如有） | `4_归档/合包索引-已完成/{项目}-A面修复索引.md` |
+| A 面修复（如有） | `1_项目/A-Crush/cursor-ios-batch/合包索引/{项目}-A面修复索引.md` |
 
 ## 来源
 

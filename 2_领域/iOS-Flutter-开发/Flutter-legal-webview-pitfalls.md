@@ -52,8 +52,8 @@ flutter pub get && cd ios && pod install
 
 | 包 | 批次 | 协议托管 | Legal WebView 文件 | 索引 |
 |----|------|----------|-------------------|------|
-| Steepo | 87-0630 | OneDrive 短链 | `rised_legal_web_layer.dart` | `4_归档/合包索引-已完成/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md` |
-| Petloo | 87-0701 | OneDrive 短链 | `teqpe_dialog_gateqe.dart`（`TeqpeLegalWebqe`） | `4_归档/合包索引-已完成/Petloo-20260701-A面索引.md` |
+| Steepo | 87-0630 | OneDrive 短链 | `rised_legal_web_layer.dart` | `1_项目/A-Crush/cursor-ios-batch/合包索引/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md` |
+| Petloo | 87-0701 | OneDrive 短链 | `teqpe_dialog_gateqe.dart`（`TeqpeLegalWebqe`） | `1_项目/A-Crush/cursor-ios-batch/合包索引/Petloo-20260701-A面索引.md` |
 
 **Petloo 特例**：Legal WebView 与权限/金币弹窗同文件 `teqpe_dialog_gateqe.dart`；协议常量在 `teqpe_shell/teqpe_legal_urlsqe.dart`（非 `_skin` 桶，按本包维度锁即可）。
 

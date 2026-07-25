@@ -13,5 +13,5 @@ H5 壳预览用 DOM 内联 SVG + 相对路径 `<image href="paaow_panels/...fram
 
 ## 导航
 - 上级：[[00_meta/MOC-全局大脑]]
-- 相关：[[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-pawioo-export-wysiwyg-audit-20260707]]
-- 会话：[[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Export导出相册与frame背景-20260707]]
+- 相关：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-pawioo-export-wysiwyg-audit-20260707]]
+- 会话：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-Export导出相册与frame背景-20260707]]

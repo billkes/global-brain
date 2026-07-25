@@ -53,7 +53,7 @@
 | 外壳 | `.h5-app-shell { overflow: hidden }`，滚动只在内层 |
 | 底栏留白 | `padding-bottom: calc(--page-inset-bottom + content-gap + 8px)` |
 
-**会话**：[[1_项目/h5-shell-pipeline/_sessions/Dawnii/h5-shell-pipeline-Dawnii-H5美化与Tab滚动修复-20260715]] · [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5间距与单页美化-20260713]] §Tab 根页
+**会话**：[[1_项目/h5-shell-pipeline/_sessions/Dawnii/h5-shell-pipeline-Dawnii-H5美化与Tab滚动修复-20260715]] · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Temioo/h5-shell-pipeline-Temioo-H5间距与单页美化-20260713]] §Tab 根页
 
 ### router-view / keep-alive 导致 Tab 滚动选择器失效（2026-07-16 · Seriyy）
 
@@ -124,4 +124,4 @@ PYTHONPATH=scripts python3 -m batch.h5_post_delivery output/<App>/<App> --fix
 ## 导航
 
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] · [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] §栈页底栏 · [[1_项目/h5-shell-pipeline/_sessions/Dawnii/h5-shell-pipeline-Dawnii-H5美化与Tab滚动修复-20260715]] §Tab flex 压缩 · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-H5对比度与滚动收尾-20260716]] §tab-layout__main · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-VaultUsage美化与顶栏遮挡-20260716]] · [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-TEST0714-LetiooMeowio产包收尾与门禁-20260716]] §TabLayout TopBar · [[1_项目/h5-shell-pipeline/_sessions/Peopio/h5-shell-pipeline-Peopio-Runs与Hub交互打磨-20260717]] §modal 层级
+- 会话：[[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] §栈页底栏 · [[1_项目/h5-shell-pipeline/_sessions/Dawnii/h5-shell-pipeline-Dawnii-H5美化与Tab滚动修复-20260715]] §Tab flex 压缩 · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-H5对比度与滚动收尾-20260716]] §tab-layout__main · [[1_项目/h5-shell-pipeline/_sessions/Seriyy/h5-shell-pipeline-Seriyy-VaultUsage美化与顶栏遮挡-20260716]] · [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-TEST0714-LetiooMeowio产包收尾与门禁-20260716]] §TabLayout TopBar · [[1_项目/h5-shell-pipeline/_sessions/Peopio/h5-shell-pipeline-Peopio-Runs与Hub交互打磨-20260717]] §modal 层级

@@ -46,4 +46,4 @@ assets:
 ## 导航
 
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-h5-shell启动与主题-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-h5-shell启动与主题-20260708]]

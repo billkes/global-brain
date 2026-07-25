@@ -3,7 +3,7 @@
 ## 变更
 
 - 新增 `prompts/flutter/_global_brain_block.txt`，由 `PromptBuilder.global_brain_block()` 注入 **PM / UI / Programmer / Tester / Programmer-fix** 五个 Agent prompt 首部。
-- 铁则：**办事前**读 `/Users/ios-dev/Desktop/projects/global-brain` 全部 `.md`（按目录优先级）；**办完后**必须回写 `4_归档/合包索引-已完成/`（无新增也写 `无新增结论` 占位）。
+- 铁则：**办事前**读 `/Users/ios-dev/Desktop/projects/global-brain` 全部 `.md`（按目录优先级）；**办完后**必须回写 `1_项目/A-Crush/cursor-ios-batch/合包索引/`（无新增也写 `无新增结论` 占位）。
 - `phase_programmer.txt` 删除与大脑重复的 A-side 陷阱、375pt、Icons、Image.asset、pubspec icon 长段；改引用大脑文档。
 - PM/UI prompt 删除 `[CRITICAL ISOLATION RULE]` 重复段，隔离改由大脑 `Cursor-Agent上下文隔离.md` 承担。
 

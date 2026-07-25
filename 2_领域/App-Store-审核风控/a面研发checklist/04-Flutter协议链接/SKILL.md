@@ -158,7 +158,7 @@ fix(legal): 配置隐私协议与用户协议在线链接
 | 欢迎页底部多余 Terms/Privacy 按钮 | 若与 Checkbox 富文本重复，按产品要求保留合规结构 |
 | 隐私与用户协议 OneDrive 短链相同 | 仅当用户明确提供相同链接时接受 |
 | 批次从本地 md 切在线（20260626 四包） | 删 `assets/legal/` + pubspec 声明；`*legal_urls*` 常量写 HTTPS；欢迎页/设置 **WebView `loadRequest`**；产品 `{应用全称}.md` 回填两条 URL（Nibioy / Annioo / Slidoo / Quotoo 已统一） |
-| 87-0630 四包协议回填（20260630） | Knitio→Google Docs；Passoo→docs.qq；Steepo→OneDrive 短链；Pureio→kdocs；常量路径见 `4_归档/合包索引-已完成/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md`；Steepo 常量在 `rised_asset_paths.dart` 非独立 `*legal_urls*` 文件 |
+| 87-0630 四包协议回填（20260630） | Knitio→Google Docs；Passoo→docs.qq；Steepo→OneDrive 短链；Pureio→kdocs；常量路径见 `1_项目/A-Crush/cursor-ios-batch/合包索引/Knitio-Passoo-Steepo-Pureio-20260630-87-0630索引.md`；Steepo 常量在 `rised_asset_paths.dart` 非独立 `*legal_urls*` 文件 |
 | Treloo 87-0701 Google Docs | 隐私 `1GdeV1ll…/view`、用户 `1tkpsgIg…/view`；常量 `lib/vntar_treloo/vntar_skin/vn_legal_links_ar.dart`（`vnPrivacyUrlAr`/`vnTermsUrlAr`）；产品 `Treloo - Vintage & Fit.md`；**文件名 `legal_links` 非 `legal_urls`** → `audit_legal_urls.py` 可能误报缺失 |
 | Petloo 87-0701 OneDrive | 隐私/用户各一条 `1drv.ms/w/c/7d8ba11f…` 短链；常量 `lib/teqpe_petloo/teqpe_shell/teqpe_legal_urlsqe.dart`（`TeqpeLegalUrlsqe`）；产品 `Petloo - Paw & Archive.md`；**回填后真机 WebView 崩** → 见 `2_领域/iOS-Flutter-开发/Flutter-legal-webview-pitfalls.md`（锁 wkwebview 3.17 + `setOnHttpAuthRequest` + 延后 load） |
 | Braoio 87-0701 docs.qq | 隐私 `DQ2R6ZUdFUEN4SGNa`、用户 `DQ3R1ZnhGbHFEYnFW`；常量 `lib/bepy_braoio/bepy_core/bepy_legal_epy_urls.dart`（`LegalEpyUrls.privacyepyUrl` / `termsepyUrl`）；产品 `Braoio - Simmer & Gather.md`；替换前为 Google Sites；legal widget test 断言域改 `docs.qq.com` |

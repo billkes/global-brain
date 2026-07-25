@@ -205,7 +205,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | 只跑一包 | `--name App` 或 `--row N` |
 | 改 IAP 价表 | 改 `assets/iap-products.json` → 已产包同步 → 分仓 push |
 | 重复名/商品Code | 先改 task → 审名 → 已产包修正流程 |
-| 首次 push | 各 `{App}-Flutter` 内 `git init` + push（Codeup 须先有仓库）；87-0701 四包见 `4_归档/合包索引-已完成/*-20260701-A面索引.md` |
+| 首次 push | 各 `{App}-Flutter` 内 `git init` + push（Codeup 须先有仓库）；87-0701 四包见 `1_项目/A-Crush/cursor-ios-batch/合包索引/*-20260701-A面索引.md` |
 | 协议链接回填 | `2_领域/App-Store-审核风控/a面研发checklist/04-Flutter协议链接/SKILL.md` |
 | 协议 WebView 真机闪退 | `2_领域/iOS-Flutter-开发/Flutter-legal-webview-pitfalls.md`（锁 wkwebview 3.17） |
 | 4.3 拒审 / 条文 | 先读 `2_领域/App-Store-审核风控/App-Store-Guideline-4.3-Spam.md`；**0630 复盘** `0630-4.3复盘结论.md`；分析见 `43-analysis/{MMDD}/` |
@@ -225,7 +225,7 @@ Phase 1 后 **相似度检查**（`batch/registry.py`）：创新 Tab、布局�
 | `2_领域/App-Store-审核风控/0630-4.3复盘结论.md` | 0630 批次 16 包挂 7 · 新产线 registry 字段撞车主因 |
 | `Flutter-legal-webview-pitfalls.md` | 协议 WebView iOS 闪退（wkwebview 3.17 + auth 回调） |
 | `3_资源/项目功能对齐索引.md` | 能力登记表 |
-| `4_归档/合包索引-已完成/cursor-ios-batch对话沉淀-20260629.md` | 单次批次决策快照 |
+| `1_项目/A-Crush/cursor-ios-batch/合包索引/cursor-ios-batch对话沉淀-20260629.md` | 单次批次决策快照 |
 
 ## 导航
 - 上级：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]

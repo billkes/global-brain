@@ -59,4 +59,4 @@ rg -o '"[a-zA-Z]+ToolCall"' \
 
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/索引-V3-skill单Agent]]
 - [[2_领域/cursor-ios-batch-流水线/V3-build-agent-stream-json-pitfalls-20260709]]
-- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-build-agent-续跑-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-build-agent-续跑-20260709]]

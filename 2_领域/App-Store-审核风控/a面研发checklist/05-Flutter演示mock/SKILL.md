@@ -346,7 +346,7 @@ python3 import_demo.py import --udid <UDID>
 - 截图金额：`coin_balance: 25`、`free_remaining_v1: 3`（ROUTE 展示「Free recap exports remaining: 3」）
 - 字段对齐 `FaponMerkDrillRecord.faponFromJson`（`formPhotoPath` / `isRemix` / `blendWeights`）
 - 已 commit：`Runioy-Flutter` **`2fb3177`**
-- 索引：`4_归档/合包索引-已完成/Runioy-20260702-demo_mock.md`
+- 索引：`1_项目/A-Crush/cursor-ios-batch/合包索引/Runioy-20260702-demo_mock.md`
 
 **Inkloo 标准流程**（87-0702）：
 
@@ -364,7 +364,7 @@ python3 import_demo.py import --udid <UDID>
 - 截图金额：`coin_balance: 25`、`free_remaining_v1: 2`
 - 字段对齐 `UyPracticeSheetPj.uyFromJsonPj` / `UyHabitLogPj.uyFromJsonPj`
 - **2026-07-02 已验证**：`generate_media` → `clear` → `import`（iPhone 16 Plus 1 · `78E6A252-8692-423B-BFCC-FA9237C779CE`）；plist 5 个 `flutter.*` 键 + Documents 4 sheets + 2 PNG
-- 索引：`4_归档/合包索引-已完成/Inkloo-20260702-demo_mock.md`
+- 索引：`1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-demo_mock.md`
 
 **Documents vault 验收**（勿只查 plist）：
 
@@ -389,7 +389,7 @@ python3 import_demo.py import --udid <UDID>
 - 占位图路径 **`selfies/mock_pawioo_*.png`**（非 `user_media/`；Bridge 存图目录为 `Documents/selfies/`）
 - 截图金额：`coin_balance_v1: 25` · `free_remaining_v1: 2`
 - import 写 WebKit SQLite `ItemTable`，value 编码 **UTF-16-LE**；bool/int 为 plain string（`"true"` / `"25"`），JSON vault 为 `JSON.stringify` 同形字符串
-- 参考实现：Pawioo-Flutter 远程仓库 `demo_mock/` · 会话 [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-demo-mock灌数-20260707]]
+- 参考实现：Pawioo-Flutter 远程仓库 `demo_mock/` · 会话 [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-demo-mock灌数-20260707]]
 
 **Stoioo 标准流程**（h5_shell · 20260708）：
 
@@ -406,7 +406,7 @@ python3 import_demo.py import --udid <UDID>
 - 占位图 **`photos/mock_*.png`**（`referencePath` · Bridge 存图目录 `Documents/photos/`）
 - 截图金额：`coin_balance_v1: 120` · `free_remaining_v1: 1` · `split_view_unlocked_v1: true`
 - 脚本：包内 `import_demo.py`（Naiioo h5 扩展版 copy）
-- 会话：[[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-demo-mock灌数-20260708]] · 邻包 [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-demo-mock灌数-20260708]]
+- 会话：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-demo-mock灌数-20260708]] · 邻包 [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-demo-mock灌数-20260708]]
 
 **h5_shell vs tool_flutter 验收**（勿只查 plist）：
 
@@ -432,8 +432,8 @@ chore(demo): 添加/更新 demo_mock 演示数据包
 - 校验脚本：[scripts/audit_demo_mock.py](scripts/audit_demo_mock.py)
 - 参考 generate_media：[scripts/generate_media.py](scripts/generate_media.py)
 - 参考 import_demo：[scripts/import_demo.py](scripts/import_demo.py)
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-demo-mock灌数-20260708]]
-- [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-demo-mock灌数-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-demo-mock灌数-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-demo-mock灌数-20260708]]
 
 ## 导航
 - 上级：[[2_领域/App-Store-审核风控/a面研发checklist/SKILL]]

@@ -37,4 +37,4 @@ Plan gate should fail if `本包登记信息.json` `codeAntiCorrelation.dartCode
 ## 导航
 
 - 上级：[[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]
-- 会话：[[4_归档/会话沉淀-已完成/Mockoo/cursor-ios-batch-Mockoo-pm-ui-plan-20260706]]
+- 会话：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Mockoo/cursor-ios-batch-Mockoo-pm-ui-plan-20260706]]

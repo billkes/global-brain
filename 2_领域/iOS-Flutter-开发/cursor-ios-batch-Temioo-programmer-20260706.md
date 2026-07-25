@@ -12,6 +12,6 @@
 
 ## 导航
 
-- [[4_归档/会话沉淀-已完成/索引-Temioo]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Temioo]]
 - [[2_领域/iOS-Flutter-开发/Flutter-widget-rasterize-export]]
 - [[2_领域/iOS-Flutter-开发/Flutter-iap-storekit-pitfalls]]

@@ -1,7 +1,7 @@
 # Flutter 图片资源对齐踩坑
 
 > 通用流程见 `2_领域/App-Store-审核风控/a面研发checklist/03-Flutter图片资源对齐/SKILL.md`  
-> 案例：Treloo（87-0701）`4_归档/合包索引-已完成/Treloo-20260630-A面修复索引.md` §7 · Petloo（87-0701）`4_归档/合包索引-已完成/Petloo-20260701-A面索引.md` §Assets · **Braoio（87-0701）** `4_归档/合包索引-已完成/Braoio-20260701-A面索引.md` §Assets · **Inkloo（87-0702）** `4_归档/合包索引-已完成/Inkloo-20260702-A面索引.md` §Assets lib-first 对齐
+> 案例：Treloo（87-0701）`1_项目/A-Crush/cursor-ios-batch/合包索引/Treloo-20260630-A面修复索引.md` §7 · Petloo（87-0701）`1_项目/A-Crush/cursor-ios-batch/合包索引/Petloo-20260701-A面索引.md` §Assets · **Braoio（87-0701）** `1_项目/A-Crush/cursor-ios-batch/合包索引/Braoio-20260701-A面索引.md` §Assets · **Inkloo（87-0702）** `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-A面索引.md` §Assets lib-first 对齐
 
 ---
 
@@ -77,7 +77,7 @@ Treloo 曾误报 6 个 pack/chip 为 UNUSED，实际均被 seed 引用。
 | `audit_assets.py` | exit 1（5 UNUSED） | **exit 0** |
 | `phase9_asset_gate` | True（**未覆盖代码路径占位**） | True |
 
-**Petloo 特有风险**：Phase10 通过时，manifest 验的是 layout slot，**运行时 8 张 `teqpe_*` 仍可全是 uniform 条纹 PLACEHOLDER**（10 同 MD5）。须按 `TeqpeAssetPathsqe` 重写 manifest 并 Agent 补图。索引 `4_归档/合包索引-已完成/Petloo-20260701-A面索引.md` §Assets。
+**Petloo 特有风险**：Phase10 通过时，manifest 验的是 layout slot，**运行时 8 张 `teqpe_*` 仍可全是 uniform 条纹 PLACEHOLDER**（10 同 MD5）。须按 `TeqpeAssetPathsqe` 重写 manifest 并 Agent 补图。索引 `1_项目/A-Crush/cursor-ios-batch/合包索引/Petloo-20260701-A面索引.md` §Assets。
 
 ---
 
@@ -109,7 +109,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 **操作**：删 4 UNUSED → 从 `本包视觉锁.json` `assetBrief` 生成 22 条 manifest → Agent GenerateImage ×22 → `install_generated.py --force` → 清 `assetSlots` tab slot。
 
-索引 `4_归档/合包索引-已完成/Braoio-20260701-A面索引.md` §Assets。
+索引 `1_项目/A-Crush/cursor-ios-batch/合包索引/Braoio-20260701-A面索引.md` §Assets。
 
 ---
 
@@ -129,7 +129,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 2. Welcome hero **`welcome_ger_hero_plane_yy.png` 已在磁盘**，Welcome UI 未引用，中间 `Spacer()` 叠透明 Scaffold → 用户报「黑屏」。
 3. 与 #09 叠加：Boot / Legal / Store / 16 处 push 子页均无 GlobalBackground。
 
-**对齐操作**：phantom 常量改指向 live PNG 或删孤儿；`faponPageRoute` 包装路由；Welcome 加 hero 卡。详见 `4_归档/合包索引-已完成/Runioy-20260702-黑屏修复.md`。
+**对齐操作**：phantom 常量改指向 live PNG 或删孤儿；`faponPageRoute` 包装路由；Welcome 加 hero 卡。详见 `1_项目/A-Crush/cursor-ios-batch/合包索引/Runioy-20260702-黑屏修复.md`。
 
 ---
 
@@ -184,7 +184,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 **操作**：删 6 UNUSED → `image_prompts.json` 缩至 7 条 → 清 `assetSlots` → Agent **GenerateImage ×7** 覆盖同路径 → `audit_assets.py` 验收。
 
-索引：`4_归档/合包索引-已完成/Inkloo-20260702-A面索引.md` §Assets lib-first 对齐。
+索引：`1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-A面索引.md` §Assets lib-first 对齐。
 
 ---
 
@@ -201,7 +201,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 **Skinoo 特有风险**：视觉锁已写 6 raster + Cupertino icon，但 manifest 仍 12 条 slot；Phase10 live 6 张目视仍为条纹/框线占位。grain 别名 `ikbsy_grain_iks_shell_kp` 非 slot `root_grain_layer_jh`。
 
-索引：`4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-assets-align-20260703.md` · `4_归档/会话沉淀-已完成/Skinoo/cursor-ios-batch-Skinoo-assets-agent-gen-20260703.md`。
+索引：`1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-assets-align-20260703.md` · `1_项目/A-Crush/cursor-ios-batch/会话沉淀/Skinoo/cursor-ios-batch-Skinoo-assets-agent-gen-20260703.md`。
 
 ---
 
@@ -214,7 +214,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 | live 图 | Phase10 条纹/纯色 stub | **`render_rtfam_assets.py` 多色程序化** 或 Agent GenerateImage |
 | `audit_assets.py` | exit 1（6 UNUSED） | **exit 0** |
 
-索引：`4_归档/会话沉淀-已完成/Fanioo/cursor-ios-batch-Fanioo-assets-render-20260703.md`。
+索引：`1_项目/A-Crush/cursor-ios-batch/会话沉淀/Fanioo/cursor-ios-batch-Fanioo-assets-render-20260703.md`。
 
 ---
 
@@ -226,7 +226,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 | layout slot 占位 | tab_scene/welcome/empty | **0** |
 | `audit_assets.py` | exit 1 | **exit 0** |
 
-索引：`4_归档/会话沉淀-已完成/Paiooi/cursor-ios-batch-Paiooi-assets-align-20260704.md` · `assets-verify-20260704.md`。
+索引：`1_项目/A-Crush/cursor-ios-batch/会话沉淀/Paiooi/cursor-ios-batch-Paiooi-assets-align-20260704.md` · `assets-verify-20260704.md`。
 
 ---
 
@@ -245,7 +245,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 **特有风险**：Designer `assetBrief` 已 14 条且代码已引用，但 `image_prompts.json` 仍 live 20 条 → `audit_placeholders` 报 MISSING，易误判为缺图。Tab/空态按 deck **勿补 raster**。
 
-索引：`4_归档/会话沉淀-已完成/Swaioo/cursor-ios-batch-Swaioo-assets-align-gen-20260706.md`。
+索引：`1_项目/A-Crush/cursor-ios-batch/会话沉淀/Swaioo/cursor-ios-batch-Swaioo-assets-align-gen-20260706.md`。
 
 ---
 
@@ -263,7 +263,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 
 **特有风险**：grain 别名 `maora_paper_grain_ora` 非 slot `root_grain_layer_no`；Tab/空态/Welcome hero 用 Material Icons，勿补 raster。
 
-索引：`4_归档/会话沉淀-已完成/Ordiio/cursor-ios-batch-Ordiio-assets-align-gen-20260706.md`。
+索引：`1_项目/A-Crush/cursor-ios-batch/会话沉淀/Ordiio/cursor-ios-batch-Ordiio-assets-align-gen-20260706.md`。
 
 ---
 
@@ -274,7 +274,7 @@ Tab scene×3 已删（Tab 用 Material Icon）；Welcome / 空态 icon font（sk
 | **现象** | `audit_assets.py` 报 unused · 磁盘有 `placeholder` / `empty_state` / `grain` 等 PNG 无 Dart 引用 |
 | **根因** | Phase6 占位图未替换；Designer 产出 slot 图但 lib 改 Material Icons；manifest live 条数 > 实际引用 |
 | **修复** | `find assets -name '*.png'` 对照 lib + seed JSON；删孤儿或补引用；Ordiio 上架前替换 Phase6 placeholder（6/14 未引用） |
-| **案例** | Nailoo · Ordiio · Swaioo audit fail · Paiooi 对照 8/8 — [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包横向回归-20260706]] |
+| **案例** | Nailoo · Ordiio · Swaioo audit fail · Paiooi 对照 8/8 — [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-四包横向回归-20260706]] |
 
 ---
 

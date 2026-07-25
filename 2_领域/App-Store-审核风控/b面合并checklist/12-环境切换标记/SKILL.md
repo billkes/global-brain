@@ -163,8 +163,8 @@ private func ko_setupSecure() {
 | **根因** | `KoNetGate.m`（或混淆后等价类）响应 `code==0` 分支里 **config URL 检查的整段四行块被删**，只留 PROD `containsString` → `switch_env test` 无法切换该检查 → `resolveConfigData` 不触发 → `ko_cipherKey` 空 |
 | **修复** | 补回标准四行块（TEST if 注释 + PROD if 生效 + 共用 resolve body），再跑 `switch_env test` |
 | **检测** | `rg "resolveConfigData\|TrimuvCalendarGap" ios/Runner --glob '*.{m,swift}' -A6` 确认 `[TEST] API: 获取应用配置` 四行块存在 |
-| **案例** | Swaioo `SwuvaStepuvCounterView.m` 误删 `efbe62c` · 修复 `faf13c9` · [[4_归档/会话沉淀-已完成/Swaioo/cursor-ios-batch-Swaioo-oauth-empty-key-fix-20260708]] |
-| **交叉** | 嵌套重复删内层：Nailoo/Ordiio `KoRE06_2.swift` `bundleId.isEmpty`（`63d82ea`/`7707986`）· 会话 [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包B面checklist-20260706]] |
+| **案例** | Swaioo `SwuvaStepuvCounterView.m` 误删 `efbe62c` · 修复 `faf13c9` · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Swaioo/cursor-ios-batch-Swaioo-oauth-empty-key-fix-20260708]] |
+| **交叉** | 嵌套重复删内层：Nailoo/Ordiio `KoRE06_2.swift` `bundleId.isEmpty`（`63d82ea`/`7707986`）· 会话 [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-四包B面checklist-20260706]] |
 
 ## 提交信息
 

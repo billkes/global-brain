@@ -48,7 +48,7 @@ description: >-
 ## h5EntryUrl 硬编码 + 测试包名
 
 > 映射 B#4（**仅 H5 子域**）。勿把 `bundleId` 改成 `com.{app}`。  
-> 深读：[[2_领域/cursor-ios-batch-流水线/h5-shell-remote-url-plaza-20260709]] · [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]]
+> 深读：[[2_领域/cursor-ios-batch-流水线/h5-shell-remote-url-plaza-20260709]] · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]]
 
 ### URL 策略（硬性）
 

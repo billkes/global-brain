@@ -17,4 +17,4 @@
 ## 导航
 
 - 项目：[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
-- 壳 Bridge：[[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-pawioo-shell-bridge-20260707]]
+- 壳 Bridge：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-pawioo-shell-bridge-20260707]]

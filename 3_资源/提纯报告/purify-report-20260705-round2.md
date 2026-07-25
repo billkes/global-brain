@@ -6,7 +6,7 @@
 
 | 阶段 | 动作 | 数量 |
 |------|------|------|
-| **A** | `4_归档/合包索引-已完成/cursor-ios-batch-<项目>-*` → `_sessions/<项目>/` | **48** |
+| **A** | `1_项目/A-Crush/cursor-ios-batch/合包索引/cursor-ios-batch-<项目>-*` → `_sessions/<项目>/` | **48** |
 | **A** | 跨项目 checklist → `_sessions/_cross/` | **1**（hukess-Bakioo-Skinoo） |
 | **C** | 流水线/规则文档 → `2_领域/` 顶层 + stub | **20** |
 | **C** | hukess-session / 视觉蓝图-v2 → `_sessions/_cross/` | **4** |
@@ -28,9 +28,9 @@
 | 位置 | 数量 | 状态 |
 |------|------|------|
 | `_sessions/` 正文 | **129** | 溯源库，不删 |
-| `4_归档/合包索引-已完成/` stub（cursor-ios-batch） | **已删除**（2026-07-05） |
-| `4_归档/合包索引-已完成/` 项目索引 | **~24** | 保留（不需提纯） |
-| `4_归档/合包索引-已完成/` 老项目细节 | **~33** | 已 audit，共性已写入 pitfalls |
+| `1_项目/A-Crush/cursor-ios-batch/合包索引/` stub（cursor-ios-batch） | **已删除**（2026-07-05） |
+| `1_项目/A-Crush/cursor-ios-batch/合包索引/` 项目索引 | **~24** | 保留（不需提纯） |
+| `1_项目/A-Crush/cursor-ios-batch/合包索引/` 老项目细节 | **~33** | 已 audit，共性已写入 pitfalls |
 | `2_领域/` 流水线文档 | **+20** | 从 inbox 升级 |
 
 ## 仍保留 inbox 的内容（设计如此）
@@ -46,7 +46,7 @@
 |------|------|
 | **跨项目技术 pitfall** | ✅ 已覆盖 87-0630 → 87-0705 全部已知共性 |
 | **单包 UI polish 细节** | ⏸ 留 `_sessions/`（Skinoo/Wardio hukess 17+14 篇） |
-| **项目索引** | ⏸ 留 `4_归档/合包索引-已完成/`（检索入口） |
+| **项目索引** | ⏸ 留 `1_项目/A-Crush/cursor-ios-batch/合包索引/`（检索入口） |
 | **新产出** | 走 `_sessions/` + `/hukess-end` 同步 append 顶层 |
 
 **结论**：通用知识库提纯 **已完成**；单包会话与项目索引 **按设计保留**，不算漏提纯。

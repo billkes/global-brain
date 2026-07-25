@@ -19,7 +19,7 @@
 | **根因** | UI 条件写 **`queryFailed && productDetails.isEmpty`** 或 **`response.error != null`**；StoreKit 空结果时 `queryFailed=true` 但本地 catalog 仍可渲染 |
 | **修复** | 错误条仅当 **Store 不可用**：`queryFailed && !storeAvailable && !querying`；catalog 兜底价由 `faponPriceLabel` 回退静态 label，**不阻塞列表** |
 | **勿** | query 失败就全页 error 态隐藏 Regular/Promo 区 |
-| **案例** | Runioy `fapon_velm_coin_store_layer.dart` `_faponShowQueryError`（2026-07-02）；沉淀 `4_归档/合包索引-已完成/Runioy-20260702-UI精修.md` |
+| **案例** | Runioy `fapon_velm_coin_store_layer.dart` `_faponShowQueryError`（2026-07-02）；沉淀 `1_项目/A-Crush/cursor-ios-batch/合包索引/Runioy-20260702-UI精修.md` |
 
 ## Row 内 ElevatedButton 无限宽度
 

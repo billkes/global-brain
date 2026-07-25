@@ -20,7 +20,7 @@
    - 任何任务执行前，先读取 `00_meta/` 全部与各级 MOC（顶层 + 一级 + 命中主题的二级 MOC）。
    - 入口：`00_meta/MOC-全局大脑.md`。
    - 检索顺序：`00_meta` → `1_项目/MOC-<项目>` → `2_领域/MOC-<主题>` → `3_资源/MOC-资源` → `4_归档/MOC-归档`。
-   - `pitfalls / SKILL / _sessions / 归档` 只在命中相关主题或需要具体案例时按需深读。
+   - `pitfalls / SKILL / _sessions / 会话沉淀 / 合包索引 / 归档` 只在命中相关主题或需要具体案例时按需深读。
    - 优先复用已有经验，不重复造轮子。
 4. 匹配失败（非白名单项目）：不读取、不写入全局大脑，按正常逻辑执行任务。
 
@@ -36,11 +36,14 @@
 | 类型 | 落点 |
 |------|------|
 | 跨项目通用 | `2_领域/<主题>/` |
-| 单项目单次会话 | `1_项目/A-Crush/cursor-ios-batch/_sessions/<项目>/`（活跃包）或 `4_归档/会话沉淀-已完成/<项目>/`（归档包） |
+| 单项目进行中会话 | `1_项目/A-Crush/cursor-ios-batch/_sessions/<项目>/` |
+| 单包结束（活库） | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/<项目>/` |
+| 合包 / 对话流水 | `合包索引/` · `对话沉淀-流水/`（同上项目树） |
 | 跨项目/批次会话 | `1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/` |
 | 风控 | `2_领域/App-Store-审核风控/` |
 | 参考报告 | `3_资源/` |
-| 已完成 / 已失效 / 单包结束 | `4_归档/` |
+| 真失效项目 / 过期规则 | `4_归档/` |
+
 
 **禁止**：
 - 单次会话写 `2_领域/` 顶层。
@@ -87,11 +90,11 @@
 
 ### 包级索引
 
-- 活跃包：`1_项目/A-Crush/cursor-ios-batch/_sessions/<包名>/索引-<包名>.md`
-- 归档包：`4_归档/会话沉淀-已完成/索引-<包名>.md`
+- 进行中：`1_项目/A-Crush/cursor-ios-batch/_sessions/<包名>/索引-<包名>.md`
+- 已完成包：`1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-<包名>.md`
 - 跨项目会话：`1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/索引-<主题>.md`
 
-新包首次有会话时先建索引，再更新 `MOC-cursor-ios-batch` 或 `MOC-归档`。
+新包首次有会话时先建索引，再更新 `MOC-cursor-ios-batch`（勿写入 `MOC-归档`）。
 
 ---
 
@@ -103,7 +106,7 @@
 - 活跃批次判定：以 `A-Crush/cursor-ios-batch/task.csv` 与 `output/` 为准。
 - A-Crush 主入口：`[[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]`（持续活跃，不因单批次结束而归档）。
 - 写入只落 canonical 路径（见 `1_项目/A-Crush/cursor-ios-batch/_sessions/README.md`）。
-- `_sessions/<项目>/` 用于活跃包，`_sessions/_cross/` 用于跨项目会话，`4_归档/会话沉淀-已完成/<项目>/` 用于归档包。
+- `_sessions/<项目>/` 用于进行中包，`_sessions/_cross/` 用于跨项目会话，`会话沉淀/<项目>/` 用于已完成包（活库，不是 `4_归档/`）。
 
 ---
 

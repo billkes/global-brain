@@ -28,7 +28,7 @@
 | **现象** | 内购 Store 弹层出现右上角 X 与底部 Close，但两个关闭按钮都无响应，系统返回也不关闭 |
 | **根因** | Store 通过 `showPortal()` 挂到 `document.body`，点击委托最初只绑定 `#root`；二次修复又给 sheet 加 `onclick="event.stopPropagation()"`，导致 portal 级委托也收不到事件 |
 | **修复** | 给 portal 自身绑定 `store-close` / `purchase`；遮罩关闭用 `ev.target === scrim` 判定；删除 sheet inline stopPropagation 和重复 Close；打开时 `history.pushState`，`popstate` 关闭 portal |
-| **案例** | Naiioo `zsnar_core.js`（20260708）· [[cursor-ios-batch-Naiioo-内购弹层关闭与视觉重构-20260708]] · Stoioo Filter `#root` capture 委托 · [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-Filter弹窗Gavel美化-20260708]] |
+| **案例** | Naiioo `zsnar_core.js`（20260708）· [[cursor-ios-batch-Naiioo-内购弹层关闭与视觉重构-20260708]] · Stoioo Filter `#root` capture 委托 · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-Filter弹窗Gavel美化-20260708]] |
 
 ## 3. blockFastDoubleTap 不可绑 touchstart
 
@@ -48,7 +48,7 @@
 | **修复** | 启动时 swizzle `WKContentView.inputAccessoryView` → `nil`（`{Prefix}WebViewDeflavor`） |
 | **兜底** | `WKWebView.init` swizzle 内再次 strip + 遍历子视图 patch 含 `ContentView` 的 WebKit 私有类（防 WebKit 晚加载） |
 | **注意** | 需 **rebuild iOS** |
-| **案例** | Naiioo `ZsnarWebViewDeflavor.swift`（20260708）· [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-WKWebView键盘accessory去风味-20260708]] |
+| **案例** | Naiioo `ZsnarWebViewDeflavor.swift`（20260708）· [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-WKWebView键盘accessory去风味-20260708]] |
 
 **双击放大镜**（H5 CSS 仍出现时）：见 [[h5-wkwebview-双击放大镜-pitfalls-20260707]] — H5 CSS + entry 守卫 + 禁 double-tap 手势 + Flutter `enableZoom(false)`；**禁止**全局 `isTextInteractionEnabled=false`（阻断 input 键盘）。
 
@@ -60,7 +60,7 @@
 | **根因** | 页面级 `.c-paaow-empty-img-wrap { margin: 0 auto }` 被 **页面/模块专用选择器** 覆盖为仅 `margin-bottom`（Pawioo Journal：`c-paaow-journal-empty-card .c-paaow-empty-img-wrap`） |
 | **修复** | 专用规则须保留 `margin: 0 auto` + `align-self: center`；img 加 `object-fit: contain; object-position: center` |
 | **勿混淆** | card 垂直居中（page flex / absolute inset）与插图水平居中是不同层；改前先确认用户指哪一层 |
-| **案例** | Pawioo Journal 20260707 · [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Journal空态插图水平居中-20260707]] |
+| **案例** | Pawioo Journal 20260707 · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-Journal空态插图水平居中-20260707]] |
 
 ## 6. pickImage 回调须刷新 UI（Bridge B01）
 
@@ -79,7 +79,7 @@
 | **现象** | 选图后预览显示，但无法更换或删除 |
 | **根因** | `.c-{prefix}-media-picker--has-photo .c-{prefix}-media-picker__trigger { display: none }` 隐藏唯一 `pick-photo` 入口；预览 `<img>` 无 `data-action` |
 | **修复** | 有图时 trigger 改紧凑样式（非隐藏）；文案 **Change Photo**；预览加 `data-action="pick-photo"`；`updatePhotoPreview` 同步 `_zsnarDefaultLabel` 防 loading 回退 |
-| **案例** | Naiioo S06（20260708）· [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-S06-SaveReference草稿清理与换图-20260708]] |
+| **案例** | Naiioo S06（20260708）· [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-S06-SaveReference草稿清理与换图-20260708]] |
 
 ### §6 补充：pickImage busy 锁防连点 Bridge
 
@@ -88,7 +88,7 @@
 | **现象** | 连点 Scene snap / Library 触发多次 `bridgeCall('pickImage')`；或 picker 未关又开第二次 |
 | **根因** | 无布尔锁；Bridge 异步期间按钮仍可点 |
 | **修复** | 模块级 `refPickBusy` / `pickPhotoBusy`；`setBusy(on, label)` → `disabled` + `aria-busy` + `showBarrier`；`.finally()` 清锁；用户取消（`E101`）静默 |
-| **案例** | Stoioo `refPickBusy` · [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-ReferenceCard美化与拍照防二次点击-20260708]] · Naiioo `pickPhotoBusy` · Pawioo 选图回调刷新（§6 主条） |
+| **案例** | Stoioo `refPickBusy` · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-ReferenceCard美化与拍照防二次点击-20260708]] · Naiioo `pickPhotoBusy` · Pawioo 选图回调刷新（§6 主条） |
 
 ## 13. 表单草稿 saveDraft 须对称重置
 
@@ -98,7 +98,7 @@
 | **根因** | 模块级 `saveDraft` / `sessionDraft` 仅在部分流程重置（如 `submitCreateSession` 有、`submitSaveRef` 无）；进入页未 `reset*Draft()` |
 | **修复** | 提供 `resetSaveDraft()`（或等价）；**进入表单路由前** + **提交成功后** 各重置一次；勿用 full `router.dispatch()` 代替 |
 | **参照** | Naiioo `saveDraft`（20260708）· Pawioo / Stoioo 同类 session 草稿模式 |
-| **案例** | [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-S06-SaveReference草稿清理与换图-20260708]] |
+| **案例** | [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-S06-SaveReference草稿清理与换图-20260708]] |
 
 ## 7. blockFastDoubleTap 须排除可交互节点
 
@@ -119,7 +119,7 @@
 | **修复** | `bindStoreProductTapGuard`：`pointerdown` 记起点 + 滚动容器 `scrollTop`/`scrollLeft`；位移 >12px 或容器滚动 >3px → 不购买；仅 `pointerup` 确认 tap 后 `handleProduct` |
 | **滚动容器** | 纵向 `#…-store-scroll`；横向 `.…-store-ticket-rail` |
 | **防双触发** | `pointerup` 已处理时 `click` 用 `__…ProductTapHandled(pointerId)` 跳过 |
-| **参照** | Pawioo `paaow_entry.htm`（20260707）· [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]] |
+| **参照** | Pawioo `paaow_entry.htm`（20260707）· [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]] |
 
 ## 8. 点击按压反馈（CSS + pointer 双轨）
 
@@ -142,7 +142,7 @@
 | **修复 B（pie）** | 非 donut 满圆改用 `<circle cx cy r fill/>` |
 | **修复 C（视觉）** | 多切片加 rad gap + 背景 track 环；颜色按 `CATEGORIES` 固定下标，勿用过滤后序号 |
 | **缩略图** | Household 入口用 `{ donut: true }` mini ring，禁纯色圆占位 |
-| **参照** | Pawioo `buildPieSvg` · `#/household/chart`（20260707）· [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-CategoryChart页面与入口美化-20260707]] |
+| **参照** | Pawioo `buildPieSvg` · `#/household/chart`（20260707）· [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-CategoryChart页面与入口美化-20260707]] |
 
 ## 11. 表单附件按钮行小屏横向溢出
 
@@ -151,7 +151,7 @@
 | **现象** | New Entry 等表单页窄屏出现整页横向滚动 |
 | **根因** | `.{prefix}-form-media-row--attach` 三列 `grid` + secondary 按钮 `width: 100%` 与图标文案撑破列宽 |
 | **修复** | 改 `flex-wrap`：Camera/Gallery `flex: 1 1 calc(50% - gap/2)`；Record `flex: 1 1 100%`；子项 `width: auto; min-width: 0` |
-| **参照** | 同页 chip 行已用 `flex-wrap` · Pawioo `paaow_baseline.css`（20260707）· [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]] |
+| **参照** | 同页 chip 行已用 `flex-wrap` · Pawioo `paaow_baseline.css`（20260707）· [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]] |
 
 ## 自检追加（§12 去风味）
 
@@ -174,7 +174,7 @@
 | **现象** | 真机录完 voice memo，点 Play 无声音；无成功/失败反馈 |
 | **根因** | `playVoiceMemo` 优先 `new Audio()` + `mediaUrl`（localhost mediaServe）；iOS WKWebView 常 `play()` resolve 但路由无声且不 fallback `playAudio`；壳侧录音后 AVAudioSession 未切扬声器 |
 | **修复** | 有 `ZsnarBridge` 时直接 `bridgeCall('playAudio')`；Flutter 侧 `playAndRecord` + `defaultToSpeaker`、`DeviceFileSource(mimeType:'audio/mp4')`、停录校验 ≥512B；H5 catch 按 `err.code` snack |
-| **案例** | Naiioo `zsnar_core.js` + `zsnar_nova_unit_anchor.dart`（20260708）· [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-Session详情Photo与真机语音播放-20260708]] |
+| **案例** | Naiioo `zsnar_core.js` + `zsnar_nova_unit_anchor.dart`（20260708）· [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-Session详情Photo与真机语音播放-20260708]] |
 | **参照** | [[2_领域/App-Store-审核风控/a面研发checklist/08-Flutter录音回放/SKILL]] |
 
 ## 15. h5_shell 语音 Record 须有录制态 UI（禁静默 toggle）
@@ -185,18 +185,18 @@
 | **根因** | `recording=true` 仅等 `startRecord` 回调；无 Stop 文案 / elapsed 定时器 / 局部 DOM |
 | **修复** | 点击即 `setVoiceRecordingUi(true)`；1s 更新 `M:SS / max`；按钮 primary + Stop；失败 rollback；录完 **局部** `refreshVoiceMemoSlot` 禁 full dispatch |
 | **差异化** | Stoioo：clue 卡 `--live` + 8 条竖条扫光；**非** Braoio 80px 红圆 / Naiioo 全屏 sheet |
-| **案例** | [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-SessionDetail录音交互与底部padding-20260708]] |
+| **案例** | [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-SessionDetail录音交互与底部padding-20260708]] |
 
 ## 导航
 
 - [[MOC-cursor-ios-batch-流水线]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-H5去风味与交互修复-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-H5点击交互反馈优化-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页点击加载与差异化重构-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-输入框与选图修复-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-CategoryChart页面与入口美化-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]]
-- [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-S06-SaveReference草稿清理与换图-20260708]]
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-SessionDetail录音交互与底部padding-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-H5去风味与交互修复-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-H5点击交互反馈优化-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-内购页点击加载与差异化重构-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-输入框与选图修复-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-CategoryChart页面与入口美化-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-S06-SaveReference草稿清理与换图-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-SessionDetail录音交互与底部padding-20260708]]
 - [[h5-wkwebview-双击放大镜-pitfalls-20260707]]

@@ -44,7 +44,7 @@ Future<void> testExecutable(Future<void> Function() testMain) async {
 | **现象** | `WebViewPlatform.instance == null`；或 pigeon 通道 Fatal error |
 | **根因** | `flutter test` 无原生 WebView 平台 |
 | **修复** | Legal 页测试改为 **URL smoke**：直 pump 带 AppBar 的壳层，断言 `LegalEpyUrls.*` 常量 HTTPS；**勿**在 VM 调 `WebViewController.loadRequest` |
-| **真机** | 协议闪退另见 Petloo `wkwebview 3.17` override（`4_归档/合包索引-已完成/Petloo-20260701-A面索引.md`） |
+| **真机** | 协议闪退另见 Petloo `wkwebview 3.17` override（`1_项目/A-Crush/cursor-ios-batch/合包索引/Petloo-20260701-A面索引.md`） |
 | **案例** | Braoio / Petloo legal_webview_*_test（2026-07-01） |
 
 ---
@@ -241,7 +241,7 @@ Gate 实现：`batch/phase7_report_gate.py` · 地图 §9。
 | **根因** | 美化后在 **header 状态条** 与 **center 空态** 复用同一句 copy |
 | **修复** | header 空字母用 **不同文案**（如 `Letter Z · empty shelf`）；**仅 center 保留**测试断言句 |
 | **案例** | Inkloo `_UyDrillPickerBodyPj` + `alphabet_index_drill_picker_sheet_test.dart`（2026-07-02） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-DrillPicker与填表页精修.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-DrillPicker与填表页精修.md` |
 
 ---
 
@@ -266,7 +266,7 @@ Gate 实现：`batch/phase7_report_gate.py` · 地图 §9。
 | **修复 B（test）** | 断言前 **`scrollUntilVisible`** / **`ensureVisible`**；或只测 smoke phone size |
 | **与 Coin Store 区别** | Coin Store 是 **`SliverChildBuilderDelegate` 真懒加载**；Tab 页是 **`SliverToBoxAdapter` 在 cache 外仍可能不 layout** |
 | **案例** | Inkloo Script Tab Export 卡（2026-07-02 UI 精修） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-UI精修.md` |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-UI精修.md` |
 
 ---
 
@@ -280,7 +280,7 @@ Gate 实现：`batch/phase7_report_gate.py` · 地图 §9。
 | **修复 B（test）** | 断言前 **`scrollUntilVisible(find.text('Sheet ID'))`** |
 | **连带** | 同页 **Standard** 若 badge + Details 双写 → `findsOneWidget` 失败；Tier **只保留一处** |
 | **案例** | Inkloo `uy_sheet_detail_view_pj.dart`（2026-07-02 对话续跑） |
-| **索引** | `4_归档/合包索引-已完成/Inkloo-20260702-UI精修.md` §测试联动 |
+| **索引** | `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-UI精修.md` §测试联动 |
 
 ---
 
@@ -411,9 +411,9 @@ Gate 实现：`batch/phase7_report_gate.py` · 地图 §9。
 - Phase 7 gate：`1_项目/A-Crush/cursor-ios-batch/cursor-ios-batch项目地图.md` §9
 - UI overflow 导致 test 红屏：`2_领域/iOS-Flutter-开发/Flutter-ui-layout-pitfalls.md`
 - Dart 模型 runtime 失败（const 列表）：`2_领域/iOS-Flutter-开发/Flutter-dart-model-pitfalls.md`
-- Braoio 全量修复索引：`4_归档/合包索引-已完成/Braoio-20260701-A面索引.md`
-- Runioy Phase 7 人工补跑：`4_归档/合包索引-已完成/Runioy-20260701-A面索引.md`
-- Inkloo Phase 7 全绿：`4_归档/合包索引-已完成/Inkloo-20260702-A面索引.md`
+- Braoio 全量修复索引：`1_项目/A-Crush/cursor-ios-batch/合包索引/Braoio-20260701-A面索引.md`
+- Runioy Phase 7 人工补跑：`1_项目/A-Crush/cursor-ios-batch/合包索引/Runioy-20260701-A面索引.md`
+- Inkloo Phase 7 全绿：`1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-A面索引.md`
 
 ## 导航
 - 上级：[[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]

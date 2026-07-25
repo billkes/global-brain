@@ -48,5 +48,5 @@
 
 - [[MOC-cursor-ios-batch-流水线]]
 - [[component-kit-流水线规范]]
-- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-selection-gate-20260708]]
-- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-selection-gate-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]

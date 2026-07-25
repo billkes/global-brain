@@ -17,12 +17,12 @@ h5-shell-pipeline/
 **`agent-distilled/`**：提纯后的短文，供流水线拷进 `skill-input/distilled/`。  
 **禁止**把 `_sessions`、加工 checklist 原文放进导出区。
 
-## 活跃 vs 归档
+## 进行中 vs 已完成包
 
 | 判定 | 来源 | 落点 |
 |------|------|------|
-| 活跃 | 在 `h5-shell-pipeline/task.csv` 或 `output/` 中 | `1_项目/h5-shell-pipeline/_sessions/<项目>/` |
-| 归档 | 不在上述两处 | `4_归档/会话沉淀-已完成/<项目>/` |
+| 进行中 | 在 `h5-shell-pipeline/task.csv` 或 `output/` 中 | `1_项目/h5-shell-pipeline/_sessions/<项目>/` |
+| 已完成包 | 不在上述两处 | `1_项目/A-Crush/cursor-ios-batch/会话沉淀/<项目>/`（共享活库，不是 `4_归档/`） |
 
 当前活跃：Peopio · Yeario（batch TEST-0717）；Buildioo · Prompio · Dawnii · Seriyy · Letioo · Meowio（batch TEST-0714 / output 仍在）
 

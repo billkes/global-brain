@@ -287,13 +287,13 @@ fix(media): 修复录音后无法回放
 
 **验收**：真机录 3–5s → 当场播放有声音 → 保存后详情再播。
 
-**来源**：[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包横向回归-20260706]] · 语义等价见 [[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-a面审计语义等价-20260629]]
+**来源**：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-四包横向回归-20260706]] · 语义等价见 [[2_领域/cursor-ios-batch-流水线/cursor-ios-batch-a面审计语义等价-20260629]]
 
 ## 附加资源
 
 - 校验脚本：[scripts/audit_audio_playback.py](scripts/audit_audio_playback.py)
 - 批次产品要求：`工具包Flutter产品要求.md` §5.4.1–5.4.2、§5.5
-- **典型案例（真机验证）**：Gloioo `TrMediaBridgeIu.trToggleVoiceIu` + `TrVoiceMemoPlayerIu` + `TrFiringComposeIu` · **Inkloo** `UyVoiceMemoPlayerPj` + `uyShowVoiceRecorderPj` + `uy_template_fill_view_pj.dart`（2026-07-02 · `4_归档/合包索引-已完成/Inkloo-20260702-填表页Modal与录音回放.md`）
+- **典型案例（真机验证）**：Gloioo `TrMediaBridgeIu.trToggleVoiceIu` + `TrVoiceMemoPlayerIu` + `TrFiringComposeIu` · **Inkloo** `UyVoiceMemoPlayerPj` + `uyShowVoiceRecorderPj` + `uy_template_fill_view_pj.dart`（2026-07-02 · `1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-填表页Modal与录音回放.md`）
 
 ## 导航
 - 上级：[[2_领域/App-Store-审核风控/a面研发checklist/SKILL]]

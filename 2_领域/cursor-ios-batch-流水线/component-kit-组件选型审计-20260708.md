@@ -37,4 +37,4 @@ tooltip · popover · dropdown_menu · password_input · navigation_bar · botto
 ## 导航
 
 - [[2_领域/cursor-ios-batch-流水线/component-kit-流水线规范]]
-- [[4_归档/会话沉淀-已完成/索引-component-kit]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-component-kit]]

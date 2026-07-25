@@ -299,7 +299,7 @@ Swift Compiler Error: Value of type 'QiknkWeekqiRailBuilder' has no member 'meas
 
 **现象：** Step 10 把 OC `AppDelegate.m` 里正确的 `进入A面了id=` 改成 `userId:` 格式，#13 初检 ❌。
 
-**处理：** checklist #13 恢复标准文案；**勿假设 Step 10 已做对 #13**。实案：`d0dea4d` → `fc29627`；索引 `4_归档/合包索引-已完成/Runioy-20260702-B面合包索引.md` §踩坑 3。
+**处理：** checklist #13 恢复标准文案；**勿假设 Step 10 已做对 #13**。实案：`d0dea4d` → `fc29627`；索引 `1_项目/A-Crush/cursor-ios-batch/合包索引/Runioy-20260702-B面合包索引.md` §踩坑 3。
 
 ---
 

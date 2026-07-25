@@ -23,8 +23,8 @@
 - [[cursor-ios-batch-pm-prefix-authority-20260708]] — PM Plan 须以维度锁为唯一前缀权威（Naiioo 案例）
 - [[副标题A面词批内去重-pitfalls-20260708]] — A 面词 Calm/Warm 扎堆 · select_diverse · audit 拦截
 - [[商品Code撞车与rename-row误换整行-pitfalls-20260708]] — 产 A Code 撞车 · 仅改列勿 rename-row
-- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]] — 根治会话（2026-07-08）
-- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]] — Stoioo Stage00 案例（2026-07-08）
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-副标题A面词批内去重-20260708]] — 根治会话（2026-07-08）
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-Stoioo商品Code撞车与换名误操作-20260708]] — Stoioo Stage00 案例（2026-07-08）
 
 ## Phase 演进
 
@@ -46,9 +46,9 @@
 - [[2_领域/cursor-ios-batch-流水线/V3-skill运行时集成-pitfalls-20260709]] — 单 Agent 调用 / 10+20 / 勿维护 uupm 快照
 - [[2_领域/cursor-ios-batch-流水线/V3-移除audit与prep相似度-pitfalls-20260709]] — 无 audit 阶段 / prep 相似度 / steps 迁移
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-uupm-abc-integration-20260707]] — uupm MIT 拆借 ABC（**已 supersede**）
-- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — h5_shell 试点后 Auditor/Gate/H5 prompt 修复
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-h5-shell-post-pawioo-fixes-20260707]] — h5_shell 试点后 Auditor/Gate/H5 prompt 修复
 - [[h5-shell-试点后流水线修复-20260707]] — 规范摘要（canonical）
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-shell-rerun-prep-20260707]] — Pawioo 首跑复盘与重跑准备
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-h5-shell-rerun-prep-20260707]] — Pawioo 首跑复盘与重跑准备
 
 ## H5 Shell
 
@@ -76,8 +76,8 @@
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-skill-pages-H5页面差异化-20260713]] — 会话沉淀
 - [[h5-fixed-topbar-page-shell-layout-pitfalls-20260713]] — fixed 顶栏遮挡内容 · LAYOUT:pipeline 契约 · safe-top 缺失 + min-height 撑高（20260713）
 - [[h5-default-seed-bootstrap未挂载-pitfalls-20260713]] — defaultSeed 写了但未调 ensureBootstrapData · dev.h5.gate 硬拦截（Temioo 20260713）
-- [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] — Temioo UI 打磨（深色/Plaza/Tab/动效）
-- [[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5间距与单页美化-20260713]] — Temioo 间距 · Export/Live · Hub 去滚动条（20260713）
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Temioo/h5-shell-pipeline-Temioo-H5-UI打磨-20260713]] — Temioo UI 打磨（深色/Plaza/Tab/动效）
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Temioo/h5-shell-pipeline-Temioo-H5间距与单页美化-20260713]] — Temioo 间距 · Export/Live · Hub 去滚动条（20260713）
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-fixed顶栏遮挡内容-20260713]] — 会话沉淀
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-加工checklist编组H-I-20260713]] — 编组 H/I checklist 增补（20260713）
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-vite-bundled-vault配图dev服务-20260713]] — vault 配图 dev 服务（20260713）
@@ -114,20 +114,20 @@
 - [[cursor-ios-batch-h5-shell-doc-pack-20260707]] — H5 shell 文档包
 - [[cursor-ios-batch-shell-background-host-na-20260707]] — H5 shell background host N/A 判定
 - [[cursor-ios-batch-resumeapp-pager-tab-shell-20260709]] — Resume app pager tab shell
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-home与启动闪屏-20260707]] — Pawioo Home + 启动闪屏根治
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]] — Pawioo Tab 历史栈 replace + Gate
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-IndexGrid-Home-hub导航与视觉-20260707]] — Pawioo hub 无 tabBar + 入口卡片视觉
-- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]] — Kit 十一维全链路落地会话
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-h5-shell-成品复盘-pr-ab-20260707]] — Pawioo 成品复盘 + PR-A/B
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-journal-detail与H5-UI修复-20260707]] — Journal/Household UI · 详情 Phase undefined · Legal 关闭
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Export导出相册与frame背景-20260707]] — Export 相册保存 + frame WYSIWYG（CORS / Canvas / 分片写文件）
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-Export预览与去风味双击-20260707]] — Export 预览/导出 + WKWebView 双击放大镜原生修复
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-双击放大镜native补齐-20260707]] — `isTextInteractionEnabled` 补齐（已验证）
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页自动回顶修复-20260707]] — Coin Store catalog/购买回调 refreshView 勿 dispatch
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页点击加载与差异化重构-20260707]] — IAP 点击 touchend 兜底 · catalog loading DOM 动画 · Settle00 · hex/ticket 布局
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]] — Coin Store scroll-aware tap guard · 禁无条件 touchend 购买
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]] — 表单附件 Camera/Gallery/Record flex-wrap
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-输入框与选图修复-20260707]] — 移除 isTextInteractionEnabled=false · pickImage DOM 预览刷新
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-h5-home与启动闪屏-20260707]] — Pawioo Home + 启动闪屏根治
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-h5-tab-nav-history-20260707]] — Pawioo Tab 历史栈 replace + Gate
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-IndexGrid-Home-hub导航与视觉-20260707]] — Pawioo hub 无 tabBar + 入口卡片视觉
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-h5-kit-deck-scheme-b-20260707]] — Kit 十一维全链路落地会话
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-h5-shell-成品复盘-pr-ab-20260707]] — Pawioo 成品复盘 + PR-A/B
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-journal-detail与H5-UI修复-20260707]] — Journal/Household UI · 详情 Phase undefined · Legal 关闭
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-Export导出相册与frame背景-20260707]] — Export 相册保存 + frame WYSIWYG（CORS / Canvas / 分片写文件）
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-Export预览与去风味双击-20260707]] — Export 预览/导出 + WKWebView 双击放大镜原生修复
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-双击放大镜native补齐-20260707]] — `isTextInteractionEnabled` 补齐（已验证）
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-内购页自动回顶修复-20260707]] — Coin Store catalog/购买回调 refreshView 勿 dispatch
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-内购页点击加载与差异化重构-20260707]] — IAP 点击 touchend 兜底 · catalog loading DOM 动画 · Settle00 · hex/ticket 布局
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-内购页滑动误触修复-20260707]] — Coin Store scroll-aware tap guard · 禁无条件 touchend 购买
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-NewEntry附件按钮小屏换行-20260707]] — 表单附件 Camera/Gallery/Record flex-wrap
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-输入框与选图修复-20260707]] — 移除 isTextInteractionEnabled=false · pickImage DOM 预览刷新
 
 ## H5 Swift Shell 厂包夹板
 
@@ -135,7 +135,7 @@
 - [[1_项目/h5-shell-pipeline/_sessions/_cross/h5-shell-pipeline-产品文档格式Mockoo版-20260713]] — 会话沉淀
 - [[h5-swift-shell-厂包夹板模板-20260713]] — 锁定 `wkwebview_swift` 技术站；`Mockoo-Swift` + `Prepoo-Swift` 抽象；占位符替换场包流程
 - [[h5-shell-动态命名规则v2-pitfalls-20260713]] — dynamic key 命名 v2 · 四缀位 · 变长缀 · 多 joinStyle（2026-07-13）
-- [[4_归档/会话沉淀-已完成/Rolioo/会话-Rolioo-WKWebView性能与风味-20260714]] — Rolioo 首案会话
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Rolioo/会话-Rolioo-WKWebView性能与风味-20260714]] — Rolioo 首案会话
 - 实现规范：`h5-shell-pipeline/docs/H5壳Swift实现规范.md` — WKWebView、Bridge 两种实现、WKURLSchemeHandler、启动闪屏、IAP、去风味、命名约定
 
 ## 审计与日志
@@ -144,7 +144,7 @@
 - [[cursor-ios-batch-run-zero-audit-20260702]]
 - [[cursor-ios-batch-log-dual-layer-20260703]]
 - [[cursor-ios-batch-详细日志可读性-20260708]] — PASS 折叠 · TOC · 耗时表（20260708）
-- [[4_归档/会话沉淀-已完成/索引-详细日志]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-详细日志]]
 - [[cursor-ios-batch-programmer-analyze-fix-20260703]]
 - [[cursor-ios-batch-permission-runtime-podfile-macros-20260707]] — Info.plist 权限与 Podfile macros 同步（20260711 从 03_inbox 归并）
 

@@ -42,13 +42,13 @@
 
 - `_sessions/` 全部 77 篇正文（溯源库）
 - 顶层 77 个 stub 跳转
-- `4_归档/合包索引-已完成/` 120 篇（下一轮 inbox 提纯）
+- `1_项目/A-Crush/cursor-ios-batch/合包索引/` 120 篇（下一轮 inbox 提纯）
 
 ## 下一步建议
 
 1. 新产出走 `_sessions/` + `/hukess-end` 时同步 append 顶层
 2. 月末检查 `Flutter-ui-layout-pitfalls.md` 是否需按主题拆分
-3. `4_归档/合包索引-已完成/` 按项目索引类 vs 会话类分批整理
+3. `1_项目/A-Crush/cursor-ios-batch/合包索引/` 按项目索引类 vs 会话类分批整理
 
 ## 导航
 - 上级：[[3_资源/MOC-资源]]

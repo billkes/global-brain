@@ -82,7 +82,7 @@ B 面 checklist 13 步（增量终检 + 一项一 commit + B面合包索引）
 
 ## 6. 归档要求
 
-每包 checklist 完成后写：`4_归档/合包索引-已完成/{项目}-B面合包索引.md`（模版 `2_领域/App-Store-审核风控/b面合并checklist/B面合包索引模版.md`）。
+每包 checklist 完成后写：`1_项目/A-Crush/cursor-ios-batch/合包索引/{项目}-B面合包索引.md`（模版 `2_领域/App-Store-审核风控/b面合并checklist/B面合包索引模版.md`）。
 
 ---
 
@@ -91,12 +91,12 @@ B 面 checklist 13 步（增量终检 + 一项一 commit + B面合包索引）
 - checklist 主索引：`2_领域/App-Store-审核风控/b面合并checklist/SKILL.md`
 - Step 6 实现：`WanFaGuiYi/core/steps/step6_check.py`
 - Step 10 实现：`WanFaGuiYi/core/steps/step10_final_check.py`
-- Treloo 实案：`4_归档/合包索引-已完成/Treloo-20260701-B面合包索引.md`
-- Petloo 实案：`4_归档/合包索引-已完成/Petloo-20260701-B面合包索引.md`
-- Braoio 实案：`4_归档/合包索引-已完成/Braoio-20260701-B面合包索引.md`
-- Runioy 实案：`4_归档/合包索引-已完成/Runioy-20260702-B面合包索引.md`
-- Inkloo 实案：`4_归档/合包索引-已完成/Inkloo-20260702-B面合包索引.md`
-- 对话沉淀：`4_归档/合包索引-已完成/WanFaGuiYi-B面checklist对话沉淀-20260701.md`
+- Treloo 实案：`1_项目/A-Crush/cursor-ios-batch/合包索引/Treloo-20260701-B面合包索引.md`
+- Petloo 实案：`1_项目/A-Crush/cursor-ios-batch/合包索引/Petloo-20260701-B面合包索引.md`
+- Braoio 实案：`1_项目/A-Crush/cursor-ios-batch/合包索引/Braoio-20260701-B面合包索引.md`
+- Runioy 实案：`1_项目/A-Crush/cursor-ios-batch/合包索引/Runioy-20260702-B面合包索引.md`
+- Inkloo 实案：`1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-B面合包索引.md`
+- 对话沉淀：`1_项目/A-Crush/cursor-ios-batch/合包索引/WanFaGuiYi-B面checklist对话沉淀-20260701.md`
 
 ## 导航
 - 上级：[[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]

@@ -175,7 +175,7 @@ fix(ui): 修复主壳 Tab 透明 Scaffold 黑屏
 
 **修复**：Tab 主壳根 `GlobalBackground(child: Stack(...))` + 子 Tab `Scaffold(backgroundColor: Colors.transparent)`；勿在各 Tab 页重复铺 grain。
 
-**来源**：[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包横向回归-20260706]] · 范式见 `Flutter-ui-layout-pitfalls.md` §GlobalBackground
+**来源**：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-四包横向回归-20260706]] · 范式见 `Flutter-ui-layout-pitfalls.md` §GlobalBackground
 
 ## 附加资源
 

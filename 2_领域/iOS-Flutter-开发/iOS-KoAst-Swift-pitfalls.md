@@ -99,14 +99,14 @@ grep `[TEST]` 得 20 行（19 项 + 防截屏多 1 行）时**勿强行合并为
 ## 关联
 
 - B 面 checklist #12：`2_领域/App-Store-审核风控/b面合并checklist/12-环境切换标记/SKILL.md`
-- Slidoo 合包索引：`4_归档/合包索引-已完成/Slidoo-20260629-B面合包索引.md`
-- Quotoo 合包索引：`4_归档/合包索引-已完成/Quotoo-20260629-B面合包索引.md`
-- Pureio 合包索引：`4_归档/合包索引-已完成/Pureio-20260630-B面合包索引.md`
-- Treloo ATT 顺序：`4_归档/合包索引-已完成/Treloo-20260701-B面合包索引.md`
-- Petloo ATT 顺序：`4_归档/合包索引-已完成/Petloo-20260701-B面合包索引.md`
-- Braoio ATT 顺序（OC `beginSplashAssetPreloadEpy:done:`）：`4_归档/合包索引-已完成/Braoio-20260701-B面合包索引.md`
-- Runioy ATT 顺序（OC `faponToggleCheckpointCell:done:`）：`4_归档/合包索引-已完成/Runioy-20260702-B面合包索引.md`
-- Inkloo ATT 顺序（OC `uyObtainWelcomeScreenPj:done:`）：`4_归档/合包索引-已完成/Inkloo-20260702-B面合包索引.md`
+- Slidoo 合包索引：`1_项目/A-Crush/cursor-ios-batch/合包索引/Slidoo-20260629-B面合包索引.md`
+- Quotoo 合包索引：`1_项目/A-Crush/cursor-ios-batch/合包索引/Quotoo-20260629-B面合包索引.md`
+- Pureio 合包索引：`1_项目/A-Crush/cursor-ios-batch/合包索引/Pureio-20260630-B面合包索引.md`
+- Treloo ATT 顺序：`1_项目/A-Crush/cursor-ios-batch/合包索引/Treloo-20260701-B面合包索引.md`
+- Petloo ATT 顺序：`1_项目/A-Crush/cursor-ios-batch/合包索引/Petloo-20260701-B面合包索引.md`
+- Braoio ATT 顺序（OC `beginSplashAssetPreloadEpy:done:`）：`1_项目/A-Crush/cursor-ios-batch/合包索引/Braoio-20260701-B面合包索引.md`
+- Runioy ATT 顺序（OC `faponToggleCheckpointCell:done:`）：`1_项目/A-Crush/cursor-ios-batch/合包索引/Runioy-20260702-B面合包索引.md`
+- Inkloo ATT 顺序（OC `uyObtainWelcomeScreenPj:done:`）：`1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-B面合包索引.md`
 - WanFaGuiYi 流水线分工：`2_领域/cursor-ios-batch-流水线/WanFaGuiYi-合包流水线与checklist分工.md`
 
 ---
@@ -117,7 +117,7 @@ KoAst 后 B 面启动 VC 工厂返回混淆键（如 `("VD87CyJk" + 0x94)`），
 
 **修复：** `rg 'ko_v0' ios/Runner/AppDelegate.swift`，改为与 `pwkuLiftwkuCautionCell()` / 工厂返回 dict **同一套**键表达式。
 
-**实案：** Pureio `e6b6aab`；索引 `4_归档/合包索引-已完成/Pureio-20260630-B面合包索引.md` §踩坑 2。
+**实案：** Pureio `e6b6aab`；索引 `1_项目/A-Crush/cursor-ios-batch/合包索引/Pureio-20260630-B面合包索引.md` §踩坑 2。
 
 ---
 
@@ -164,7 +164,7 @@ ATT 门控带 `done` block → 在 ATT 完成回调（**主线程**）里再切 
 
 `Info.plist` 若含 `NSBonjourServices: _dartVmService._tcp` + `NSLocalNetworkUsageDescription`（Flutter attach 调试用）→ 提审前删除；编辑时勿误删/误改 `NSMicrophoneUsageDescription` 等正式权限键。
 
-**实案：** Paiooi `0850e8f`；会话 [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包B面checklist-20260706]]。
+**实案：** Paiooi `0850e8f`；会话 [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-四包B面checklist-20260706]]。
 
 ---
 
@@ -209,7 +209,7 @@ rg -c '\[TEST\]' ios/Runner/Swaioo/Queue/*NetGate* ios/Runner/Swaioo/Queue/*Step
 |------|------|--------|
 | Swaioo | `SwuvaStepuvCounterView.m`（原 `KoNetGate.m`） | 误删 `efbe62c`；修复 `faf13c9` |
 
-会话：[[4_归档/会话沉淀-已完成/Swaioo/cursor-ios-batch-Swaioo-oauth-empty-key-fix-20260708]]。
+会话：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Swaioo/cursor-ios-batch-Swaioo-oauth-empty-key-fix-20260708]]。
 
 ## 导航
 - 上级：[[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]

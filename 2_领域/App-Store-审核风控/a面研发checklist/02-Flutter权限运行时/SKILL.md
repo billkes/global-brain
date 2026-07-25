@@ -123,7 +123,7 @@ rg -n 'flutter_local_notifications|IOSFlutterLocalNotificationsPlugin|requestAle
 
 **验收**：`python3 scripts/audit_permission_runtime.py <项目>` exit 0；真机相机/相册/麦克风各走一次 request。
 
-**来源**：[[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-四包横向回归-20260706]] §Audit signals
+**来源**：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-四包横向回归-20260706]] §Audit signals
 
 ## 提交信息
 

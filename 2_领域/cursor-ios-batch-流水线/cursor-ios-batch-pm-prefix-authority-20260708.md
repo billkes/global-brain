@@ -25,4 +25,4 @@ Sweep all seven PM files for stale prefix strings (`swnaf`, `sw_raster`) before 
 ## 导航
 
 - [[1_项目/A-Crush/cursor-ios-batch/MOC-cursor-ios-batch]]
-- [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-naiioo-pm-deck-theme-reconcile-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-naiioo-pm-deck-theme-reconcile-20260708]]

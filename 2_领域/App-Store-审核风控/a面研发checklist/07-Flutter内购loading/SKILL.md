@@ -58,7 +58,7 @@ Reioyy 等少数包用 `while (deBuying)` 轮询 + `_deHidePurchaseLoader`，不
 | **根因** | `await showDialog` 在 `buyConsumable` 之前；dialog pop 依赖 purchase 终态，purchase 依赖 buyConsumable |
 | **修复** | `showDialog(...)` **勿 await**；`await WidgetsBinding.instance.endOfFrame`；loader 用 **`CircularProgressIndicator`**（勿静态 `FaIcon(spinner)`） |
 | **适用** | 所有 showDialog 作购买 loader 的内购页 |
-| **案例** | Inkloo `uy_coin_store_view_pj.dart`（2026-07-02）；沉淀 **`4_归档/合包索引-已完成/Inkloo-20260702-内购充值卡死.md`** |
+| **案例** | Inkloo `uy_coin_store_view_pj.dart`（2026-07-02）；沉淀 **`1_项目/A-Crush/cursor-ios-batch/合包索引/Inkloo-20260702-内购充值卡死.md`** |
 
 ### font_awesome_flutter 版本锁
 

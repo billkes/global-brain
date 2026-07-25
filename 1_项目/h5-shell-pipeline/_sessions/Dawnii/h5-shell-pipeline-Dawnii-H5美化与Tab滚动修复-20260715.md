@@ -95,4 +95,4 @@ iOS 壳杀 App 重开或清 WKWebView 缓存后：Insights 可滚至 Export 按�
 
 - 上级：[[1_项目/h5-shell-pipeline/_sessions/索引-Dawnii]]
 - 布局 pitfalls：[[2_领域/cursor-ios-batch-流水线/h5-fixed-topbar-page-shell-layout-pitfalls-20260713]] §Tab 根页 flex 压缩
-- 对照：[[4_归档/会话沉淀-已完成/Temioo/h5-shell-pipeline-Temioo-H5间距与单页美化-20260713]]（Tab 根页滚动条风味）
+- 对照：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Temioo/h5-shell-pipeline-Temioo-H5间距与单页美化-20260713]]（Tab 根页滚动条风味）

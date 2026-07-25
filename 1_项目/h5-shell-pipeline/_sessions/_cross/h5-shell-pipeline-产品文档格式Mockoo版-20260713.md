@@ -101,5 +101,5 @@ task-compose-theme → task-fill --force → task-ready → ./run.sh --name Buil
 
 - [[1_项目/h5-shell-pipeline/_sessions/索引-流水线]]
 - [[2_领域/cursor-ios-batch-流水线/h5-shell-产品文档Mockoo格式-pitfalls-20260713]]
-- [[4_归档/会话沉淀-已完成/索引-Mockoo]] — 格式样例来源
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/索引-Mockoo]] — 格式样例来源
 - `h5-shell-pipeline/docs/H5壳产品文档格式.md`

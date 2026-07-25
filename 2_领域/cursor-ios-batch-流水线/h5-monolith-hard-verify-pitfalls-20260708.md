@@ -47,7 +47,7 @@ commit `3b01791`（20260708）。
 | **自检** | DevTools Console 或 `node --check` 对 entry 内联 script |
 | **浏览器直开** | `parsePath` 需识别 `*.htm` 文件名 → `/splash`；vault 目录 HTTP serve，勿 `file://` |
 
-- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-h5-entry-js语法空白屏-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-h5-entry-js语法空白屏-20260709]]
 
 ## 导航
 
@@ -55,4 +55,4 @@ commit `3b01791`（20260708）。
 - [[h5-overlay-router-stack-20260707]]
 - [[h5-legal-modal-ui-kit-20260707]]
 - [[h5-shell-retry-slot-与-render-拆分-pitfalls-20260707]]
-- [[4_归档/会话沉淀-已完成/_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/_cross/cursor-ios-batch-h5-monolith-verify与selection-compat-20260708]]

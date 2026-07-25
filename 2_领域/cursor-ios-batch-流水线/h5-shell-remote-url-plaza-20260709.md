@@ -45,7 +45,7 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 | **根因** | `python3 -m http.server` 在 `/` 返回**目录列表**，非 `{h5SiteEntry}`；壳 `loadRequest(h5EntryUrl)` 未执行 H5 → 无 `shellReady` |
 | **自检** | 浏览器须打开 `http://127.0.0.1:8080/{h5SiteEntry}`（如 `hahv_entry.htm`），见 Splash → Welcome |
 | **修复** | dev 登记 `h5EntryUrl` / `h5EntryUrlDev` 写**完整 entry 路径**；或 `h5_site/` 加 `index.html` 跳转 entry |
-| **案例** | [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC本地调试蓝屏与双击去风味-20260709]] |
+| **案例** | [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC本地调试蓝屏与双击去风味-20260709]] |
 
 ## 真机首启网络 + 局域网 dev（20260709 · Hathoo OC）
 
@@ -58,9 +58,9 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 | **静态服** | `python3 -m http.server 8080 --bind 0.0.0.0`（在 `h5_site/`） |
 | **ATS** | `NSAllowsLocalNetworking` + 可选 `NSExceptionDomains` 写当前 LAN IP |
 | **URL 策略** | 壳**只读** `h5EntryUrl`；**不做**真机/模拟器分支；发版前手动改 prod |
-| **案例** | [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]] |
+| **案例** | [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]] |
 
-线上 prod URL（`https://test.darin.beauty/{appSlug}/` 或完整 `{h5SiteEntry}`）由部署侧配置；**推荐登记完整 entry 路径**（如 `…/hathoo/hahv_entry.htm`）避免目录 index 缺失。案例：[[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-H5线上部署与入口切换-20260709]]
+线上 prod URL（`https://test.darin.beauty/{appSlug}/` 或完整 `{h5SiteEntry}`）由部署侧配置；**推荐登记完整 entry 路径**（如 `…/hathoo/hahv_entry.htm`）避免目录 index 缺失。案例：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC-H5线上部署与入口切换-20260709]]
 
 ## Pitfalls · 真机 Plaza 入口（20260709 · Quiloo + Hathoo）
 
@@ -75,7 +75,7 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 |------|------|------|
 | Plaza Test Purchase `Product not found`（已用 `test.duckegg.ios`） | `IAPManager.productIds` / StoreKit 查询白名单无 **`311400`**；误用商店首档 `Supply00` 测 Plaza | Plaza 固定 `311400`；Swift `productIds` 同时含 `311400` + `Supply*`；H5 `getIapProduct` 为 311400 配测试入账；**删 App 重装** 后复测 |
 
-案例：[[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-h5-swift-glass-plaza-iap-20260710]] · 先例 [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-测试包名与Plaza内购-20260709]]
+案例：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Prepoo/cursor-ios-batch-Prepoo-h5-swift-glass-plaza-iap-20260710]] · 先例 [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC-测试包名与Plaza内购-20260709]]
 
 ## Pitfalls · H5 多步 Wizard 校验（20260709 · Quiloo）
 
@@ -83,7 +83,7 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 |------|------|------|
 | 末步 Save 报「未填」但 UI 显示已填 | 仅渲染 `activePane`，末步 DOM 无前几步 input；Save 只读 DOM | Submit 与 Next 一致：**DOM 优先，回退 `store` 字段** |
 
-案例：[[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-Quiloo-资源清理表单与Plaza入口-20260709]]
+案例：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Quiloo/cursor-ios-batch-Quiloo-资源清理表单与Plaza入口-20260709]]
 
 ## Pitfalls · Plaza 测试后永久隐藏（20260709 · Quiloo）
 
@@ -92,7 +92,7 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 | **时机** | Bridge / IAP 沙箱验通后，提审包须无用户可达入口 |
 | **做法** | 删 Settings Colophon 行；删版本号长按/连点绑定；`router.dispatch` 拦截 `#/plaza` → 重定向；`renderPlaza` 可留 monolith 备查 |
 | **勿** | 仅 CSS `display:none`（深链仍可进）；勿删 Bridge 实现本身 |
-| **案例** | [[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-Quiloo-H5UI收尾测试包Plaza下线-20260709]] |
+| **案例** | [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Quiloo/cursor-ios-batch-Quiloo-H5UI收尾测试包Plaza下线-20260709]] |
 
 ## Pitfalls · H5 多步向导底栏被 sticky 覆盖（20260709 · Quiloo）
 
@@ -104,8 +104,8 @@ LaunchScreen(占位图) → LaunchVeil(同图) → loadRequest(h5EntryUrl)
 
 - [[1_项目/A-Crush/cursor-ios-batch/_sessions/_cross/cursor-ios-batch-h5-remote-url-plaza-20260709]]
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
-- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]]
-- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-H5线上部署与入口切换-20260709]]
-- [[4_归档/会话沉淀-已完成/Quiloo/cursor-ios-batch-Quiloo-H5UI收尾测试包Plaza下线-20260709]]
-- [[4_归档/会话沉淀-已完成/Prepoo/cursor-ios-batch-Prepoo-h5-swift-glass-plaza-iap-20260710]] — Prepoo 本地 h5_swift_shell · Glass · IAP · 311400（20260710）
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC-真机首启网络与局域网调试-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC-H5线上部署与入口切换-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Quiloo/cursor-ios-batch-Quiloo-H5UI收尾测试包Plaza下线-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Prepoo/cursor-ios-batch-Prepoo-h5-swift-glass-plaza-iap-20260710]] — Prepoo 本地 h5_swift_shell · Glass · IAP · 311400（20260710）
 - [[h5-shell-启动闪屏时序-pitfalls-20260707]]

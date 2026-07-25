@@ -28,7 +28,7 @@
 
 | 现象 | 1024×1024 AI 导出 frame 带外围方形白底 + 内层波浪/content mask，`BoxFit.fill` 进 3:4 卡后出现「画板」 |
 | 修复 | 程序化 **1080×1440** 全出血圆角卡（`render_ordiio_export_frame.py`）；Stack 首层 cream canvas；frame 仅装饰顶栏/底栏，**勿烘焙内容区白框** |
-| 案例 | Ordiio `maora_export_frame_ora.png` · [[4_归档/会话沉淀-已完成/Ordiio/cursor-ios-batch-Ordiio-ui-export-room-20260706]] |
+| 案例 | Ordiio `maora_export_frame_ora.png` · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Ordiio/cursor-ios-batch-Ordiio-ui-export-room-20260706]] |
 
 ## 方形帧 + 非 1:1 预览出现黑色直角画板（Paiooi 2026-07-06）
 
@@ -38,7 +38,7 @@
 | **根因** | 帧 PNG 画布正方形且外区非透明；预览 aspect 4:5 与资产 1:1 不一致且未裁剪 |
 | **修复** | ① `AspectRatio(4/5)` 对齐视觉蓝图；② `ClipRRect(borderRadius ≈ 14% 卡宽)` 裁掉四角黑边；③ Stack 首层 `piaiiDarkCardiiFallback` 垫底；④ 内容 inset 用 PIL 量 glow 边框后转比例（~10% 左右 / 12% 底） |
 | **文字** | 深色帧 overlay **禁止** `Theme.onSurface`；专用 `piaiiDarkCardiiInk/Muted/Accent` |
-| **案例** | Paiooi `piaii_export_countdown_layer.dart` · [[4_归档/会话沉淀-已完成/Paiooi/cursor-ios-batch-Paiooi-export-contrast-ui-20260706]] |
+| **案例** | Paiooi `piaii_export_countdown_layer.dart` · [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Paiooi/cursor-ios-batch-Paiooi-export-contrast-ui-20260706]] |
 
 ## 导航
 - 上级：[[2_领域/iOS-Flutter-开发/MOC-iOS-Flutter-开发]]

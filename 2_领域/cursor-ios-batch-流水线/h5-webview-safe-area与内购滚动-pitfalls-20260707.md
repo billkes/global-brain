@@ -53,7 +53,7 @@ Eruda 面板会触发 WebView resize；与 §2 叠加会放大定高循环。调
 **修复**：
 - 异步数据就绪后**禁止**对当前页 full dispatch
 - 实现 `store.refreshView()`：保存 scrollTop → 就地更新余额/价格 DOM → 恢复 scrollTop
-- 同页列表写入：`refreshPasscodeLedger` 等局部 patch（案例 → [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-Passcode页美化与Ledger局部刷新-20260708]]）
+- 同页列表写入：`refreshPasscodeLedger` 等局部 patch（案例 → [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-Passcode页美化与Ledger局部刷新-20260708]]）
 - 仅路由切换时才 full dispatch
 
 **模式（可复制到其他 h5_shell 页）**：
@@ -71,9 +71,9 @@ refreshView: function () {
 **Portal 全屏内购关层**（与上表互补）：Coin Store 以 portal/overlay 打开时，购买成功须 `closePortal()` 后对**底层页** `router.dispatch()` 刷新余额 chip（Stoioo）；同类 `unlockSplit` 成功后亦须 dispatch。内联 Store 长页仍优先 `refreshView` 保 scrollTop（Pawioo §5）。
 
 **案例（三包）**：
-- Pawioo 内联 Store → `refreshView` → [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页自动回顶修复-20260707]]
-- Stoioo Portal 关层 + dispatch → [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-充值成功底层页金币刷新-20260708]]
-- Naiioo Store 视觉重构（机制同 §6–§7）→ [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-内购弹层关闭与视觉重构-20260708]]
+- Pawioo 内联 Store → `refreshView` → [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-内购页自动回顶修复-20260707]]
+- Stoioo Portal 关层 + dispatch → [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-充值成功底层页金币刷新-20260708]]
+- Naiioo Store 视觉重构（机制同 §6–§7）→ [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-内购弹层关闭与视觉重构-20260708]]
 
 ## 6. 内购 catalog loading 须用真实 DOM 动画
 
@@ -103,7 +103,7 @@ refreshView: function () {
 
 **反模式**：H5 改 `311400`、Dart 仍 `Manic00` 白名单 — 必挂于 Bridge 校验，与 Connect 无关。
 
-**案例**：[[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-h5-shell内购商品ID与Native解耦-20260708]]
+**案例**：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-h5-shell内购商品ID与Native解耦-20260708]]
 
 > 旧注：tool_flutter 包仍以 `iap-catalog.generated.md` + Dart catalog 双端对齐；**h5_shell 以 H5 为唯一商品源**。
 
@@ -124,7 +124,7 @@ refreshView: function () {
 2. **搜索/输入**：debounce（≥200ms）+ `afterMount` 恢复 `focus()` / `setSelectionRange`；或局部 patch 列表 DOM，避免 full dispatch
 3. kit 要求「数据就绪后替换」—— 若数据同步无等待，要么做短延迟二段渲染，要么省略 skeleton
 
-**案例**：[[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-Skeleton骨架屏与搜索框修复-20260708]]
+**案例**：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-Skeleton骨架屏与搜索框修复-20260708]]
 
 ## 9. 多 Tab 共用 generic row skeleton = 批次视觉同质
 
@@ -176,7 +176,7 @@ refreshView: function () {
 
 **修复**：Tab 根页 `appBar({ solid: true })`（含 skeleton 首帧）。Sub 页继续 `solid` 或 collapse 监听。
 
-**案例**：[[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-Tab根页AppBar-solid底色-20260708]] · `navigation/app_bar.md` §H5 Tab 根
+**案例**：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-Tab根页AppBar-solid底色-20260708]] · `navigation/app_bar.md` §H5 Tab 根
 
 ## 12. H5 传 coins 当 Grant + 无持久 transactionId = 到账不可信 / 重启可双加
 
@@ -197,7 +197,7 @@ refreshView: function () {
 
 **与 §7 分工**：§7 禁 Dart **错误 productId 白名单**挡 StoreKit；§12 禁 **信任 H5 发币数**与 **无持久 dedupe**。
 
-**案例**：[[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-IAP查表发币与交易幂等-20260708]]
+**案例**：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-IAP查表发币与交易幂等-20260708]]
 
 ## 13. AppBar 多 action 单变量覆盖 = trailing/settings 只显其一
 
@@ -211,7 +211,7 @@ refreshView: function () {
 - 右侧 `header__actions` 数组 join：filter → trailing → settings
 - Tab 根主操作（如 Sessions 新建）有数据时用 **FAB**；**禁** trailing timer 与 FAB 同路由重复（空态用内容区 CTA）
 
-**案例**：[[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-Sessions列表美化与AppBar-FAB-20260708]] · 去重 [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-Sessions新建入口去重-FAB单入口-20260708]]
+**案例**：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-Sessions列表美化与AppBar-FAB-20260708]] · 去重 [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-Sessions新建入口去重-FAB单入口-20260708]]
 
 ## 14. pickImage 无 busy 锁 = 连点多次 Bridge / 重复 attach
 
@@ -227,7 +227,7 @@ refreshView: function () {
 
 **与 Naiioo**：机制同 `pickPhotoBusy`；UI 须包级差异化（Stoioo overlay-sheet，非 zsnar media-picker）。
 
-**案例**：[[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-ReferenceCard美化与拍照防二次点击-20260708]] · Naiioo [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-Skeleton骨架屏与搜索框修复-20260708]]
+**案例**：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-ReferenceCard美化与拍照防二次点击-20260708]] · Naiioo [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-Skeleton骨架屏与搜索框修复-20260708]]
 
 ## 15. h5_oc_shell · WKWebView 自动 inset 导致 Tab 悬浮（20260709）
 
@@ -243,7 +243,7 @@ refreshView: function () {
 2. H5：`applySafeArea()` 写 `--safe-*`；boot + `shellReady` + native `didFinishNavigation` 注入
 3. Tab 自身 `padding-bottom: var(--safe-bottom)` 负责 home indicator，**勿**再叠 WebView 自动 inset
 
-**参考**：Quiloo `PyquyRootController` · 会话 [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]
+**参考**：Quiloo `PyquyRootController` · 会话 [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]
 
 ## 16. h5_swift_shell · 曲线凹槽 TabBar 实现 pitfalls（20260710 · Mockoo）
 
@@ -261,7 +261,7 @@ refreshView: function () {
 3. **GSAP** 同步动画 Tab 中心 x → 更新 `path d` + FAB `left`（`power3.inOut` ~0.5s）
 4. 四 Tab 等宽；激活项 icon 在 FAB，条内仅 label；FAB 56px + 轻阴影 + 4px 白边
 
-**案例**：[[4_归档/会话沉淀-已完成/Mockoo/cursor-ios-batch-Mockoo-底栏凹槽滑动TabBar-20260710]]
+**案例**：[[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Mockoo/cursor-ios-batch-Mockoo-底栏凹槽滑动TabBar-20260710]]
 
 ## Checklist（h5_shell 交付前）
 
@@ -288,17 +288,17 @@ refreshView: function () {
 ## 导航
 
 - [[MOC-cursor-ios-batch-流水线]]
-- [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-h5-shell内购商品ID与Native解耦-20260708]]
-- [[4_归档/会话沉淀-已完成/Naiioo/cursor-ios-batch-Naiioo-Skeleton骨架屏与搜索框修复-20260708]]
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-Welcome美化与Tab骨架屏差异化-20260708]]
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-IAP查表发币与交易幂等-20260708]]
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-Sessions列表美化与AppBar-FAB-20260708]]
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-ReferenceCard美化与拍照防二次点击-20260708]]
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-Sessions新建入口去重-FAB单入口-20260708]]
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-SessionDetail录音交互与底部padding-20260708]]
-- [[4_归档/会话沉淀-已完成/Stoioo/cursor-ios-batch-Stoioo-子页风味滚动条去风味-20260708]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-H5美化与安全区与内购滚动-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页自动回顶修复-20260707]]
-- [[4_归档/会话沉淀-已完成/Pawioo/cursor-ios-batch-Pawioo-内购页点击加载与差异化重构-20260707]]
-- [[4_归档/会话沉淀-已完成/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]
-- [[4_归档/会话沉淀-已完成/Mockoo/cursor-ios-batch-Mockoo-底栏凹槽滑动TabBar-20260710]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-h5-shell内购商品ID与Native解耦-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Naiioo/cursor-ios-batch-Naiioo-Skeleton骨架屏与搜索框修复-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-Welcome美化与Tab骨架屏差异化-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-IAP查表发币与交易幂等-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-Sessions列表美化与AppBar-FAB-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-ReferenceCard美化与拍照防二次点击-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-Sessions新建入口去重-FAB单入口-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-SessionDetail录音交互与底部padding-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Stoioo/cursor-ios-batch-Stoioo-子页风味滚动条去风味-20260708]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-H5美化与安全区与内购滚动-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-内购页自动回顶修复-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Pawioo/cursor-ios-batch-Pawioo-内购页点击加载与差异化重构-20260707]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Hathoo/cursor-ios-batch-Hathoo-OC-Sketch持久化与真机Tab安全区-20260709]]
+- [[1_项目/A-Crush/cursor-ios-batch/会话沉淀/Mockoo/cursor-ios-batch-Mockoo-底栏凹槽滑动TabBar-20260710]]
