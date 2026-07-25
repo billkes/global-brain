@@ -13,7 +13,7 @@
 - 「Welcome to {AppName}」套话墙。
 - 合规骨架页（协议勾选 + 三行卖点）冒充产品叙事。
 - 为凑深度去发明 Inventory 未列的 Legal/Plaza 抛光块（有则跟专用规范）。
-- 对照兄弟包截图或已产出工程抄版式。
+- 与本包 Scene Brief / topology 无关的通用 SaaS 骨架版式。
 
 ## Check
 
