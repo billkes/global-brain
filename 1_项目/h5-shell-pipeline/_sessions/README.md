@@ -5,12 +5,17 @@
 ## 目录约定
 
 ```
-_sessions/
-├── README.md          # 本说明
-├── 索引-流水线.md      # 流水线级会话索引
-├── _cross/            # 跨包/流水线架构会话
-└── <包名>/            # 单包会话（如 Buildioo）
+h5-shell-pipeline/
+├── agent-distilled/   # 产包 Agent 投影源（白名单；见该目录 README）
+└── _sessions/
+    ├── README.md          # 本说明
+    ├── 索引-流水线.md      # 流水线级会话索引
+    ├── _cross/            # 跨包/流水线架构会话
+    └── <包名>/            # 单包会话（如 Buildioo）
 ```
+
+**`agent-distilled/`**：提纯后的短文，供流水线拷进 `skill-input/distilled/`。  
+**禁止**把 `_sessions`、加工 checklist 原文放进导出区。
 
 ## 活跃 vs 归档
 
@@ -29,6 +34,7 @@ h5-shell-pipeline-<项目名>-<主题>-<YYYYMMDD>.md
 
 ## 关联
 
+- [[1_项目/h5-shell-pipeline/agent-distilled/README]] — 产包 Agent 蒸馏导出区
 - [[2_领域/cursor-ios-batch-流水线/MOC-cursor-ios-batch-流水线]]
 - [[h5-shell-动态命名规则v2-pitfalls-20260713]]
 - [[h5-design-anti-saas与ambient-canvas-pitfalls-20260713]]
